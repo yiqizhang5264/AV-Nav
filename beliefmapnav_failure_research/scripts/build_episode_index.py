@@ -30,6 +30,8 @@ MAIN = OUTPUTS / 'hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_pa
 EARLY = OUTPUTS / 'hm3dv1_full_single_gpu2_dino_qwen35_novideo_20261109/shards/0000_0200/attempt_001'
 MANIFEST = OUTPUTS / 'hm3dv1_original_failure_videos_20261130.29Dbu5/manifest.jsonl'
 DATASET = BASE / 'data/datasets/objectnav/hm3d/v1/val/val.json.gz'
+PRE_PARSER_POLICY = '46b91989a08ad81f91d60759dde3a3ce5b45ca2755ad734cef546df0ff9738b5'
+EARLY_AV_NAV = '542abd95e3940814e162d8a0deebae3514e254ef'
 
 
 def jdump(value):
@@ -203,14 +205,44 @@ def load_attempt(attempt, group, audit):
     suite = attempt.parent.parent.parent
     suite_file = suite/'suite_manifest.txt'
     suite_info = text_kv(suite_file)
+    source_metadata = dict(worker=info.get('worker','unknown'), physical_gpu=info.get('physical_gpu','unknown'),
+                           policy_python=info.get('beliefmap_python','unknown'), qwen_model=info.get('qwen_model','unknown'),
+                           qwen_snapshot_recorded=suite_info.get('qwen_snapshot','unknown'),
+                           suite_av_nav_commit_recorded=suite_info.get('av_nav_commit','unknown'),
+                           policy_sha256=suite_info.get('policy_sha256','unknown'),
+                           policy_sha256_inferred='unknown', policy_sha256_inference_basis='unknown')
+    source_metadata['policy_sha256_basis'] = ('suite_manifest' if re.fullmatch(r'[a-fA-F0-9]{64}',source_metadata['policy_sha256'])
+                                               else 'unknown')
+    av_commit = source_metadata['suite_av_nav_commit_recorded']
+    if group=='early' and len(av_commit)>=7 and EARLY_AV_NAV.startswith(av_commit) and info.get('beliefmap_root'):
+        backup = Path(info['beliefmap_root'])/'vlfm/policy/base_objectnav_policy.py.pre_vqa_parser_ca97a0e'
+        if backup.is_file() and checksum(backup)==PRE_PARSER_POLICY:
+            source_metadata.update(policy_sha256_inferred=PRE_PARSER_POLICY,
+                                   policy_sha256_inference_basis=f'early suite AV-Nav commit {av_commit}; pre-repair backup {backup}; exact SHA256 matches CRLF file in pinned source archive')
     records = results(final) if final.is_file() else []
     trace, splits, trailing, log_sha = stdout_records(log) if log.exists() else ([], {}, 0, None)
-    summary = dict(source_group=group, attempt=str(attempt), records=len(records), stdout_records=len(trace),
+    summary = dict(source_group=group, attempt=str(attempt), records=len(records), stdout_records=len(trace), source_metadata=source_metadata,
                    trailing_uncompleted_action_prints=trailing, stdout_sha256=log_sha, splits=splits,
                    evidence_sha256={str(p):checksum(p) for p in (final, provenance, suite_file) if p.is_file()})
     audit['attempts'].append(summary)
     if len(records) != len(trace):
         raise ValueError(f'Result/stdout count mismatch at {attempt}: {len(records)} vs {len(trace)}')
+    folder = attempt/'merge_images'
+    listed_dirs = {p.name for p in folder.iterdir() if p.is_dir()} if folder.is_dir() else set()
+    expected_dirs = {str(x) for x in range(1,len(records)+1)}
+    if expected_dirs-listed_dirs:
+        audit['issues'].append(f'Missing image directories {attempt}: {sorted(expected_dirs-listed_dirs)}')
+    extras = listed_dirs-expected_dirs
+    summary['unmatched_image_dirs'] = sorted(extras)
+    summary['trailing_image_dirs'] = []
+    for name in sorted(extras):
+        extra = folder/name
+        n_jpg = sum(p.is_file() and p.suffix=='.jpg' and p.stem.isdigit() for p in extra.iterdir())
+        candidate = name==str(len(records)+1) and trailing>0
+        summary['trailing_image_dirs'].append(dict(path=str(extra), numeric_jpg_count=n_jpg, recorded_trailing_policy_actions=trailing,
+                                                   classification='next_uncompleted_episode' if candidate else 'unresolved_extra_directory'))
+        if not candidate:
+            audit['issues'].append(f'Unexplained additional image directory {extra}')
     if not records:
         return []
     start, end = int(info['start_split']), int(info['end_split'])
@@ -220,20 +252,14 @@ def load_attempt(attempt, group, audit):
         raise ValueError(f'Unverified split or resumed-into-existing attempt {attempt}: {splits}')
     if end-start < len(records):
         raise ValueError(f'Split overrun {attempt}')
-    folder = attempt/'merge_images'
-    listed_dirs = {p.name for p in folder.iterdir() if p.is_dir()}
-    expected_dirs = {str(x) for x in range(1,len(records)+1)}
-    if expected_dirs-listed_dirs:
-        audit['issues'].append(f'Missing image directories {attempt}: {sorted(expected_dirs-listed_dirs)}')
-    summary['unmatched_image_dirs'] = sorted(listed_dirs-expected_dirs)
     running_success = 0
     for i, (row, entry) in enumerate(zip(records, trace)):
         running_success += row['success']
         if row['metrics'] != entry.pop('metrics') or entry['rate'] != (running_success, i+1) or bool(entry['failure_id']) == bool(row['success']):
             raise ValueError(f'Conflicting stdout/metrics/ID at {attempt}, ordinal {i+1}')
-        row.update(entry, global_index=start+i, source_group=group, source_root=info.get('beliefmap_root', ''),
-                   policy_sha256=suite_info.get('policy_sha256', ''), suite_manifest_path=str(suite_file) if suite_file.is_file() else '',
-                   upstream_commit_recorded=suite_info.get('beliefmap_commit', ''), adapter_commit_recorded=suite_info.get('adapter_commit', ''),
+        row.update(entry, **source_metadata, global_index=start+i, source_group=group, source_root=info.get('beliefmap_root','unknown'),
+                   suite_manifest_path=str(suite_file) if suite_file.is_file() else '',
+                   upstream_commit_recorded=suite_info.get('beliefmap_commit','unknown'), adapter_commit_recorded=suite_info.get('adapter_commit','unknown'),
                    provenance_path=str(provenance), stdout_path=str(log), final_result_path=str(final),
                    image_dir=str(folder/str(i+1)), video_path='', manifest_line='', video_header_frames='',
                    manifest_frame_count='', episode_uid='', identity_basis='unresolved')
@@ -267,13 +293,26 @@ def check_media(rows, manifest, audit, probe):
     for row in rows:
         image_dir = Path(row['image_dir'])
         image_ids = []
+        zero_size = []
         if image_dir.is_dir():
             with os.scandir(image_dir) as entries:
                 for ent in entries:
                     if ent.name.endswith('.jpg') and ent.name[:-4].isdigit() and ent.is_file():
                         image_ids.append(int(ent.name[:-4]))
+                        if ent.stat().st_size==0:
+                            zero_size.append(ent.name)
         row['image_frame_count'] = len(image_ids)
+        row['zero_byte_jpg_count'] = len(zero_size)
         row['image_contiguous_from_zero'] = bool(image_ids and sorted(image_ids)==list(range(len(image_ids))))
+        if zero_size:
+            audit['issues'].append(f'{len(zero_size)} zero-byte JPGs in {image_dir}; first five: {sorted(zero_size)[:5]}')
+        row['image_mapping_basis'] = 'unresolved'
+        aligned = (row['image_contiguous_from_zero'] and not zero_size and len(image_ids)==row['action_print_count']
+                   and row['policy_steps_contiguous'] and row['identity_basis']!='unresolved')
+        if aligned:
+            row['image_mapping_basis'] = 'fresh_attempt_reset_order+ordered_outcome_and_yaw+continuous_frame_numbers_and_policy_count'
+        else:
+            audit['issues'].append(f'Unresolved image/record correspondence at {image_dir}')
         if not row['image_contiguous_from_zero']:
             audit['issues'].append(f'Empty or noncontiguous debug frame numbers {image_dir}')
         key = (row.get('scene_id'), row.get('episode_id'))
@@ -292,6 +331,8 @@ def check_media(rows, manifest, audit, probe):
             audit['issues'].append(f'Failure video/image evidence disagreement at manifest line {n}')
             continue
         row.update(video_path=str(path), manifest_line=n, manifest_frame_count=media['frame_count'])
+        if aligned:
+            row['image_mapping_basis'] += '+named_failure_manifest_source_path'
         if probe:
             try:
                 row['video_header_frames'] = video_header_frames(path)
@@ -341,7 +382,8 @@ def main():
         verified_uids = [r['episode_uid'] for r in rows if r['episode_uid']]
         audit['counts'] = dict(completed=len(rows),dataset=n_dataset,source_groups=dict(groups),
                                unique_uids=len(set(verified_uids)), unresolved=len(rows)-len(verified_uids),
-                               success=successes,failed=len(rows)-successes,dates=None,
+                               success=successes,failed=len(rows)-successes,
+                               zero_byte_jpgs=sum(r['zero_byte_jpg_count'] for r in rows),
                                failure_reasons=dict(Counter(r['failure_reason'] for r in rows)),
                                image_count_disagrees_with_logged_actions=sum(r['image_frame_count']!=r['action_print_count'] for r in rows),
                                noncontiguous_policy_steps=sum(not r['policy_steps_contiguous'] for r in rows))
