@@ -14,3 +14,4 @@
 | 厕所 ep16 的动作与距离 | 主套件 `worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stdout.log` 第 188959–189003、189745–189751 行；原图目录 80 | 101、102、104 的目标状态及接近楼梯；187 的策略停止距离、实际动作和 Habitat 终态 |
 | 全量可观测信号、探索性统计 | `diagnostics/screen_02/endpoint_observations.csv`、`aggregates/scene_contrast.json`、`aggregates/group_statistics.csv`、`evidence/runtime_02/episode_parser_events.csv` | 同一程序处理两组；按 UID、行号和分层共同支持范围复查 |
 | 阶段进度与下一轮准入 | `RESEARCH_PROGRESS.md`、`DECISION_LOG.md`、`research_plan.md` | 保留回放、配对、独立场景和昂贵实验授权边界 |
+| 末次决策前 15 个协议停车机会及 6 对校准窗口 | `diagnostics/last_opportunity_01/windows.csv`、`diagnostics/decision_pilot_01/pilot.csv`、`diagnostics/decision_review_01/reviewer/worksheet.csv`、`decision_review.md` | 使用距离增量还原动作前位置的合法视点距离；先分开判断目标外观与叠加线索，再揭示模式、成败和原始日志 |
