@@ -1,0 +1,9 @@
+{
+  "stage": "before episode identity joins",
+  "readers": "two independent model passes, same model family, no human labels",
+  "frame_source": "12 anonymized six-frame windows",
+  "sha256": {
+    "reader_A.csv": "ace3248ad199e4b26f76b3d9836a2a6e1d5855ac345b5edc877d5e1020f6bd6e",
+    "reader_B.csv": "aefef2062ffc1128a5c0b3e2f123f9c5ee214b6f4be338e5dbc5301a94413481"
+  }
+}
