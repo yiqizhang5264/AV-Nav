@@ -1,0 +1,27 @@
+{
+  "pairs_requested": 9,
+  "completed_success_episodes": 9,
+  "completed_failure_episodes": 9,
+  "success_jpg_decoded": 27,
+  "failure_frames_compared": 27,
+  "same_ordinal_rgb_mae_lower_than_both_other_ordinals": 27,
+  "comparisons_with_other_ordinals": 27,
+  "rgb_mae_min_median_max": [
+    1.8056814670562744,
+    2.8660056591033936,
+    3.390953540802002
+  ],
+  "prespecified_primary_geometry": "aspect fit, round size, top-left, black padding; original JPEG RGB, Lanczos resize",
+  "scale": "MAE in RGB levels from 0 to 255; compare rows across three prespecified geometries",
+  "ordinal_rule": "first, floor((N-1)/2), last; 0-based JPG number and video presentation ordinal",
+  "success_evidence": "directory ordinals, policy count, three original JPGs fully decoded; success has no MP4 reference",
+  "input_sha256": {
+    "validation_02/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "diagnostics/paired_03/matches.jsonl": "5e8547c03126a035694d60bd8c00e92957c8bb3fe88146b28f4e4b6af233b374"
+  },
+  "ffmpeg": "ffmpeg version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2000-2021 the FFmpeg developers",
+  "ffprobe": "ffprobe version 4.4.2-0ubuntu0.22.04.1 Copyright (c) 2007-2021 the FFmpeg developers",
+  "pillow": "9.5.0",
+  "numpy": "1.26.4",
+  "issues": []
+}

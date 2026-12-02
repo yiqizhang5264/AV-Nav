@@ -1,0 +1,18 @@
+{
+  "failure": {
+    "episodes": 710,
+    "policy_selected_stop": 440,
+    "logged_500_actions": 270,
+    "stair_approach_observed": 302,
+    "positive_map_and_stair_approach_printed_same_cycle": 21,
+    "terminal_distance_lt_0.1_without_final_stop": 14
+  },
+  "success": {
+    "episodes": 1290,
+    "policy_selected_stop": 1290,
+    "logged_500_actions": 1,
+    "stair_approach_observed": 173,
+    "positive_map_and_stair_approach_printed_same_cycle": 7,
+    "terminal_distance_lt_0.1_without_final_stop": 0
+  }
+}

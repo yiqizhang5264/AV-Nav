@@ -1,0 +1,23 @@
+{
+  "outcome": "map-positive message and get_close_to_stair choice in the same printed decision cycle",
+  "strata": "scene, raw target class, policy hash (inferred for early), starting geodesic distance [0,5), [5,10), [10,infinity)",
+  "estimand": "difference in printed-event prevalence between failure and success, using pooled stratum sizes on common support",
+  "failures_covered": 510,
+  "successes_covered": 714,
+  "total_strata": 286,
+  "common_strata": 139,
+  "failure_standardized_prevalence": 0.037180010893246185,
+  "success_standardized_prevalence": 0.005166864725688255,
+  "difference_pp": 3.201314616755793,
+  "cluster_percentile_interval95_pp": [
+    0.15408768780637763,
+    7.123125113761134
+  ],
+  "scenes": 20,
+  "bootstrap_seed": 20261202,
+  "valid_bootstraps": 5000,
+  "input_sha256": {
+    "validation_02/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "diagnostics/screen_02/endpoint_observations.csv": "40149becf18a805af6bb787f5ba345f162268605869138703b4bfb2f9cf81fc2"
+  }
+}
