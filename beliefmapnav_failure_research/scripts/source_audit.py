@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import tarfile
 import tempfile
 
 
@@ -68,7 +69,11 @@ def reference(args):
         return subprocess.check_output(["git", "-C", str(args.repo), *cmd])
     names = [s for s in git("ls-tree", "-r", "--name-only", UPSTREAM).decode().splitlines()
              if relevant(s)]
-    result = {"upstream": UPSTREAM, "patch_sha256": {}, "patch_unmatched": [], "files": {}, "upstream_functions": {}}
+    result = {"upstream": UPSTREAM, "patch_sha256": {}, "patch_unmatched": [], "files": {}, "upstream_functions": {},
+              "archive_sha256": digest(args.archive), "module_ast": {}}
+    with tarfile.open(args.archive) as archive:
+        by_name = {m.name.removeprefix("./"): m for m in archive.getmembers() if m.isfile()}
+        archive_files = {name: archive.extractfile(by_name[name]).read() for name in names}
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
         # Initialize a standalone repository so git apply cannot discover a parent repository.
@@ -80,22 +85,36 @@ def reference(args):
             fp.write_bytes(data)
             local = args.repo / name
             result["files"][name] = {"upstream": sha(data)}
+            result["files"][name]["source_archive"] = sha(archive_files[name])
             if name.endswith(".py"):
                 result["upstream_functions"][name] = functions_in(data)
+                result["module_ast"][name] = {"upstream": sha(ast.dump(ast.parse(data)).encode())}
             if local.is_file():
                 result["files"][name]["local_lf"] = sha(local.read_bytes().replace(b"\r\n", b"\n"))
+        previous = {name: digest(root / name) for name in names}
         for adapter in PATCHES:
             patch = args.adapters / f"official_c9800d0_{adapter}.patch"
-            result["patch_sha256"][adapter] = digest(patch)
+            raw_patch = patch.read_bytes()
+            if adapter == "vqa_answer_parser":
+                raw_patch = subprocess.check_output(["git", "-C", str(args.adapters), "show",
+                    "ca97a0ef8a3d5a07b6e1836db1d967b61e8376d3:adapters/beliefmapnav/official_c9800d0_vqa_answer_parser.patch"])
+                # Context in the published policy has trailing spaces, removed when the
+                # server patch was produced. Compare reconstructed modules by AST too.
+                policy = root / "vlfm/policy/base_objectnav_policy.py"
+                policy.write_bytes(b"\n".join(line.rstrip() for line in policy.read_bytes().split(b"\n")))
+            result["patch_sha256"][adapter] = sha(raw_patch)
             applied = subprocess.run(["git", "-C", temp, "-c", "core.autocrlf=false", "apply",
-                                      "--ignore-space-change", "--binary", str(patch.resolve())])
+                                      "--ignore-space-change", "--binary", "-"], input=raw_patch)
             if applied.returncode:
                 result["patch_unmatched"].append(adapter)
                 continue
             for name, history in result["files"].items():
                 key = digest(root / name)
-                if key != list(v for k, v in history.items() if k != "local_lf")[-1]:
+                if key != previous[name]:
                     history[adapter] = key
+                    if name.endswith(".py"):
+                        result["module_ast"][name][adapter] = sha(ast.dump(ast.parse((root/name).read_bytes())).encode())
+                    previous[name] = key
     write_new(args.output, result)
 
 
@@ -108,13 +127,18 @@ def deployed(args):
         entries = {}
         for path in source_paths(root):
             name = path.relative_to(root).as_posix()
-            value = digest(path)
+            data = path.read_bytes()
+            value = sha(data)
             variants = files.get(name, {})
-            entries[name] = {"sha256": value, "matches": [k for k, v in variants.items() if v == value]}
+            normalized = sha(data.replace(b"\r\n", b"\n"))
+            entries[name] = {"sha256": value, "matches": [k for k, v in variants.items() if v == value],
+                             "matches_lf": [k for k, v in variants.items() if v == normalized]}
             if name.endswith(".py") and "upstream" not in entries[name]["matches"]:
                 old = ref["upstream_functions"].get(name, {})
                 new = functions_in(path.read_bytes())
                 entries[name]["changed_functions"] = sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k))
+                full = sha(ast.dump(ast.parse(data)).encode())
+                entries[name]["module_ast_matches"] = [k for k,v in ref["module_ast"].get(name, {}).items() if v == full]
         backups = {p.name: digest(p) for p in (root / "vlfm/policy").glob("base_objectnav_policy.py.*")
                    if p.is_file()}
         markers = {name: (root / name).read_text().strip() for name in (".source_commit", ".source_archive_sha256")
@@ -138,6 +162,7 @@ if __name__ == "__main__":
     ref = modes.add_parser("reference")
     ref.add_argument("--repo", required=True, type=Path)
     ref.add_argument("--adapters", required=True, type=Path)
+    ref.add_argument("--archive", required=True, type=Path)
     dep = modes.add_parser("deployed")
     dep.add_argument("--root", action="append", required=True, type=Path)
     dep.add_argument("--reference", required=True, type=Path)

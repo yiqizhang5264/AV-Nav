@@ -8,7 +8,6 @@ import hashlib
 import json
 import math
 import re
-import statistics
 from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
 
@@ -50,6 +49,8 @@ def pair_cases(index, pilot, seed):
     for video in pilot:
         key = video["scene"], video["episode_id"]
         case = by_key[key]
+        if case["identity_basis"] in ("", "unresolved"):
+            raise ValueError(f"unresolved case identity {key}")
         if float(case["success"]) != 0 or case["failure_reason"] != video["failure_reason"]:
             raise ValueError(f"endpoint join mismatch {key}")
         if PurePosixPath(case["image_dir"]) != PurePosixPath(video["source"]):
@@ -57,7 +58,8 @@ def pair_cases(index, pilot, seed):
         selected.append((case, video["sample_role"], case["episode_uid"]))
         candidates = [s for s in index if float(s["success"]) == 1 and s["scene_id"] == case["scene_id"]
                       and s["stdout_path"] == case["stdout_path"] and s["target_category"] == case["target_category"]
-                      and (s["target_category"] or "").lower() not in ("", "unknown") and s["episode_uid"] not in used]
+                      and (s["target_category"] or "").lower() not in ("", "unknown")
+                      and s["identity_basis"] not in ("", "unresolved") and s["episode_uid"] not in used]
         case_d = distance(case)
         def rank(row):
             control_d = distance(row)
@@ -151,11 +153,13 @@ def main():
             ordered = iter(sorted(records, key=lambda r:int(r[0]["stdout_start_line"])))
             lines = []
             record = next(ordered)
-            with file.open(encoding="utf-8", errors="replace") as stream:
-                for n, line in enumerate(stream, 1):
+            # Use the indexer's LF-delimited byte lines. A carriage return in a
+            # progress bar must not introduce an extra line in the evidence locator.
+            with file.open("rb") as stream:
+                for n, raw in enumerate(stream, 1):
                     row, role, case_uid = record
                     if n >= int(row["stdout_start_line"]):
-                        lines.append((n,line))
+                        lines.append((n,raw.decode("utf-8", errors="replace")))
                     if n == int(row["stdout_stats_line"]):
                         summaries.append(summarize(row,role,case_uid,lines,out))
                         record = next(ordered, None)

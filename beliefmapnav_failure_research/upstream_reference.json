@@ -1,203 +1,255 @@
 {
+  "archive_sha256": "bcdfa3281340288d660acaadb5c79cd8f0e029ba6aaccf28874c4f8cb0b4fc22",
   "files": {
     "config/experiments/reality.yaml": {
       "local_lf": "88108287d48b4125abf96e6dfaab7dc0904b90fecfea9ca080c2fc863fe0fa01",
+      "source_archive": "5176775340b16d0853dd64ad392797887ff88c66abed992df8c316df7f8fe0f4",
       "upstream": "88108287d48b4125abf96e6dfaab7dc0904b90fecfea9ca080c2fc863fe0fa01"
     },
     "config/experiments/ver_pointnav.yaml": {
       "local_lf": "af4800f27eaee9d9ba2480a0a901eeca4418dc62682d9efb16510add4f982134",
+      "source_archive": "c81f797be0d112cf23603b6436d6961f8d694f10de74107075cff92431c4e65e",
       "upstream": "af4800f27eaee9d9ba2480a0a901eeca4418dc62682d9efb16510add4f982134"
     },
     "config/experiments/vlfm_objectnav_hm3d.yaml": {
       "local_lf": "1087f191ee9518f03a1a7dbe60f71cd2626a89d64e9d216249eac20233b7a3c4",
+      "source_archive": "e36b229b7275afb5069d806b2dfe17873dd798e82b155f0389f1cc17fae672f8",
       "upstream": "1087f191ee9518f03a1a7dbe60f71cd2626a89d64e9d216249eac20233b7a3c4"
     },
     "config/experiments/vlfm_objectnav_mp3d.yaml": {
       "local_lf": "831a765ba68128bb301fb5781bd746ede9037d7d461dd0f71f23c4af7fb9c4c5",
+      "source_archive": "e9565892cf3c07df906d828201941420d9b48af8ef02250d61c66d369bdb4f72",
       "upstream": "831a765ba68128bb301fb5781bd746ede9037d7d461dd0f71f23c4af7fb9c4c5"
     },
     "config/openspace/build.py": {
       "local_lf": "3a3ec5bdf9fcf05725e0461f4996da57461c385a083c0308b1faa2f313f6589b",
+      "source_archive": "4d7e8f0d3ffc9aadadd6dbad4e68bf0cd1a7baa8a96b96f987b471cc32bb3447",
       "upstream": "3a3ec5bdf9fcf05725e0461f4996da57461c385a083c0308b1faa2f313f6589b"
     },
     "config/tasks/pointnav_depth_hm3d.yaml": {
       "local_lf": "519aca9c5ccdaec2b70d951f1e3aa57f35453abaf209e213e5ba7a2d8a25a74f",
+      "source_archive": "7757381086fa1d643a13ef34ce10848d6f741efadb79b9b8e3abb81c1e718aa5",
       "upstream": "519aca9c5ccdaec2b70d951f1e3aa57f35453abaf209e213e5ba7a2d8a25a74f"
     },
     "docker/Dockerfile": {
       "local_lf": "043344204512d3c6d5f893adfeeda5896958175ea6064092babb17e1c8bed5d1",
+      "source_archive": "e63f0cdda5dcabd418a8aaa61ad1c6a8847487fdfc24ce359884973b9099478a",
       "upstream": "043344204512d3c6d5f893adfeeda5896958175ea6064092babb17e1c8bed5d1"
     },
     "fail_case.py": {
       "local_lf": "cfb2e677ef65e6ba575eea8790d385dd0cdda0949e95a69bb1a7b85406b9a024",
+      "source_archive": "5ef36bd1a29bccb5eb2b9cd474d6f75a30f7f94d4d16593ec43fd3135eaef279",
       "upstream": "cfb2e677ef65e6ba575eea8790d385dd0cdda0949e95a69bb1a7b85406b9a024"
     },
     "habitat_lab/env_utils.py": {
       "local_lf": "8dcad6df563ae7291720b2b5db17f93ba03f75c8d606ebee9b8e67201751b2ed",
+      "source_archive": "b87b39d603a23d8a40c50a45a522769cb9a4ccdcc94c1bd25d3f7c877010dddc",
       "upstream": "8dcad6df563ae7291720b2b5db17f93ba03f75c8d606ebee9b8e67201751b2ed"
     },
     "requirements.txt": {
       "local_lf": "999ec3cd94354a0fac444cc8f60e3cde550126cf8b080f3563ac93690cb605c8",
+      "source_archive": "638d59275b8429bc8c9871788ae50e86280b5dbd14a9907a8623ca11ade28d2b",
       "upstream": "999ec3cd94354a0fac444cc8f60e3cde550126cf8b080f3563ac93690cb605c8"
     },
     "scripts/eval_dummy_policy.sh": {
       "local_lf": "125970f20428fa83cc51559ba62f890a550f9a7bb2ef4d3a7ad801e7c05fcf79",
+      "source_archive": "7c0948d5252fe05fa748cee894d3b02504daef91f1ebd21360a8ec7c989db053",
       "upstream": "125970f20428fa83cc51559ba62f890a550f9a7bb2ef4d3a7ad801e7c05fcf79"
     },
     "scripts/eval_itm_policy.sh": {
       "local_lf": "53dbbe0ddbfc9a5deea978ff9162f638153f2a0f38aa8de7f473ed59b620a81f",
+      "source_archive": "6ae8b4543e1aeb25cc1b20cec45f2f905cb0a7e2eb7acec93b4f728800f73ea4",
       "upstream": "53dbbe0ddbfc9a5deea978ff9162f638153f2a0f38aa8de7f473ed59b620a81f"
     },
     "scripts/eval_oracle_fbe_policy.sh": {
       "local_lf": "4315e7fd9488cf5fa19499674f280c43236dc8934ce03ceb62e895bb6f049d41",
+      "source_archive": "8d57121adf3937aade51d8a4e0b2839f4e1e59dbd6ae323928bcf2aa62bc920d",
       "upstream": "4315e7fd9488cf5fa19499674f280c43236dc8934ce03ceb62e895bb6f049d41"
     },
     "scripts/launch_multi_eval.sh": {
       "complete_split": "1c4d24bd9a956aeb0741abc2bc35c7a32873b8c0b802c21fba46681fca4a5f84",
       "local_lf": "121d59a39f56478d45c49ac2bffebeb3a721456b04959d551d587c75acb6f3d8",
+      "source_archive": "76850ea6adeef9d4e0a1d58db788036bcece54b3813ce4590653acd1e6cf8f53",
       "upstream": "121d59a39f56478d45c49ac2bffebeb3a721456b04959d551d587c75acb6f3d8"
     },
     "scripts/launch_vlm_servers.sh": {
       "local_lf": "2ced02bd3ace30e6005e120123702a0062cff367866797d5369441c71ef60b08",
+      "source_archive": "89e9d950066887f90baf603149216ea85bafcfb161f451910fcc80c455878827",
       "upstream": "2ced02bd3ace30e6005e120123702a0062cff367866797d5369441c71ef60b08"
     },
     "scripts/parse_jsons.py": {
       "local_lf": "54aff51123bd2db9e75ad7f2c5dd7b0fca23f0a40b7925ea0f450e38dc6be7a3",
+      "source_archive": "19ec088315abb091a6636ca06f6693d507f0a7f57cb8217a2ccf0b6c689d3e69",
       "upstream": "54aff51123bd2db9e75ad7f2c5dd7b0fca23f0a40b7925ea0f450e38dc6be7a3"
     },
     "setup.py": {
       "local_lf": "9251d37464726c0fca01f6d1810361f27cdea3d4e6be4b9d865d8e280f9c7665",
+      "source_archive": "aecdf97de017f463e495de53d1916f1e424b86af89b21427f7dfabfbbdc53aa3",
       "upstream": "9251d37464726c0fca01f6d1810361f27cdea3d4e6be4b9d865d8e280f9c7665"
     },
     "spl_calculate.py": {
       "local_lf": "79d5be7eecd998fa483dc3a831ed45280af7576318d52bc37cfc957c0cb9b8c3",
+      "source_archive": "a5fb8a8ebba52f7bb15f78d0d440a8e948b8d92c308078d7e0b775ba002f4ca2",
       "upstream": "79d5be7eecd998fa483dc3a831ed45280af7576318d52bc37cfc957c0cb9b8c3"
     },
     "vlfm/RedNet/RedNet_model.py": {
       "local_lf": "b6e86ab1a3c39dc2983442010a7cd99bd5dacd9b089ba40923cb247b45f4de8c",
+      "source_archive": "246ef8e430762f8c00857ddfae6f34674f41380d2efccac538f6ebc020c4bd42",
       "upstream": "b6e86ab1a3c39dc2983442010a7cd99bd5dacd9b089ba40923cb247b45f4de8c"
     },
     "vlfm/RedNet/utils.py": {
       "local_lf": "c5e196b4b95d22144798831b1cd3cec6de4455966ac0ba835226a32fb06ddfb6",
+      "source_archive": "63fa64ac74f4094b566db3ff72f7424bfe9b35dd4de5d4bfac7f8d5716cf125e",
       "upstream": "c5e196b4b95d22144798831b1cd3cec6de4455966ac0ba835226a32fb06ddfb6"
     },
     "vlfm/__init__.py": {
       "local_lf": "6208bd69b990e70bbf06cd5c5409044c8a2a7c16521fe81f1115e3969a040c9c",
+      "source_archive": "0fa6ae8953ff260da9ab6e4403af67969129e765150dfd8e31bdeae89b8b587d",
       "upstream": "6208bd69b990e70bbf06cd5c5409044c8a2a7c16521fe81f1115e3969a040c9c"
     },
     "vlfm/mapping/base_map.py": {
       "local_lf": "4511ed12bebf6c28ac4e337b8d80435bbb1f9ca51cfdc5c527b62cb9d67c3600",
+      "source_archive": "228b33b5690d5715f630c3124881e1c5398bd7b790483d15a3d0ed3fc1ffa6d0",
       "upstream": "4511ed12bebf6c28ac4e337b8d80435bbb1f9ca51cfdc5c527b62cb9d67c3600"
     },
     "vlfm/mapping/frontier_map.py": {
       "local_lf": "78e949d652e6761adb55d23a07593a6d4068332e9b58c1a4e07478668b270193",
+      "source_archive": "ef7cfcf77bc4f72027168d1b71bc659f49d5cdfe5241d635dc6b63f941ce1761",
       "upstream": "78e949d652e6761adb55d23a07593a6d4068332e9b58c1a4e07478668b270193"
     },
     "vlfm/mapping/map_utils.py": {
       "local_lf": "d437145fbce8990952933a935447f3aa7083c75898624088234dedd84e06d899",
+      "source_archive": "57da0dcb36db00e0a8915de4e0bac4445212f9369865d5d5a1a91cf72b0f3ed1",
       "upstream": "d437145fbce8990952933a935447f3aa7083c75898624088234dedd84e06d899"
     },
     "vlfm/mapping/map_utils_semantic.py": {
       "local_lf": "56d8596961e45f1ebeb37e00ea157bda8b9996600870ed8449363d97a9ebe720",
+      "source_archive": "0086a483c3a5b3c00780d2c9759f3996050213f67437d3066466f3c038064536",
       "upstream": "56d8596961e45f1ebeb37e00ea157bda8b9996600870ed8449363d97a9ebe720"
     },
     "vlfm/mapping/object_point_cloud_map.py": {
       "local_lf": "bdf88d394542df05532bcc7083c42249f40afbaa0ac4cc72ea26b3512aad093c",
+      "source_archive": "28640b5c2193419cba994608d833a1f5e11d120c42642dd45d89edcf92e81066",
       "upstream": "bdf88d394542df05532bcc7083c42249f40afbaa0ac4cc72ea26b3512aad093c"
     },
     "vlfm/mapping/obstacle_map.py": {
       "local_lf": "5300e9cb8dd94e2dc565fa318d998efe02336144cf186adeba69bf2c6c75923a",
+      "source_archive": "a9c9426b002b8b8482a95067bfe6509bdfb1b2cdcdc8edf63fcd4a9284ee4b7d",
       "upstream": "5300e9cb8dd94e2dc565fa318d998efe02336144cf186adeba69bf2c6c75923a"
     },
     "vlfm/mapping/obstacle_map_nulti_floor.py": {
       "local_lf": "a8a1023089e466406671ff8d10621525940f0ca1d1c0048ad296a00f28b1460e",
+      "source_archive": "765798912cd92f13d756e9469699110c4f4a3d2a6319b67d06b6bf93e475a22a",
       "upstream": "a8a1023089e466406671ff8d10621525940f0ca1d1c0048ad296a00f28b1460e"
     },
     "vlfm/mapping/openfusion/datasets.py": {
       "local_lf": "89fa9562b6e1ea0b4c6bf6622f6fb1d75b44b997ddc56b58f28237c8a1c78966",
+      "source_archive": "9c42a69d014d54df6e0ea31cf294cdc6659462e735cc9337f7e370c702a8b5db",
       "upstream": "89fa9562b6e1ea0b4c6bf6622f6fb1d75b44b997ddc56b58f28237c8a1c78966"
     },
     "vlfm/mapping/openfusion/io.py": {
       "local_lf": "36a5fc1a3202f97995b274c535c18a823831ffa9c88e9a95d145e0425e15cff2",
+      "source_archive": "eac180e2683a6732b810c8e811d9805c09797198d089a65c06e0016e066d8b74",
       "upstream": "36a5fc1a3202f97995b274c535c18a823831ffa9c88e9a95d145e0425e15cff2"
     },
     "vlfm/mapping/openfusion/matcher.py": {
       "local_lf": "0acb3c0e56afbf4d0cefd2f1e29a532a2969995dc0578520031cf72d30dac43d",
+      "source_archive": "3b6f576540fbef3b8870804ef9978a7395fabdafb1b3085c1d7a694b5b641674",
       "upstream": "0acb3c0e56afbf4d0cefd2f1e29a532a2969995dc0578520031cf72d30dac43d"
     },
     "vlfm/mapping/openfusion/slam.py": {
       "local_lf": "f21f3393f90e7d9b2780e9ba0c92b5e3b3f9d3ccc59053869076c246849c2fbc",
       "runtime": "f21f3393f90e7d9b2780e9ba0c92b5e3b3f9d3ccc59053869076c246849c2fbc",
+      "source_archive": "ede3522b5fcd0c85244df0565286f0bf853f7d81a7b6f80863f6a197c5deccb7",
       "upstream": "8482393bb38eca624df64b90754b25d16c7d19bdc76ab8623c2f461f5a9036f8"
     },
     "vlfm/mapping/openfusion/state.py": {
       "import_time": "42e63c35aaf23f76269a0377acd2b59d34c5458d47966c3d44c6464f36d81054",
       "local_lf": "e9957084f1db048fe54460339447dbd034a61e554cc5759404a0352a1c7a2fb8",
+      "source_archive": "f42a4e69c201c609cef78c221648615de4970d1d075eeaa5bd1bd686041c924b",
       "upstream": "e9957084f1db048fe54460339447dbd034a61e554cc5759404a0352a1c7a2fb8"
     },
     "vlfm/mapping/openfusion/utils.py": {
       "local_lf": "57acfaa700e6c32ddff516fff4163168db7de58df94f5ab70cf4ccefb38ee606",
+      "source_archive": "b54d825dc3d87beb28ecd264d97ed2545a21c78babfef50b06f251f935953314",
       "upstream": "57acfaa700e6c32ddff516fff4163168db7de58df94f5ab70cf4ccefb38ee606"
     },
     "vlfm/mapping/openfusion/zoo/base_model.py": {
       "local_lf": "cdb129b937fc3765a6dfd6a49b626014486631af5ba700403513428cc34933fd",
+      "source_archive": "bafe9b4107f6714d92d4ede7f406718c4a03f6b8fddca839489da90c6147dc3d",
       "upstream": "cdb129b937fc3765a6dfd6a49b626014486631af5ba700403513428cc34933fd"
     },
     "vlfm/mapping/openfusion/zoo/xdecoder_seem/model.py": {
       "local_lf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_archive": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "upstream": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "vlfm/mapping/openfusion/zoo/xdecoder_seem/requirements.txt": {
       "local_lf": "9b83a78361356752ffee9975e542371ab5b7d84272decc00668de599fcf4714c",
+      "source_archive": "85756a29307656e256cac11ca3831541d27a1c1673104e90eb208407da0f44dd",
       "upstream": "9b83a78361356752ffee9975e542371ab5b7d84272decc00668de599fcf4714c"
     },
     "vlfm/mapping/traj_visualizer.py": {
       "local_lf": "43d7d6e4d6b030288a9f6fe974b82743928bd003f4d760aec7548092c0960e8e",
+      "source_archive": "849fd9e46a7929b9182c17015e340f2fe84784bf2db8a21f0702a3ce97f1ef17",
       "upstream": "43d7d6e4d6b030288a9f6fe974b82743928bd003f4d760aec7548092c0960e8e"
     },
     "vlfm/mapping/value_map.py": {
       "local_lf": "1e240299ce9635235f5e7c15895cd1eba5b5b3fe92e9237d93230f14fe973e70",
+      "source_archive": "88f66d91cbbd92c7cc06b4ed47b60cfefb2380aaf41a218dc20ae2e4b528086f",
       "upstream": "1e240299ce9635235f5e7c15895cd1eba5b5b3fe92e9237d93230f14fe973e70"
     },
     "vlfm/measurements/traveled_stairs.py": {
       "local_lf": "2337f1eb29c684afd1ee110221ae446c7fbf97274d444261a56aa84c0cdb5af4",
+      "source_archive": "216666a24665023b3f9f9f79828c40ea0e93ecdb5e7106f142a8a015b920f660",
       "upstream": "2337f1eb29c684afd1ee110221ae446c7fbf97274d444261a56aa84c0cdb5af4"
     },
     "vlfm/obs_transformers/resize.py": {
       "local_lf": "bc81783ec29cdfce61e89440371f0c6e32bea7cb83dc8490de6996edfbd4fa45",
+      "source_archive": "c02037eb0dccdc36b06c2332518ee859c76c8819906edd9321ed973ddea17bab",
       "upstream": "bc81783ec29cdfce61e89440371f0c6e32bea7cb83dc8490de6996edfbd4fa45"
     },
     "vlfm/obs_transformers/utils.py": {
       "local_lf": "7961826b4e152270d846113101fac54ee471be3efb9bcdcd7c7f92a20a6e21ca",
+      "source_archive": "bad47885b433ebeb5d6faf2cf519bc81ec46a7d072cc737d616a8f3615428903",
       "upstream": "7961826b4e152270d846113101fac54ee471be3efb9bcdcd7c7f92a20a6e21ca"
     },
     "vlfm/planner/SA_inte.py": {
       "local_lf": "f9a331654615faa0157d808aae00b3b9b647f810db3f9a52a8f20127b7ec034f",
+      "source_archive": "de3c95763d47e489337032b8de31333ac09a733dfab9c4b00647aa7ce48f53a9",
       "upstream": "f9a331654615faa0157d808aae00b3b9b647f810db3f9a52a8f20127b7ec034f"
     },
     "vlfm/policy/__init__.py": {
       "local_lf": "6208bd69b990e70bbf06cd5c5409044c8a2a7c16521fe81f1115e3969a040c9c",
+      "source_archive": "0fa6ae8953ff260da9ab6e4403af67969129e765150dfd8e31bdeae89b8b587d",
       "upstream": "6208bd69b990e70bbf06cd5c5409044c8a2a7c16521fe81f1115e3969a040c9c"
     },
     "vlfm/policy/action_replay_policy.py": {
       "local_lf": "09c05da728a5c2bae55afacad74320603ee0cd69bcfc90bd55772ccc99d2f4e2",
+      "source_archive": "916af68f1d4e77531ac7d2d2af5f67c576eb0a0cc4c2223b01aab2dbeaea7a83",
       "upstream": "09c05da728a5c2bae55afacad74320603ee0cd69bcfc90bd55772ccc99d2f4e2"
     },
     "vlfm/policy/base_objectnav_policy.py": {
       "local_lf": "da4ec9fc3cf79ff8d422fb309f254b73ac79d8758b9088994a7cf05e408effa3",
-      "upstream": "da4ec9fc3cf79ff8d422fb309f254b73ac79d8758b9088994a7cf05e408effa3"
+      "source_archive": "46b91989a08ad81f91d60759dde3a3ce5b45ca2755ad734cef546df0ff9738b5",
+      "upstream": "da4ec9fc3cf79ff8d422fb309f254b73ac79d8758b9088994a7cf05e408effa3",
+      "vqa_answer_parser": "15d3119df39d153e980038c0591f2350d1db3c08af34287e1fc092d29ed5d05a",
+      "vqa_answer_parser_v2": "97b5d2ad893cb3856ebfd7f9e7cca94b5afddce227d0999288380493150c269f"
     },
     "vlfm/policy/base_policy.py": {
       "local_lf": "035bf4fdab308827d08eb6e252b0d9233a9039f7cbe533e3efeb7044c5512a7f",
+      "source_archive": "05b912e7573b026b9176bd2ac1e1e10910e109e72900b451d4f06e26777cfd02",
       "upstream": "035bf4fdab308827d08eb6e252b0d9233a9039f7cbe533e3efeb7044c5512a7f"
     },
     "vlfm/policy/detector_test.py": {
       "local_lf": "7d8d488dc31346462c29c5a3587bb0d66bbaf53685b1d51bff5ce40fab97f04e",
+      "source_archive": "d8a14565b9fc2820be935a2009ed7e07b33e3bd01d7a0cb6535a689660bfc059",
       "upstream": "7d8d488dc31346462c29c5a3587bb0d66bbaf53685b1d51bff5ce40fab97f04e"
     },
     "vlfm/policy/habitat_policies.py": {
       "initialization_12_turns": "b54171942fdcaf6e92cf9b40f54a89362bba38d13bfaf0db3eb7456978a859e5",
       "local_lf": "e11cae92651a8e6a90424f785d119f0ad269fc62be0a0d04fb6cde5551e4b7da",
+      "source_archive": "d5af09c439fbbdd844b1997963636d40ee2cf07da81d4bb60266ef90bc8328e5",
       "upstream": "e11cae92651a8e6a90424f785d119f0ad269fc62be0a0d04fb6cde5551e4b7da"
     },
     "vlfm/policy/itm_policy.py": {
@@ -205,100 +257,124 @@
       "model_env": "1e2c3cb9da827939686579002d879c5dcfeab94bec023c62cf08211c8fecb113",
       "qwen35_no_thinking": "4f12ea61bd85ddc61bbf083a7a930c7d3f911f6177667a2074e1489cc52ac605",
       "runtime": "73381b7f69878120170e2852e7d82f02e6a9fa4d672374b29c6142a45f47d553",
+      "source_archive": "a79144b8059042208bb2395d39493721bcd42d4482e32a75f9d4542e31ccbe16",
       "unknown_category_schema": "2c3bdc4c1c60634fbd79ef28612c3b14b295a2e0bfc60a8b0877465b0b657666",
       "upstream": "7cc74632c1ae12f135d701b4c5ea55814d347f7930adc02a5d7e4966ed30f0e8"
     },
     "vlfm/policy/reality_policies.py": {
       "local_lf": "b76b541111d43ecd3be0a804ac9052ee0577d16a2173522158a83f6ccc2474ed",
+      "source_archive": "e50b8d86093ea9e60147c6ec22c92cd96b885d5589cd010e6dc1c9ac3d81456a",
       "upstream": "b76b541111d43ecd3be0a804ac9052ee0577d16a2173522158a83f6ccc2474ed"
     },
     "vlfm/policy/test.py": {
       "local_lf": "ad24dfb551250563a413604adaa9504dc6167fcbf9b3af47ada698f50e176104",
+      "source_archive": "6880302b9290dcd0f82c43a8b15c79128d53a427071033feb6fbcfb0d25213b9",
       "upstream": "ad24dfb551250563a413604adaa9504dc6167fcbf9b3af47ada698f50e176104"
     },
     "vlfm/policy/utils/__init__.py": {
       "local_lf": "6208bd69b990e70bbf06cd5c5409044c8a2a7c16521fe81f1115e3969a040c9c",
+      "source_archive": "0fa6ae8953ff260da9ab6e4403af67969129e765150dfd8e31bdeae89b8b587d",
       "upstream": "6208bd69b990e70bbf06cd5c5409044c8a2a7c16521fe81f1115e3969a040c9c"
     },
     "vlfm/policy/utils/acyclic_enforcer.py": {
       "local_lf": "f6f182c409885200c640f7e27b0de4a0349e87e43de116b51d60fd4f372c072d",
+      "source_archive": "905c4cd56bec9d021f2be688018d1e0c2bda6cb1e87aff97a634f729fe305278",
       "upstream": "f6f182c409885200c640f7e27b0de4a0349e87e43de116b51d60fd4f372c072d"
     },
     "vlfm/policy/utils/pointnav_policy.py": {
       "local_lf": "2bbbabd2a5ac8d37415d399cb67814e9b0ee7470a678127086b2ed8ad9524e4e",
+      "source_archive": "9d4a5d9db11032137cc16df9ebe2d2a2c9279414cd38d8c272c8ae999605056f",
       "upstream": "2bbbabd2a5ac8d37415d399cb67814e9b0ee7470a678127086b2ed8ad9524e4e"
     },
     "vlfm/run.py": {
       "local_lf": "5bbfdf5be28c79095dcc0412c0736ca203c9b8eef2ba1f0c2e2dd9899e4addea",
+      "source_archive": "b3785a3e2a08c5db5dba38185c56621080af1b588e34286440a8467885f0ed53",
       "upstream": "5bbfdf5be28c79095dcc0412c0736ca203c9b8eef2ba1f0c2e2dd9899e4addea"
     },
     "vlfm/utils/episode_stats_logger.py": {
       "local_lf": "3d84a9e7293f8ad7b3acb661e72676dcaeb1119644dcccafcf70bab633ba336d",
+      "source_archive": "4c8885de4421a066eba2f3edd1222b7a2b5e3a95a0b9960daef72378e45e65ae",
       "upstream": "3d84a9e7293f8ad7b3acb661e72676dcaeb1119644dcccafcf70bab633ba336d"
     },
     "vlfm/utils/generate_dummy_policy.py": {
       "local_lf": "8426a58b502ad837dd3fa3f38960272a29a4657df11e57ce444e57e642e34146",
+      "source_archive": "debe886b4e760cc1eccb8c02e4713b6205a20e1e8967c425922bd936ef20ebbb",
       "upstream": "8426a58b502ad837dd3fa3f38960272a29a4657df11e57ce444e57e642e34146"
     },
     "vlfm/utils/geometry_utils.py": {
       "local_lf": "76ca0be11d00e2c185ea24522f7b47c18bc66f9490d9f7f5c8bf28339f88949e",
+      "source_archive": "3e7e65ed108bcb58b42aa88c17caeb8e5723f27c1443617e568cd706a38c13ea",
       "upstream": "76ca0be11d00e2c185ea24522f7b47c18bc66f9490d9f7f5c8bf28339f88949e"
     },
     "vlfm/utils/habitat_visualizer.py": {
       "local_lf": "40ee48184bee8fab3fccb32b2429de772d03fd05052137d07da9e1469d0bd7a7",
+      "source_archive": "cdd5d3d477d4712df993e61fd22d8f70947c7f4c421c035da34faf35231c76f4",
       "upstream": "40ee48184bee8fab3fccb32b2429de772d03fd05052137d07da9e1469d0bd7a7",
       "video_map_bounds": "067fa1feb942859ffc1ce6cf223b6c0bcff796369944de42ed622e56248ebf82"
     },
     "vlfm/utils/img_utils.py": {
       "local_lf": "795554d0426d102663260539b3921cd00c3dc4f12e1df57e809b858bfeae49ee",
+      "source_archive": "08cda8da1d80dafdbe1ce041da7e5d974be1534b715d1ee1344f23d3a1bc96e6",
       "upstream": "795554d0426d102663260539b3921cd00c3dc4f12e1df57e809b858bfeae49ee"
     },
     "vlfm/utils/log_saver.py": {
       "local_lf": "f1a25416f48e5a3dd0414d48f4dc791f949cd0b99541b5fab1856942342e2ff2",
+      "source_archive": "1b624e5c4902af79cba6f58106473fa0dfa4dffe31f2300bc3f972f0d4e58343",
       "upstream": "f1a25416f48e5a3dd0414d48f4dc791f949cd0b99541b5fab1856942342e2ff2"
     },
     "vlfm/utils/room_processor.py": {
       "local_lf": "5a6c5747e97652eeb0cd7b8405f1b8b17162e8cb4daa199884c1abb1723c2d04",
+      "source_archive": "22a1b72481c818d110876eaf90d119fae4d8f23198c3d999d8e7f16e533204da",
       "upstream": "5a6c5747e97652eeb0cd7b8405f1b8b17162e8cb4daa199884c1abb1723c2d04"
     },
     "vlfm/utils/visualization.py": {
       "local_lf": "db7c5548053b65f8fd0133fdd7b4b4fce6f6beb41d1570d32b1abc43724cf9d9",
+      "source_archive": "ec4564148f719e0fe64ebbf697e78adb3cba43e0fbaa8bc28929871a8f34d5ad",
       "upstream": "db7c5548053b65f8fd0133fdd7b4b4fce6f6beb41d1570d32b1abc43724cf9d9"
     },
     "vlfm/utils/vlfm_trainer.py": {
       "local_lf": "d1fe3a0dc0e7d4baee7b44c9d26aad481b90faacb72b18602df066888d9264dd",
+      "source_archive": "51f47ab2b9c4d2641ef8126094e6c8e343ee49199222aead5010869331a7a467",
       "upstream": "d1fe3a0dc0e7d4baee7b44c9d26aad481b90faacb72b18602df066888d9264dd"
     },
     "vlfm/vlm/__init__.py": {
       "local_lf": "6208bd69b990e70bbf06cd5c5409044c8a2a7c16521fe81f1115e3969a040c9c",
+      "source_archive": "0fa6ae8953ff260da9ab6e4403af67969129e765150dfd8e31bdeae89b8b587d",
       "upstream": "6208bd69b990e70bbf06cd5c5409044c8a2a7c16521fe81f1115e3969a040c9c"
     },
     "vlfm/vlm/blip2.py": {
       "local_lf": "bf296fa51f0115d6fda0c664b04dff1530680fe1169c358fbc262636e7c5ec17",
+      "source_archive": "8d1ec8be87d911c0b8595044ba8388b9e1cf7f4dffdc8f10905c05c0ad195cf3",
       "upstream": "bf296fa51f0115d6fda0c664b04dff1530680fe1169c358fbc262636e7c5ec17"
     },
     "vlfm/vlm/blip2itm.py": {
       "local_lf": "fd3c3243765547da49eeec68cedfed545614ffb14950a22bfdf72bd468c23d6d",
+      "source_archive": "d175c0d9bb4d8bc886e5b0377f4218998bbbcf934a9336c00ea8cdd69ac04fb1",
       "upstream": "fd3c3243765547da49eeec68cedfed545614ffb14950a22bfdf72bd468c23d6d"
     },
     "vlfm/vlm/classes.txt": {
       "local_lf": "91b59f45107541c2a9640cb263e2be4a34fecd19b92627a6b490a01c3a1a3ec6",
+      "source_archive": "48ae89cbf79c11de0ff1b54ff47e1d20c79a112c44ea776b555f744b28ddb42f",
       "upstream": "91b59f45107541c2a9640cb263e2be4a34fecd19b92627a6b490a01c3a1a3ec6"
     },
     "vlfm/vlm/coco_classes.py": {
       "local_lf": "a2a026bf8b3d68972ffa1f3d492ccaab5ff4422845bd675b0ab8e5d65fbfe016",
+      "source_archive": "d21e10cdd1b93650e0c6d6becae42aaaa149b9f042376bc689b5ba0a1d83b557",
       "upstream": "a2a026bf8b3d68972ffa1f3d492ccaab5ff4422845bd675b0ab8e5d65fbfe016"
     },
     "vlfm/vlm/detections.py": {
       "local_lf": "20eb860864a20396b300eb61a0738f4da144095e9288b4d977d6a7b02c732d09",
+      "source_archive": "a1e8658aed1315b77afc0a5f5e9a940ee3ee8ae6ffd7468c6af1545da45b281a",
       "upstream": "20eb860864a20396b300eb61a0738f4da144095e9288b4d977d6a7b02c732d09"
     },
     "vlfm/vlm/fiber.py": {
       "local_lf": "6e739e25292a460b6e3f1fb95b06f51b7cf7626d235aee02f2ee59ede213b101",
+      "source_archive": "defb9a104dcc04bcf19caedb73d81f66b196958996c2049d398e1e1835ee3cae",
       "upstream": "6e739e25292a460b6e3f1fb95b06f51b7cf7626d235aee02f2ee59ede213b101"
     },
     "vlfm/vlm/grounding_dino.py": {
       "local_lf": "8500adae0ec8781f7a5c0edf3e0bb9ab4c906bbf9d3bcc13aafd3b19f3ada834",
+      "source_archive": "69b704c70f7d6f5c4e2938f32c25dcba342a10c577c5a002d40c82dd780bd7d4",
       "upstream": "8500adae0ec8781f7a5c0edf3e0bb9ab4c906bbf9d3bcc13aafd3b19f3ada834"
     },
     "vlfm/vlm/openai_api.py": {
@@ -306,20 +382,229 @@
       "model_env": "ee44965f8f85eafa183f1dde0d7dafd34dd14adf44798d4a149c5173d76348e2",
       "qwen35_no_thinking": "6932dbfcd7de23c0ff649a3df8b9a0e64ba516e8c0a70b0e8afe022abb10217c",
       "runtime": "8d2ceab526e86d281cc46d3370e90ea4431ce36a75445616c883d80dfaf8bda6",
+      "source_archive": "fe595cd9bc6324124f3c5bb7cbcc3a34ad6b743ec25784c1ca2b7229e9aecd1d",
       "upstream": "495bdc5efe2ac3015c64157913c8e6c92507657b9852ff7053484393b9f1d25e"
     },
     "vlfm/vlm/sam.py": {
       "local_lf": "50ddf28f2ad0f37a1dee7319d2df115f32eeec24fec1f35cce9a8025d2031d6c",
+      "source_archive": "6b049c6dff57987294f3bdbf70a541c92d44c35d53861d0fcf6a6bd3aa1b2d2d",
       "upstream": "50ddf28f2ad0f37a1dee7319d2df115f32eeec24fec1f35cce9a8025d2031d6c"
     },
     "vlfm/vlm/server_wrapper.py": {
       "cpu_dino_timeout": "bdd2ee5bc8437718b0e6966945fc6384d3b5afe8de4bc1854bedc1f90bc5b14e",
       "local_lf": "519b3680ba6d34d27dccdcc17544884e195d2b6bfd5b01357c6a39096d2a8e2b",
+      "source_archive": "2540bed26184da7622371cfbca9547a3a3978c147fa93c95cd0eeffc35fa65ec",
       "upstream": "519b3680ba6d34d27dccdcc17544884e195d2b6bfd5b01357c6a39096d2a8e2b"
     },
     "vlfm/vlm/yolov7.py": {
       "local_lf": "73ec406f21dacd70fffabd516fa862cf33679ac04f20875a4706032d1b013631",
+      "source_archive": "9c9004a5e5f8ac70f9eb83548effb444e00e562e7b965494aa7eea7c2fe25669",
       "upstream": "73ec406f21dacd70fffabd516fa862cf33679ac04f20875a4706032d1b013631"
+    }
+  },
+  "module_ast": {
+    "config/openspace/build.py": {
+      "upstream": "aa097ba1e6cb07b0de516f9016593870a27e6f5dc3ae0ba8a833d197d576c9a6"
+    },
+    "fail_case.py": {
+      "upstream": "782cd89a236170a0cee72be2b38f6ee73ac5b2681d03f8d0994eb82f054cba37"
+    },
+    "habitat_lab/env_utils.py": {
+      "upstream": "05b1de0c6b353509bf19e269b9096a88cc43f8ee383eadb939b0d38f540a83ca"
+    },
+    "scripts/parse_jsons.py": {
+      "upstream": "8fb582464796c0263443e1e1c10397e4c2db14f6f47fbbf6a95d96b76cd825a4"
+    },
+    "setup.py": {
+      "upstream": "63b1b6ec63e2c75238305b86907f486e67adf3a1ae816fca6a26ddbfc4b394cf"
+    },
+    "spl_calculate.py": {
+      "upstream": "6c63479bc40b604659ea0f7e10f978641702cde2c629ce0120af01889515cab3"
+    },
+    "vlfm/RedNet/RedNet_model.py": {
+      "upstream": "c27dd730313db53d0ca47cf2604a385904d76bf7d1681d6ffcf970b71f79a662"
+    },
+    "vlfm/RedNet/utils.py": {
+      "upstream": "8a7cc8cff777701f53c25bae7bc80f7722510f54c9e927222f5c532392ca4375"
+    },
+    "vlfm/__init__.py": {
+      "upstream": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+    },
+    "vlfm/mapping/base_map.py": {
+      "upstream": "8f979d0626416ecc87e18b906e58b26997d66b76313a9c62a761485647c8f25a"
+    },
+    "vlfm/mapping/frontier_map.py": {
+      "upstream": "43d5f447346cc4dddc8d026104b6895f24037cc7368ca4f9d4d8053909ba1534"
+    },
+    "vlfm/mapping/map_utils.py": {
+      "upstream": "c8febdbe96f9c6fbd7c503e1535dcf34313b40d580f21905603be3181892454a"
+    },
+    "vlfm/mapping/map_utils_semantic.py": {
+      "upstream": "905bdc22afe858512c61b7de311405b799e67d86f09a5c531051c75ba8f303fd"
+    },
+    "vlfm/mapping/object_point_cloud_map.py": {
+      "upstream": "6530e0dfdbc92ef21248b6f999e300a1f7c6c00c506bed3222d9cffdbb1101c3"
+    },
+    "vlfm/mapping/obstacle_map.py": {
+      "upstream": "27bd99f64e434e685c0f6cacbc7d14b1e7ddb24fa493b9718427e9f756ce7feb"
+    },
+    "vlfm/mapping/obstacle_map_nulti_floor.py": {
+      "upstream": "2456d6353d64e96cb777bf4725f822e6e5ef0300f0559691dbb157f636155477"
+    },
+    "vlfm/mapping/openfusion/datasets.py": {
+      "upstream": "9909efec3ab5d38d7efdcae5f1e5aff0b9b55950ee34d7e4f45b5146fec164d2"
+    },
+    "vlfm/mapping/openfusion/io.py": {
+      "upstream": "50d46a3b942f9bc480f653ad51d6a368dcd6734ba594f55ca7dfdb091e379560"
+    },
+    "vlfm/mapping/openfusion/matcher.py": {
+      "upstream": "dc18d6e8bd110664b309bf4a84eeb2347c05f09ef99b7a85d7b4a3d2c4d475c3"
+    },
+    "vlfm/mapping/openfusion/slam.py": {
+      "runtime": "6b00773d1445acb19be6d8d865229a88b190fd1501f788592f259b7722abbbd9",
+      "upstream": "446cbbd6ef2a0348600276f7ad7f8e12c8672cdb0b596a435228b2a1ef123ce7"
+    },
+    "vlfm/mapping/openfusion/state.py": {
+      "import_time": "d9aefa65aef4eed45b90a10951e93d83e1c1f2340fa3e20490c62a6f9af98668",
+      "upstream": "a45a4123b4183482aa15cbd77ced602e6a5b27529a8ddbf86c5938c284943d0b"
+    },
+    "vlfm/mapping/openfusion/utils.py": {
+      "upstream": "da4b9eabaab9fec2c33771ae0614bec169136d4cc0306711e408869554dad96a"
+    },
+    "vlfm/mapping/openfusion/zoo/base_model.py": {
+      "upstream": "741b0ebb80dffa48d19be4a23710aea25ef7539025397dcb7a21a24c67d341cf"
+    },
+    "vlfm/mapping/openfusion/zoo/xdecoder_seem/model.py": {
+      "upstream": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+    },
+    "vlfm/mapping/traj_visualizer.py": {
+      "upstream": "79446155f48ce10eb1569cf86162f7b890e41fc02bc862a1e66f8745b462a335"
+    },
+    "vlfm/mapping/value_map.py": {
+      "upstream": "134417ee400a562a916e0d28229e3abd8e9de738adf4f08203ae79e52b562cd4"
+    },
+    "vlfm/measurements/traveled_stairs.py": {
+      "upstream": "c6ed7dd70ae21cc596bbfa7c536042b4cd6b1d1f232402743c5645b0f281699f"
+    },
+    "vlfm/obs_transformers/resize.py": {
+      "upstream": "acb2010557fc06c45d1b2e5792ec105024906f74ff9c0c50512b901756b750ba"
+    },
+    "vlfm/obs_transformers/utils.py": {
+      "upstream": "89ca92edbbcf565265d7f0ec092962899dcdc9a16f83f1562f011a508bb2e3fa"
+    },
+    "vlfm/planner/SA_inte.py": {
+      "upstream": "98cb2e0cd499aad2e7d02325fa2b9b1c91efb24e6675f56ade0a17eadf2cf17a"
+    },
+    "vlfm/policy/__init__.py": {
+      "upstream": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+    },
+    "vlfm/policy/action_replay_policy.py": {
+      "upstream": "6be949d44113660084da5e1465da2e8730f74b90e193590be7ed9b21fdff8053"
+    },
+    "vlfm/policy/base_objectnav_policy.py": {
+      "upstream": "a3d48c3ecee485ef9413d5767ed5d920836debff60ac025a47462c27317df817",
+      "vqa_answer_parser": "84a3a0bea465509a6568d43eafa17e1de628b6452c44d14f4e8f93ed6e629bf1",
+      "vqa_answer_parser_v2": "2eddc5bf8bf7c9e55c31f8f191acaae00c6b61e7e063f3ede2f82054b6ff0c72"
+    },
+    "vlfm/policy/base_policy.py": {
+      "upstream": "646c0cd8b4b39ec8e494ef0f26532d4823714730bc382c722accdce9e34e10f3"
+    },
+    "vlfm/policy/detector_test.py": {
+      "upstream": "32b80d1e9a182127b2899d1f3845d14fd0bee949abf277e46379baee8f6b5ba1"
+    },
+    "vlfm/policy/habitat_policies.py": {
+      "initialization_12_turns": "f46b758d0131a7562a039f0bbd826d82ba1dc2398ef7160de3a79d86669542b4",
+      "upstream": "4d362714377d9f8259eac0c6b261a4cdf1932d68a9d506221655f9321aac42cd"
+    },
+    "vlfm/policy/itm_policy.py": {
+      "model_env": "167f56f80d1b3635bfb64a5785ba949fb8b1f0ac90ac8d2441c7f4daab85cc46",
+      "qwen35_no_thinking": "64570db6c276dc9920fc8db1779acbc73603c89609f0949ca44ed41648297748",
+      "runtime": "8a4ea0807f3b36eacf8f345d92985d1729c65e48b37d9d3629c23952e4722a3c",
+      "unknown_category_schema": "7d4c907d54d17f21ea4e4450d387220517980ad248121c48a6b22cba2520a91a",
+      "upstream": "d1837cde1a7ac2f421cd8dd01f923eb69972fa00d4607ab9b75a331751bec6b8"
+    },
+    "vlfm/policy/reality_policies.py": {
+      "upstream": "efaaa2deb011f17e45f0f9cfe9f78b0df0e7e1431b8047bad3ca3d4757496802"
+    },
+    "vlfm/policy/test.py": {
+      "upstream": "2cf195d9812004ebd1952693785bd4ffedf88f7020b0cb52da1d6e5074df4112"
+    },
+    "vlfm/policy/utils/__init__.py": {
+      "upstream": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+    },
+    "vlfm/policy/utils/acyclic_enforcer.py": {
+      "upstream": "3c46282f5782b8f75cd0ae9ef60dc80e4688da30947902919ded1ebfa35d8dbe"
+    },
+    "vlfm/policy/utils/pointnav_policy.py": {
+      "upstream": "7e09dc792db262dea49db0a661ae18f223c30e0ab1a9d57b82e8245197e15426"
+    },
+    "vlfm/run.py": {
+      "upstream": "4f9e1baabe0b9a3ee732edb8816f35faf9c48d3cfa080915aec997763e8f7c7d"
+    },
+    "vlfm/utils/episode_stats_logger.py": {
+      "upstream": "c35b473ec01f9302f0267d4a022712d88f9b0e308bdd03e13a0f02f28c779f37"
+    },
+    "vlfm/utils/generate_dummy_policy.py": {
+      "upstream": "70ab5bd626d11cc1e6c2c29d74d0765c3ca3d7cb16cab61c81f910994bbed663"
+    },
+    "vlfm/utils/geometry_utils.py": {
+      "upstream": "79292857a14bc6b1fdc933ca061401b49e34cc32e9d1b7d364c1bea25c4f2619"
+    },
+    "vlfm/utils/habitat_visualizer.py": {
+      "upstream": "b19b3f80879115ab5ea23d3d03b277198c55c08dfb1599f943f1210311c806bf",
+      "video_map_bounds": "f2694b59dc4c3cb989ce8e9bdd7bd2f277ac99ec2920b4b013c0ae41a168c91e"
+    },
+    "vlfm/utils/img_utils.py": {
+      "upstream": "070155d868ca0f5275a7192a0172ca8f8dc8b5954c8ef44049e51761139333d0"
+    },
+    "vlfm/utils/log_saver.py": {
+      "upstream": "558f4a41faeb042758564fe7189e6737ea569a274abff45224c183fbc90f1695"
+    },
+    "vlfm/utils/room_processor.py": {
+      "upstream": "b7bac8784eb7c5e80279fa125a2c0401ef5805529d178fef10fac2910fc71922"
+    },
+    "vlfm/utils/visualization.py": {
+      "upstream": "43e688b9c03881c271622317b7687314e8753a69179deb3f2e3c9cd5684d794f"
+    },
+    "vlfm/utils/vlfm_trainer.py": {
+      "upstream": "593217ecad60d60d1e6aeff37e00a505b7261c32985e1aafa4603901a4e37908"
+    },
+    "vlfm/vlm/__init__.py": {
+      "upstream": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+    },
+    "vlfm/vlm/blip2.py": {
+      "upstream": "429880fd4b72e42eb8da00026439677c3a33fd71993a6e6f8f75c06e08a6dd7c"
+    },
+    "vlfm/vlm/blip2itm.py": {
+      "upstream": "feb75d55cb48ddbe7ed60086b551798841e81ae64d8849e755e3a2bb8d271f9d"
+    },
+    "vlfm/vlm/coco_classes.py": {
+      "upstream": "69ac91acd3e168d607166bca41c54fba236503fb8435e2f0def5dc758179374f"
+    },
+    "vlfm/vlm/detections.py": {
+      "upstream": "fdfbacaea73c458160e14caaeb9e87d206bd1c0cb7e9fcceab024f499ad2b701"
+    },
+    "vlfm/vlm/fiber.py": {
+      "upstream": "edb35f21838e4a0c5891d84d4ee50fb54e4822cd157033adf9b16907cac8bef0"
+    },
+    "vlfm/vlm/grounding_dino.py": {
+      "upstream": "43074e9807d1604ad8df03b854f23f14e93b41c954811534f2d995c8df899b93"
+    },
+    "vlfm/vlm/openai_api.py": {
+      "model_env": "983131646d37f650ee49ec40656079af46ebe06e72368ae79f3dbe59e8896977",
+      "qwen35_no_thinking": "5f0f8763af346ae48b712c730adbdc11d632a333f0793eb31de18f834444afe1",
+      "runtime": "3f8e6f3088a8281786db571d820d4694c278aa2ea1dec98ca78f16432a69f844",
+      "upstream": "06316049ea4652ba79449f5a154dfb9de37c531114d04d3727e651fad034fb28"
+    },
+    "vlfm/vlm/sam.py": {
+      "upstream": "1cae71e0e23eef6634d9425cc5b3b2823869145e5b66e80d82572d7cf43cfdc5"
+    },
+    "vlfm/vlm/server_wrapper.py": {
+      "cpu_dino_timeout": "b973b45894b6709c55d2b664444599a73c9d8348f43d043737a15ab72de6bce2",
+      "upstream": "067e063fb7cac962ba5da785bab1bb11e7f1b8f5bfdb9ffe09469f69a0660e52"
+    },
+    "vlfm/vlm/yolov7.py": {
+      "upstream": "3781cf97dcb868fecf3b900a159f7453d448730c5f720774a67db67ea4b1a7c3"
     }
   },
   "patch_sha256": {
@@ -332,13 +617,10 @@
     "runtime": "5f785afe35ee113ed68e953da92279a5f1be344e8e8d84e2b5c30595e2b611f4",
     "unknown_category_schema": "fda10c9eb2f0dbeb31471bb41770e0a611820e21b718d32311069f18c246b7e1",
     "video_map_bounds": "d0c939b6af9d316eb5d4cb7dab1824860b231cef6aa59b9506191695d7391836",
-    "vqa_answer_parser": "b4b741161eaacdd8af228d44d382e6354010d61d5531c53da93a93f3dfbd0114",
+    "vqa_answer_parser": "1cfa477ca00f0126bb14fa0459af00f1bc6e261508a217b43d1bc893ee633f66",
     "vqa_answer_parser_v2": "03f9d78faec05ead640ebebdae651caacdd0b0e499b0811bb10026adf9e35f66"
   },
-  "patch_unmatched": [
-    "vqa_answer_parser",
-    "vqa_answer_parser_v2"
-  ],
+  "patch_unmatched": [],
   "upstream": "c9800d09c2e0f0203a0efbee976d421afade7456",
   "upstream_functions": {
     "config/openspace/build.py": {

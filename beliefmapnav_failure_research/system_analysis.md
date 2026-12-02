@@ -58,14 +58,14 @@ python beliefmapnav_failure_research/scripts/probe_upstream_planner.py tmp/Belie
 | 当前点 (0,0)，A=(1,0)，B=(3,0)，收益依次为 0、1、2；二维路径无朝向 | `abs_angle(0,0,'rad')` 返回 π。先 A、先 B 两个顺序在发布代价下分别为 22.20、21.55；只将旋转成本置零，两者分别为 2.45、4.425。 | 因为源码把取模后乘 2 写作 `% np.pi*2`，填入零朝向仍向每条边添加 10。该项与终点收益相乘，可翻转路线偏好。同一例把所有收益置零，9 个矩阵元素中有限值为 0。是否在历史轨迹触发需逐步数据。 |
 | 先登记状态、动作和两个收益，再以相同数组和值调用 `check_cyclic` | 返回 False | `StateAction` 自定义哈希但沿用对象身份相等性，每次构造新对象。不可行点列表、滞回和楼梯脱困仍有各自逻辑。此探针只验证发布代码的此项循环检查。 |
 
-这两项属于发布实现层。科研分析可以从日志中查找边界条件或复演同一帧的排序；合成坐标上的成本翻转无法给出受影响的 episode 数。 [算术实现](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/planner/SA_inte.py#L111-L157) · [循环检查实现](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/policy/utils/acyclic_enforcer.py#L8-L31)
+这两项属于发布实现层。科研分析可以从日志中查找边界条件或复演同一帧的排序；合成坐标上的成本翻转无法给出受影响的 episode 数。 [算术实现](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/planner/SA_inte.py#L111-L157) · [循环检查实现](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/policy/utils/acyclic_enforcer.py#L8-L29)
 
 ## 调试图、运行日志及失败标签的含义
 
 | 资产或字段 | 能直接认定 | 最容易误读的环节 |
 |---|---|---|
 | `final_result.txt` | 原始逐集进度、规则标签与传入的标量测量。Trainer 使用步进前 current episode 标识对应刚结束的集次。 | 发布实现 L297–299 只写标签和指标；单凭这两行不能给成功样本定身份。用分片实际顺序和数据加载器枚举重建，失败 stdout 锚点及视频 manifest 交叉核对。 |
-| `Step / Mode / Action` | 上游策略打印的决策步与拟执行动作。训练器另将动作送入 `envs.step` 并接收终止状态。 | 一步信息合并了动作前的策略缓存与步进后的环境指标；意外终止、重试或 fehl 帧需要单独核对。 |
+| `Step / Mode / Action` | 上游策略打印的决策步与拟执行动作。训练器另将动作送入 `envs.step` 并接收终止状态。 | 一步信息合并了动作前的策略缓存与步进后的环境指标；意外终止、重试或缺帧需要单独核对。 |
 | `merge_images/<task_num>/<step_num>.jpg` | 前两列为处理后的 RGB 和当前障碍图，有足够语义状态时还拼接俯视分数、不确定性、语义收益等图层。叠加标题含 target、last_goal、mode。 | 在已有数字目录最大值上继续编号，重置时递增 task_num。step_num 是写图分支计数器，早退可跳过决策步，写图返回值没有检查。可读框/轮廓依赖通过门控的 `_object_masks`。渲染的历史 last_goal 在近距离 STOP 或其他分支可与当前选点不同。 |
 | frontier 图上 `info/e/s` 与箭头 | 被绘制的最佳方向及总收益、未知收益和语义收益的整数截断。 | 箭头代表渲染的最佳视向；画面中不能还原其余三方向、完整排序及切换原因；非探索步的 gain_dict 可能来自较早的探索步。图层上的全局体素归一化与逐视锥计算不同，高度还经过投影。 |
 | `target_detected` | 当前目标类点云非空。 | 最后一帧为 0 不排除之前存在检测或点云。 |
@@ -73,6 +73,23 @@ python beliefmapnav_failure_research/scripts/probe_upstream_planner.py tmp/Belie
 | `never_saw_…`、`timeout_true_positive`、`bad_stop_true_positive` | 第一个标签还利用 traveled_stairs、is_feasible 两项代理量。后两项依据终态点云、二维投影与内部 stop_called 区分。 | traveled_stairs 表示整集高度极差 >0.9 m；该字段不能证明必须换层或实际完成爬梯；timeout 标签未独立核查步数等于上限。 |
 
 源码依据见 [结果写盘与步进](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/utils/vlfm_trainer.py#L210-L300)、[末态规则](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/utils/episode_stats_logger.py#L44-L110)、[图片内容与编号](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/policy/itm_policy.py#L483-L649)、[高度极差](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/measurements/traveled_stairs.py#L31-L38)。
+
+## bxsVRursffK / 16 的机制对读
+
+该定向案例来自主评估中的 `worker_gpu2_v2_idx218/shards/0650_0850/attempt_001`，运行内编号 80。证据定位为该目录的 `stdout.log` 行 188959–189003、189745–189751，`final_result.txt` 的第 80 条记录，以及 `merge_images/80/`。已有视频是 `bad_stop_true_positive/bxsVRursffK_ep16.mp4`，抽查清单显示 188 帧；下表中的数字指日志 Step。 [视频清单](./diagnostics/manifest_pilot_dec01/video_pilot.csv)
+
+| 时间 | 实际记录 | 对解释的约束 |
+|---|---|---|
+| 101、102、104 步 | 目标 toilet 的点云更新链路运行，查询结果为非空，模式为 `get_close_to_stair`。 | 已有内部目标表示和楼梯模式在同一决策周期共存。仍需点云增量和身份，才能判断每一帧是否新增了正确实例的点。 |
+| 187 步 | 模式 `navigate`，动作 STOP，策略报告 `cur_dis_to_goal=0.4253191262268082` m。该集终态 `distance_to_goal=3.904545783996582` m，标签为 `bad_stop_true_positive`。 | 已出现近距停止与环境测量相距甚远的现象。终态标签只表示旧规则检查的二维导航坐标落入评估目标框且内部 stop_called 为真。 |
+
+**楼梯动作的控制权。** 发布分支在选动作前调用 `_get_target_object_location`，然后判断 `_climb_stair_over`；楼梯流程未结束时按楼梯状态选动作，在进入普通模式后才检查 `goal is not None`。当 `_get_close_to_stair` 找到楼梯 frontier，它给局部策略传入楼梯相对坐标；该子函数也可能在楼梯点为空或被禁用时委托 `_explore`，因此模式名只证明进入该处理分支。单帧目标证据消失没有解释已经观测到的“点云非空、动作由楼梯分支接管”两件事。 [优先级 L238–325、444–483](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/policy/base_objectnav_policy.py#L238-L483) · [楼梯接近委托及动作 L1213–1295](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/policy/base_objectnav_policy.py#L1213-L1295)
+
+**跨层缓存和两种距离。** 上游为每楼层切换障碍图，类别目标云却只有一份，没有楼层键。`HabitatMixin._cache_observations` 对物体建云使用固定相对相机高，对体素 SLAM 使用加上 GPS 高差的相机高。`get_best_object` 对目标云按机器人当前 XY 选最近点并施加滞回，近距停止只比较该估计点与机器人 XY。跨楼层 XY 重叠、墙体分隔、错误点云或无可站立视点都可能使这种距离很小。Habitat-Lab 0.2.5 的 ObjectNav 默认配置则将当前位置到所有目标的合格视点集合取最短测地距离，要求环境 STOP 且距离严格小于 0.1 m。两距离相减不能估算三维投影误差。该集是否真的跨层、测地绕行、认错实例、曾正确发现但随后改选，均需真实姿态、目标点云对应的语义实例、合法视点与导航网格。 [跨层切图 L990–1028](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/policy/base_objectnav_policy.py#L990-L1028) · [两种外参 L232–269](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/policy/habitat_policies.py#L232-L269) · [Habitat 距离实现](https://github.com/facebookresearch/habitat-lab/blob/17ec6b3c1d6e0f71d2834e62b52a308b567ad843/habitat-lab/habitat/tasks/nav/nav.py#L961-L999) · [ObjectNav 默认测量](https://github.com/facebookresearch/habitat-lab/blob/17ec6b3c1d6e0f71d2834e62b52a308b567ad843/habitat-lab/habitat/config/habitat/task/objectnav.yaml#L37-L41)
+
+**终态标签的额外不确定性。** 上游 `_get_policy_info` 提供给失败分类器的 `nav_goal` 是 `_last_goal`。普通 `_pointnav` 会更新它，直接近距 STOP 和直接调用局部策略的楼梯分支都没有同步这项缓存。于是图题和终态框内检查有机会读到较早的导航点。目前没有证据证明本集旧坐标与实际停止依据的目标点相异。需要在同一时间步分别记录 `_last_goal`、当前物体目标坐标、进入局部策略的目标及测地距离最近的真值视点。 [策略信息与缓存 L519–540、603–608](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/policy/base_objectnav_policy.py#L519-L608) · [标签投影 L84–110](https://github.com/ZiboKNOW/BeliefMapNav/blob/c9800d09c2e0f0203a0efbee976d421afade7456/vlfm/utils/episode_stats_logger.py#L84-L110)
+
+这个案例支持“楼梯状态与已接纳的目标证据并存”和“内部近距停止未满足评估条件”。提早让位能否恢复，优先取决于第一个可中断周期中的候选实例是否正确、当时有无可达的合格视点。可先进行不改动作的离线实例及测地核验，再确定是否值得做单因素的楼梯抢占配对复跑。
 
 ## 研究上可证伪的分歧
 
