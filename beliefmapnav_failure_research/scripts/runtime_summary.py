@@ -1,6 +1,7 @@
 """Audit resolved navigation configs and logged VQA format fallbacks in completed episodes."""
 
 import argparse
+import ast
 import csv
 import hashlib
 import json
@@ -30,6 +31,7 @@ ALLOWED = (
     "habitat_baselines.rl.policy.agent_radius", "habitat_baselines.rl.policy.object_map_erosion_size",
     "habitat_baselines.rl.policy.obstacle_map_area_threshold", "habitat_baselines.num_environments",
     "habitat_baselines.torch_gpu_id", "habitat_baselines.test_episode_count", "habitat_baselines.eval.split",
+    "habitat_baselines.eval.video_option",
 )
 CAMERA = "habitat.simulator.agents.main_agent.sim_sensors."
 ALLOWED += tuple(CAMERA + sensor + "." + key for sensor in ("rgb_sensor", "depth_sensor")
@@ -95,6 +97,8 @@ def disclosed(value):
         return value
     if isinstance(value, list) and len(value) <= 8 and all(type(v) in (int, float) and math.isfinite(v) for v in value):
         return value
+    if isinstance(value, list) and all(isinstance(v, str) and v in ("disk", "tensorboard") for v in value):
+        return value
     return "[withheld]"
 
 
@@ -111,14 +115,28 @@ def scan_stdout(path, rows):
         for n, raw in enumerate(stream, 1):
             digest.update(raw)
             inside = current < len(spans) and spans[current][0] <= n <= spans[current][1]
-            if raw.lstrip().startswith(MARKER):
+            # tqdm may prefix an application line with a progress bar and CR.
+            # Keep its original LF line number even when CR separates messages.
+            for segment in raw.split(b"\r"):
+                if not segment.lstrip().startswith(MARKER):
+                    continue
                 if inside:
                     hits[ordered[current]["episode_uid"]].append(n)
                 else:
                     outside.append(n)
             if inside and n == spans[current][1]:
-                if not raw.lstrip().startswith(b"episode_stats:"):
+                label = b"episode_stats:"
+                terminal = raw.lstrip()
+                if not terminal.startswith(label):
                     raise ValueError(f"Completed endpoint marker missing at {path}:{n}")
+                if "success" in ordered[current]:
+                    try:
+                        success = ast.literal_eval(terminal[len(label):].decode().strip())["success"]
+                        matches = float(success) == float(ordered[current]["success"])
+                    except (ValueError, SyntaxError, KeyError, TypeError, UnicodeDecodeError):
+                        matches = False
+                    if not matches:
+                        raise ValueError(f"Indexed outcome disagrees with stdout at {path}:{n}")
                 current += 1
     if current != len(ordered):
         raise ValueError(f"Truncated stdout at {path}")
@@ -177,11 +195,18 @@ def run(index, out):
         flat, meta = extract_config(stdout.with_name("stderr.log"))
         configs.append(flat)
         hit, log_info = scan_stdout(stdout, rows)
-        versions = {(r.get("adapter_commit_recorded", ""), r.get("policy_sha256", ""), r.get("source_root", "")) for r in rows}
+        versions = {(r.get("suite_av_nav_commit_recorded", ""), r.get("adapter_commit_recorded", ""),
+                     r.get("policy_sha256", ""), r.get("policy_sha256_inferred", ""), r.get("source_root", "")) for r in rows}
         if len(versions) != 1:
             raise ValueError(f"Ambiguous version for {filename}")
-        adapter, policy, root = versions.pop()
-        version = (adapter or "unrecorded-adapter") + "/" + (policy or "unrecorded-policy") + "/" + (Path(root).name or "unrecorded-root")
+        suite, adapter, policy, inferred, root = versions.pop()
+        if re.fullmatch("[0-9a-fA-F]{64}", policy):
+            policy_id = "recorded-" + policy
+        elif re.fullmatch("[0-9a-fA-F]{64}", inferred):
+            policy_id = "inferred-" + inferred
+        else:
+            policy_id = "unrecorded-policy"
+        version = "/".join((suite or "unknown-suite", adapter or "unknown-adapter", policy_id, Path(root).name or "unknown-root"))
         attempts.append(dict(stdout_path=filename, version=version, completed_episodes=len(rows),
                              **meta, **log_info, navigation_parameters={k: disclosed(flat[k]) for k in ALLOWED if k in flat},
                              absent_navigation_parameters=[k for k in ALLOWED if k not in flat]))
@@ -205,7 +230,7 @@ def run(index, out):
     totals = summarize(episodes)
     result = dict(master_index_sha256=hashlib.sha256(index.read_bytes()).hexdigest(), pyyaml_version=yaml.__version__,
                   config_comparison="All leaf values compared across attempts. Lists are compared as complete values. Only differing key names are released.",
-                  version_definition="Recorded adapter commit, recorded policy file SHA256 and execution root basename. No inference of historical weights.",
+                  version_definition="Recorded suite AV-Nav commit / adapter commit / policy SHA256 with recorded or inferred evidence qualifier / execution root basename. Historical weights are not inferred.",
                   marker_scope="Exact emitted v2 rejection prefix, inside completed LF-delimited episode spans. An unmarked episode or a version without this message cannot establish absence of malformed VQA outputs. Outcomes are descriptive, not attributed to the parser.",
                   differing_config_keys=difference_keys, attempts=attempts)
     out.mkdir(parents=True, exist_ok=False)
