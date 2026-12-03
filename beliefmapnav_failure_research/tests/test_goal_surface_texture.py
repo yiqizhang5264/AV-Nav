@@ -7,7 +7,7 @@ import unittest
 import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from audit_goal_surface_texture import Surface, world_xz
+from audit_goal_surface_texture import Surface, summarize_hits, world_xz
 
 
 class SurfaceTests(unittest.TestCase):
@@ -37,6 +37,14 @@ class SurfaceTests(unittest.TestCase):
         self.assertEqual(s.query(camera,[0,1.05,0])["reason"],"first_surface_outside_1cm_depth_tolerance")
         s.images[0][4,4] = [0,0,255]
         self.assertEqual(s.query(camera,[0,1,0])["reason"],"mixed_or_unmapped_texture_in_nearest_surface_neighbourhood")
+
+    def test_unknown_does_not_become_a_wrong_instance(self):
+        x={"relative_to_first_eligible":"after","protocol_stop_legal":True,"labels":["spatial_hit"],
+           "result":{"assigned_id":None,"reason":"mixed_or_unmapped_texture_in_nearest_surface_neighbourhood"}}
+        y=dict(x,result={"assigned_id":219})
+        r=summarize_hits([x,y,dict(y,labels=["terminal"])],{"219"})
+        self.assertEqual(r["events"],2)
+        self.assertEqual({v["assigned_id"]:v["confirmed_goal"] for v in r["event_counts"]},{"219":True,"unknown":None})
 
 
 if __name__=="__main__":

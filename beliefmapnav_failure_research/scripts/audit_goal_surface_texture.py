@@ -1,5 +1,5 @@
 """CPU ray queries against HM3D annotated semantic glTF surfaces for the two frozen sentinels."""
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 import csv
 import argparse
 import hashlib
@@ -190,7 +190,27 @@ def read_rows(path, n):
     return header["uid"],rows
 
 
-def run(root,arm,geometry):
+def summarize_hits(points,legal_ids):
+    cross = Counter()
+    reasons = Counter()
+    phase_counts = Counter()
+    for row in points:
+        if not (set(row["labels"]) & {"spatial_hit","first_eligible"}):
+            continue
+        raw = row["result"]["assigned_id"]
+        ident = "unknown" if raw is None else str(raw)
+        phase_counts[(row["relative_to_first_eligible"],ident,row["protocol_stop_legal"])] += 1
+        cross[ident,row["protocol_stop_legal"]] += 1
+        if raw is None:
+            reasons[row["result"]["reason"]] += 1
+    return {"events":sum(cross.values()),"event_counts":[dict(assigned_id=k[0],confirmed_goal=None if k[0]=="unknown" else k[0] in legal_ids,
+                protocol_stop_legal=k[1],count=v) for k,v in sorted(cross.items())],
+            "by_phase":[dict(phase=k[0],assigned_id=k[1],protocol_stop_legal=k[2],count=v)
+                            for k,v in sorted(phase_counts.items())],"unknown_reasons":dict(reasons),
+            "unit":"Spatial hits on one existing trajectory. Repeated hits and reused source rows can be correlated."}
+
+
+def run(root,arm,geometry,all_hits=False):
     data = json.loads(geometry.read_text())
     selected = json.loads((arm/"selected.json").read_text())
     uid,rows = read_rows(arm/"observer.jsonl",data["steps"])
@@ -229,12 +249,16 @@ def run(root,arm,geometry):
     nxt = next((c["t"] for c in data["checkpoints"] if first is not None and c["t"]>first and "spatial_hit" in c["labels"]),None)
     selected_points = []
     for c in data["checkpoints"]:
-        if set(c["labels"]) & {"insert","first_eligible","terminal"} or c["t"]==nxt:
+        if (set(c["labels"]) & {"insert","first_eligible","terminal"} or c["t"]==nxt or
+                (all_hits and "spatial_hit" in c["labels"])):
             hit = ray_for_selected(surf,selected,rows,c["t"]) if passed else {"assigned_id":None,"reason":"calibration_failed"}
-            selected_points.append(dict(t=c["t"],labels=c["labels"],first_rehit=c["t"]==nxt,result=hit))
+            phase = "no_eligible_event" if first is None else ("before" if c["t"]<first else "first" if c["t"]==first else "after")
+            selected_points.append(dict(t=c["t"],labels=c["labels"],first_rehit=c["t"]==nxt,
+                                        relative_to_first_eligible=phase,protocol_stop_legal=c["hypothetical_stop_legal"],result=hit))
+    counts = summarize_hits(selected_points,set(data["legal_instances"])) if all_hits else None
     return dict(uid=uid,arm=data["arm"],geometry_sha256=hashlib.sha256(geometry.read_bytes()).hexdigest(),
                 mesh_sha256=surf.sha256,palette_sha256=surf.palette_sha256,scene_config_sha256=surf.config_sha256,
-                calibration=calibration,passed=passed,checks=selected_points,
+                calibration=calibration,passed=passed,all_hits=all_hits,hit_summary=counts,checks=selected_points,
                 scope="CPU ray-to-mesh label for a single-source 3D estimate using the first visible annotated surface and semantic texture. "
                       "Agreement on both previously calibrated source pixels is required. This is independent of whether STOP is legal.")
 
@@ -243,8 +267,9 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("root","arm","geometry","output"):
         p.add_argument(name,type=Path)
+    p.add_argument("--all-hits",action="store_true",help="Also audit every spatial hit on the supplied fixed trajectory.")
     a=p.parse_args()
-    report = run(a.root,a.arm,a.geometry)
+    report = run(a.root,a.arm,a.geometry,a.all_hits)
     with a.output.open("x",encoding="utf-8") as f:
         json.dump(report,f,indent=2,allow_nan=False)
         f.write("\n")
