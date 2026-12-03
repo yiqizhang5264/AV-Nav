@@ -27,7 +27,7 @@ class OpportunityContextTests(unittest.TestCase):
         x, y = {}, {}
         for uid, d in enumerate([.09, .1, .5, 1., 3.]):
             x[str(uid)], y[str(uid)] = row(str(uid), d, 0.)
-        x["s"], y["s"] = row("s", .01, .01, 1, "navigate", 0)
+        x["s"], y["s"] = row("s", .01, .01, 1, "navigate", 3)
         x["u"], y["u"] = row("u", 0., 0.)
         y["u"].update(status="unknown_distance", opportunities=None)
         groups = summarize(x, y)["by_original_success"]
@@ -36,7 +36,7 @@ class OpportunityContextTests(unittest.TestCase):
         self.assertEqual(groups["0"]["aligned"], 5)
         self.assertEqual(groups["0"]["unknown"], 1)
         self.assertEqual(groups["0"]["first_mode_action"], {"explore":{"1":1}})
-        self.assertEqual(groups["1"]["first_mode_action"], {"navigate":{"0":1}})
+        self.assertEqual(groups["1"]["first_mode_action"], {"navigate":{"3":1}})
 
     def test_rejects_stale_first_interval_and_different_row_hash(self):
         master, episode = row("s", .09, .09)

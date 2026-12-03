@@ -60,6 +60,7 @@ def summarize(index, records):
             entry = op["boundaries"][0]
             mode, action, lf = entry["first_mode"], entry["first_action"], entry["first_stdout_lf"]
             if (not isinstance(mode, str) or not mode or type(action) is not int or action not in range(6)
+                    or (action == 0 and op["first_step"] != n-1)
                     or type(lf) is not int or not row["stdout_start_line"] <= lf < row["stdout_stats_line"]):
                 raise ValueError(f"Invalid original first-entry decision locator on {uid}")
             group["first_mode"][mode] += 1
