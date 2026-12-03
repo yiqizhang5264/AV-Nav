@@ -15,3 +15,11 @@
 | 全量可观测信号、探索性统计 | `diagnostics/screen_02/endpoint_observations.csv`、`aggregates/scene_contrast.json`、`aggregates/group_statistics.csv`、`evidence/runtime_02/episode_parser_events.csv` | 同一程序处理两组；按 UID、行号和分层共同支持范围复查 |
 | 阶段进度与下一轮准入 | `RESEARCH_PROGRESS.md`、`DECISION_LOG.md`、`research_plan.md` | 保留回放、配对、独立场景和昂贵实验授权边界 |
 | 末次决策前 15 个协议停车机会及 6 对校准窗口 | `diagnostics/last_opportunity_01/windows.csv`、`diagnostics/decision_pilot_01/pilot.csv`、`diagnostics/decision_review_01/reviewer/worksheet.csv`、`decision_review.md` | 使用距离增量还原动作前位置的合法视点距离；先分开判断目标外观与叠加线索，再揭示模式、成败和原始日志 |
+| 72 个匿名采样帧的外观和叠加判断 | `checkout/beliefmapnav_failure_research/diagnostics/decision_readings_01/{reader_A.csv,reader_B.csv,lock.json}`、`diagnostics/decision_link_01/{agreement.json,frame_evidence.csv}` | 校验两份判读表 SHA-256，复算两项的混淆矩阵。逐行核对原图、原日志 LF 行、决策步和已执行动作 |
+| 同场景同信号的成功 ep20 与失败 ep83 在何处分开 | `diagnostics/decision_link_01/window_evidence.jsonl`，主索引两集的 `stdout_path`，该日志分别见行 201963、202371 和 404638、405415 | 对照两个锚点后的 `get_close_to_stair`、相机俯仰、`navigate`、无前沿停止及终态。完整区间及锚点起始高度差见[决策窗口结果](diagnostics/decision_findings.md) |
+| 15 个末步圈内失败可由原日志证明的连续停车机会 | `diagnostics/stop_tail_02/{tail.csv,summary.json}`、`scripts/audit_stop_tail.py`（`f65dedf`）、主索引中的原 stdout | 严格回溯只跨越相机俯仰。逐集核对 `first_proven_policy_step` 与 `candidate_first_policy_step`。旧 `diagnostics/stop_tail_01` 中含身体转向的“下界”按候选长度解读 |
+| 12 集的归档网格与原生几何重放 | `diagnostics/action_geometry_01/{geometry.jsonl,summary.json}`、单集 `diagnostics/native_motion_smoke_01/`、全样本 `diagnostics/native_motion_01/{geometry.jsonl,summary.json}` | 比对原动作 SHA、起点姿态、合法目标视点、末动作前后测地距离误差和楼梯高度布尔量。原生探针另记录实际场景配置和导航网格参数；逐帧对齐及中间证据等级见[核验记录](diagnostics/replay_validation.md) |
+| 额外 14 个场景中 28 集的技术复核 | `diagnostics/independent_motion_sample_01/{design.json,pilot.csv}`、`diagnostics/independent_motion_01/{geometry.jsonl,summary.json}` | 原试点五个场景整体排除，保留无匹配场景、距离差、名单哈希。逐集核对末步误差和高度判据。 |
+| 全部 28 个同周期阳性的首次位置 | `diagnostics/all_stair_exposures_01/pilot.csv`、`diagnostics/stair_geometry_01/{geometry.jsonl,by_outcome.json}` | 复核阳性打印到紧接的动作。21 个失败、7 个成功中各有 1 个在首次共现时位于 0.1 m 半径。 |
+| 15 个失败的连续圈内末段 | `diagnostics/native_stop_tail_02/{tail.jsonl,summary.json}` | 核验原评估返回的最后距离及距离增量，复算逐步距离缓存、尾段起点及前一个圈外决策。 |
+| 同时查历史动作、原图、重放 RGB 匹配及合法实例像素 | `diagnostics/semantic_review_join_01/{frames.csv,summary.json}`、各渲染批次的 `windows.jsonl` | 联结 54 帧次，52 个独立步中有 41 个可用。ep16 的两个重复步在两个批次中合法实例计数相等。 |

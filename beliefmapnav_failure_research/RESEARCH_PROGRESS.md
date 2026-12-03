@@ -1,12 +1,14 @@
 # BeliefMapNav 失败研究交接记录
 
-**截至 2026-12-02（上海），阶段 A 已完成，阶段 B 完成原始数据的离线试点。** HM3Dv1 的 2000 个身份及 710 段失败视频已核验。部署基线 SR 为 64.50%，平均 SPL 为 0.311114。两个实际源码目录和 12 套有效运行配置已核对。完成 9 个失败及 9 个成功的抽样诊断，并用同一事件提取程序扫描了全部 2000 集。
+**截至 2026-12-03（上海），阶段 A 已完成，阶段 B 已完成成功／失败配对审查、跨场景动作重放核验及目标实例的逐帧核对。** HM3Dv1 的 2000 个身份及 710 段失败视频已核验。部署基线 SR 为 64.50%，平均 SPL 为 0.311114。已核对两个实际源码目录及 12 套有效运行配置。第一轮覆盖 9 个失败及 9 个成功，第二轮覆盖 6 个失败及 6 个匹配成功，其中一对重复。全体 2000 集均已扫描可从历史日志读取的楼梯同周期信号和末次停车机会。
 
 服务器研究目录为 `/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/`。Windows 对应项目为 `D:\zyq\AV_nav\beliefmapnav_failure_research`，共享研究分支为 `research/bmn-phase-ab-20261201`。SSH 使用本机已配置的 `yingu`，对应指定 IP 的 50001 端口。原始评估、源码和图像均从原路径只读访问；服务器 `checkout` 是专用研究工作树。
 
 ## 从哪里继续
 
-最新补查已利用距离增量验证全部 2000 集的最后一次决策。15 个失败集当时已满足 STOP 的距离条件。第一批审查对象为 6 个失败及 6 个匹配成功，原结果与逐集窗口在 [决策审查记录](decision_review.md)。新增结果更新了下文 14 个终态近目标案例的取证进度。
+在全部 710 个失败中，15 集在最后一次决策前满足 STOP 的距离条件，其中 14 集在动作后仍满足。两个都出现目标地图与楼梯信号的案例，其楼梯接近动作各有 72 次，后续分别走向无前沿停止与目标导航成功。独立读图记录、原动作和局部反证见[决策窗口结果](diagnostics/decision_findings.md)，重建轨迹能支持哪些历史判断见[重放对齐核验](diagnostics/replay_validation.md)。
+
+原生重放在校准 12 集和另外 14 个场景的 28 集均复现历史末次动作前后距离，楼梯判据亦一致。上述 15 个失败在重放中连续处于停车半径的末段为 2–55 次决策。6 集的 54 帧次中，43 帧次可配准并核对合法实例像素，去重后为 41/52。ep16 第 99–104 步持续可见 toilet 446；在第 101、102、104 步，原始日志记录目标地图非空、行动为接近楼梯。逐步结果、源路径与复现命令见[重放核验](diagnostics/replay_validation.md)；逐帧明细在服务器 `diagnostics/semantic_review_join_01/frames.csv`。
 
 | 需要回答的问题 | 入口 |
 |---|---|
@@ -16,6 +18,7 @@
 | 哪些现象已统计、哪些还依赖未采集数据？ | [终态和行为统计](failure_statistics.md)、[试点案例](diagnostics/offline_visual_review.md)、[归因规则](failure_taxonomy.md)、[可用性矩阵](diagnostic_experiment_plan.md) |
 | 对应哪一行日志、配置或源码？ | [证据索引](EVIDENCE_INDEX.md)，试点事件为 `data/event_records.jsonl`，该文件只覆盖 18 个试点样本 |
 | 下一轮样本和对照如何取？ | [研究方案](research_plan.md)、[决策记录](DECISION_LOG.md) |
+| 六对窗口及原生动作重放如何核对？ | [抽样与匿名次序](decision_review.md)、[逐帧与日志联结](diagnostics/decision_findings.md)、[几何和图像对齐](diagnostics/replay_validation.md) |
 
 ## 真实执行记录
 
@@ -24,6 +27,9 @@
 - 2026-12-02。新增非零 JPG 与未完成尾段检查，另建 `validation_02`，未覆盖 `validation_01`。420559 个编号 JPG 无零字节，710 个视频头与目录帧数一致。9 对首中末内容抽查通过。
 - 2026-12-02。9 对试点完成日志事件提取。ep16 三个周期报告已有目标并继续靠近楼梯，末步策略距离 0.4253 m、环境距离 3.9045 m。全量对应打印信号出现在 21/710 个失败和 7/1290 个成功中。另有 14 个失败在最后步进后已处于成功距离内但末动作非 STOP。两种观测允许共存；可恢复性尚未检验。
 - 2026-12-02。本地运行原仓库 82 项测试，其中 1 项因环境跳过，其余通过。独立研究 10 项测试在本地与服务器分别通过。本阶段只用 CPU、磁盘和已有视频，无新 Habitat/GPU 推理、训练或付费调用。
+- 2026-12-02 至 03。用固定种子取 6 对样本，匹配同场景、类别和 attempt，初始距离差最大 0.762 m。每集抽 6 帧，两个同家族模型独立读图后锁定并联结结果。72 帧在外观和叠加两项上分别完全一致。清楚可辨外观 21 帧，不确定 10 帧，未见 41 帧；有叠加 7 帧。尚需独立实例真值来判断外观和合法任务目标是否对应。
+- 2026-12-03。复核末次动作前距离共找到 15 个未停车的失败，全部在步 499。用 `audit_stop_tail.py`（修订版 `f65dedf`）对照 Habitat 动作实现。仅凭连续相机俯仰可回推的严格下界在全部 15 集均为 1。允许向前跨越身体转向则有 7 集候选窗口至少 2 步、4 集至少 3 步，最长 10 步。原 `stop_tail_01` 的“下界”字段按候选窗口使用，新结果保存在 `stop_tail_02`。
+- 2026-12-03。12 集均在 CPU 上从数据集起点重放原动作。归档导航网格配合手算转向仅 1 集通过终点及换层核验。按历史场景、智能体尺寸、导航网格设置和 Habitat-Sim 0.2.5 的原生动作重建后，12 集均通过。末动作前后两项测地距离与原指标的差均为 0。中途哪些帧能对应原观测，仍须逐帧检验。
 
 ## 复现命令
 
@@ -46,11 +52,26 @@ $P scripts/scene_contrast.py "$I" diagnostics/screen_02/endpoint_observations.cs
 $P -m unittest discover -s "$Z/tests" -v
 ```
 
+第二轮的索引、窗口抽样和匿名化命令见[决策审查记录](decision_review.md)。下面列出读图联结、严格尾窗审计及两种 CPU 重放在服务器研究根目录下的调用方式，重建时使用新的输出路径。
+
+```bash
+I=data/episode_master_index.csv
+S=diagnostics/decision_pilot_01/pilot.csv
+R=checkout/beliefmapnav_failure_research/diagnostics/decision_readings_01
+$P scripts/link_review_evidence.py "$I" "$S" diagnostics/decision_review_01/private/key.csv "$R/reader_A.csv" "$R/reader_B.csv" diagnostics/decision_link_01
+$P scripts/audit_stop_tail.py "$I" diagnostics/last_opportunity_01/windows.csv diagnostics/stop_tail_02
+H=/home/zyq/venvs/beliefmapnav-c9800d0/lib/python3.9/site-packages/habitat_sim-0.2.5-py3.9-linux-x86_64.egg
+env CUDA_VISIBLE_DEVICES= PYTHONPATH="$H" $P scripts/probe_action_geometry.py "$I" "$S" diagnostics/action_geometry_01
+env CUDA_VISIBLE_DEVICES= PYTHONPATH="$H" $P scripts/probe_habitat_motion.py "$I" "$S" diagnostics/native_motion_01
+```
+
 在本地仓库工作区重建发布指纹时，用 `scripts/source_audit.py reference`，指定 `--repo tmp/BeliefMapNav-official --adapters adapters/beliefmapnav --archive tmp/beliefmapnav-source-c9800d0.tgz --output <新文件>`。这里的脚本位于 `beliefmapnav_failure_research/scripts`。渲染或重新抽取小样本时，`video_pilot.py` 接受 manifest、新输出目录、私有 scratch、种子 20261201 和 `--sentinel bxsVRursffK:16`。大型索引、逐步日志摘录和图像留在服务器或私有工作区；`aggregates/` 包含跨机核对的小型汇总。
 
 ## 下一轮与资源
 
-首先按研究方案盲核独立样本，标出已知阳性、无记录及边界步。复查 28 个同周期信号中候选是否为合法实例、楼梯是否必经；对 14 个近目标未停样本分别判定最早何时进入成功半径以及之后还有没有决策机会。这两类问题都可以先回读原始记录。连续语义像素、候选三维身份、可达替代路径和完整 frontier 备选收益缺失时，优先申请窄窗口动作回放。
+28 集同周期信号的首次共现距离已全部核验。21 个失败中仅 ep83、7 个成功中仅 ep20 在该步处于停车半径。后续重点是另外 26 集中较远的候选是否属于合法实例、路径是否必须换层，以及何时退出楼梯流程。对 15 个末步圈内未停车样本，已恢复 2–55 步的连续尾段，待查的是当时有哪些可用于停止的在线证据。扩展归因时另抽未打印该信号的失败和成功，记录打印覆盖率、真实误报与漏报。按[重放核验](diagnostics/replay_validation.md)筛选可用帧；闭环采集所需字段为候选的保留／失效理由、点云高度和前沿过滤前后集合。
+
+若需要全队列的“曾经进圈”分母，用 CPU 重放成功与失败两组。按跨场景样本 28 集 30.11 秒、这 28 集的 JSONL 合计 111278 字节 粗略线性外推，2000 集约 36 分钟和 8 MB 数值输出，另计运行日志、数据读取和场景切换。逐步保存距离、前后边界和机会摘要会改变开销。此次资源快照为 128 个逻辑 CPU、1 分钟负载约 2.5、研究文件系统约 3565 GiB 可用。进行全量模拟动作重放前按研究约定提交范围和最终预算。此项不会产生历史策略内部状态。
 
 如需完整策略 A/A，**一个待审批的资源示例**为 6 个失败与其 6 个匹配成功、每集重复两次，共 24 条轨迹。八个有计时的完整分片平均每集 9.12–16.04 分钟，每次动作 3.16–3.57 秒；按分片均值范围估算约 3.65–6.42 worker 小时，若 24 条均耗尽 500 步约 11.9 worker 小时。工作进程和共用视觉／语言服务还需分别核对显存与可用性。结构化日志若上限 4 KiB/决策，12000 步的日志上限约 47 MiB，另计实际选取的快照。服务器 12 月 2 日 09:32 的 4 块 RTX 6000 Ada 当时均已有显存占用；资源预估未转为排队或启动任务。使用现有本地服务无需付费 API。具体样本、匹配、窗口、资源与批准情况须在实际复跑前登记。
 

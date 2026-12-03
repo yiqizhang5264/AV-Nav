@@ -44,4 +44,4 @@
 
 `data/episode_failure_labels.csv` 给全部 710 个失败保留 L1 及来源，群体表的 L2/L3 尚未裁决、L4 未知、L5 未干预。首次试点的逐集论证另见 `diagnostics/offline_visual_review.md`。目前未取得通过单因素干预证实的主要根因频率或可恢复率。
 
-全量逐集可观测量在 `diagnostics/screen_02/endpoint_observations.csv`，按场景、目标、版本的基线性能在 `aggregates/group_statistics.csv`。下轮复核应同时包含这 28 个打印阳性中的成功与失败、未出现打印的失败对照、近视点未停的 14 集，以及独立抽取的其他失败类型；人口比例估计必须保留各样本的抽入概率。
+全量逐集可观测量在 `diagnostics/screen_02/endpoint_observations.csv`，按场景、目标、版本的基线性能在 `aggregates/group_statistics.csv`。12 月 3 日已核验全部 28 个打印阳性的首次共现距离。21 个失败中 1 个在该步满足 0.1 m 半径，7 个成功中同样有 1 个满足。另对由末步前距离选出的 15 个失败逐集重建轨迹，连续圈内末段为 2–55 步。后续抽样还须覆盖未打印信号的失败和成功及其他失败类型，保留各组抽入概率。机制频率、干预恢复量需各自独立估计。[逐组距离、原始证据和方法](diagnostics/replay_validation.md)
