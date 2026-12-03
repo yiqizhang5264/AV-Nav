@@ -188,9 +188,21 @@ def main():
             result=subprocess.run(cmd,cwd=work,env=env,stdout=so,stderr=se)
         write_json(out/"exit.json",dict(returncode=result.returncode,elapsed_seconds=time.monotonic()-start))
         result.check_returncode()
-        from build_episode_index import results
-        if len(results(out/"final_result.txt"))!=1:
-            raise ValueError("Missing complete single-episode result")
+        from build_episode_index import close_yaw, results, stdout_records
+        finals=results(out/"final_result.txt")
+        traces,splits,unfinished,log_sha=stdout_records(out/"stdout.log")
+        if (len(finals)!=1 or len(traces)!=1 or unfinished or not traces[0]["policy_steps_contiguous"]
+                or traces[0]["metrics"]!=finals[0]["metrics"]
+                or not close_yaw(float(finals[0]["metrics"]["start_yaw"]),float(row["expected_yaw"]))):
+            raise ValueError("Runtime episode metrics, initial heading or decision sequence do not match the requested identity")
+        observed=traces[0]["failure_id"]
+        if observed is not None and observed[:2]!=(row["scene_id"],row["episode_id"]):
+            raise ValueError(f"Unexpected scene or episode in terminal stdout: {observed[:2]}")
+        if splits!={"start_split":[int(row["global_index"])],"end_split":[int(row["global_index"])+1],"last_episodes":[0]}:
+            raise ValueError(f"Unexpected actual worker split: {splits}")
+        write_json(out/"validated.json",dict(uid=args.uid,steps=traces[0]["action_print_count"],
+                stdout_sha256=log_sha,returned_initial_yaw=finals[0]["metrics"]["start_yaw"],splits=splits,
+                success=finals[0]["success"],failure_reason=finals[0]["failure_reason"]))
 
 
 if __name__=="__main__":
