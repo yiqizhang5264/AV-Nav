@@ -42,3 +42,20 @@ env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREA
 - 部署版 `planner/SA_inte.py` 第 321–325 行每次 `infer` 都从有序候选和收益构建距离矩阵并重置退火群体。需要恢复或重放这时真正消费的有序候选、分值、Python 随机流及第 213 行的 CuPy 接受采样。在分支前后分别核对求解器输出、返回的前沿和实际动作。
 - 恢复后先与未中断原版对齐，再检查两个恢复分支彼此。把“已保存的局部状态片段足够重算一个决策”和“恢复整机后仍可独立继续探索”分开登记。后者还须处理 RGB-D 与各传感器局部变换、Habitat 任务计数及缓存、外部模型响应和随机状态。
 
+
+
+## 已验证的语义补充存储
+
+在隔离研究模块中实现 `save_sidecar` 和 `restore_sidecar`。对非空图，调用者用部署版接口保存基础体素、内参和历史位姿，并额外保存语义侧包。恢复时先加载基础图，侧包在校验基础图、内参、位姿、各字段类型和数组内容后才修改接收对象。空图可从同配置的原生空 `CFState` 恢复。状态采样点须位于积分完成且 RGB、深度和位姿队列均排空的决策边界。[补充序列化实现](../scripts/semantic_state_sidecar.py)
+
+空间块按整数世界坐标绑定特征索引，独立保留置信表与尺度表自己的键集。特征库保存所有含非零位模式的行及各行原编号，包括没有块引用的特征、只有计数的行和含负零的行。原更新函数会检查整个特征库来分配空行，且在第 992 行对包含空闲槽位的整张 `emb_keys` 做 `torch.unique`。空闲槽存在非零编号时，当前实现拒绝打包，避免不同的槽位分配改变后续语义。积分次数、信息增益计算次数、观测高度和历史位姿的类型也纳入保存范围。
+
+在 Open3D 0.19.0 中实测三个活动块，按坐标排序后的源槽为 `[1,2,0]`，在新分配的图中故意将相同三块移至 `[6,5,7]`。两个稀疏哈希表各有一个对方缺少的空间键，特征库保留 7 个稀疏行。加载后所有已序列化逻辑字段逐位一致。再向两边的原 `update_embedding_book` 输入两条相同的新特征，两边都分配了 `[1,2]`，更新后的逻辑地图仍逐位一致。一个空图恢复通过。四项负对照均获得预期拒绝，包括同空间键下 TSDF 被改、外层配置相同但 native 网格边长从 0.05 m 变为 0.10 m、侧包引用计数数组被改，以及空闲槽残存特征索引。[可复现实测](../scripts/verify_semantic_state_sidecar.py)
+
+该三块受控样本使用的侧包为 3,327 字节。服务器结果 `diagnostics/semantic_sidecar_02/sidecar.json` 的 SHA-256 为 `7a37a1a50d93e5c1bb485232dbcb752465d680ad9b6e8588e36abf8fbb8b645e`，真实 Episode 的图容量、读写耗时与峰值内存仍待测量。此验证覆盖逻辑语义图和一次 CPU 原生特征分配，GPU 数值内核和哈希遍历顺序仍可能影响特征聚合、浮点排序或后续动作。SLAM 外层的相机历史、多楼层障碍地图、前沿退火状态、PointNav 与外部模型需要各自的状态恢复验证。
+
+```bash
+env CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  "$P" "$R/scripts/verify_semantic_state_sidecar.py" "$A" "$R/diagnostics/semantic_sidecar_recheck"
+```
+

@@ -79,7 +79,7 @@ def label(root,directory):
           config["extracted_block_sha256"]==sel["config_block_sha256"]==previous["config_sha256"] and
           row["dataset_row_sha256"]==sel["episode_sha256"] and ep["start_position"]==sel["start_position"]
           and ep["start_rotation"]==sel["start_rotation"] and key==sel["goals_key"],"Configuration or episode changed")
-    check(hdr["policy_sha256"]==row["policy_sha256"]==previous["policy_sha256"],"Active policy mismatch")
+    check(hdr["source_sha256"]["vlfm.policy.base_objectnav_policy"]==header["policy_sha256"]==row["policy_sha256"]==previous["policy_sha256"],"Active policy mismatch")
     radius=float(flat["habitat.task.measurements.success.success_distance"])
     ids=sorted(int(g[1]) for g in groups)
     check(ids==sorted(g["semantic_id"] for g in previous["legal_objects"]),"Legal instances differ")
