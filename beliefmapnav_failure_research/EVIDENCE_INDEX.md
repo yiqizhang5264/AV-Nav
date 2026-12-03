@@ -23,3 +23,6 @@
 | 全部 28 个同周期阳性的首次位置 | `diagnostics/all_stair_exposures_01/pilot.csv`、`diagnostics/stair_geometry_01/{geometry.jsonl,by_outcome.json}` | 复核阳性打印到紧接的动作。21 个失败、7 个成功中各有 1 个在首次共现时位于 0.1 m 半径。 |
 | 15 个失败的连续圈内末段 | `diagnostics/native_stop_tail_02/{tail.jsonl,summary.json}` | 核验原评估返回的最后距离及距离增量，复算逐步距离缓存、尾段起点及前一个圈外决策。 |
 | 同时查历史动作、原图、重放 RGB 匹配及合法实例像素 | `diagnostics/semantic_review_join_01/{frames.csv,summary.json}`、各渲染批次的 `windows.jsonl` | 联结 54 帧次，52 个独立步中有 41 个可用。ep16 的两个重复步在两个批次中合法实例计数相等。 |
+| 全部 2000 集的距离机会、离开、返回和成功停车序次 | `diagnostics/full_opportunities_01/{episodes.jsonl,independent_checks.json}`、`diagnostics/full_opportunity_summary_01/episodes.csv` | 复核每集的 N+1 距离、420559 个原动作以及末步指标。从区间独立计算 127 个曾进圈失败及 1290 个成功的停车分布。[统计报告与图](diagnostics/full_opportunity_results.md) |
+| 首次进圈时模式的成败对照和匹配支持范围 | `diagnostics/full_opportunity_summary_01/{context.json,matched_entry_modes.json,matched_entry_pairs.csv}` | 118 对中首次为 navigate 的失败侧 22 集、成功侧 59 个配对位置。记录 9 个未匹配失败、72 个不同对照及重复选择数，另给初距差 ≤1 m 的 89 对。 |
+| 旧辅助距离与运行时定义的差异 | `diagnostics/full_opportunity_calibration_02/refresh_source_check.json`、`scripts/audit_distance_refresh.py` | 同坐标比较多目标寻路请求的重建与复用，并对 DYehNKdT76V:87 的 303 个状态执行历史安装方法。 |

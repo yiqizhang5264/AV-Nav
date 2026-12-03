@@ -46,5 +46,6 @@ CUDA_VISIBLE_DEVICES= PYTHONPATH="$H" "$P" worktrees/stop_geometry_64b0d3a/belie
 "$P" scripts/verify_full_opportunities.py "$I" "$R/episodes.jsonl" "$R/independent_checks.json" --historical-trace "$F"
 "$P" scripts/summarize_full_opportunities.py "$I" "$R/episodes.jsonl" "$A" --observations diagnostics/screen_02/endpoint_observations.csv --terminal-windows diagnostics/last_opportunity_01/windows.csv --tail-validation diagnostics/native_stop_tail_02/tail.jsonl
 "$P" scripts/summarize_opportunity_context.py "$I" "$R/episodes.jsonl" "$A/context.json"
+"$P" scripts/match_opportunity_entry_modes.py "$I" "$R/episodes.jsonl" "$A/matched_entry_modes.json" --pairs-csv "$A/matched_entry_pairs.csv"
 "$P" scripts/plot_full_opportunities.py "$A/summary.json" "$A/stop_opportunities.png"
 ```

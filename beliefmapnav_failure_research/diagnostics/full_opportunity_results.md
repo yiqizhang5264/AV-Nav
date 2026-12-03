@@ -31,6 +31,17 @@
 
 首次进入协议半径时，127 个有机会的失败中，89 集处于 `explore`、24 集处于 `navigate`、12 集处于 `climb_stair`、2 集处于 `get_close_to_stair`。1290 个成功中，1143 集处于 `navigate`、137 集处于 `explore`、9 集处于 `climb_stair`、1 集处于 `look_down`。即，两组首次进圈时处于目标导航模式的比例分别为 18.90% 和 88.60%。它为下一轮抽查“真实目标曾否被识别并影响模式”提供分层依据。模式可能是此前识别、可见性和候选选择的结果，仅凭上述条件比例无法识别改变模式的干预效应。
 
+### 在同一场景、目标和运行批次内比较
+
+对首次模式的全组差异另作探索性匹配。仅纳入真实轨迹出现过停车机会的 Episode。对每个失败，在相同场景、目标类别、运行 attempt 内选数据集初始测地距离最接近的一个成功，允许有放回，选择时不读取决策模式。127 个失败中有 118 个得到配对，覆盖 17 个场景。使用了 72 个不同成功对照，其中 20 个被重复使用，一个对照最多被选 16 次；另外 9 个失败在精确分层内没有符合条件的成功。初距绝对差中位数 0.232 m，最大 12.710 m。
+
+| 配对范围 | 失败侧首次为 navigate | 成功对照侧首次为 navigate | 仅成功侧为 navigate | 仅失败侧为 navigate |
+|---|---:|---:|---:|---:|
+| 全部 118 对 | 22/118（18.64%） | 59/118（50.00%） | 39 对 | 2 对 |
+| 初距差 ≤1 m 的 89 对 | 11/89（12.36%） | 40/89（44.94%） | 31 对 | 2 对 |
+
+以每个匹配失败为一票，首次处于目标导航的成功侧优势从粗比较的 69.71 个百分点缩小到 31.36 个百分点；初距差 ≤1 m 时为 32.58 个百分点。该对照的抽样权重与全成功组不同。39 个单向不一致对与 2 个反向对、20 个两侧均为 navigate 的对，都值得纳入下一轮可见性与候选身份复核。另设从未到达的失败层，避免将有机会子组内的结论推广到全部失败。起始楼层、朝向、遮挡、机会是否由此前策略创造仍可影响结果；重复对照与场景聚集也限制了独立性。本比较无法确定强制切换状态的收益。[匹配汇总](../aggregates/full_opportunities_01/matched_entry_modes.json)
+
 ## 哪些分层影响抽样
 
 有机会的失败散布在出现过失败的 19 个场景中的 17 个。按类别，分母取同类的原失败总数。
@@ -57,3 +68,4 @@
 - `diagnostics/full_opportunities_01/episodes.jsonl` 保存 2000 个逐集记录、完整数值距离序列、区间、原 stdout 行号和动作哈希。文件 SHA-256 为 `aeb5e6d1795f0a1ba6add603e1b4a28fc3f53dd8021b2ced0d267cdee27a97ef`。
 - `diagnostics/full_opportunity_summary_01/episodes.csv` 提供逐集第一次机会、离开、返回、终局和停车序次；同目录的 `summary.json`、`context.json`、`strata.csv` 和图可用于汇总。
 - `diagnostics/full_opportunities_01/independent_checks.json` 内有逐步校验覆盖、原指标误差、旧方法差异及历史源码哈希；`diagnostics/full_opportunities_01_runtime/launch.json` 记录固定提交、实际命令、软件位置及资源约束。
+- `diagnostics/full_opportunity_summary_01/matched_entry_pairs.csv` 给出匹配双方 UID、初距、模式和配对条件。其 SHA-256 在同目录的 `matched_entry_modes.json` 中。
