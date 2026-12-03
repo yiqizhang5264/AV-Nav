@@ -1,0 +1,76 @@
+{
+  "run_directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/matched_handoff_prefix_20261203_01",
+  "plan_sha256": "ac941eb5d7da2036b754dc865ba81f986dad26a8c428919891c60c89b8e9b6c7",
+  "status_sha256": "dbb593df72031f66131e79423ff0b27ffa4a8a7ba8ca902c613accccdc7ef6b2",
+  "runtime_commit": "c7bb94bb3502f6c3ef284e6c4c7db9454bc29fd3",
+  "seconds": 890.4563088417053,
+  "gpu": 1,
+  "output_kib": 713284,
+  "ports_open_after_completion": {
+    "16460": false,
+    "16483": false,
+    "16484": false,
+    "14181": true
+  },
+  "owned_services_exited": true,
+  "n_passive": 2,
+  "executed_actions": 230,
+  "cases": [
+    {
+      "uid": "bxsVRursffK:81",
+      "n": 105,
+      "original_success": 0,
+      "original_actions": 500,
+      "first_action_difference": null,
+      "first_mode_difference": null,
+      "insertions": [
+        [
+          77,
+          219,
+          0.047487497329711914
+        ]
+      ],
+      "spatial_hits": 2,
+      "first_eligible": [
+        79,
+        219,
+        0.047487497329711914
+      ],
+      "qualified_hits": 1,
+      "legal_stopping_hits": 2,
+      "task_hits": 2,
+      "unknown_hits": 0,
+      "other_instance_hits": 0,
+      "onset_evidence_sha256": "7d904ab2dbf602647067e082966f8ac7f5ddef6f44d2300eb6c670a5d520bdf0",
+      "display_sha256": "b574cb9183d56df44ef13ff4731c1b035bba71f364a797dc69f6194cb1bbd0d5"
+    },
+    {
+      "uid": "bxsVRursffK:52",
+      "n": 125,
+      "original_success": 1,
+      "original_actions": 370,
+      "first_action_difference": null,
+      "first_mode_difference": null,
+      "insertions": [
+        [
+          97,
+          219,
+          0.24530106782913208
+        ]
+      ],
+      "spatial_hits": 4,
+      "first_eligible": [
+        99,
+        219,
+        0.03850378468632698
+      ],
+      "qualified_hits": 3,
+      "legal_stopping_hits": 3,
+      "task_hits": 4,
+      "unknown_hits": 0,
+      "other_instance_hits": 0,
+      "onset_evidence_sha256": "8b90434860c64961cf61c1323754432723c2ca3176aa61fb8e395b80efbab1a5",
+      "display_sha256": "e41674ee384e7f5d14367e637d39a93101d4e59b4cf7e3e9b86c87c31ba8224f"
+    }
+  ]
+}

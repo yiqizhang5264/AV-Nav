@@ -1,0 +1,1109 @@
+{
+  "uid": "bxsVRursffK:52",
+  "record_directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/matched_handoff_prefix_20261203_01/arms/ep52",
+  "scope": "fresh passive control prefix",
+  "diagnostic_end": {
+    "uid": "bxsVRursffK:52",
+    "status": "prefix_cap",
+    "prior_actions": 125,
+    "gate": 99,
+    "spatial_hits": 4,
+    "release_count": 0
+  },
+  "steps": 125,
+  "capped": true,
+  "gate_footer": {
+    "kind": "close",
+    "steps": 125,
+    "spatial_hits": 4,
+    "first_eligible_step": 99,
+    "release_count": 0,
+    "completed": false
+  },
+  "first_eligible": 99,
+  "first_different_action": null,
+  "first_different_mode": null,
+  "original_action_count": 370,
+  "original_outcome": 1,
+  "pre_pose_max_error_m": 8.876983565838524e-07,
+  "events": [
+    {
+      "t": 97,
+      "kind": "insert",
+      "qualifies": null,
+      "first_eligible": null,
+      "eligibility": null,
+      "reason": "near_limit",
+      "label": "task_instance",
+      "selected_id": 219,
+      "source": {
+        "assigned_id": 219,
+        "camera_to_point_m": 2.192969114983838,
+        "nearest_surface_m": 2.192915983646892,
+        "residual_m": 5.31313369460662e-05,
+        "tested_surface_patches": [
+          {
+            "range_m": 2.192915983646892,
+            "primitive": 50,
+            "triangle": 8208,
+            "uv": [
+              0.4389010744671633,
+              0.9272468689002272
+            ],
+            "image": 16,
+            "colour_id_category": [
+              [
+                "5CB85E",
+                219,
+                "toilet"
+              ]
+            ]
+          }
+        ],
+        "reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm",
+        "source_id": 2,
+        "source_step": 76,
+        "camera_world": [
+          -5.923086971864439,
+          0.90467513104558,
+          -1.8078480646610269
+        ],
+        "estimated_point_world": [
+          -4.664103433332571,
+          0.4290851310455799,
+          -0.0764070056356922
+        ],
+        "rgb_sha256": "b82f4ef83bf34ecdd33bb85448150bdc39ba211675563557eddd0bc87e8f12d2",
+        "mask_sha256": "986022e313d159cfbaffa1de14de7a808c7c5bb103d024016a51629df83ab8c0",
+        "mask_contents_available": true
+      },
+      "goals_key": "bxsVRursffK.basis.glb_toilet",
+      "pre_native_geodesic_m": 0.24530106782913208,
+      "hypothetical_stop_legal": false,
+      "reported_mode": "explore",
+      "issued_action": 3,
+      "goal_xy": [
+        2.379314,
+        -3.580991
+      ],
+      "habitat_actions_unchanged_before_view": true
+    },
+    {
+      "t": 98,
+      "kind": "spatial_gate",
+      "qualifies": false,
+      "first_eligible": false,
+      "eligibility": "no_qualifying_observed_prior_support",
+      "reason": null,
+      "label": "task_instance",
+      "selected_id": 219,
+      "source": {
+        "assigned_id": 219,
+        "camera_to_point_m": 1.4321782610275862,
+        "nearest_surface_m": 1.4316694024439531,
+        "residual_m": 0.0005088585836330317,
+        "tested_surface_patches": [
+          {
+            "range_m": 1.4316694024439531,
+            "primitive": 50,
+            "triangle": 6265,
+            "uv": [
+              0.2064892743108885,
+              0.5301513706985653
+            ],
+            "image": 16,
+            "colour_id_category": [
+              [
+                "5CB85E",
+                219,
+                "toilet"
+              ]
+            ]
+          }
+        ],
+        "reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm",
+        "source_id": 11,
+        "source_step": 98,
+        "camera_world": [
+          -5.5563266216442635,
+          0.90467513104558,
+          -1.089079924415945
+        ],
+        "estimated_point_world": [
+          -4.7050284464244,
+          0.4209991310455799,
+          -0.04386056215205608
+        ],
+        "rgb_sha256": "3e1dc71e82312fa17630653406f15dcb703ebbd0f98540252b8cb758feb73180",
+        "mask_sha256": "a3506db1bbe9987ff51898f2232d474f4b486e7122161c7e39d85310264b2767",
+        "mask_contents_available": true
+      },
+      "goals_key": "bxsVRursffK.basis.glb_toilet",
+      "pre_native_geodesic_m": 0.24530106782913208,
+      "hypothetical_stop_legal": false,
+      "reported_mode": "explore",
+      "issued_action": 1,
+      "goal_xy": [
+        2.343506,
+        -3.619095
+      ],
+      "habitat_actions_unchanged_before_view": true
+    },
+    {
+      "t": 99,
+      "kind": "spatial_gate",
+      "qualifies": true,
+      "first_eligible": true,
+      "eligibility": "paired_new_support",
+      "reason": null,
+      "label": "task_instance",
+      "selected_id": 219,
+      "source": {
+        "assigned_id": 219,
+        "camera_to_point_m": 1.2085904948798831,
+        "nearest_surface_m": 1.2084720064209655,
+        "residual_m": 0.0001184884589175983,
+        "tested_surface_patches": [
+          {
+            "range_m": 1.2084720064209655,
+            "primitive": 50,
+            "triangle": 6267,
+            "uv": [
+              0.20720273592810712,
+              0.5350770374691269
+            ],
+            "image": 16,
+            "colour_id_category": [
+              [
+                "5CB85E",
+                219,
+                "toilet"
+              ]
+            ]
+          }
+        ],
+        "reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm",
+        "source_id": 12,
+        "source_step": 99,
+        "camera_world": [
+          -5.463828399231435,
+          0.90467513104558,
+          -0.8568210669153818
+        ],
+        "estimated_point_world": [
+          -4.735164974923233,
+          0.4269521310455799,
+          -0.019252363070469625
+        ],
+        "rgb_sha256": "b76336f0eab231aec7b635a852e46256d123c449ee3f933493685f64d88ae797",
+        "mask_sha256": "c4a4441b98a972a651d8539407efd50804c721a52db62a8080ccfa4333f9bbbc",
+        "mask_contents_available": true
+      },
+      "goals_key": "bxsVRursffK.basis.glb_toilet",
+      "pre_native_geodesic_m": 0.03850378468632698,
+      "hypothetical_stop_legal": true,
+      "reported_mode": "explore",
+      "issued_action": 1,
+      "goal_xy": [
+        2.31723,
+        -3.647789
+      ],
+      "habitat_actions_unchanged_before_view": true
+    },
+    {
+      "t": 100,
+      "kind": "spatial_gate",
+      "qualifies": true,
+      "first_eligible": false,
+      "eligibility": "paired_new_support",
+      "reason": null,
+      "label": "task_instance",
+      "selected_id": 219,
+      "source": {
+        "assigned_id": 219,
+        "camera_to_point_m": 0.9988823580832737,
+        "nearest_surface_m": 0.9987861808368383,
+        "residual_m": 9.617724643540271e-05,
+        "tested_surface_patches": [
+          {
+            "range_m": 0.9987861808368383,
+            "primitive": 50,
+            "triangle": 6267,
+            "uv": [
+              0.20676420976050225,
+              0.5352086227350664
+            ],
+            "image": 16,
+            "colour_id_category": [
+              [
+                "5CB85E",
+                219,
+                "toilet"
+              ]
+            ]
+          }
+        ],
+        "reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm",
+        "source_id": 13,
+        "source_step": 100,
+        "camera_world": [
+          -5.371331310480442,
+          0.90467513104558,
+          -0.6245613639499499
+        ],
+        "estimated_point_world": [
+          -4.734203986549261,
+          0.42979513104557987,
+          -0.019314534969992747
+        ],
+        "rgb_sha256": "a113ba5cccac71f75e12ddeb843fb2a71abbf6eb3f3c365008b82d452e89ebcc",
+        "mask_sha256": "e17351d1e5c8073ea4165b222a1037ed665f27ec8fa17816af16c3669c7d3929",
+        "mask_contents_available": true
+      },
+      "goals_key": "bxsVRursffK.basis.glb_toilet",
+      "pre_native_geodesic_m": 0.023148415610194206,
+      "hypothetical_stop_legal": true,
+      "reported_mode": "explore",
+      "issued_action": 2,
+      "goal_xy": [
+        2.318172,
+        -3.647589
+      ],
+      "habitat_actions_unchanged_before_view": true
+    },
+    {
+      "t": 101,
+      "kind": "spatial_gate",
+      "qualifies": true,
+      "first_eligible": false,
+      "eligibility": "paired_new_support",
+      "reason": null,
+      "label": "task_instance",
+      "selected_id": 219,
+      "source": {
+        "assigned_id": 219,
+        "camera_to_point_m": 0.9990915591841425,
+        "nearest_surface_m": 0.9993898081376466,
+        "residual_m": 0.00029824895350405445,
+        "tested_surface_patches": [
+          {
+            "range_m": 0.9993898081376466,
+            "primitive": 50,
+            "triangle": 6069,
+            "uv": [
+              0.20726021656630464,
+              0.5353992352576016
+            ],
+            "image": 16,
+            "colour_id_category": [
+              [
+                "5CB85E",
+                219,
+                "toilet"
+              ]
+            ]
+          }
+        ],
+        "reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm",
+        "source_id": 14,
+        "source_step": 101,
+        "camera_world": [
+          -5.371331310480442,
+          0.90467513104558,
+          -0.6245613639499499
+        ],
+        "estimated_point_world": [
+          -4.737054471662319,
+          0.4274731310455799,
+          -0.01780351557228821
+        ],
+        "rgb_sha256": "7b6e510cbbbbb442a887e317f8cf874b55a522753419620207f6ada7ad673597",
+        "mask_sha256": "faa13c6efc67516f74bcb4576a31cc6998aa856f6a35afad315fe993dd8e98b1",
+        "mask_contents_available": true
+      },
+      "goals_key": "bxsVRursffK.basis.glb_toilet",
+      "pre_native_geodesic_m": 0.023148415610194206,
+      "hypothetical_stop_legal": true,
+      "reported_mode": "explore",
+      "issued_action": 2,
+      "goal_xy": [
+        2.315569,
+        -3.649495
+      ],
+      "habitat_actions_unchanged_before_view": true
+    }
+  ],
+  "windows": [
+    {
+      "t": 94,
+      "status": "original_view_not_registered",
+      "recorded_fresh_rgb_sha256": "caf9640d3e4b5052fdcedf633190ed39a4a172fce5bac41f7a1c1adb6726f5d3",
+      "mesa_rgb_sha256": "284ce7d4d907e84ac0bb7d614ebfa86177e9734e52159c851c3783082933973d",
+      "raw_fresh_equals_mesa": false,
+      "fresh_jpg_vs_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/matched_handoff_prefix_20261203_01/arms/ep52/merge_images/1/94.jpg",
+        "sha256": "3feae4778475e74003dd56d8fc37aa113e9cf1c99d87c2287e058eb88ccb0f3d",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9441666666666667,
+        "masked_errors": {
+          "mae": 0.5968422084926939,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 1.3333333333333333,
+          "p99": 2.6666666666666665
+        },
+        "unmasked_below_title": {
+          "mae": 2.7953425925925925,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 106.66666666666667
+        },
+        "wrong_step_mae": {
+          "95": 0.5968422084926939,
+          "96": 64.87742963616749,
+          "97": 71.79190938511327,
+          "98": 20.726708835932136,
+          "99": 25.854810238305383,
+          "100": 31.504520937530643,
+          "101": 70.8684269883299
+        },
+        "best_wrong_minus_own_mae": 0.0,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": true,
+        "near_duplicate_archived_steps": [
+          95
+        ],
+        "near_duplicate_replay_steps": [
+          95
+        ],
+        "aligned": false
+      },
+      "historical_jpg_vs_fresh_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/94.jpg",
+        "sha256": "716b3c2fa3ca322e2741ee11f931569a33b285a33c86a2cab47724df9e1a5b18",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9434444444444444,
+        "masked_errors": {
+          "mae": 0.5966758921210693,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 1.3333333333333333,
+          "p99": 2.6666666666666665
+        },
+        "unmasked_below_title": {
+          "mae": 2.553986111111111,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 84.33333333333333
+        },
+        "wrong_step_mae": {
+          "95": 0.5966758921210693,
+          "96": 64.87331193813058,
+          "97": 71.78971852549759,
+          "98": 20.73513622266714,
+          "99": 25.866805048482707,
+          "100": 31.519589369135947,
+          "101": 70.87376830369409
+        },
+        "best_wrong_minus_own_mae": 0.0,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": true,
+        "near_duplicate_archived_steps": [
+          95
+        ],
+        "near_duplicate_replay_steps": [
+          95
+        ],
+        "aligned": false
+      },
+      "native_pre_distance_difference_m": 0.0,
+      "legal_pixels_cpu": {
+        "27": 0,
+        "219": 19559,
+        "446": 0
+      }
+    },
+    {
+      "t": 95,
+      "status": "original_view_not_registered",
+      "recorded_fresh_rgb_sha256": "caf9640d3e4b5052fdcedf633190ed39a4a172fce5bac41f7a1c1adb6726f5d3",
+      "mesa_rgb_sha256": "284ce7d4d907e84ac0bb7d614ebfa86177e9734e52159c851c3783082933973d",
+      "raw_fresh_equals_mesa": false,
+      "fresh_jpg_vs_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/matched_handoff_prefix_20261203_01/arms/ep52/merge_images/1/95.jpg",
+        "sha256": "90447b813e049eb5bc8f6b4703948dfaf841c6aecde8ee49954b51de82f6238d",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9440555555555555,
+        "masked_errors": {
+          "mae": 0.5967162949449772,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 1.3333333333333333,
+          "p99": 2.6666666666666665
+        },
+        "unmasked_below_title": {
+          "mae": 2.581314814814815,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 91.0
+        },
+        "wrong_step_mae": {
+          "94": 0.5967162949449772,
+          "96": 64.85680378194944,
+          "97": 71.77101355460091,
+          "98": 20.739319131407047,
+          "99": 25.868220247552916,
+          "100": 31.518537044665443,
+          "101": 70.85194884167991
+        },
+        "best_wrong_minus_own_mae": 0.0,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": true,
+        "near_duplicate_archived_steps": [
+          94
+        ],
+        "near_duplicate_replay_steps": [
+          94
+        ],
+        "aligned": false
+      },
+      "historical_jpg_vs_fresh_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/95.jpg",
+        "sha256": "13d19dafb0415b721df646e607bfe005841e9ee20ec5edc8fef396dedd832a4e",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9450972222222223,
+        "masked_errors": {
+          "mae": 0.5970481187022696,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 1.3333333333333333,
+          "p99": 2.6666666666666665
+        },
+        "unmasked_below_title": {
+          "mae": 2.6158796296296294,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 95.33666666666491
+        },
+        "wrong_step_mae": {
+          "94": 0.5970481187022696,
+          "96": 64.85151929303767,
+          "97": 71.78378179787501,
+          "98": 20.73460500340451,
+          "99": 25.867282907402235,
+          "100": 31.51120059174786,
+          "101": 70.85193567191305
+        },
+        "best_wrong_minus_own_mae": 0.0,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": true,
+        "near_duplicate_archived_steps": [
+          94
+        ],
+        "near_duplicate_replay_steps": [
+          94
+        ],
+        "aligned": false
+      },
+      "native_pre_distance_difference_m": 0.0,
+      "legal_pixels_cpu": {
+        "27": 0,
+        "219": 19559,
+        "446": 0
+      }
+    },
+    {
+      "t": 96,
+      "status": "registered_fresh_and_historical_view",
+      "recorded_fresh_rgb_sha256": "9bef1d41046dab485d4256746b55e8d59b22ee633b1b398bfe26ddaa34d76e73",
+      "mesa_rgb_sha256": "24da4fa1840c3efc98beb50ebbf3932aa90dfa6414a9f9247f904319ec3c3734",
+      "raw_fresh_equals_mesa": false,
+      "fresh_jpg_vs_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/matched_handoff_prefix_20261203_01/arms/ep52/merge_images/1/96.jpg",
+        "sha256": "c1b2024499ae5794b8ff1817f7541017c0d99064dbb46324c54782fee8022beb",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9464583333333333,
+        "masked_errors": {
+          "mae": 0.6676645388509795,
+          "p50": 0.6666666666666666,
+          "p90": 1.0,
+          "p95": 1.3333333333333333,
+          "p99": 2.3333333333333335
+        },
+        "unmasked_below_title": {
+          "mae": 2.847513888888889,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 93.0
+        },
+        "wrong_step_mae": {
+          "94": 63.038980605082294,
+          "95": 63.038980605082294,
+          "97": 22.112412258174977,
+          "98": 56.92579548511752,
+          "99": 56.682994594859,
+          "100": 55.03140362462396,
+          "101": 35.873715361850955
+        },
+        "best_wrong_minus_own_mae": 21.444747719324,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "historical_jpg_vs_fresh_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/96.jpg",
+        "sha256": "a0afcd50bbb85727ab28772892f5fe2c98cb33711151c354be4a208cc9e6b60e",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9455694444444445,
+        "masked_errors": {
+          "mae": 0.6676801652933025,
+          "p50": 0.6666666666666666,
+          "p90": 1.0,
+          "p95": 1.3333333333333333,
+          "p99": 2.3333333333333335
+        },
+        "unmasked_below_title": {
+          "mae": 2.8203101851851855,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 90.33666666666491
+        },
+        "wrong_step_mae": {
+          "94": 63.013934382084074,
+          "95": 63.013934382084074,
+          "97": 22.11241511336986,
+          "98": 56.89781779546912,
+          "99": 56.65136136856589,
+          "100": 54.98676576431016,
+          "101": 35.887173611825126
+        },
+        "best_wrong_minus_own_mae": 21.444734948076558,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "native_pre_distance_difference_m": 0.0,
+      "legal_pixels_cpu": {
+        "27": 0,
+        "219": 19952,
+        "446": 0
+      }
+    },
+    {
+      "t": 97,
+      "status": "registered_fresh_and_historical_view",
+      "recorded_fresh_rgb_sha256": "72fae29cc58bb6efc3c9c975f2a1e7be7408ff40f1a2930be62a4538328b351d",
+      "mesa_rgb_sha256": "292519c4f79e26efe7ba0c41a2d4515c59925942aae61301dd6b49bfec281dfa",
+      "raw_fresh_equals_mesa": false,
+      "fresh_jpg_vs_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/matched_handoff_prefix_20261203_01/arms/ep52/merge_images/1/97.jpg",
+        "sha256": "7651d7be8aaad4128d6918206de52819c8bd9d3db932c0588f1a655fab2960ba",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9394861111111111,
+        "masked_errors": {
+          "mae": 0.6796515037279047,
+          "p50": 0.6666666666666666,
+          "p90": 1.0,
+          "p95": 1.3333333333333333,
+          "p99": 2.3333333333333335
+        },
+        "unmasked_below_title": {
+          "mae": 3.3684583333333338,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 106.0
+        },
+        "wrong_step_mae": {
+          "94": 70.42798220067115,
+          "95": 70.42798220067115,
+          "96": 22.494271395414163,
+          "98": 64.74960700540582,
+          "99": 65.51199187893303,
+          "100": 63.82936396473642,
+          "101": 29.183842624760384
+        },
+        "best_wrong_minus_own_mae": 21.81461989168626,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "historical_jpg_vs_fresh_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/97.jpg",
+        "sha256": "ec7ba6fa30066ed2448bd7146b0b110316cecdca5a34de40ed0f419a1bc0965c",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.939125,
+        "masked_errors": {
+          "mae": 0.6781430705296004,
+          "p50": 0.6666666666666666,
+          "p90": 1.0,
+          "p95": 1.3333333333333333,
+          "p99": 2.3333333333333335
+        },
+        "unmasked_below_title": {
+          "mae": 3.3652777777777776,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 107.33333333333333
+        },
+        "wrong_step_mae": {
+          "94": 70.44882697152096,
+          "95": 70.44882697152096,
+          "96": 22.480717373835972,
+          "98": 64.77296143474769,
+          "99": 65.52859980971255,
+          "100": 63.835386564522736,
+          "101": 29.20233077480515
+        },
+        "best_wrong_minus_own_mae": 21.802574303306372,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "native_pre_distance_difference_m": 0.0,
+      "legal_pixels_cpu": {
+        "27": 0,
+        "219": 26382,
+        "446": 0
+      }
+    },
+    {
+      "t": 98,
+      "status": "registered_fresh_and_historical_view",
+      "recorded_fresh_rgb_sha256": "3e1dc71e82312fa17630653406f15dcb703ebbd0f98540252b8cb758feb73180",
+      "mesa_rgb_sha256": "69cc1f78cdf6b503166c5a6a617843d775fd4612dd669af8e32273ed4685ef64",
+      "raw_fresh_equals_mesa": false,
+      "fresh_jpg_vs_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/matched_handoff_prefix_20261203_01/arms/ep52/merge_images/1/98.jpg",
+        "sha256": "c3a6d17dfa2c4d26411912ee8375a9e95335e94cdabe91908662eb86933cc3d8",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9427083333333334,
+        "masked_errors": {
+          "mae": 0.5949416820135052,
+          "p50": 0.6666666666666666,
+          "p90": 1.0,
+          "p95": 1.3333333333333333,
+          "p99": 2.3333333333333335
+        },
+        "unmasked_below_title": {
+          "mae": 3.1284722222222223,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 108.0
+        },
+        "wrong_step_mae": {
+          "94": 21.195059545733578,
+          "95": 21.195059545733578,
+          "96": 57.813701657458566,
+          "97": 65.15229957028853,
+          "99": 17.027663597298957,
+          "100": 24.0603707796194,
+          "101": 65.88449355432782
+        },
+        "best_wrong_minus_own_mae": 16.432721915285452,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "historical_jpg_vs_fresh_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/98.jpg",
+        "sha256": "8e19eb78869b69327a8b35864ceb73307e93da6a0a2b9efbf1d4f7cde5af78ad",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9424861111111111,
+        "masked_errors": {
+          "mae": 0.5964671844068827,
+          "p50": 0.6666666666666666,
+          "p90": 1.0,
+          "p95": 1.3333333333333333,
+          "p99": 2.3333333333333335
+        },
+        "unmasked_below_title": {
+          "mae": 2.943291666666666,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 97.66666666666667
+        },
+        "wrong_step_mae": {
+          "94": 21.206025238607502,
+          "95": 21.206025238607502,
+          "96": 57.84559650648157,
+          "97": 65.17095742642833,
+          "99": 17.013385598569585,
+          "100": 24.046321539270153,
+          "101": 65.89192787004427
+        },
+        "best_wrong_minus_own_mae": 16.4169184141627,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "native_pre_distance_difference_m": 0.0,
+      "legal_pixels_cpu": {
+        "27": 0,
+        "219": 23967,
+        "446": 0
+      }
+    },
+    {
+      "t": 99,
+      "status": "registered_fresh_and_historical_view",
+      "recorded_fresh_rgb_sha256": "b76336f0eab231aec7b635a852e46256d123c449ee3f933493685f64d88ae797",
+      "mesa_rgb_sha256": "406a177be6472cca33ccfdc5ebe76eb1223c94d4e0b5e3dcc1907d85c2b18e10",
+      "raw_fresh_equals_mesa": false,
+      "fresh_jpg_vs_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/matched_handoff_prefix_20261203_01/arms/ep52/merge_images/1/99.jpg",
+        "sha256": "df83eaa177bb5f742517dc1162efcfbe042b717d6470218cd0386ec91ddebfdd",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9426666666666667,
+        "masked_errors": {
+          "mae": 0.5861818324689612,
+          "p50": 0.6666666666666666,
+          "p90": 1.0,
+          "p95": 1.3333333333333333,
+          "p99": 2.3333333333333335
+        },
+        "unmasked_below_title": {
+          "mae": 2.8740879629629625,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 93.33333333333333
+        },
+        "wrong_step_mae": {
+          "94": 26.332581918906175,
+          "95": 26.332581918906175,
+          "96": 57.48602762061921,
+          "97": 65.75600640421186,
+          "98": 17.218136099324216,
+          "100": 19.5995599559956,
+          "101": 66.07061331133113
+        },
+        "best_wrong_minus_own_mae": 16.631954266855253,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "historical_jpg_vs_fresh_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/99.jpg",
+        "sha256": "8c7d4540b762fe71f9ed4c4c0758405f06d270d0203bb08207dc8cfef0031855",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9412222222222222,
+        "masked_errors": {
+          "mae": 0.578714634242317,
+          "p50": 0.6666666666666666,
+          "p90": 1.0,
+          "p95": 1.3333333333333333,
+          "p99": 2.3333333333333335
+        },
+        "unmasked_below_title": {
+          "mae": 3.0750740740740743,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.0,
+          "p99": 105.66999999999825
+        },
+        "wrong_step_mae": {
+          "94": 26.312227009798132,
+          "95": 26.312227009798132,
+          "96": 57.46144689725731,
+          "97": 65.74294652343289,
+          "98": 17.193872230748042,
+          "100": 19.568700074764884,
+          "101": 66.0698805729351
+        },
+        "best_wrong_minus_own_mae": 16.615157596505725,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "native_pre_distance_difference_m": 0.0,
+      "legal_pixels_cpu": {
+        "27": 0,
+        "219": 29817,
+        "446": 0
+      }
+    },
+    {
+      "t": 100,
+      "status": "registered_fresh_and_historical_view",
+      "recorded_fresh_rgb_sha256": "a113ba5cccac71f75e12ddeb843fb2a71abbf6eb3f3c365008b82d452e89ebcc",
+      "mesa_rgb_sha256": "80a9a14016ec07efbaa121c3f04122770ad5e62cca20ea31209ad90e59fe845a",
+      "raw_fresh_equals_mesa": false,
+      "fresh_jpg_vs_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/matched_handoff_prefix_20261203_01/arms/ep52/merge_images/1/100.jpg",
+        "sha256": "e0e8eac89319dca6cd3c78e563ad7280f3c85143488e8104ca50027b97090330",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9294444444444444,
+        "masked_errors": {
+          "mae": 0.5766288105200239,
+          "p50": 0.6666666666666666,
+          "p90": 1.0,
+          "p95": 1.3333333333333333,
+          "p99": 2.0
+        },
+        "unmasked_below_title": {
+          "mae": 3.4310462962962966,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.3333333333333335,
+          "p99": 106.33333333333333
+        },
+        "wrong_step_mae": {
+          "94": 31.69590057780434,
+          "95": 31.69590057780434,
+          "96": 55.336237298266575,
+          "97": 63.53050408447899,
+          "98": 24.17606594939231,
+          "99": 19.61779736999402,
+          "101": 63.236297071129705
+        },
+        "best_wrong_minus_own_mae": 19.041168559473995,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "historical_jpg_vs_fresh_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/100.jpg",
+        "sha256": "3a12ed52a109524dd96357d789d6229a2bd8b4e90352fbeede073bb11288ebc4",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.92825,
+        "masked_errors": {
+          "mae": 0.5761388913826295,
+          "p50": 0.6666666666666666,
+          "p90": 1.0,
+          "p95": 1.3333333333333333,
+          "p99": 2.0
+        },
+        "unmasked_below_title": {
+          "mae": 3.4978101851851857,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 2.3333333333333335,
+          "p99": 101.0
+        },
+        "wrong_step_mae": {
+          "94": 31.68516024777808,
+          "95": 31.68516024777808,
+          "96": 55.33135330320894,
+          "97": 63.52557081724872,
+          "98": 24.16302081774745,
+          "99": 19.61284176716442,
+          "101": 63.23501511206871
+        },
+        "best_wrong_minus_own_mae": 19.03670287578179,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "native_pre_distance_difference_m": 0.0,
+      "legal_pixels_cpu": {
+        "27": 0,
+        "219": 37126,
+        "446": 0
+      }
+    },
+    {
+      "t": 101,
+      "status": "registered_fresh_and_historical_view",
+      "recorded_fresh_rgb_sha256": "7b6e510cbbbbb442a887e317f8cf874b55a522753419620207f6ada7ad673597",
+      "mesa_rgb_sha256": "80ed120f59574157fd2056e35f107eba6bb5fa48d8743c94255e900201f87b6f",
+      "raw_fresh_equals_mesa": false,
+      "fresh_jpg_vs_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/matched_handoff_prefix_20261203_01/arms/ep52/merge_images/1/101.jpg",
+        "sha256": "a44adc2bd7950c691b87eaef96be0bf82fcb968c8d0ddd6b8e1aa6d83615c3e6",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9318055555555556,
+        "masked_errors": {
+          "mae": 0.723386495751975,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 1.6666666666666667,
+          "p99": 2.6666666666666665
+        },
+        "unmasked_below_title": {
+          "mae": 3.3645787037037036,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 3.0,
+          "p99": 93.66666666666667
+        },
+        "wrong_step_mae": {
+          "94": 70.12627813385005,
+          "95": 70.12627813385005,
+          "96": 36.012272072340636,
+          "97": 29.088622248720625,
+          "98": 65.61685298355444,
+          "99": 65.8581109951806,
+          "100": 63.477607194316086
+        },
+        "best_wrong_minus_own_mae": 28.36523575296865,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "historical_jpg_vs_fresh_mesa": {
+        "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/101.jpg",
+        "sha256": "bfa833324d9ef8d29d972278defc2c431c1dc99707f925b6c7caf1f0b1f7fb28",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9317916666666667,
+        "masked_errors": {
+          "mae": 0.7234022467667328,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 1.6666666666666667,
+          "p99": 2.6666666666666665
+        },
+        "unmasked_below_title": {
+          "mae": 3.3396666666666666,
+          "p50": 0.6666666666666666,
+          "p90": 1.3333333333333333,
+          "p95": 3.0,
+          "p99": 95.33333333333333
+        },
+        "wrong_step_mae": {
+          "94": 70.12635454396398,
+          "95": 70.12635454396398,
+          "96": 36.01258527229997,
+          "97": 29.088588790015255,
+          "98": 65.6176372679078,
+          "99": 65.85883428480577,
+          "100": 63.47773852643503
+        },
+        "best_wrong_minus_own_mae": 28.365186543248523,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      },
+      "native_pre_distance_difference_m": 0.0,
+      "legal_pixels_cpu": {
+        "27": 0,
+        "219": 38301,
+        "446": 0
+      }
+    }
+  ],
+  "calibrations": [
+    {
+      "uid": "bxsVRursffK:83",
+      "t": 140,
+      "agrees": true
+    },
+    {
+      "uid": "bxsVRursffK:56",
+      "t": 142,
+      "agrees": true
+    }
+  ],
+  "llvmpipe": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "scene_mesh_sha256": "a51cc5d566442cd7e6bdf5fddff6373cd7ec48cf5532e6ce917c1889e23458b0",
+  "semantic_palette_sha256": "be1dfe5cfadd8bd7e851781262fb29d3148a1d3c204ce065509d7ca4d164b4b4",
+  "fresh_file_sha256": {
+    "selected.json": "c132ec6af6c3e7157b56fe21e83d624dd7f83e1b51aedad2e087f4b80f7660e9",
+    "worker.log": "fb9a89236253168c30559e77d601aa0532be6c31f2f34248df85406f15d4a411",
+    "observer.jsonl": "8ea3dede2cd2f1fff0e773c708a94ec4e4cb4af0d63ffc7e5f249f87c5f2b17f",
+    "gate.jsonl": "7de9ed49f5d463c4f26087b38c1e5c7b3d6b784689982dacb1d67d111189e59d",
+    "diagnostic_end.json": "7f3e28d9bbc34059c84181798cdcd6a7670cfdde6f0250ce21d6444f796668be"
+  },
+  "history_action_sha256": "307f76e570de5fa81a7906921f93ed45415690982539c14388f0ef0b697d28fd",
+  "fresh_action_sha256": "69f8f58a2b44ff7f1724f6798b3e830c5fa4ac9c80b5d1675ff38d00f23e84ae",
+  "aligned_historical_report_sha256": "eaa591fce6c21f594038aa081d0ed21fa7cb1d1e1c16e47776102eed9f4d16fc",
+  "script_sha256": "c16dbede243a8663b26eac67c5399a8e1ef25c14159ff2392bcbb5ca04140492",
+  "interpretation": "Surface identity and eligibility apply to this fresh passive trajectory. Equal issued actions, poses and registered views cannot authenticate historical selected-point lineage. Zero qualifying hits in a capped prefix is only a prefix finding."
+}

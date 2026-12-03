@@ -1,0 +1,384 @@
+{
+  "uid": "bxsVRursffK:83",
+  "onset": 143,
+  "suffix_actions": [
+    3,
+    3,
+    3
+  ],
+  "times": [
+    143,
+    144,
+    145,
+    146
+  ],
+  "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+  "sources": {
+    "software_selector": "0989acd0df0acf50a19b10ae63cd4ea09dfe8ae4521efc73cc8e4dec2141df2c",
+    "script": "a4d500b3d97e58c59197f902704c9cf6edbc73b2e1cdbedf40d835e7e4c589a1",
+    "episode": "9daa81c261ddcc5603ddcf89b76f6092c0eb9caa19042de8a297d86f40d603b9",
+    "native_path": "/home/zyq/venvs/beliefmapnav-c9800d0/lib/python3.9/site-packages/habitat_sim-0.2.5-py3.9-linux-x86_64.egg/habitat_sim/__init__.py",
+    "dataset": "074cbf3fdbcb84b9fddd17ef242b77e26616733f6b3e091210fc4d4d6f720dd5",
+    "config": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a",
+    "observer": "ebd647e73eb0913544f88a34bb3ea6c2c873fd5c1ae601b0aaea40a17bbed028",
+    "saved_pose": "68ac76cacc45e1a1e2dba97ab90a0f656c3887354b3eb1220a6568f9f8282c4d",
+    "gpu_view": "df8840fed0fad7b0c897ab701a1bc25d95314ec5e4d7fa3fdfc94817c2a2bca2",
+    "gpu_depth": "dba484e4853965d56b0368d12e7cd4a42624e3607afe325892332c638c9e8219",
+    "gpu_config": "361b468a46b5fcc6022b9ddb33d6f20c9c532f34a762eac364f893550789452e"
+  },
+  "reference": [
+    {
+      "rgb": {
+        "raw_sha256": "37ca745f06221e4ac6cc8acaf49c5154005aef11224d27f554bfa451d3995db3",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "dtype": "|u1"
+      },
+      "depth": {
+        "raw_sha256": "c2b43e4e961daee64d52fa46557b92a11cfe6ad6b35fa40036e9c9be26a7596c",
+        "shape": [
+          480,
+          640
+        ],
+        "dtype": "<f4"
+      },
+      "semantic": {
+        "raw_sha256": "41dfdfec0b627b3b03ffb327a75e5a7b80f540a52c40daea2caed50d650e766f",
+        "shape": [
+          480,
+          640
+        ],
+        "dtype": "<u4"
+      }
+    },
+    {
+      "rgb": {
+        "raw_sha256": "991d041a8c3e307edc6c026581017c50ea27d7315ef65d89443b0887c1ef4b8d",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "dtype": "|u1"
+      },
+      "depth": {
+        "raw_sha256": "ee1ad6254a9daa042ce6bd91d1f367836e78815420d61a532619d06f91cdc303",
+        "shape": [
+          480,
+          640
+        ],
+        "dtype": "<f4"
+      },
+      "semantic": {
+        "raw_sha256": "8bdfebe7a0e17d298b65fcd39b0002e20e5a48e1afabbd2a822456ee90554d94",
+        "shape": [
+          480,
+          640
+        ],
+        "dtype": "<u4"
+      }
+    },
+    {
+      "rgb": {
+        "raw_sha256": "8d00a0ef9c2177bb9838cb6853e156fe70e0bc01a7749305620abb64228566df",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "dtype": "|u1"
+      },
+      "depth": {
+        "raw_sha256": "cec065bcbe7dd3281baca1fd29c6e171717fd029e0c05309a81ebd70bcd5c7c2",
+        "shape": [
+          480,
+          640
+        ],
+        "dtype": "<f4"
+      },
+      "semantic": {
+        "raw_sha256": "5127ab1764050b6277f59c8478f9eb8f809204c0e6046f400e9e4f35bac7dfb7",
+        "shape": [
+          480,
+          640
+        ],
+        "dtype": "<u4"
+      }
+    },
+    {
+      "rgb": {
+        "raw_sha256": "5b169f17311099fc4584d3d59e05a255f5cb20f6299189fc8e9c0067d52c3de2",
+        "shape": [
+          480,
+          640,
+          3
+        ],
+        "dtype": "|u1"
+      },
+      "depth": {
+        "raw_sha256": "c23c97f8cbd5627760343551330b6a107ea843e0fcbe6afbad61de39dd528b44",
+        "shape": [
+          480,
+          640
+        ],
+        "dtype": "<f4"
+      },
+      "semantic": {
+        "raw_sha256": "1b40e6f5bd7612950fd6af2767f191e15411d6e47cbd14e8e28cfd039f37e310",
+        "shape": [
+          480,
+          640
+        ],
+        "dtype": "<u4"
+      }
+    }
+  ],
+  "independent_restorations": [
+    {
+      "per_frame": [
+        {
+          "rgb": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "depth": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "semantic": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          }
+        },
+        {
+          "rgb": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "depth": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "semantic": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          }
+        },
+        {
+          "rgb": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "depth": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "semantic": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          }
+        },
+        {
+          "rgb": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "depth": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "semantic": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          }
+        }
+      ],
+      "pose_equal": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "sha256": [
+        {
+          "rgb": "37ca745f06221e4ac6cc8acaf49c5154005aef11224d27f554bfa451d3995db3",
+          "depth": "c2b43e4e961daee64d52fa46557b92a11cfe6ad6b35fa40036e9c9be26a7596c",
+          "semantic": "41dfdfec0b627b3b03ffb327a75e5a7b80f540a52c40daea2caed50d650e766f"
+        },
+        {
+          "rgb": "991d041a8c3e307edc6c026581017c50ea27d7315ef65d89443b0887c1ef4b8d",
+          "depth": "ee1ad6254a9daa042ce6bd91d1f367836e78815420d61a532619d06f91cdc303",
+          "semantic": "8bdfebe7a0e17d298b65fcd39b0002e20e5a48e1afabbd2a822456ee90554d94"
+        },
+        {
+          "rgb": "8d00a0ef9c2177bb9838cb6853e156fe70e0bc01a7749305620abb64228566df",
+          "depth": "cec065bcbe7dd3281baca1fd29c6e171717fd029e0c05309a81ebd70bcd5c7c2",
+          "semantic": "5127ab1764050b6277f59c8478f9eb8f809204c0e6046f400e9e4f35bac7dfb7"
+        },
+        {
+          "rgb": "5b169f17311099fc4584d3d59e05a255f5cb20f6299189fc8e9c0067d52c3de2",
+          "depth": "c23c97f8cbd5627760343551330b6a107ea843e0fcbe6afbad61de39dd528b44",
+          "semantic": "1b40e6f5bd7612950fd6af2767f191e15411d6e47cbd14e8e28cfd039f37e310"
+        }
+      ]
+    },
+    {
+      "per_frame": [
+        {
+          "rgb": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "depth": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "semantic": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          }
+        },
+        {
+          "rgb": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "depth": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "semantic": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          }
+        },
+        {
+          "rgb": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "depth": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "semantic": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          }
+        },
+        {
+          "rgb": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "depth": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          },
+          "semantic": {
+            "bitwise_equal": true,
+            "different_pixels": 0,
+            "max_difference": 0.0
+          }
+        }
+      ],
+      "pose_equal": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "sha256": [
+        {
+          "rgb": "37ca745f06221e4ac6cc8acaf49c5154005aef11224d27f554bfa451d3995db3",
+          "depth": "c2b43e4e961daee64d52fa46557b92a11cfe6ad6b35fa40036e9c9be26a7596c",
+          "semantic": "41dfdfec0b627b3b03ffb327a75e5a7b80f540a52c40daea2caed50d650e766f"
+        },
+        {
+          "rgb": "991d041a8c3e307edc6c026581017c50ea27d7315ef65d89443b0887c1ef4b8d",
+          "depth": "ee1ad6254a9daa042ce6bd91d1f367836e78815420d61a532619d06f91cdc303",
+          "semantic": "8bdfebe7a0e17d298b65fcd39b0002e20e5a48e1afabbd2a822456ee90554d94"
+        },
+        {
+          "rgb": "8d00a0ef9c2177bb9838cb6853e156fe70e0bc01a7749305620abb64228566df",
+          "depth": "cec065bcbe7dd3281baca1fd29c6e171717fd029e0c05309a81ebd70bcd5c7c2",
+          "semantic": "5127ab1764050b6277f59c8478f9eb8f809204c0e6046f400e9e4f35bac7dfb7"
+        },
+        {
+          "rgb": "5b169f17311099fc4584d3d59e05a255f5cb20f6299189fc8e9c0067d52c3de2",
+          "depth": "c23c97f8cbd5627760343551330b6a107ea843e0fcbe6afbad61de39dd528b44",
+          "semantic": "1b40e6f5bd7612950fd6af2767f191e15411d6e47cbd14e8e28cfd039f37e310"
+        }
+      ]
+    }
+  ],
+  "gpu_archive_comparisons": {
+    "143": {
+      "rgb_bytes_equal": false,
+      "semantic_bytes_equal": false,
+      "cpu_219": 34562,
+      "gpu_219": 34562,
+      "normalized_depth_bytes_equal": false
+    },
+    "144": {
+      "rgb_bytes_equal": false,
+      "semantic_bytes_equal": false,
+      "cpu_219": 2142,
+      "gpu_219": 2142
+    }
+  },
+  "independently_restored_ledgers_equal": true,
+  "jpeg_registration": {
+    "143": {
+      "sha256": "62369fb15c8bb973b3f31d99c266f994c4c5816d3e1c95b150a376f56464609d",
+      "aligned": true,
+      "mae": 0.5517212611949454,
+      "p95": 1.3333333333333333
+    },
+    "144": {
+      "sha256": "2c875fc476aa9d3366d3ff18e8f2f8b6747efa1e7da6a0d4cf4c4a444c47b125",
+      "aligned": true,
+      "mae": 0.569377368906951,
+      "p95": 1.3333333333333333
+    },
+    "145": {
+      "sha256": "5fbf0f2ad4e20db66fa3d78fab902215baeca5123e3929bd2088e63501dd0184",
+      "aligned": true,
+      "mae": 0.5747057650109716,
+      "p95": 1.3333333333333333
+    },
+    "146": {
+      "sha256": "88b64b216bda62cb8f67bd1348daf423cafa5058e6de240d6cfd7f6f52470a1b",
+      "aligned": true,
+      "mae": 0.6720555555555554,
+      "p95": 1.3333333333333333
+    }
+  },
+  "scope": "Pose and three camera outputs for a fixed action prefix in the same static scene. The archive comparison uses a different renderer. No policy, mapping, service or RNG checkpoint was restored."
+}
