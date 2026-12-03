@@ -137,7 +137,7 @@ def q_wxyz(q):
     return [float(q.w), float(q.x), float(q.y), float(q.z)]
 
 
-def observe(hs, engine, episode, actions, steps, views, tilt, *, retain_labels=None):
+def observe(hs, engine, episode, actions, steps, views, tilt, *, retain_labels=None, retain_depth=None):
     import magnum as mn
     distance = geometry.distance_query(hs, engine.pathfinder, views)
     agent = engine.get_agent(0)
@@ -159,6 +159,12 @@ def observe(hs, engine, episode, actions, steps, views, tilt, *, retain_labels=N
             if (not np.allclose(cam.position, sem.position, atol=1e-6, rtol=0) or
                     abs(np.dot(q_wxyz(cam.rotation), q_wxyz(sem.rotation))) < 1.-1e-6):
                 raise ValueError("RGB and semantic camera pose mismatch")
+            if retain_depth is not None:
+                depth_pose=before.sensor_states["depth"]
+                if (not np.allclose(cam.position,depth_pose.position,atol=1e-6,rtol=0) or
+                    abs(np.dot(q_wxyz(cam.rotation),q_wxyz(depth_pose.rotation)))<1.-1e-6):
+                    raise ValueError("RGB and depth camera pose mismatch")
+                retain_depth[t]=obs["depth"].copy()
             frames[t] = dict(step=t, action=action, pre_xyz=before.position.tolist(),
                              pre_distance_m=distance(before.position), body_rotation_wxyz=q_wxyz(before.rotation),
                              sensor_position=cam.position.tolist(), sensor_rotation_wxyz=q_wxyz(cam.rotation))
