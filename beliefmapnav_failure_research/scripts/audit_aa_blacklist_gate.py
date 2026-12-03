@@ -53,6 +53,11 @@ def analyse(header, rows):
     seen_sources = set()
     prefix = hashlib.sha256()
     steps = 0
+    # The episode is initialized with last=None and min_distance=inf. Every
+    # gate cancellation restores both. A non-null accepted lookup may update
+    # last; only the navigate branch later writes min_distance.
+    known_reset_state = True
+    last_reset = None
     for t, row in enumerate(rows):
         if row["t"] != t:
             raise ValueError("Discontinuous decision clock")
@@ -94,6 +99,7 @@ def analyse(header, rows):
                        baseline_mode=row["mode"], baseline_goal_after=row["goal_after"],
                        anchor_t=None, anchor_distance_m=None, sample=sample,
                        baseline_rejection=True, witness=None,
+                       reset_memory_known=known_reset_state, previous_reset_t=last_reset,
                        native_caps_definitely_pass=(e["counter"]+1 <= 20 and e["attempts"] <= 80))
             if borderline:
                 reason = "blacklist_radius_rounding_ambiguity"
@@ -131,6 +137,11 @@ def analyse(header, rows):
             else:
                 rec["eligibility"] = "no_qualifying_observed_prior_support"
             hits.append(rec)
+        if cancels:
+            last_reset = t
+            known_reset_state = row["mode"] != "navigate"
+        elif row["mode"] == "navigate" or any(e["kind"] == "lookup" and e["goal"] is not None for e in events):
+            known_reset_state = False
         prefix.update(bytes([row["action"]]))
     if steps == 0:
         raise ValueError("Empty trajectory")
@@ -142,16 +153,52 @@ def analyse(header, rows):
                 later_eligible_steps_on_unchanged_baseline=[r["t"] for r in qualifying[1:]], records=hits)
 
 
+def compare_first_gate(episode, kernels):
+    import numpy as np
+    from validate_blacklist_gate import evaluate
+
+    first = episode["first_eligible_step"]
+    if first is None:
+        return dict(status="no_observed_eligible_prefix")
+    r = next(r for r in episode["records"] if r["t"] == first)
+    if not r["reset_memory_known"]:
+        return dict(status="missing_last_goal_or_min_distance_after_prior_accepted_lookup", t=first)
+    entries = [a["xy"] for a in episode["anchors"] if a["t"] < first]
+    inputs = dict(goal=np.array(r["goal"], np.float32), xy=np.array(r["xy"], np.float32),
+                  entries=entries, counter=r["counter"], attempts=r["attempts"],
+                  mode=r["mode_before"], last=None, min_distance=math.inf)
+    # Inputs have 6 decimal places. A second distance test (goal to robot)
+    # matters to the counter only if the preceding mode was navigate.
+    if inputs["mode"] == "navigate" and abs(math.dist(r["xy"], r["goal"])-RADIUS) <= DISTANCE_MARGIN:
+        return dict(status="goal_to_robot_distance_rounding_ambiguity", t=first)
+    original, switched = kernels
+    baseline = evaluate(original, inputs, False)
+    disabled = evaluate(switched, inputs, False)
+    if baseline != disabled or baseline["goal"] is not None or baseline["reset_calls"] != 1:
+        raise ValueError("Original and disabled probe do not reproduce the logged blacklist rejection")
+    released = evaluate(switched, inputs, True)
+    return dict(status="paired_evaluation_of_v2_gate_only", t=first, previous_reset_t=r["previous_reset_t"],
+                last_before=None, min_distance_before="inf", entries_before=entries, baseline=baseline,
+                disabled_equal=True, admit_once=released, episode_outcome_under_intervention=None)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("traces", type=Path, nargs="+")
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--v2-policy", type=Path, help="also execute the original gate and one-step exception on the first eligible prefix")
     args = parser.parse_args()
+    kernels = None
+    if args.v2_policy:
+        from validate_blacklist_gate import compile_gate
+        kernels = compile_gate(args.v2_policy, False), compile_gate(args.v2_policy, True)
     episodes = []
     for path in args.traces:
         rows = iter(jsonl(path))
         episode = analyse(next(rows), rows)
         episode.update(trace=str(path), trace_sha256=checksum(path))
+        if kernels:
+            episode["source_gate_pair"] = compare_first_gate(episode, kernels)
         episodes.append(episode)
     if len({r["uid"] for r in episodes}) != len(episodes):
         raise ValueError("Expected one baseline observer trajectory per episode")
