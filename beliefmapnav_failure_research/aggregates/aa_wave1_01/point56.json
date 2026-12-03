@@ -1,0 +1,95 @@
+{
+  "uid": "bxsVRursffK:56",
+  "cancel_step": 142,
+  "source_step": 117,
+  "source_id": 2,
+  "recorded_point_xyz": [
+    2.121938,
+    2.818946,
+    0.401719
+  ],
+  "rounded_coordinate_precision_m": 1e-06,
+  "source_rgb_sha256": "0bb1f69598c0f83fc6838e5997c86a9a95d53249734f346fb441403aa0b8b4dc",
+  "expected_rgb_sha256": "0bb1f69598c0f83fc6838e5997c86a9a95d53249734f346fb441403aa0b8b4dc",
+  "mask_sha256": "27d473c8fb374130e51d5fceb281e06ed0b7aaf9ba17dcd7a44af1fb113b6764",
+  "source_mask_pixels": 7649,
+  "eroded_pixels": 5229,
+  "erosion_iterations": 5,
+  "pose_xyz": [
+    2.8660264015197754,
+    0.4999995529651642,
+    0.88
+  ],
+  "yaw_rad": 2.0943942070007324,
+  "focal_px": 388.1910413097385,
+  "pitch_grid_deg": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330
+  ],
+  "inverse_tolerance_px": 0.01,
+  "forward_tolerance_each_axis_m": 2e-05,
+  "inverse_matches": [
+    {
+      "pitch_deg": 0,
+      "u": 404,
+      "v": 318,
+      "fractional_uv": [
+        404.00002247445116,
+        318.0000530228436
+      ],
+      "integer_residual_px": 5.3022843587768875e-05,
+      "ray_forward_m": 2.380311195099934
+    }
+  ],
+  "forward_matches": [
+    {
+      "pitch_deg": 0,
+      "u": 404,
+      "v": 318,
+      "xyz": [
+        2.1219379378074046,
+        2.8189457529772164,
+        0.4017193618624309
+      ],
+      "max_xyz_residual_m": 3.618624309087437e-07
+    }
+  ],
+  "expected_L_endpoint": [
+    0.06373918801546097,
+    0.06373918801546097
+  ],
+  "replayed_L_endpoint": [
+    0.06373918801546097,
+    0.06373918801546097
+  ],
+  "source_file_sha256": {
+    "policy/habitat_policies.py": "b54171942fdcaf6e92cf9b40f54a89362bba38d13bfaf0db3eb7456978a859e5",
+    "utils/geometry_utils.py": "3e7e65ed108bcb58b42aa88c17caeb8e5723f27c1443617e568cd706a38c13ea",
+    "mapping/object_point_cloud_map.py": "28640b5c2193419cba994608d833a1f5e11d120c42642dd45d89edcf92e81066",
+    "policy/base_objectnav_policy.py": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d"
+  },
+  "depth_filter_file_sha256": "f0582b5636060d885963bbfb144a8456049fe63bcae755e71ed227b8b1674bbc",
+  "L_trace_sha256": "beede9855c92da6dac06d615a9c55d44b69f5df358c143aab8b74118a739e2fa",
+  "prior_pixel_report_sha256": "659907120829f32a9d9927178098d24f69d9508bd9927d0728b18ec58cfa601c",
+  "script_sha256": "42d87d42a41106074e221cf36e81845acfc6e293737fad7a902f733a7235eb4c",
+  "reasons": [],
+  "pixel": {
+    "u": 404,
+    "v": 318,
+    "raw_metric_depth_m": 2.3803110122680664,
+    "processed_metric_depth_m": 2.3803110122680664
+  },
+  "semantic_id": 219,
+  "semantic_category": "toilet",
+  "legal_instance": true
+}
