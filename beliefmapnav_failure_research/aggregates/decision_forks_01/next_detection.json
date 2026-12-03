@@ -1,0 +1,243 @@
+{
+  "scope": "Target detection only. The separate stair request does not affect returned target boxes. No segmentation, VQA, candidate confirmation, new policy decision or episode outcome was measured.",
+  "all_factual_controls_exact": true,
+  "source_view_reports_sha256": {
+    "bxsVRursffK:83": "df8840fed0fad7b0c897ab701a1bc25d95314ec5e4d7fa3fdfc94817c2a2bca2",
+    "bxsVRursffK:56": "4be47fa627fa2d315f53065e470c39b89b688f608d1da02ab1f9f443b72eea53"
+  },
+  "script_sha256": "152230ecb5ed8647712628bdb8315f28d406185488d69a31f4795aed7738c907",
+  "provenance": {
+    "yolo_server_file": "/home/zyq/AV-Nav-worktrees/vlfm-ocs-continue-4875db7/external/vlfm/vlfm/vlm/yolov7.py",
+    "yolo_module_sha256": "ee4dacce1f16080afd33688d00fc40bd60c7fb948f2a7ce8f5be7a04743a8080",
+    "yolo_weights_sha256": "b370120a414bf32b5d65fc808e5a32c8d9b3c63902d1bc41894fc9d86eccf9cb",
+    "yolo_service_commit": "584ed56008754fde7997d904983607def8328322",
+    "yolo_wrapper_sha256": "519b3680ba6d34d27dccdcc17544884e195d2b6bfd5b01357c6a39096d2a8e2b",
+    "yolo_utils_resolved": "/home/zyq/vlfm/yolov7",
+    "torch": "2.6.0+cu124",
+    "device": "NVIDIA RTX 6000 Ada Generation",
+    "dino_loopback_port": 14181,
+    "preprocessing": "worker JPEG quality 90 -> service decode -> original YOLOv7 FP16 model -> JSON -> worker filters"
+  },
+  "results": [
+    {
+      "uid": "bxsVRursffK:83",
+      "branch": "factual",
+      "t": 144,
+      "action": 3,
+      "rgb_sha256": "66234a811921852a935358dbe9dc92444a6aeb10f5c70356fe20313dbf74659b",
+      "coco_threshold": 0.8,
+      "non_coco_threshold": 0.4,
+      "stages": [
+        {
+          "raw": {
+            "stage": "primary_raw",
+            "model": "YOLO",
+            "count": 1,
+            "matching": 0,
+            "matches": []
+          },
+          "kept": {
+            "boxes": [],
+            "logits": [],
+            "phrases": []
+          }
+        },
+        {
+          "raw": {
+            "stage": "fallback_raw",
+            "model": "DINO",
+            "count": 0,
+            "matching": 0,
+            "matches": []
+          },
+          "kept": {
+            "boxes": [],
+            "logits": [],
+            "phrases": []
+          }
+        }
+      ],
+      "accepted": 0,
+      "comparison": {
+        "raw_stages_exact": true,
+        "primary_stage_exact": true,
+        "accepted_count_exact": true
+      },
+      "matching_observations": []
+    },
+    {
+      "uid": "bxsVRursffK:83",
+      "branch": "admitted",
+      "t": 144,
+      "action": 2,
+      "rgb_sha256": "655c643989454802b2559b7df5ece7188e53563b3c0eb0f1c6b71f8422693bc7",
+      "coco_threshold": 0.8,
+      "non_coco_threshold": 0.4,
+      "stages": [
+        {
+          "raw": {
+            "stage": "primary_raw",
+            "model": "YOLO",
+            "count": 2,
+            "matching": 1,
+            "matches": [
+              [
+                "toilet",
+                0.8603515625,
+                [
+                  0.4140625,
+                  0.5166667103767395,
+                  0.753125011920929,
+                  1
+                ]
+              ]
+            ]
+          },
+          "kept": {
+            "boxes": [
+              [
+                0.4140625,
+                0.5166667103767395,
+                0.753125011920929,
+                1
+              ]
+            ],
+            "logits": [
+              0.8603515625
+            ],
+            "phrases": [
+              "toilet"
+            ]
+          }
+        }
+      ],
+      "accepted": 1,
+      "comparison": null,
+      "matching_observations": [
+        {
+          "t": 140,
+          "raw_stages_exact": true,
+          "primary_stage_exact": true,
+          "accepted_count_exact": true
+        },
+        {
+          "t": 142,
+          "raw_stages_exact": true,
+          "primary_stage_exact": true,
+          "accepted_count_exact": true
+        }
+      ]
+    },
+    {
+      "uid": "bxsVRursffK:56",
+      "branch": "factual",
+      "t": 147,
+      "action": 1,
+      "rgb_sha256": "5010d32b488d948c06030b8fd265620bbdc5ccf8fab818b653a11a17e47e29ee",
+      "coco_threshold": 0.8,
+      "non_coco_threshold": 0.4,
+      "stages": [
+        {
+          "raw": {
+            "stage": "primary_raw",
+            "model": "YOLO",
+            "count": 2,
+            "matching": 1,
+            "matches": [
+              [
+                "toilet",
+                0.89111328125,
+                [
+                  0,
+                  0.5208333730697632,
+                  0.453125,
+                  0.9979166984558105
+                ]
+              ]
+            ]
+          },
+          "kept": {
+            "boxes": [
+              [
+                0,
+                0.5208333730697632,
+                0.453125,
+                0.9979166984558105
+              ]
+            ],
+            "logits": [
+              0.89111328125
+            ],
+            "phrases": [
+              "toilet"
+            ]
+          }
+        }
+      ],
+      "accepted": 1,
+      "comparison": {
+        "raw_stages_exact": true,
+        "primary_stage_exact": true,
+        "accepted_count_exact": true
+      },
+      "matching_observations": [
+        {
+          "t": 147,
+          "raw_stages_exact": true,
+          "primary_stage_exact": true,
+          "accepted_count_exact": true
+        }
+      ]
+    },
+    {
+      "uid": "bxsVRursffK:56",
+      "branch": "admitted",
+      "t": 147,
+      "action": 2,
+      "rgb_sha256": "a071ec60493a6b5865869caced56acb60ee37332cf5b524606add1c5d00a76f4",
+      "coco_threshold": 0.8,
+      "non_coco_threshold": 0.4,
+      "stages": [
+        {
+          "raw": {
+            "stage": "primary_raw",
+            "model": "YOLO",
+            "count": 2,
+            "matching": 1,
+            "matches": [
+              [
+                "toilet",
+                0.9208984375,
+                [
+                  0.4703125059604645,
+                  0.5166667103767395,
+                  0.8265625238418579,
+                  1
+                ]
+              ]
+            ]
+          },
+          "kept": {
+            "boxes": [
+              [
+                0.4703125059604645,
+                0.5166667103767395,
+                0.8265625238418579,
+                1
+              ]
+            ],
+            "logits": [
+              0.9208984375
+            ],
+            "phrases": [
+              "toilet"
+            ]
+          }
+        }
+      ],
+      "accepted": 1,
+      "comparison": null,
+      "matching_observations": []
+    }
+  ]
+}

@@ -1,0 +1,598 @@
+[
+  {
+    "uid": "bxsVRursffK:83",
+    "t": 143,
+    "gate": {
+      "status": "paired_evaluation_of_v2_gate_only",
+      "t": 143,
+      "previous_reset_t": 142,
+      "last_before": null,
+      "min_distance_before": "inf",
+      "entries_before": [
+        [
+          -3.630851,
+          1.311237
+        ]
+      ],
+      "baseline": {
+        "goal": null,
+        "reset_calls": 1,
+        "entries": [
+          [
+            -3.630851,
+            1.311237
+          ]
+        ],
+        "counter": 0,
+        "attempts": 0,
+        "last": null,
+        "min_distance": null
+      },
+      "disabled_equal": true,
+      "admit_once": {
+        "goal": [
+          -3.7015650272369385,
+          1.3632659912109375
+        ],
+        "reset_calls": 0,
+        "entries": [
+          [
+            -3.630851,
+            1.311237
+          ]
+        ],
+        "counter": 0,
+        "attempts": 0,
+        "last": [
+          -3.7015650272369385,
+          1.3632659912109375
+        ],
+        "min_distance": null
+      },
+      "episode_outcome_under_intervention": null,
+      "dispatch": {
+        "baseline_mode": "explore",
+        "baseline_action": 3,
+        "baseline_pointnav_calls": [
+          {
+            "goal": [
+              -3.4,
+              0.5
+            ],
+            "allow_stop": false
+          }
+        ],
+        "status": "source_dispatch_from_observed_explore_antecedent",
+        "released_mode": "navigate",
+        "estimated_goal_xy": [
+          -3.701565,
+          1.363266
+        ],
+        "estimated_rho_m": 1.058003733967373,
+        "leaf": "pointnav_allow_stop",
+        "pointnav_allow_stop": true,
+        "action_from_controller": null
+      }
+    },
+    "selected_evidence": {
+      "t": 143,
+      "goal": [
+        -3.701565,
+        1.363266
+      ],
+      "floor": 1,
+      "counter": 0,
+      "attempts": 0,
+      "xy": [
+        -3.14378,
+        2.262292
+      ],
+      "mode_before": "explore",
+      "prior_actions_sha256": "ce16efc768b643b3b80d7ad9fa42e95b4b6bb142f87ddd759e487884f0ea2b7a",
+      "baseline_action": 3,
+      "baseline_mode": "explore",
+      "baseline_goal_after": null,
+      "baseline_pointnav_calls": [
+        {
+          "goal": [
+            -3.4,
+            0.5
+          ],
+          "allow_stop": false
+        }
+      ],
+      "anchor_t": 140,
+      "anchor_distance_m": 0.08779229258311935,
+      "sample": {
+        "t": 143,
+        "source": 20,
+        "rgb_sha256": "3ead5a1956f660e895874cbda93a5f548a3da0ff0696fcc8c7b3c46c5be10ee1",
+        "camera_xyz": [
+          -3.14378,
+          2.262292,
+          0.88
+        ],
+        "view_floor": 1,
+        "label": "toilet",
+        "score": 0.8388671875,
+        "trusted_rows": 4369,
+        "goal": [
+          -3.701565,
+          1.363266
+        ]
+      },
+      "baseline_rejection": true,
+      "witness": {
+        "t": 142,
+        "source": 19,
+        "goal_distance_m": 0.00470656413958192,
+        "rgb_sha256": "655c643989454802b2559b7df5ece7188e53563b3c0eb0f1c6b71f8422693bc7",
+        "camera_translation_m": 0
+      },
+      "reset_memory_known": true,
+      "previous_reset_t": 142,
+      "native_caps_definitely_pass": true,
+      "eligibility": "paired_new_support"
+    },
+    "factual_local_network": [
+      {
+        "t": 140,
+        "goal": [
+          -3.4,
+          0.525
+        ],
+        "reset_distance_m": 0.819427119620775,
+        "action": 2,
+        "recorded": 2,
+        "rho_theta": [
+          1.7560847489412483,
+          0.3771730737714913
+        ]
+      },
+      {
+        "t": 141,
+        "goal": [
+          -3.4,
+          0.5
+        ],
+        "reset_distance_m": 0.025000000000000022,
+        "action": 3,
+        "recorded": 3,
+        "rho_theta": [
+          1.7808209524595988,
+          -0.14437756172513402
+        ]
+      },
+      {
+        "t": 142,
+        "goal": [
+          -3.4,
+          0.5
+        ],
+        "reset_distance_m": 0,
+        "action": 3,
+        "recorded": 3,
+        "rho_theta": [
+          1.7808209524595988,
+          0.37922134765291776
+        ]
+      },
+      {
+        "t": 143,
+        "goal": [
+          -3.4,
+          0.5
+        ],
+        "reset_distance_m": 0,
+        "action": 3,
+        "recorded": 3,
+        "rho_theta": [
+          1.7808209524595988,
+          0.9028200186123904
+        ]
+      }
+    ],
+    "admitted_action": 2,
+    "quantization_tests": [
+      {
+        "offset_m": [
+          0,
+          0
+        ],
+        "action": 2,
+        "rho_theta": [
+          1.0580041687305115,
+          0.4918905740647008
+        ]
+      },
+      {
+        "offset_m": [
+          -5e-7,
+          -5e-7
+        ],
+        "action": 2,
+        "rho_theta": [
+          1.0580048572021168,
+          0.49189042163965024
+        ]
+      },
+      {
+        "offset_m": [
+          -5e-7,
+          5e-7
+        ],
+        "action": 2,
+        "rho_theta": [
+          1.0580040074642918,
+          0.49188992333787185
+        ]
+      },
+      {
+        "offset_m": [
+          5e-7,
+          -5e-7
+        ],
+        "action": 2,
+        "rho_theta": [
+          1.0580043299971793,
+          0.4918912247913315
+        ]
+      },
+      {
+        "offset_m": [
+          5e-7,
+          5e-7
+        ],
+        "action": 2,
+        "rho_theta": [
+          1.058003480258931,
+          0.49189072648994986
+        ]
+      }
+    ],
+    "frame_checks": [
+      {
+        "t": 140,
+        "xy": [
+          -3.143779754638672,
+          2.2622923851013184
+        ],
+        "heading": -2.0943963527679443,
+        "rgb_sha256": "655c643989454802b2559b7df5ece7188e53563b3c0eb0f1c6b71f8422693bc7",
+        "normalized_depth_sha256": "b6202ddb9cbd91d006b4d9b5cd804ed3d8b785ad5f181550a87e475b33db86ea"
+      },
+      {
+        "t": 141,
+        "xy": [
+          -3.143779754638672,
+          2.2622923851013184
+        ],
+        "heading": -1.5707974433898926,
+        "rgb_sha256": "ac70b3947cc97c9dd8cb30eb2aa37208758a1a7106f7623ad1d51c8cf68c7692",
+        "normalized_depth_sha256": "7fbd09f717909203502e72a34a354849877864320a4fdca97b86110a8bcb1543"
+      },
+      {
+        "t": 142,
+        "xy": [
+          -3.143779754638672,
+          2.2622923851013184
+        ],
+        "heading": -2.0943963527679443,
+        "rgb_sha256": "655c643989454802b2559b7df5ece7188e53563b3c0eb0f1c6b71f8422693bc7",
+        "normalized_depth_sha256": "b6202ddb9cbd91d006b4d9b5cd804ed3d8b785ad5f181550a87e475b33db86ea"
+      },
+      {
+        "t": 143,
+        "xy": [
+          -3.143779754638672,
+          2.2622923851013184
+        ],
+        "heading": -2.617995023727417,
+        "rgb_sha256": "3ead5a1956f660e895874cbda93a5f548a3da0ff0696fcc8c7b3c46c5be10ee1",
+        "normalized_depth_sha256": "8fc1747dcc84bc6a2978e0fa76f6189ec661a8b0975e1f1f486ec91481ff689f"
+      }
+    ],
+    "depth_provenance": "The depth buffer was re-rendered from the aligned RGB-D camera and converted with Habitat-Lab's depth sensor. Historical nav_depth bytes were not archived.",
+    "weights_sha256": "ecb6f217fad7abed04dea5db36f1a88cf1d49e58943be4d283ba3de64c2ac2c2",
+    "trace_sha256": "53bda6b573c27427ecc551ff21d306f9dc52c71c5b15957c3087fa1fce34f05c",
+    "code_sha256": "5394435589db2330d1e4f96146e295328526dd6cc02116ebb3972d0ffaa9a729"
+  },
+  {
+    "uid": "bxsVRursffK:56",
+    "t": 146,
+    "gate": {
+      "status": "paired_evaluation_of_v2_gate_only",
+      "t": 146,
+      "previous_reset_t": 145,
+      "last_before": null,
+      "min_distance_before": "inf",
+      "entries_before": [
+        [
+          2.121938,
+          2.818946
+        ]
+      ],
+      "baseline": {
+        "goal": null,
+        "reset_calls": 1,
+        "entries": [
+          [
+            2.121938,
+            2.818946
+          ]
+        ],
+        "counter": 0,
+        "attempts": 0,
+        "last": null,
+        "min_distance": null
+      },
+      "disabled_equal": true,
+      "admit_once": {
+        "goal": [
+          2.205904006958008,
+          2.849890947341919
+        ],
+        "reset_calls": 0,
+        "entries": [
+          [
+            2.121938,
+            2.818946
+          ]
+        ],
+        "counter": 0,
+        "attempts": 0,
+        "last": [
+          2.205904006958008,
+          2.849890947341919
+        ],
+        "min_distance": null
+      },
+      "episode_outcome_under_intervention": null,
+      "dispatch": {
+        "baseline_mode": "explore",
+        "baseline_action": 1,
+        "baseline_pointnav_calls": [
+          {
+            "goal": [
+              1.475,
+              3.125
+            ],
+            "allow_stop": false
+          }
+        ],
+        "status": "source_dispatch_from_observed_explore_antecedent",
+        "released_mode": "navigate",
+        "estimated_goal_xy": [
+          2.205904,
+          2.849891
+        ],
+        "estimated_rho_m": 1.053850940579181,
+        "leaf": "pointnav_allow_stop",
+        "pointnav_allow_stop": true,
+        "action_from_controller": null
+      }
+    },
+    "selected_evidence": {
+      "t": 146,
+      "goal": [
+        2.205904,
+        2.849891
+      ],
+      "floor": 1,
+      "counter": 0,
+      "attempts": 0,
+      "xy": [
+        2.616028,
+        1.879118
+      ],
+      "mode_before": "explore",
+      "prior_actions_sha256": "7abfd569020d2a858b080129ccd725bdae8437939c3fc98c8525957f7482c1d3",
+      "baseline_action": 1,
+      "baseline_mode": "explore",
+      "baseline_goal_after": null,
+      "baseline_pointnav_calls": [
+        {
+          "goal": [
+            1.475,
+            3.125
+          ],
+          "allow_stop": false
+        }
+      ],
+      "anchor_t": 142,
+      "anchor_distance_m": 0.08948677098320153,
+      "sample": {
+        "t": 146,
+        "source": 20,
+        "rgb_sha256": "f5f4b715e8f823aafc3acc6fa56f5e03f2f39b9e3aa5fc59a9e66d533d36b277",
+        "camera_xyz": [
+          2.616028,
+          1.879118,
+          0.88
+        ],
+        "view_floor": 1,
+        "label": "toilet",
+        "score": 0.85693359375,
+        "trusted_rows": 4972,
+        "goal": [
+          2.205904,
+          2.849891
+        ]
+      },
+      "baseline_rejection": true,
+      "witness": {
+        "t": 145,
+        "source": 19,
+        "goal_distance_m": 0.0008974018052131537,
+        "rgb_sha256": "826e81f01aa32a5f5074b2de0b94a9c3625017aa2b269abc9f4be95a40701247",
+        "camera_translation_m": 0
+      },
+      "reset_memory_known": true,
+      "previous_reset_t": 145,
+      "native_caps_definitely_pass": true,
+      "eligibility": "paired_new_support"
+    },
+    "factual_local_network": [
+      {
+        "t": 143,
+        "goal": [
+          1.475,
+          3.125
+        ],
+        "reset_distance_m": 0.8551315688243533,
+        "action": 2,
+        "recorded": 2,
+        "rho_theta": [
+          1.6894280543866693,
+          0.21789956369076866
+        ]
+      },
+      {
+        "t": 144,
+        "goal": [
+          1.475,
+          3.125
+        ],
+        "reset_distance_m": 0,
+        "action": 3,
+        "recorded": 3,
+        "rho_theta": [
+          1.689428054386669,
+          -0.3056993456872831
+        ]
+      },
+      {
+        "t": 145,
+        "goal": [
+          1.475,
+          3.125
+        ],
+        "reset_distance_m": 0,
+        "action": 3,
+        "recorded": 3,
+        "rho_theta": [
+          1.6894280543866693,
+          0.21789956369076866
+        ]
+      },
+      {
+        "t": 146,
+        "goal": [
+          1.475,
+          3.125
+        ],
+        "reset_distance_m": 0,
+        "action": 1,
+        "recorded": 1,
+        "rho_theta": [
+          1.6894280543866693,
+          0.7414982346502413
+        ]
+      }
+    ],
+    "admitted_action": 2,
+    "quantization_tests": [
+      {
+        "offset_m": [
+          0,
+          0
+        ],
+        "action": 2,
+        "rho_theta": [
+          1.0538511776470862,
+          0.39972764570715735
+        ]
+      },
+      {
+        "offset_m": [
+          -5e-7,
+          -5e-7
+        ],
+        "action": 2,
+        "rho_theta": [
+          1.0538509116469985,
+          0.39972826739569867
+        ]
+      },
+      {
+        "offset_m": [
+          -5e-7,
+          5e-7
+        ],
+        "action": 2,
+        "rho_theta": [
+          1.053851832814156,
+          0.3997278981148329
+        ]
+      },
+      {
+        "offset_m": [
+          5e-7,
+          -5e-7
+        ],
+        "action": 2,
+        "rho_theta": [
+          1.0538505224800838,
+          0.399727393299168
+        ]
+      },
+      {
+        "offset_m": [
+          5e-7,
+          5e-7
+        ],
+        "action": 2,
+        "rho_theta": [
+          1.0538514436475814,
+          0.39972702401892984
+        ]
+      }
+    ],
+    "frame_checks": [
+      {
+        "t": 143,
+        "xy": [
+          2.61602783203125,
+          1.879117727279663
+        ],
+        "heading": 2.0943942070007324,
+        "rgb_sha256": "826e81f01aa32a5f5074b2de0b94a9c3625017aa2b269abc9f4be95a40701247",
+        "normalized_depth_sha256": "901cceff80c1bdfd3fee0a018824bfaf001b7e29ebd8271f1638f43e85084da6"
+      },
+      {
+        "t": 144,
+        "xy": [
+          2.61602783203125,
+          1.879117727279663
+        ],
+        "heading": 2.617993116378784,
+        "rgb_sha256": "f47464ef3c5cdac58ddaec605990496866eeee294f3daae065612c7f62f7e140",
+        "normalized_depth_sha256": "25dd805aea1bd9856152ff10da7f74bf6aa12bbd5c66d8dce9cc4f4f54b6121d"
+      },
+      {
+        "t": 145,
+        "xy": [
+          2.61602783203125,
+          1.879117727279663
+        ],
+        "heading": 2.0943942070007324,
+        "rgb_sha256": "826e81f01aa32a5f5074b2de0b94a9c3625017aa2b269abc9f4be95a40701247",
+        "normalized_depth_sha256": "901cceff80c1bdfd3fee0a018824bfaf001b7e29ebd8271f1638f43e85084da6"
+      },
+      {
+        "t": 146,
+        "xy": [
+          2.61602783203125,
+          1.879117727279663
+        ],
+        "heading": 1.5707955360412598,
+        "rgb_sha256": "f5f4b715e8f823aafc3acc6fa56f5e03f2f39b9e3aa5fc59a9e66d533d36b277",
+        "normalized_depth_sha256": "11c8adf9aefbcd42c723dda2cf1ab047930abb4f5973d199487ed68bf042f417"
+      }
+    ],
+    "depth_provenance": "The depth buffer was re-rendered from the aligned RGB-D camera and converted with Habitat-Lab's depth sensor. Historical nav_depth bytes were not archived.",
+    "weights_sha256": "ecb6f217fad7abed04dea5db36f1a88cf1d49e58943be4d283ba3de64c2ac2c2",
+    "trace_sha256": "beede9855c92da6dac06d615a9c55d44b69f5df358c143aab8b74118a739e2fa",
+    "code_sha256": "5394435589db2330d1e4f96146e295328526dd6cc02116ebb3972d0ffaa9a729"
+  }
+]

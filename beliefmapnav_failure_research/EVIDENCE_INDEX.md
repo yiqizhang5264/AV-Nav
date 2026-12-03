@@ -4,6 +4,10 @@
 
 | 结论或问题 | 首选证据 | 复核方式 |
 |---|---|---|
+| 单次准入在失败哨兵恢复了下一帧目标检测，成功哨兵两臂均保留检测 | `diagnostics/blacklist_next_view_01/view{83,56}.json`、`diagnostics/blacklist_next_detection_01/detection.json` | 首状态像素、RGB、姿态相同，每臂执行一个动作后重新渲染并核对两条原臂的真实检测记录；处理侧复用原 YOLO 权重及本机 DINO 回退。[视野、检测及观测重复](causal_diagnosis.md) |
+| 历史触发89集；撤销即停产生14次恢复和24次退化，真值限定停车产生14次恢复和0次退化 | `diagnostics/invalidation_stop_01/{summary,triggers}.json`、`diagnostics/invalidation_rho_01/audit.json` | 全体日志筛查、计数与撤销及动作的物理行号、同一动作前缀逐步距离和原终点成败/SPL；按 t−1 查原候选距离。[阶段 D 结果](causal_diagnosis.md) |
+| 两条 L 的新来源实际进入空间门后，原版下一动作改变 | `diagnostics/blacklist_gate_03/paired.json`、`diagnostics/blacklist_pointnav_01/pn83.json`、`pn56.json` | 逐帧校验 RGB、位姿、冻结源码和权重，两条原 4 步动作段全部重现，再将一次放行的目标传给原控制器。[动作实测](causal_diagnosis.md) |
+| 早期两次前沿切换均重置局部控制器，保留规则和计数可排除一部分分支 | `diagnostics/blacklist_gate_02/frontier_prefix.json`、六份 A/A/L stdout、调试图 | 从初始化到首次动作分歧验证计数上界、禁用／改写打印、原前沿圈和目标位移。[前沿决策复核](diagnostics/aa_frontier_followup.md) |
 | 两例近程计数撤销的选中三维点均来自合法实例 219 | `experiments/aa_wave1_20261203_01/point83.json`、`point56.json` | 对实际源帧 RGB、原始深度与掩码侵蚀区域双向投影，各唯一确定一个像素，再读同姿态语义标注。[逐点核验](diagnostics/aa_wave1_results.md) |
 | 同一 seed 的未修改原版存在动作及结局变异，L 两例均匹配一条未插桩原版 | `experiments/aa_wave1_20261203_01/comparison_final.json`、各臂 `validated.json`、`diagnostics/aa_ep83_first_divergence_01/` | 对齐 H/A0/A1/L 全程动作、模式、地图打印与终点。原图首次选点差见 :83 第 31 步、:56 第 13 步。[六臂结果](diagnostics/aa_wave1_results.md) |
 | 两次明确撤销的候选以及部分随后遭黑名单拒绝的新候选均有合法实例掩码证据 | `experiments/aa_wave1_20261203_01/sources83/`、`sources56/` 和同批次 `semantic83.json`、`semantic56.json` | 将所选点的来源 ID 联到写入步、原始决策 RGB 散列及仿真语义像素。八个认证帧的目标像素均匹配 toilet 219。[掩码及撤销结果](diagnostics/aa_wave1_results.md) |

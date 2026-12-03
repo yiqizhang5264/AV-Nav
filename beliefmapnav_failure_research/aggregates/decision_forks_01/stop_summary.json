@@ -1,0 +1,54 @@
+{
+  "trigger": "First decision with printed near_navigation_counter=21 before printed goal_invalidation. No map-post, executed mode, geometry or outcome filter in trigger selection.",
+  "population": 2000,
+  "baseline_success": 1290,
+  "baseline_mean_spl": 0.3111139177291009,
+  "episodes_with_trigger": 89,
+  "total_triggers": 89,
+  "unconditional_stop": {
+    "applied": 89,
+    "transitions_within_trigger_group": {
+      "0_to_0": 43,
+      "0_to_1": 14,
+      "1_to_0": 24,
+      "1_to_1": 8
+    },
+    "total_success": 1280,
+    "sr_delta_pp": -0.5,
+    "corpus_mean_spl": 0.31230732978846315,
+    "corpus_mean_spl_delta": 0.001193412059362221,
+    "delta_total_steps": -18914,
+    "delta_total_path_m": -2296.9595093770095,
+    "corpus_mean_steps_delta": -9.457,
+    "corpus_mean_path_delta_m": -1.1484797546885048
+  },
+  "privileged_stop_if_legal": {
+    "applied": 22,
+    "transitions_within_trigger_group": {
+      "0_to_0": 43,
+      "0_to_1": 14,
+      "1_to_1": 32
+    },
+    "total_success": 1304,
+    "sr_delta_pp": 0.7,
+    "corpus_mean_spl": 0.3153810992529904,
+    "corpus_mean_spl_delta": 0.004267181523889487,
+    "delta_total_steps": -5309,
+    "delta_total_path_m": -618.1042915632875,
+    "corpus_mean_steps_delta": -2.6545,
+    "corpus_mean_path_delta_m": -0.30905214578164375
+  },
+  "native_version": "0.2.5",
+  "interpreter": "/home/zyq/miniconda3/envs/vlfm/bin/python",
+  "elapsed_s": 31.859699628781527,
+  "source_sha256": {
+    "data/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "diagnostics/full_opportunities_01/episodes.jsonl": "aeb5e6d1795f0a1ba6add603e1b4a28fc3f53dd8021b2ced0d267cdee27a97ef",
+    "diagnostics/module_events_02/timeline.jsonl.gz": "02ae2945d9319f579d0a0cb4860d1d1fc2d1a4df7483f6962cb0b62c68c74d71",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/replay_invalidation_stop.py": "ced472d73336287f5cd3ca4ad8e5980fbd5b5c49c718dc7fe2ff566412756ce0",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/checkout/beliefmapnav_failure_research/scripts/replay_full_opportunities.py": "46ebc5361546c4c5efc1d369b5fd554477842a44a6233c31b8f77d0aa674b092",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/checkout/beliefmapnav_failure_research/scripts/probe_action_geometry.py": "f03ed75830bdabae1ffb686f464bfaac1b27e5b574fe3169bd90389db4153e98",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/checkout/beliefmapnav_failure_research/scripts/probe_habitat_motion.py": "e54abf43986f2099136714143a831374c5bd5db309417eddb8cfb665dada7a39",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/verify_full_opportunities.py": "3e741ddce0b3a6fa6943bccd5e03c40ccf3abefc7cede131e2d3335174c3311e"
+  }
+}

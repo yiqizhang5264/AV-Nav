@@ -1,0 +1,222 @@
+[
+  {
+    "uid": "bxsVRursffK:83",
+    "t": 143,
+    "instance": 219,
+    "branches": {
+      "factual": {
+        "action": 3,
+        "translation_m": 0,
+        "frames": [
+          {
+            "t": 143,
+            "target_pixels": 34562,
+            "legal_pixels": 34562,
+            "total_pixels": 307200,
+            "protocol_m": 0.04074877128005028
+          },
+          {
+            "t": 144,
+            "target_pixels": 2142,
+            "legal_pixels": 2142,
+            "total_pixels": 307200,
+            "protocol_m": 0.04074877128005028
+          }
+        ]
+      },
+      "admitted": {
+        "action": 2,
+        "translation_m": 0,
+        "frames": [
+          {
+            "t": 143,
+            "target_pixels": 34562,
+            "legal_pixels": 34562,
+            "total_pixels": 307200,
+            "protocol_m": 0.04074877128005028
+          },
+          {
+            "t": 144,
+            "target_pixels": 31314,
+            "legal_pixels": 31314,
+            "total_pixels": 307200,
+            "protocol_m": 0.04074877128005028
+          }
+        ]
+      }
+    },
+    "admitted_minus_factual": {
+      "legal_pixels": 29172,
+      "legal_fraction_pp": 9.49609375,
+      "watched_pixels": 29172,
+      "geodesic_m": 0,
+      "body_translation_m": 0
+    },
+    "factual_successor_checks": {
+      "raw_expected": null,
+      "raw_matches": null,
+      "recorded_episodic_pose": [
+        -3.14378,
+        2.262292,
+        -0.20000487565994263
+      ],
+      "replayed_episodic_pose": [
+        -3.143779983065347,
+        2.2622925454736134,
+        -0.20000486915588378
+      ],
+      "jpg_next_vs_onset": {
+        "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/aa_wave1_20261203_01/paired_02/ep83_L/merge_images/1/144.jpg",
+        "sha256": "2c875fc476aa9d3366d3ff18e8f2f8b6747efa1e7da6a0d4cf4c4a444c47b125",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9979305555555555,
+        "masked_errors": {
+          "mae": 0.34704225874842837,
+          "p50": 0.3333333333333333,
+          "p90": 0.6666666666666666,
+          "p95": 1,
+          "p99": 1.3333333333333333
+        },
+        "unmasked_below_title": {
+          "mae": 0.3480555555555555,
+          "p50": 0.3333333333333333,
+          "p90": 0.6666666666666666,
+          "p95": 1,
+          "p99": 1.3333333333333333
+        },
+        "wrong_step_mae": {
+          "143": 78.02059354311933
+        },
+        "best_wrong_minus_own_mae": 77.6735512843709,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      }
+    },
+    "inputs_sha256": {
+      "observer": "53bda6b573c27427ecc551ff21d306f9dc52c71c5b15957c3087fa1fce34f05c",
+      "previous_semantics": "def28c39c0d5ae0c3de7dd55e11a96880ed19396e2ec334a6d90d6a50035f965",
+      "pointnav_pair": "dba484e4853965d56b0368d12e7cd4a42624e3607afe325892332c638c9e8219",
+      "script": "6bb75f1353345b037f23043da448b2e04fca096d92dcc2ead4cdcfe1029525f5",
+      "dataset": "074cbf3fdbcb84b9fddd17ef242b77e26616733f6b3e091210fc4d4d6f720dd5",
+      "config": "361b468a46b5fcc6022b9ddb33d6f20c9c532f34a762eac364f893550789452e",
+      "semantic_table": "be1dfe5cfadd8bd7e851781262fb29d3148a1d3c204ce065509d7ca4d164b4b4"
+    }
+  },
+  {
+    "uid": "bxsVRursffK:56",
+    "t": 146,
+    "instance": 219,
+    "branches": {
+      "factual": {
+        "action": 1,
+        "translation_m": 0.24999989980074966,
+        "frames": [
+          {
+            "t": 146,
+            "target_pixels": 32328,
+            "legal_pixels": 32328,
+            "total_pixels": 307200,
+            "protocol_m": 0.04009583964943886
+          },
+          {
+            "t": 147,
+            "target_pixels": 39055,
+            "legal_pixels": 39055,
+            "total_pixels": 307200,
+            "protocol_m": 0.029476797208189964
+          }
+        ]
+      },
+      "admitted": {
+        "action": 2,
+        "translation_m": 0,
+        "frames": [
+          {
+            "t": 146,
+            "target_pixels": 32328,
+            "legal_pixels": 32328,
+            "total_pixels": 307200,
+            "protocol_m": 0.04009583964943886
+          },
+          {
+            "t": 147,
+            "target_pixels": 32354,
+            "legal_pixels": 32354,
+            "total_pixels": 307200,
+            "protocol_m": 0.04009583964943886
+          }
+        ]
+      }
+    },
+    "admitted_minus_factual": {
+      "legal_pixels": -6701,
+      "legal_fraction_pp": -2.1813151041666674,
+      "watched_pixels": -6701,
+      "geodesic_m": 0.010619042441248894,
+      "body_translation_m": -0.24999989980074966
+    },
+    "factual_successor_checks": {
+      "raw_expected": "5010d32b488d948c06030b8fd265620bbdc5ccf8fab818b653a11a17e47e29ee",
+      "raw_matches": true,
+      "recorded_episodic_pose": [
+        2.616028,
+        2.129118,
+        -0.000004868954420089722
+      ],
+      "replayed_episodic_pose": [
+        2.6160281435444452,
+        2.129117758908981,
+        -0.000004869155883789611
+      ],
+      "jpg_next_vs_onset": {
+        "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/aa_wave1_20261203_01/paired_02/ep56_L/merge_images/1/147.jpg",
+        "sha256": "aa014a9090b2308fd7f8dd78985c0fc44552ca275b9262c20cc376316d6aa18b",
+        "source_panel_size": [
+          1333,
+          1000
+        ],
+        "excluded_source_top_rows": 60,
+        "used_fraction_below_title": 0.9346388888888889,
+        "masked_errors": {
+          "mae": 0.37503591206744524,
+          "p50": 0.3333333333333333,
+          "p90": 0.6666666666666666,
+          "p95": 1,
+          "p99": 1.3333333333333333
+        },
+        "unmasked_below_title": {
+          "mae": 3.2260740740740736,
+          "p50": 0.3333333333333333,
+          "p90": 1,
+          "p95": 1.3333333333333333,
+          "p99": 109.66666666666667
+        },
+        "wrong_step_mae": {
+          "146": 20.17228876274259
+        },
+        "best_wrong_minus_own_mae": 19.797252850675143,
+        "absolute_match_passed": true,
+        "wrong_step_indistinguishable": false,
+        "near_duplicate_archived_steps": [],
+        "near_duplicate_replay_steps": [],
+        "aligned": true
+      }
+    },
+    "inputs_sha256": {
+      "observer": "beede9855c92da6dac06d615a9c55d44b69f5df358c143aab8b74118a739e2fa",
+      "previous_semantics": "659907120829f32a9d9927178098d24f69d9508bd9927d0728b18ec58cfa601c",
+      "pointnav_pair": "54e05648d022284c8f1479dcf0d7c3c90b491be625b6ce3d9c51b88b67ef08b9",
+      "script": "6bb75f1353345b037f23043da448b2e04fca096d92dcc2ead4cdcfe1029525f5",
+      "dataset": "074cbf3fdbcb84b9fddd17ef242b77e26616733f6b3e091210fc4d4d6f720dd5",
+      "config": "421199412cef5eac2009815e74b096f0c619ca3be6adfc3802778da3a79c39b8",
+      "semantic_table": "be1dfe5cfadd8bd7e851781262fb29d3148a1d3c204ce065509d7ca4d164b4b4"
+    }
+  }
+]
