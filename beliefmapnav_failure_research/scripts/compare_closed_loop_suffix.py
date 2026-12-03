@@ -103,6 +103,8 @@ def compare(a,b,onset):
         steps=len(a)-begin,latest_mismatch_control_t=bad_yaw[-1] if bad_yaw else None,
         mismatches_since_actual_gate=sum(i>=onset for i in bad_yaw))
     rgb=Counter()
+    differing_lookup=[]
+    query_union=unilateral=0
     for i in range(onset,len(a)):
         h,j=hashes(a[i]),hashes(b[i+diff])
         for cam in sorted(h.keys()|j.keys()):
@@ -110,6 +112,12 @@ def compare(a,b,onset):
             key="both_missing" if left is None and right is None else (
                 "one_missing" if left is None or right is None else "both_equal" if left==right else "both_different")
             rgb[key]+=1
+        left,=[e["goal"] for e in events(a[i],"lookup")]
+        right,=[e["goal"] for e in events(b[i+diff],"lookup")]
+        query_union+=int(left is not None or right is not None)
+        unilateral+=int((left is None)!=(right is None))
+        if left is not None and right is not None and left!=right:
+            differing_lookup.append(dict(control_t=i,treatment_t=i+diff,delta_m=math.dist(left,right)))
     def forward(rows,angles):
         out=[]
         for i,r in enumerate(rows):
@@ -133,6 +141,8 @@ def compare(a,b,onset):
                     fields["action_and_mode"]["mismatches_since_actual_gate"]==0,
                     omitted_treatment_steps=[dict(t=r["t"],mode=r["mode"],action=r["action"],xyz=xyz(r)) for r in changed],
                     rgb_return_coverage_by_camera_frame=dict(rgb),
+                    query_with_any_goal_steps=query_union,query_with_one_arm_only=unilateral,
+                    different_nonempty_queries=differing_lookup,
                     paired_navigation_bearings_available=sum(bool(events(a[i],"navigation")) and
                        bool(events(b[i+diff],"navigation")) for i in range(onset,len(a)))),
                 all_forward_commands=dict(control_n=len(fa),treatment_n=len(fb),ordered_xyz_edges_exact=edges(fa)==edges(fb),
