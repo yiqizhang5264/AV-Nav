@@ -30,6 +30,25 @@ finally:
     recorder.stream.close()
 """
 
+PAIRED_ENTRY = """import runpy, sys
+from pathlib import Path
+script_dir, uid, dest, arm = sys.argv[1:5]
+sys.path.insert(0, script_dir)
+from closed_loop_gate import install
+out = Path(dest)
+recorder = install(out/"observer.jsonl", uid, out/"gate.jsonl", out/"prefix.jsonl", arm)
+from closed_loop_vqa import install as couple_vqa
+couple_vqa(out, arm, uid, recorder)
+sys.argv = ["vlfm.run", *sys.argv[5:]]
+try:
+    runpy.run_module("vlfm.run", run_name="__main__", alter_sys=True)
+except BaseException:
+    recorder.close(completed=False)
+    raise
+else:
+    recorder.close(completed=True)
+"""
+
 
 def write_json(path, data):
     with path.open("x",encoding="utf-8") as f:
@@ -116,7 +135,7 @@ def main():
     p.add_argument("root",type=Path)
     p.add_argument("uid",choices=sorted(SENTINELS))
     p.add_argument("out",type=Path)
-    p.add_argument("--arm",choices=["A0","A1","L"],default="A0")
+    p.add_argument("--arm",choices=["A0","A1","L","control","treatment"],default="A0")
     p.add_argument("--gpu",type=int,default=3)
     p.add_argument("--policy-root",type=Path,help="Isolated deployment snapshot, optionally instrumented for L")
     p.add_argument("--run",action="store_true",help="Start the original closed-loop evaluator after CPU identity verification")
@@ -178,10 +197,19 @@ def main():
         if not observer.is_file():
             raise FileNotFoundError(observer)
         cmd=[str(CONDA),"-u","-c",OBSERVER_ENTRY,str(observer),args.uid,str(out/"observer.jsonl"),*cmd[4:]]
+    paired = args.arm in {"control","treatment"}
+    if paired:
+        for name in ("CUPY_SEED","PYTHONHASHSEED"):
+            if env.get(name)!="100":
+                raise ValueError(f"Missing paired random-stream control {name}=100")
+        cmd=[str(CONDA),"-u","-c",PAIRED_ENTRY,str(observer.parent),args.uid,str(out),args.arm,*cmd[4:]]
     write_json(out/"launch.json",dict(uid=args.uid,arm=args.arm,argv=cmd,cwd=str(work),physical_gpu=args.gpu,
                 ports={k:env[k] for k in PORTS},python=str(CONDA),policy_root=str(policy),
                 policy_sha256=checksum(policy/"vlfm/policy/base_objectnav_policy.py"),
-                observer_sha256=checksum(observer) if args.arm=="L" else None,run_requested=args.run))
+                observer_sha256=checksum(observer) if args.arm=="L" or paired else None,run_requested=args.run,
+                paired_source_sha256={n:checksum(observer.with_name(n)) for n in
+                    ("closed_loop_gate.py","closed_loop_prefix.py","closed_loop_vqa.py","audit_aa_blacklist_gate.py")} if paired else None,
+                paired_seeds={k:env[k] for k in ("CUPY_SEED","PYTHONHASHSEED")} if paired else None))
     if args.run:
         start=time.monotonic()
         with (out/"stdout.log").open("x") as so,(out/"stderr.log").open("x") as se:
