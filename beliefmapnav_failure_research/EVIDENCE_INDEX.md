@@ -4,6 +4,10 @@
 
 | 结论或问题 | 首选证据 | 复核方式 |
 |---|---|---|
+| 首次放行使目标导航持续一步；下一步出现真检测并写入 4,957 点，选点沿用上次来源，随后全部 9,326 点清除 | `experiments/blacklist_closed_loop_20261203_01/arms/ep83_treatment/{observer,gate}.jsonl`、`diagnostics/closed_loop_goal_geometry_01/` | 对齐 t143–147 的写入来源、选点、空间命中、动作与真实实例表面。[完整事件链](diagnostics/closed_loop_gate_results.md) |
+| 同一失败案例两臂分别 470、474 步，均在 5.783020 m 处停；实际运行的闭环二臂前缀未获认证，第二例未运行 | `experiments/blacklist_closed_loop_20261203_01/{status.json,report_ep83.json,review_01/}` | 原生几何重放、逐组件散列、t13 首次差、t16 路线调用差与 t38 浮点收益差。[配对验收](aggregates/closed_loop_gate_01/paired.json) · [前沿源码](diagnostics/closed_loop_frontier_first_difference.md) |
+| 两轨迹 27 和 30 次空间命中全部指向合法目标 219，命中时分别有 13 和 16 次可合法停车 | `diagnostics/closed_loop_goal_geometry_01/ep83_{control,treatment}_{final,all_surfaces}.json` | 源相机射线、实例纹理、两个像素阳性校准、两个截短阴性对照；分实例视点测地距离逐步核对。[几何与指纹](aggregates/closed_loop_gate_01/geometry.json) |
+| 预列 12 集中余下 10 集的错误候选身份全部待核，优先补证 :81/:52 | `diagnostics/negative_control_screen_01.json` | 回查原始日志、语义帧、运行配置与匹配规则。[筛查报告](diagnostics/blacklist_negative_control_screen.md) |
 | 单次准入在失败哨兵恢复了下一帧目标检测，成功哨兵两臂均保留检测 | `diagnostics/blacklist_next_view_01/view{83,56}.json`、`diagnostics/blacklist_next_detection_01/detection.json` | 首状态像素、RGB、姿态相同，每臂执行一个动作后重新渲染并核对两条原臂的真实检测记录；处理侧复用原 YOLO 权重及本机 DINO 回退。[视野、检测及观测重复](causal_diagnosis.md) |
 | 历史触发89集；撤销即停产生14次恢复和24次退化，真值限定停车产生14次恢复和0次退化 | `diagnostics/invalidation_stop_01/{summary,triggers}.json`、`diagnostics/invalidation_rho_01/audit.json` | 全体日志筛查、计数与撤销及动作的物理行号、同一动作前缀逐步距离和原终点成败/SPL；按 t−1 查原候选距离。[阶段 D 结果](causal_diagnosis.md) |
 | 两条 L 的新来源实际进入空间门后，原版下一动作改变 | `diagnostics/blacklist_gate_03/paired.json`、`diagnostics/blacklist_pointnav_01/pn83.json`、`pn56.json` | 逐帧校验 RGB、位姿、冻结源码和权重，两条原 4 步动作段全部重现，再将一次放行的目标传给原控制器。[动作实测](causal_diagnosis.md) |

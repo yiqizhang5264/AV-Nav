@@ -151,14 +151,17 @@ def main():
     report=json.loads(args.paired_report.read_text(encoding="utf-8"))
     pair,=[r for r in report["episodes"] if r["episode_uid"]==ma["uid"]]
     if (ma["uid"]!=mb["uid"] or ma["arm"]!="control" or mb["arm"]!="treatment" or ma["gate"]!=mb["gate"]
-            or pair["status"]!="matched_gate"):
-        raise ValueError("Independent arms or a missing common pre-gate signature")
+            or pair["status"] not in {"matched_gate","prefix_mismatch"}):
+        raise ValueError("Arm identity, eligibility timing or completed report mismatch")
     for m in (ma,mb):
         reference=pair["arms"][m["arm"]]
         if reference["files_sha256"]["observer"]!=m["observer_sha256"] or reference["actions_sha256"]!=m["actions_sha256"]:
             raise ValueError("Wrong paired report for these trajectories")
     data=compare(a,b,ma["gate"])
-    data.update(uid=ma["uid"],arms=[ma,mb],reported_path_m=[pair["arms"][m["arm"]]["outcome"]["path_m"] for m in (ma,mb)],
+    data.update(uid=ma["uid"],arms=[ma,mb],pair_status=pair["status"],
+                comparison_scope="descriptive alignment only" if pair["status"]!="matched_gate" else "matched prefix and observed continuation",
+                prefix_first_difference=pair.get("prefix",{}).get("first_difference"),
+                reported_path_m=[pair["arms"][m["arm"]]["outcome"]["path_m"] for m in (ma,mb)],
                 report_sha256=checksum(args.paired_report),script_sha256=checksum(Path(__file__)),
                 limits="Reported XY/XYZ are observer values, some rounded to six decimals. Only captured image digests "
                 "can verify raw RGB. Absent digests do not establish equality. Equal commands and initial orientation "

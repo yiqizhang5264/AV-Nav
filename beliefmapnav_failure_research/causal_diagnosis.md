@@ -59,11 +59,11 @@
 
 `:83` 准入后的视图与其历史第 140、142 步的原始 RGB 字节完全相同，框和分数也相同。作用是回到一个此前已有检测支持的视角，是否产生独立的新证据仍取决于之后的行动。`:56` 即使目标面积较小，置信度却更高，两种后继观测都能检出目标。对这两个样本，单步的动作、视野与检测均可复核；后继的实例分割、VQA、候选是否再次撤销和整集成败留给闭环实验。[四帧检测明细与输入指纹](aggregates/decision_forks_01/next_detection.json) · [源码](scripts/probe_blacklist_next_detection.py) · [配对结果图](figures/decision_forks_01.png)
 
-## 后续闭环实验与复现命令
+## 首对完整闭环的实际结果
 
-下一项需要持续占用 GPU 的试验是两例分别运行原版和仅准入一次的策略，共最多四条、每条最多 500 步。目的是判定新观测能否持续影响决策、是否再次被拦截、失败例最终能否完成任务、成功例是否退化。使用同一 worker 和冻结权重记录分支前的原始位姿、输入图像、点云、前沿、随机状态、服务输出及局部策略状态指纹。若同一对的关键前缀不同，记录差异并停止扩跑。优先构造能同时复原相同策略与环境状态的分支；两个独立启动的 worker 只有在分支前核验通过后才作配对解释。[闭环试验定义](diagnostics/blacklist_paired_intervention_design.md)
+2026-12-03 完成同一 `bxsVRursffK:83` 起点的两条完整轨迹。原门控 470 步失败，单次放行 474 步失败，两臂均在走过 52.737409 米后由无前沿分支发出 STOP。处理臂第 143 步保住了真实选点，第 144 步又写入 4,957 个可信点，选点查询沿用旧来源，原空间门随即将全部 9,326 点清空。除多出的四次原地转向，实际发出动作、模式及平移路线重新汇合。两臂第 13 步已有内部状态差异，按预登记只描述各自结局，未扩至原成功例。原成功例的单步试验仍然有效。具体的源码行、原日志行、57 次相关空间命中的实例归属、停车合法性与前沿数值差见闭环记录。[完整结果](diagnostics/closed_loop_gate_results.md) · [配对判定](aggregates/closed_loop_gate_01/paired.json)
 
-首批 1922 动作耗时 6396.7 worker 秒，按同样速度计，四条轨迹均跑满需约 1.85 worker 小时。建议预留含预热和核验的 2.5 小时、一张空闲 48 GB GPU，并为结构化记录和图像预留 2 GiB。需要分卡时，Qwen 与视觉服务可分置在可用 GPU；启动前重新查空闲资源。在线模型均在本地，付费 API 费用为 0。完整负候选身份仍待单独认证，四条轨迹用于机制检验。完整闭环试验的资源需另获授权。
+## 复现此前的终止干预
 
 服务器研究根目录为 `/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/`。终止干预输入为 `data/episode_master_index.csv`、`diagnostics/full_opportunities_01/episodes.jsonl` 和 `diagnostics/module_events_02/timeline.jsonl.gz`。结果文件 `diagnostics/invalidation_stop_01/{summary,triggers}.json` 分别以 `35208b3a2c83`、`8992f8b7f428` 为 SHA-256 前缀，脚本版本为 `76afad3`。单进程 CPU 实测 31.86 秒。运行时 Habitat 报告了一批场景模板通配符没有对应文件；全部 89 个实际使用的导航网格均通过加载和逐状态几何核验。
 
