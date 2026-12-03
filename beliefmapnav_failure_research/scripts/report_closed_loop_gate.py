@@ -70,6 +70,32 @@ def parse_gate(path, arm, uid, policy, rows):
             "sha256":checksum(path),"source_sha256":fingerprints}
 
 
+def qwen_calls(path, arm, uid):
+    samples = []
+    occurrences, totals = Counter(), Counter()
+    post = False
+    with path.open(encoding="utf-8") as stream:
+        for row in map(json.loads,stream):
+            request = row["request_sha256"]
+            check(re.fullmatch("[0-9a-f]{64}",request) and row["uid"] == uid and
+                  row["occurrence"] == occurrences[request], "Qwen request identity or occurrence mismatch")
+            key = f"{uid}/100/{request}/{occurrences[request]}"
+            seed = int.from_bytes(hashlib.sha256(key.encode()).digest()[:4],"big") >> 1
+            check(seed == row["seed"] and type(row["pre_branch"]) is bool, "Qwen seed or timing mismatch")
+            occurrences[request] += 1
+            pre, source = row["pre_branch"], row["source"]
+            check(not (pre and post), "Qwen request returned to the pre-gate phase")
+            check(source == "local_qwen" or (arm == "treatment" and pre and source == "identical_prebranch_request"),
+                  "Unknown Qwen response origin")
+            post |= not pre
+            totals[source] += 1
+            if pre:
+                response = json.dumps(row["response"],sort_keys=True,ensure_ascii=False,allow_nan=False,
+                                      separators=(",",":")).encode()
+                samples.append((request,row["occurrence"],seed,hashlib.sha256(response).hexdigest()))
+    return {"prefix":samples,"counts":dict(totals),"sha256":checksum(path)}
+
+
 def validate_arm(directory, uid, arm, master, native):
     launch, sel, end, valid = [read_json(directory / f"{k}.json") for k in ("launch","selected","exit","validated")]
     check((launch["uid"],launch["arm"],launch["run_requested"],launch["policy_sha256"]) ==
@@ -99,6 +125,10 @@ def validate_arm(directory, uid, arm, master, native):
           valid["splits"] == {"start_split":[i],"end_split":[i+1],"last_episodes":[0]}, "Validated result mismatch")
     rich = observer_report(directory/"observer.jsonl",uid,launch["policy_sha256"],rows)
     check(rich["valid"], f"Observer failed: {rich['errors'][:2]}")
+    with (directory/"prefix.jsonl").open(encoding="utf-8") as stream:
+        prefix_header = json.loads(next(stream,"null"))
+    check(isinstance(prefix_header,dict) and prefix_header.get("phase") == "header" and
+          prefix_header.get("uid") == uid and prefix_header.get("schema") == 1, "Prefix header or UID mismatch")
     calls = Counter()
     with (directory/"observer.jsonl").open(encoding="utf-8") as stream:
         next(stream)
@@ -106,12 +136,22 @@ def validate_arm(directory, uid, arm, master, native):
             calls.update("detector_return_"+e["model"] for e in step.get("detectors",[]))
             calls.update(e["kind"] for e in step["events"] if e["kind"] in ("mask","vqa","pointnav","blacklist_hit"))
     gate = parse_gate(directory/"gate.jsonl",arm,uid,launch["policy_sha256"],rows)
+    fingerprints = gate["source_sha256"]
+    source = launch["paired_source_sha256"]
+    check((launch["observer_sha256"],source["closed_loop_gate.py"],source["audit_aa_blacklist_gate.py"],
+           source["closed_loop_prefix.py"]) == tuple(fingerprints[k] for k in
+           ("observer_sha256","hook_sha256","rule_sha256","prefix_module_sha256")), "Live gate differs from launch manifest")
+    check(launch["paired_seeds"] == {"CUPY_SEED":"100","PYTHONHASHSEED":"100"}, "Pair seed controls missing")
+    qwen = qwen_calls(directory/"qwen_draws.jsonl",arm,uid)
+    calls.update({"qwen_"+k:v for k,v in qwen["counts"].items()})
     outcome = {k:metrics[k] for k in ("success","spl","distance_to_goal")}
     outcome.update(steps=len(rows), path_m=None, elapsed_s=end["elapsed_seconds"], failure_reason=final["failure_reason"])
     return {"dir":directory,"selection":sel,"rows":rows,"metrics":metrics,"gate":gate,"outcome":outcome,
+            "qwen":qwen,"paired_source_sha256":source,
             "gpu":launch.get("physical_gpu"), "observed_calls":dict(calls),
             "files_sha256":{"stdout":valid["stdout_sha256"],"observer":rich["sha256"],
-                "gate":gate["sha256"],"launch":checksum(directory/"launch.json"),"selected":checksum(directory/"selected.json")}}
+                "prefix":checksum(directory/"prefix.jsonl"),"qwen":qwen["sha256"],"gate":gate["sha256"],"launch":checksum(directory/"launch.json"),
+                "selected":checksum(directory/"selected.json")}}
 
 
 def add_geometry(record, master, native, historical_sim):
@@ -145,8 +185,13 @@ def actions_digest(rows):
 def match_pair(control, treatment, prefix):
     a, b = control["gate"], treatment["gate"]
     check(a["source_sha256"] == b["source_sha256"], "Different observer or intervention implementation between arms")
+    check(control["paired_source_sha256"] == treatment["paired_source_sha256"], "Different launch harnesses")
     if prefix["status"] not in ("matched_branch_prefix","matched_no_trigger"):
         return ("prefix_mismatch" if prefix["status"] == "prefix_diverged" else "invalid_or_partial"), None
+    if control["qwen"]["prefix"] != treatment["qwen"]["prefix"]:
+        return "prefix_mismatch", {"difference":"pre-branch Qwen requests or responses"}
+    check(treatment["qwen"]["counts"].get("identical_prebranch_request",0) == len(treatment["qwen"]["prefix"]),
+          "Equal pre-gate Qwen requests did not use the paired response")
     t = a["first"]
     check(t == b["first"] == prefix["branch_t"], "First eligible decisions differ from matched prefix")
     end = len(control["rows"]) if t is None else t

@@ -48,7 +48,8 @@ class ReportTests(unittest.TestCase):
         return dict(gate=gate, rows=[r.copy() for r in ROWS], metrics={"success":1},
                     selection={k:1 for k in ("legal_views_by_instance_sha256","goal_instances","legal_viewpoints",
                                               "start_position","start_rotation","seed")},
-                    outcome=outcome, observed_calls={}, files_sha256={}, gpu=2, dir=self.directory/arm)
+                    outcome=outcome, observed_calls={}, files_sha256={}, gpu=2, dir=self.directory/arm,
+                    qwen={"counts":{},"prefix":[]},paired_source_sha256={})
 
     def test_action_authentication_and_pulse(self):
         original = self.arm("control")
@@ -82,6 +83,29 @@ class ReportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"footer"):
             self.parse(bad,"control")
 
+    def test_matches_actual_prefix_file_protocol(self):
+        from closed_loop_prefix import compare_files
+        original, treated = self.arm("control"), self.arm("treatment")
+        prefix_rows = [
+            {"phase":"header","uid":UID,"schema":1},
+            {"phase":"begin","t":0,"groups":{"rgb":"abc"}},
+            {"phase":"finish","t":0,"groups":{"issued":2}},
+            {"phase":"begin","t":1,"groups":{"rgb":"def"}},
+            {"phase":"branch","t":1,"groups":{"gate":"witness"}},
+            {"phase":"footer","completed":1,"branch_t":1,"open_step":None,"gaps":[]},
+        ]
+        control_path = self.directory / "ctrl.prefix"
+        treatment_path = self.directory / "treatment.prefix"
+        for path in (control_path,treatment_path):
+            path.write_text("".join(json.dumps(r)+"\n" for r in prefix_rows),encoding="utf-8")
+        prefix = compare_files(control_path,treatment_path)
+        self.assertEqual(report.match_pair(original,treated,prefix)[0],"matched_gate")
+        prefix_rows[1]["groups"]["rgb"] = "xyz"
+        treatment_path.write_text("".join(json.dumps(r)+"\n" for r in prefix_rows),encoding="utf-8")
+        prefix = compare_files(control_path,treatment_path)
+        self.assertEqual(report.match_pair(original,treated,prefix)[0],"prefix_mismatch")
+        self.assertEqual(prefix["first_difference"],{"phase":"begin","t":0,"groups":["rgb"]})
+
     def test_divergent_prefix_keeps_observed_outcomes_without_treatment_estimate(self):
         control, treatment = self.arm("control"), self.arm("treatment")
         prefix = types.SimpleNamespace(compare_files=lambda *_:dict(status="prefix_diverged",branch_t=None))
@@ -93,6 +117,25 @@ class ReportTests(unittest.TestCase):
         self.assertEqual([a["outcome"]["success"] for a in result["arms"].values()],[1,1])
         self.assertEqual(result["history"]["success"],0)
         self.assertNotIn("paired_difference",result)
+
+    def test_qwen_pre_gate_requests_match_by_content_occurrence_and_return(self):
+        path = self.directory / "draws"
+        request = hashlib.sha256(b"request").hexdigest()
+        seed = int.from_bytes(hashlib.sha256(f"{UID}/100/{request}/0".encode()).digest()[:4],"big") >> 1
+        row = dict(request_sha256=request,occurrence=0,seed=seed,uid=UID,pre_branch=True,
+                   source="local_qwen",response={"content":"yes"})
+        path.write_text(json.dumps(row)+"\n",encoding="utf-8")
+        a,b = self.arm("control"),self.arm("treatment")
+        a["qwen"] = report.qwen_calls(path,"control",UID)
+        row["source"] = "identical_prebranch_request"
+        path.write_text(json.dumps(row)+"\n",encoding="utf-8")
+        b["qwen"] = report.qwen_calls(path,"treatment",UID)
+        prefix = dict(status="matched_branch_prefix",matched_decisions=1,branch_t=1)
+        self.assertEqual(report.match_pair(a,b,prefix)[0],"matched_gate")
+        row["response"] = {"content":"no"}
+        path.write_text(json.dumps(row)+"\n",encoding="utf-8")
+        b["qwen"] = report.qwen_calls(path,"treatment",UID)
+        self.assertEqual(report.match_pair(a,b,prefix)[0],"prefix_mismatch")
 
 
 if __name__ == "__main__":
