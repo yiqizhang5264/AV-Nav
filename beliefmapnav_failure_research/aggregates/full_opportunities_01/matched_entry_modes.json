@@ -1,0 +1,610 @@
+{
+  "eligibility_by_original_success": {
+    "0": {
+      "never": 583,
+      "ever": 127
+    },
+    "1": {
+      "ever": 1290
+    }
+  },
+  "eligible_failures": 127,
+  "eligible_successes": 1290,
+  "all_eligible_failure_modes": {
+    "navigate": 24,
+    "explore": 89,
+    "climb_stair": 12,
+    "get_close_to_stair": 2
+  },
+  "all_eligible_success_modes": {
+    "navigate": 1143,
+    "explore": 137,
+    "climb_stair": 9,
+    "look_down": 1
+  },
+  "failure_strata": 43,
+  "success_strata": 134,
+  "common_strata": 38,
+  "unmatched_failure_strata": 5,
+  "unmatched_failures_without_eligible_control": 9,
+  "eligible_successes_on_common_support": 322,
+  "unmatched_failure_mode_counts": {
+    "explore": 7,
+    "navigate": 2
+  },
+  "primary": {
+    "pairs": 118,
+    "scenes": 17,
+    "unique_controls": 72,
+    "distinct_reused_controls": 20,
+    "selections_beyond_first_use": 46,
+    "max_control_uses": 16,
+    "multiple_nearest_choices": 0,
+    "median_gap_m": 0.2319,
+    "max_gap_m": 12.7101,
+    "failure_mode_counts": {
+      "explore": 82,
+      "navigate": 22,
+      "get_close_to_stair": 2,
+      "climb_stair": 12
+    },
+    "success_control_mode_counts": {
+      "navigate": 59,
+      "explore": 58,
+      "climb_stair": 1
+    },
+    "paired_contrasts": {
+      "navigate": {
+        "failure": 22,
+        "success_control": 59,
+        "both": 20,
+        "failure_only": 2,
+        "success_control_only": 39,
+        "neither": 57,
+        "difference_failure_minus_control_pp": -31.35593220338983
+      },
+      "explore": {
+        "failure": 82,
+        "success_control": 58,
+        "both": 44,
+        "failure_only": 38,
+        "success_control_only": 14,
+        "neither": 22,
+        "difference_failure_minus_control_pp": 20.338983050847457
+      }
+    }
+  },
+  "sensitivity_gap_at_most_one_m": {
+    "pairs": 89,
+    "scenes": 14,
+    "unique_controls": 57,
+    "distinct_reused_controls": 14,
+    "selections_beyond_first_use": 32,
+    "max_control_uses": 8,
+    "multiple_nearest_choices": 0,
+    "median_gap_m": 0.1283,
+    "max_gap_m": 0.89597,
+    "failure_mode_counts": {
+      "explore": 71,
+      "navigate": 11,
+      "get_close_to_stair": 2,
+      "climb_stair": 5
+    },
+    "success_control_mode_counts": {
+      "navigate": 40,
+      "explore": 48,
+      "climb_stair": 1
+    },
+    "paired_contrasts": {
+      "navigate": {
+        "failure": 11,
+        "success_control": 40,
+        "both": 9,
+        "failure_only": 2,
+        "success_control_only": 31,
+        "neither": 47,
+        "difference_failure_minus_control_pp": -32.58426966292135
+      },
+      "explore": {
+        "failure": 71,
+        "success_control": 48,
+        "both": 41,
+        "failure_only": 30,
+        "success_control_only": 7,
+        "neither": 11,
+        "difference_failure_minus_control_pp": 25.84269662921348
+      }
+    }
+  },
+  "by_scene": {
+    "4ok3usBNeis": {
+      "eligible_failures": 0,
+      "eligible_successes": 91,
+      "matched_pairs": 0,
+      "unique_controls": 0,
+      "navigate": {
+        "failure": 0,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": null
+      },
+      "explore": {
+        "failure": 0,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": null
+      }
+    },
+    "5cdEh9F2hJL": {
+      "eligible_failures": 7,
+      "eligible_successes": 59,
+      "matched_pairs": 7,
+      "unique_controls": 4,
+      "navigate": {
+        "failure": 2,
+        "success_control": 7,
+        "both": 2,
+        "failure_only": 0,
+        "success_control_only": 5,
+        "neither": 0,
+        "difference_failure_minus_control_pp": -71.42857142857143
+      },
+      "explore": {
+        "failure": 5,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 5,
+        "success_control_only": 0,
+        "neither": 2,
+        "difference_failure_minus_control_pp": 71.42857142857143
+      }
+    },
+    "6s7QHgap2fW": {
+      "eligible_failures": 8,
+      "eligible_successes": 29,
+      "matched_pairs": 1,
+      "unique_controls": 1,
+      "navigate": {
+        "failure": 0,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 1,
+        "difference_failure_minus_control_pp": 0.0
+      },
+      "explore": {
+        "failure": 1,
+        "success_control": 1,
+        "both": 1,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": 0.0
+      }
+    },
+    "DYehNKdT76V": {
+      "eligible_failures": 7,
+      "eligible_successes": 57,
+      "matched_pairs": 7,
+      "unique_controls": 6,
+      "navigate": {
+        "failure": 3,
+        "success_control": 7,
+        "both": 3,
+        "failure_only": 0,
+        "success_control_only": 4,
+        "neither": 0,
+        "difference_failure_minus_control_pp": -57.142857142857146
+      },
+      "explore": {
+        "failure": 4,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 4,
+        "success_control_only": 0,
+        "neither": 3,
+        "difference_failure_minus_control_pp": 57.142857142857146
+      }
+    },
+    "Dd4bFSTQ8gi": {
+      "eligible_failures": 1,
+      "eligible_successes": 69,
+      "matched_pairs": 1,
+      "unique_controls": 1,
+      "navigate": {
+        "failure": 0,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 1,
+        "difference_failure_minus_control_pp": 0.0
+      },
+      "explore": {
+        "failure": 1,
+        "success_control": 1,
+        "both": 1,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": 0.0
+      }
+    },
+    "Nfvxx8J5NCo": {
+      "eligible_failures": 3,
+      "eligible_successes": 84,
+      "matched_pairs": 3,
+      "unique_controls": 3,
+      "navigate": {
+        "failure": 1,
+        "success_control": 3,
+        "both": 1,
+        "failure_only": 0,
+        "success_control_only": 2,
+        "neither": 0,
+        "difference_failure_minus_control_pp": -66.66666666666667
+      },
+      "explore": {
+        "failure": 2,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 2,
+        "success_control_only": 0,
+        "neither": 1,
+        "difference_failure_minus_control_pp": 66.66666666666667
+      }
+    },
+    "QaLdnwvtxbs": {
+      "eligible_failures": 0,
+      "eligible_successes": 99,
+      "matched_pairs": 0,
+      "unique_controls": 0,
+      "navigate": {
+        "failure": 0,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": null
+      },
+      "explore": {
+        "failure": 0,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": null
+      }
+    },
+    "TEEsavR23oF": {
+      "eligible_failures": 9,
+      "eligible_successes": 42,
+      "matched_pairs": 8,
+      "unique_controls": 7,
+      "navigate": {
+        "failure": 6,
+        "success_control": 8,
+        "both": 6,
+        "failure_only": 0,
+        "success_control_only": 2,
+        "neither": 0,
+        "difference_failure_minus_control_pp": -25.0
+      },
+      "explore": {
+        "failure": 2,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 2,
+        "success_control_only": 0,
+        "neither": 6,
+        "difference_failure_minus_control_pp": 25.0
+      }
+    },
+    "XB4GS9ShBRE": {
+      "eligible_failures": 17,
+      "eligible_successes": 56,
+      "matched_pairs": 17,
+      "unique_controls": 8,
+      "navigate": {
+        "failure": 1,
+        "success_control": 6,
+        "both": 1,
+        "failure_only": 0,
+        "success_control_only": 5,
+        "neither": 11,
+        "difference_failure_minus_control_pp": -29.41176470588235
+      },
+      "explore": {
+        "failure": 16,
+        "success_control": 11,
+        "both": 11,
+        "failure_only": 5,
+        "success_control_only": 0,
+        "neither": 1,
+        "difference_failure_minus_control_pp": 29.41176470588235
+      }
+    },
+    "bxsVRursffK": {
+      "eligible_failures": 3,
+      "eligible_successes": 70,
+      "matched_pairs": 3,
+      "unique_controls": 3,
+      "navigate": {
+        "failure": 2,
+        "success_control": 2,
+        "both": 1,
+        "failure_only": 1,
+        "success_control_only": 1,
+        "neither": 0,
+        "difference_failure_minus_control_pp": 0.0
+      },
+      "explore": {
+        "failure": 0,
+        "success_control": 1,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 1,
+        "neither": 2,
+        "difference_failure_minus_control_pp": -33.333333333333336
+      }
+    },
+    "cvZr5TUy5C5": {
+      "eligible_failures": 5,
+      "eligible_successes": 43,
+      "matched_pairs": 4,
+      "unique_controls": 4,
+      "navigate": {
+        "failure": 1,
+        "success_control": 3,
+        "both": 1,
+        "failure_only": 0,
+        "success_control_only": 2,
+        "neither": 1,
+        "difference_failure_minus_control_pp": -50.0
+      },
+      "explore": {
+        "failure": 3,
+        "success_control": 1,
+        "both": 1,
+        "failure_only": 2,
+        "success_control_only": 0,
+        "neither": 1,
+        "difference_failure_minus_control_pp": 50.0
+      }
+    },
+    "mL8ThkuaVTM": {
+      "eligible_failures": 0,
+      "eligible_successes": 56,
+      "matched_pairs": 0,
+      "unique_controls": 0,
+      "navigate": {
+        "failure": 0,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": null
+      },
+      "explore": {
+        "failure": 0,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": null
+      }
+    },
+    "mv2HUxq3B53": {
+      "eligible_failures": 11,
+      "eligible_successes": 52,
+      "matched_pairs": 11,
+      "unique_controls": 9,
+      "navigate": {
+        "failure": 0,
+        "success_control": 6,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 6,
+        "neither": 5,
+        "difference_failure_minus_control_pp": -54.54545454545455
+      },
+      "explore": {
+        "failure": 11,
+        "success_control": 5,
+        "both": 5,
+        "failure_only": 6,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": 54.54545454545455
+      }
+    },
+    "p53SfW6mjZe": {
+      "eligible_failures": 3,
+      "eligible_successes": 53,
+      "matched_pairs": 3,
+      "unique_controls": 3,
+      "navigate": {
+        "failure": 2,
+        "success_control": 3,
+        "both": 2,
+        "failure_only": 0,
+        "success_control_only": 1,
+        "neither": 0,
+        "difference_failure_minus_control_pp": -33.333333333333336
+      },
+      "explore": {
+        "failure": 1,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 1,
+        "success_control_only": 0,
+        "neither": 2,
+        "difference_failure_minus_control_pp": 33.333333333333336
+      }
+    },
+    "q3zU7Yy5E5s": {
+      "eligible_failures": 16,
+      "eligible_successes": 60,
+      "matched_pairs": 16,
+      "unique_controls": 1,
+      "navigate": {
+        "failure": 0,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 16,
+        "difference_failure_minus_control_pp": 0.0
+      },
+      "explore": {
+        "failure": 4,
+        "success_control": 16,
+        "both": 4,
+        "failure_only": 0,
+        "success_control_only": 12,
+        "neither": 0,
+        "difference_failure_minus_control_pp": -75.0
+      }
+    },
+    "qyAac8rV8Zk": {
+      "eligible_failures": 17,
+      "eligible_successes": 49,
+      "matched_pairs": 17,
+      "unique_controls": 8,
+      "navigate": {
+        "failure": 0,
+        "success_control": 2,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 2,
+        "neither": 15,
+        "difference_failure_minus_control_pp": -11.764705882352942
+      },
+      "explore": {
+        "failure": 16,
+        "success_control": 14,
+        "both": 14,
+        "failure_only": 2,
+        "success_control_only": 0,
+        "neither": 1,
+        "difference_failure_minus_control_pp": 11.764705882352942
+      }
+    },
+    "svBbv1Pavdk": {
+      "eligible_failures": 2,
+      "eligible_successes": 85,
+      "matched_pairs": 2,
+      "unique_controls": 1,
+      "navigate": {
+        "failure": 2,
+        "success_control": 2,
+        "both": 2,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": 0.0
+      },
+      "explore": {
+        "failure": 0,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 2,
+        "difference_failure_minus_control_pp": 0.0
+      }
+    },
+    "wcojb4TFT35": {
+      "eligible_failures": 15,
+      "eligible_successes": 67,
+      "matched_pairs": 15,
+      "unique_controls": 10,
+      "navigate": {
+        "failure": 1,
+        "success_control": 8,
+        "both": 0,
+        "failure_only": 1,
+        "success_control_only": 8,
+        "neither": 6,
+        "difference_failure_minus_control_pp": -46.666666666666664
+      },
+      "explore": {
+        "failure": 14,
+        "success_control": 7,
+        "both": 6,
+        "failure_only": 8,
+        "success_control_only": 1,
+        "neither": 0,
+        "difference_failure_minus_control_pp": 46.666666666666664
+      }
+    },
+    "ziup5kvtCCR": {
+      "eligible_failures": 2,
+      "eligible_successes": 95,
+      "matched_pairs": 2,
+      "unique_controls": 2,
+      "navigate": {
+        "failure": 0,
+        "success_control": 1,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 1,
+        "neither": 1,
+        "difference_failure_minus_control_pp": -50.0
+      },
+      "explore": {
+        "failure": 2,
+        "success_control": 1,
+        "both": 1,
+        "failure_only": 1,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": 50.0
+      }
+    },
+    "zt1RVoi7PcG": {
+      "eligible_failures": 1,
+      "eligible_successes": 74,
+      "matched_pairs": 1,
+      "unique_controls": 1,
+      "navigate": {
+        "failure": 1,
+        "success_control": 1,
+        "both": 1,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 0,
+        "difference_failure_minus_control_pp": 0.0
+      },
+      "explore": {
+        "failure": 0,
+        "success_control": 0,
+        "both": 0,
+        "failure_only": 0,
+        "success_control_only": 0,
+        "neither": 1,
+        "difference_failure_minus_control_pp": 0.0
+      }
+    }
+  },
+  "ordered_pair_uid_sha256": "6b9ecd627ee032a6b81f9dbf5d0396ead41b092cf689462f9a7c2f8375e224a5",
+  "method": "Among endpoint-aligned episodes with at least one in-radius pre-action decision, exactly match scene, original target category and attempt stdout. Within that stratum match each failure to the nearest successful initial geodesic distance with replacement, breaking exact distance ties by lexicographic episode UID. Primary uses all supported failures. Sensitivity retains matched pairs with initial distance difference <= 1 m. Counts weight each matched failure equally. Modes come from the first eligible decision of each original trajectory.",
+  "interpretation": "Matching conditions on a policy-dependent observed opportunity. Class contrasts describe these baseline trajectories. Reused controls and scene clustering limit independence; the comparison does not establish intervention effects.",
+  "input_sha256": {
+    "data/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "diagnostics/full_opportunities_01/episodes.jsonl": "aeb5e6d1795f0a1ba6add603e1b4a28fc3f53dd8021b2ced0d267cdee27a97ef",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/match_opportunity_entry_modes.py": "ed090820649494bd855f373db8f76116f92fb87fadaa536281eeb9fcdf2f68be"
+  },
+  "pair_csv_sha256": "d750d21eec384b5e89c4e9567502b51ffd7b371460c7cbbd1cbfb6c67863c9c9"
+}
