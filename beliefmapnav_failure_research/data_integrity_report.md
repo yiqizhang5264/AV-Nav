@@ -1,5 +1,7 @@
 # HM3Dv1 基线完整性核验
 
+2026-12-03 补查了语义身份。432 个带合法视点的目标实例中有 12 个在场景语义表的同编号条目出现名称冲突，都位于 `4ok3usBNeis`。五个场景／类别组合涉及 99 集。其中部分实例的像素真值不能凭编号直接认证。原始结果、Episode 身份以及以既定合法视点计分的基线均予保留。[各类实例及影响范围](diagnostics/stage_c_goal_identity_review.md)
+
 在服务器目录 `/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research` 从两套原始结果重建索引。本文的稳定入口为 `data/episode_master_index.csv`，对应只读分析快照 `validation_02`。CSV 的 SHA-256 为 `e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19`。逐文件哈希、选取范围、13 个 attempt 及异常目录清单见 `validation_02/audit.json`。
 
 | 来源 | 完成 | 成功 | 失败 | 纳入依据 |

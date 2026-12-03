@@ -4,6 +4,10 @@
 
 | 结论或问题 | 首选证据 | 复核方式 |
 |---|---|---|
+| 环境目标编号与语义像素诊断的适用范围 | `diagnostics/stage_c_goal_identity_01/keys.jsonl`、同目录 `summary.json` | 核对 97 个组合的 dataset goal key、场景表散列、实例细类与既有 runtime 覆盖。五个组出现冲突。[实例身份审查](diagnostics/stage_c_goal_identity_review.md) |
+| 全部 710 个失败的终步分支、L3 上游证据与未知机制 | `diagnostics/stage_c_terminal_01/terminal_evidence.csv`、`diagnostics/stage_c_attribution_01/failure_module_evidence.jsonl`、同目录的 `strata.json` | 用 UID、终步与 stdout 行核对。分支、类别和版本均保留分母。[阶段 C 总报告](diagnostics/stage_c_module_results.md) |
+| 类云非空、随后明确失效、最终转探索 | `diagnostics/module_events_02/timeline.jsonl.gz`、`diagnostics/stage_c_cloud_handoff_01/positive_cycles.jsonl.gz` | 按同周期物理行序核对 12 次命中，用 :83 与 :56 比较相同计数和不同结局。[证据表](diagnostics/stage_c_cloud_handoff.md) |
+| 语义机会、终步目标和前沿决策的可观察界限 | `diagnostics/stage_c_semantic_join_01/frames.csv`、`diagnostics/stage_c_terminal_geometry_02/terminal_geometry.json`、`diagnostics/stage_c_frontier_visual_02/panels.json` | 分别复核原图 SHA、逐帧实例、动作摘要与位姿、所有合法视点高度、世界前沿坐标和调试图标题。[38 集](diagnostics/stage_c_semantic_review.md) · [15 集](diagnostics/stage_c_geometry_review.md) · [六帧](diagnostics/stage_c_frontier_review.md) |
 | 2000 个身份与两来源、四段中断、710 个视频 | `validation_02/audit.json`、`data/episode_master_index.csv`、`data_integrity_report.md` | 检查 audit_ok、各分片哈希、累计成功率、具名失败、start_yaw、原图编号、视频 manifest 行及容器帧数 |
 | 实际启动覆盖参数和历史版本 | `evidence/hydra_launch_index.json`、`evidence/runtime_02/config_summary.json`、每行 `suite_manifest_path` 和 `provenance_path` | 12 个有效 attempt 各唯一对应一套 Hydra overrides、config；按开始时间与分片查 stderr 的 YAML 起止行 |
 | 两个源码根目录的异同与权重 | `evidence/source_audit_v2.json`、`upstream_reference.json`、`baseline_version_audit.md`、`evidence/policy_environment_at_audit.json` | 原始 SHA、LF、整个 Python AST、历史补丁和 7 个资源哈希分开核对 |
