@@ -9,7 +9,6 @@ import itertools
 import json
 import math
 from pathlib import Path
-import re
 
 from build_episode_index import checksum
 from screen_endpoints import STEP
@@ -230,7 +229,10 @@ def summarize(source, replay, selection, cycles, trailing, margin):
                     min_pre_m=o["min_pre_m"], anchor_distance_m=trace[center], anchor_mode=center_row["mode"],
                     anchor_action=center_row["action"], anchor_action_lf=center_row["action_line"],
                     stdout_path=source["stdout_path"], original_failure_label=source["failure_reason"],
-                    policy_sha256=source["policy_sha256"] or source["policy_sha256_inferred"])
+                    policy_sha256=(source["policy_sha256"] if source["policy_sha256_basis"] == "suite_manifest"
+                                   else source["policy_sha256_inferred"]),
+                    policy_sha256_basis=(source["policy_sha256_basis"] if source["policy_sha256_basis"] == "suite_manifest"
+                                         else source["policy_sha256_inference_basis"]))
     summary = dict(**identity, action_count=len(cycles), anchor_window=[lo,hi], mode_steps=by_mode,
                    event_occurrences=occ, signal_steps=phase_counts, first_event=first_refs,
                    latest_event_strictly_before_anchor=last_prior, final_mode=cycles[-1]["mode"],
@@ -328,6 +330,7 @@ def main():
                         "No complete raw detection set, cloud increment, per-instance lifecycle, frontier order, proposed active views or collision telemetry.",
                         "The policy's goal XY distance is distinct from Habitat legal-viewpoint geodesic distance.",
                         "Mode labels identify outer arbitration. STOP overrides and stair blacklist messages have multiple sources.",
+                        "Voxel warnings are referenced to the next Step print. Their line interval does not establish whether a warning arose in map planning or rendering.",
                         "First closest approach uses an outcome-dependent minimum from the original trajectory."])
     (args.out/"dictionary.json").write_text(json.dumps(dictionary,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v["episodes"] for k,v in groups.items()}))

@@ -80,12 +80,14 @@ def main():
             raise ValueError(f"Unable to decode {img_path}")
         h,w=image.shape[:2]
         rgb_w=int(640*h/480)
-        if w not in (rgb_w+h,rgb_w+6*h):
+        # Four scalar maps each carry a 50-pixel colourbar, room labels a 200-pixel legend.
+        full_width = rgb_w + 6*h + 4*50 + 200
+        if h != 1000 or w not in (rgb_w+h,full_width):
             raise ValueError(f"Unrecognized panel dimensions {w} x {h}")
         packets={"title":image[:65,max(0,w//2-900):min(w,w//2+900)]}
-        if w==rgb_w+6*h:
+        if w==full_width:
             packets["score"]=image[:,rgb_w+h:rgb_w+2*h]
-            packets["uncertainty"]=image[:,rgb_w+2*h:rgb_w+3*h]
+            packets["uncertainty"]=image[:,rgb_w+2*h+50:rgb_w+3*h+50]
         files={}
         for k,v in packets.items():
             dest=crops/f"{i}_{k}.png"
