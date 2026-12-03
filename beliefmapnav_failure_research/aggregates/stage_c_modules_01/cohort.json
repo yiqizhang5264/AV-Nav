@@ -1,0 +1,357 @@
+{
+  "groups": {
+    "failure_closest": {
+      "episodes": 583,
+      "width": {
+        "1": 53,
+        "6": 530
+      },
+      "anchors": {
+        "initialize": 68,
+        "explore": 290,
+        "navigate": 150,
+        "climb_stair": 45,
+        "look_down_back": 6,
+        "get_close_to_stair": 17,
+        "look_up_back": 5,
+        "look_for_downstair": 1,
+        "climb_stair_initialize": 1
+      },
+      "window_presence": {
+        "write_returned": 137,
+        "map_post_false": 1,
+        "detected_candidate_print": 152,
+        "map_true_and_navigate": 126,
+        "map_post_true": 137,
+        "normal_marker_without_postcheck": 46,
+        "vqa_reject": 22,
+        "map_true_and_stair": 9,
+        "goal_invalidation": 2,
+        "voxel_warning": 8
+      },
+      "whole_presence": {
+        "map_true_and_navigate": 322,
+        "normal_marker_without_postcheck": 197,
+        "map_post_true": 338,
+        "write_returned": 344,
+        "detected_candidate_print": 408,
+        "voxel_warning": 241,
+        "map_true_and_explore": 18,
+        "goal_invalidation": 34,
+        "vqa_reject": 164,
+        "map_post_false": 28,
+        "stair_frontier_disabled": 57,
+        "map_true_and_stair": 24
+      }
+    },
+    "failure_entry": {
+      "episodes": 127,
+      "width": {
+        "6": 127
+      },
+      "anchors": {
+        "navigate": 24,
+        "explore": 89,
+        "climb_stair": 12,
+        "get_close_to_stair": 2
+      },
+      "window_presence": {
+        "write_returned": 20,
+        "detected_candidate_print": 27,
+        "map_true_and_navigate": 16,
+        "map_post_true": 19,
+        "vqa_reject": 4,
+        "normal_marker_without_postcheck": 13,
+        "map_true_and_explore": 5,
+        "goal_invalidation": 2,
+        "voxel_warning": 1,
+        "map_post_false": 1
+      },
+      "whole_presence": {
+        "map_true_and_navigate": 57,
+        "vqa_reject": 27,
+        "normal_marker_without_postcheck": 50,
+        "map_post_true": 61,
+        "write_returned": 70,
+        "detected_candidate_print": 83,
+        "map_post_false": 21,
+        "map_true_and_explore": 16,
+        "goal_invalidation": 23,
+        "voxel_warning": 81,
+        "stair_frontier_disabled": 23,
+        "map_true_and_stair": 9
+      }
+    },
+    "success_entry": {
+      "episodes": 1290,
+      "width": {
+        "6": 1290
+      },
+      "anchors": {
+        "navigate": 1143,
+        "explore": 137,
+        "climb_stair": 9,
+        "look_down": 1
+      },
+      "window_presence": {
+        "write_returned": 1080,
+        "detected_candidate_print": 1110,
+        "map_true_and_navigate": 1076,
+        "map_post_true": 1079,
+        "vqa_reject": 34,
+        "normal_marker_without_postcheck": 194,
+        "goal_invalidation": 4,
+        "map_true_and_stair": 2,
+        "map_true_and_explore": 2,
+        "map_post_false": 2,
+        "voxel_warning": 2
+      },
+      "whole_presence": {
+        "map_true_and_navigate": 1278,
+        "map_post_true": 1285,
+        "write_returned": 1286,
+        "detected_candidate_print": 1286,
+        "voxel_warning": 391,
+        "vqa_reject": 326,
+        "normal_marker_without_postcheck": 662,
+        "map_post_false": 46,
+        "map_true_and_stair": 65,
+        "stair_frontier_disabled": 25,
+        "goal_invalidation": 32,
+        "map_true_and_explore": 11
+      }
+    }
+  },
+  "terminal_module_by_opportunity": {
+    "near_stop": {
+      "failure_closest": 285,
+      "failure_entry": 34
+    },
+    "empty_frontier": {
+      "failure_closest": 89,
+      "failure_entry": 28
+    },
+    "budget": {
+      "failure_closest": 206,
+      "failure_entry": 64
+    },
+    "delegated_stop": {
+      "failure_closest": 3,
+      "failure_entry": 1
+    }
+  },
+  "terminal_module_histories": {
+    "near_stop": {
+      "n": 319,
+      "any_navigate": 319,
+      "printed_positive_cloud": 319,
+      "candidate_processing_print": 319,
+      "entered_protocol": 34,
+      "at_least_half_stair_approach_or_climb": 3
+    },
+    "empty_frontier": {
+      "n": 117,
+      "no_navigate_and_no_positive_print": 112,
+      "candidate_processing_print": 37,
+      "entered_protocol": 28,
+      "any_navigate": 5,
+      "printed_positive_cloud": 5,
+      "at_least_half_stair_approach_or_climb": 2
+    },
+    "budget": {
+      "n": 270,
+      "any_navigate": 66,
+      "printed_positive_cloud": 71,
+      "candidate_processing_print": 131,
+      "no_navigate_and_no_positive_print": 199,
+      "at_least_half_stair_approach_or_climb": 15,
+      "entered_protocol": 64,
+      "positive_print_never_navigate": 5
+    },
+    "delegated_stop": {
+      "n": 4,
+      "any_navigate": 4,
+      "printed_positive_cloud": 4,
+      "candidate_processing_print": 4,
+      "entered_protocol": 1
+    }
+  },
+  "pairs": {
+    "all_links": {
+      "n_links": 118,
+      "unique_controls": 72,
+      "markers": {
+        "detected_candidate_print": {
+          "both": 23,
+          "neither": 58,
+          "success_only": 34,
+          "failure_only": 3
+        },
+        "vqa_reject": {
+          "failure_only": 2,
+          "neither": 108,
+          "success_only": 7,
+          "both": 1
+        },
+        "normal_marker_without_postcheck": {
+          "neither": 96,
+          "failure_only": 10,
+          "both": 3,
+          "success_only": 9
+        },
+        "write_returned": {
+          "both": 16,
+          "success_only": 35,
+          "neither": 64,
+          "failure_only": 3
+        },
+        "map_post_false": {
+          "failure_only": 1,
+          "neither": 117
+        },
+        "map_post_true": {
+          "success_only": 36,
+          "neither": 64,
+          "both": 15,
+          "failure_only": 3
+        },
+        "goal_invalidation": {
+          "neither": 116,
+          "failure_only": 2
+        },
+        "map_true_and_explore": {
+          "neither": 113,
+          "failure_only": 5
+        },
+        "map_true_and_stair": {
+          "neither": 118
+        },
+        "map_true_and_navigate": {
+          "success_only": 38,
+          "neither": 65,
+          "both": 12,
+          "failure_only": 3
+        },
+        "stair_frontier_disabled": {
+          "neither": 118
+        },
+        "frontier_cyclic_candidate_skip": {
+          "neither": 118
+        },
+        "frontier_all_cyclic_fallback": {
+          "neither": 118
+        },
+        "voxel_warning": {
+          "neither": 117,
+          "failure_only": 1
+        }
+      }
+    },
+    "both_full_six_decisions": {
+      "n_links": 118,
+      "unique_controls": 72,
+      "markers": {
+        "detected_candidate_print": {
+          "both": 23,
+          "neither": 58,
+          "success_only": 34,
+          "failure_only": 3
+        },
+        "vqa_reject": {
+          "failure_only": 2,
+          "neither": 108,
+          "success_only": 7,
+          "both": 1
+        },
+        "normal_marker_without_postcheck": {
+          "neither": 96,
+          "failure_only": 10,
+          "both": 3,
+          "success_only": 9
+        },
+        "write_returned": {
+          "both": 16,
+          "success_only": 35,
+          "neither": 64,
+          "failure_only": 3
+        },
+        "map_post_false": {
+          "failure_only": 1,
+          "neither": 117
+        },
+        "map_post_true": {
+          "success_only": 36,
+          "neither": 64,
+          "both": 15,
+          "failure_only": 3
+        },
+        "goal_invalidation": {
+          "neither": 116,
+          "failure_only": 2
+        },
+        "map_true_and_explore": {
+          "neither": 113,
+          "failure_only": 5
+        },
+        "map_true_and_stair": {
+          "neither": 118
+        },
+        "map_true_and_navigate": {
+          "success_only": 38,
+          "neither": 65,
+          "both": 12,
+          "failure_only": 3
+        },
+        "stair_frontier_disabled": {
+          "neither": 118
+        },
+        "frontier_cyclic_candidate_skip": {
+          "neither": 118
+        },
+        "frontier_all_cyclic_fallback": {
+          "neither": 118
+        },
+        "voxel_warning": {
+          "neither": 117,
+          "failure_only": 1
+        }
+      }
+    }
+  },
+  "failed_roots": {
+    "overlay_rows": 710,
+    "causally_established": 0,
+    "recovery_tests": 0
+  },
+  "markers": [
+    "detected_candidate_print",
+    "vqa_reject",
+    "normal_marker_without_postcheck",
+    "write_returned",
+    "map_post_false",
+    "map_post_true",
+    "goal_invalidation",
+    "map_true_and_explore",
+    "map_true_and_stair",
+    "map_true_and_navigate",
+    "stair_frontier_disabled",
+    "frontier_cyclic_candidate_skip",
+    "frontier_all_cyclic_fallback",
+    "voxel_warning"
+  ],
+  "required_followup_by_terminal_module": {
+    "near_stop": "Track the chosen physical instance, its point cloud, height, blacklist history and final stopping pose.",
+    "delegated_stop": "Record the exact PointNav target, proposed local action and admissible alternative.",
+    "empty_frontier": "Retain raw and filtered frontiers, reachable unexplored areas, floor flags and prior selected routes.",
+    "other_stop": "Recover the controller call path and action source.",
+    "budget": "Identify where a useful observation or reachable path existed and which module excluded it."
+  },
+  "scope": "Presence per UID through the anchor in at most six decisions. No print means unobserved. The closest failure anchor uses hindsight. Controls can recur across links.",
+  "sha256": {
+    "diagnostics/module_events_02/episodes.jsonl": "3d56628f73ae03293ed7321b527f62ae225d97b72164bb6df29980c6685c8a6a",
+    "diagnostics/module_events_02/windows.jsonl": "b204ce06ca593a88e0fa5ee5f984b3ed5f1411c28ccefb5cb99e5da0007a4034",
+    "diagnostics/stage_c_terminal_01/terminal_evidence.csv": "67017e93947155224456c15c15a2b0fbc1590cd977e7744b88cfc80a6c0a6a50",
+    "diagnostics/full_opportunity_summary_01/matched_entry_pairs.csv": "d750d21eec384b5e89c4e9567502b51ffd7b371460c7cbbd1cbfb6c67863c9c9",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/summarize_module_attribution.py": "18318d2929ad892dcf93220bee2d54e31c9868097cf3f7340d920067f8a6d09f"
+  }
+}

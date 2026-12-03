@@ -1,0 +1,465 @@
+{
+  "unique_windows": 38,
+  "selected_links": 23,
+  "coverage": {
+    "failure_only_navigate": {
+      "failure": {
+        "unique_uids": 2,
+        "rendered_uids": 2,
+        "uids_with_any_accepted": 2,
+        "uids_with_any_positive": 2,
+        "frames": {
+          "unknown": 2,
+          "frames": 12,
+          "accepted": 10,
+          "present": 9,
+          "present_with_candidate_marker": 6,
+          "present_without_candidate_marker": 3,
+          "present_with_positive_post_print": 5,
+          "present_in_navigate": 7,
+          "absent": 1
+        },
+        "anchor": {
+          "present": 2,
+          "frames": 2,
+          "accepted": 2,
+          "present_with_candidate_marker": 1,
+          "present_without_candidate_marker": 1,
+          "present_with_positive_post_print": 1,
+          "present_in_navigate": 2
+        }
+      },
+      "success": {
+        "unique_uids": 2,
+        "rendered_uids": 2,
+        "uids_with_any_accepted": 2,
+        "uids_with_any_positive": 2,
+        "frames": {
+          "present": 3,
+          "frames": 12,
+          "accepted": 10,
+          "present_with_candidate_marker": 1,
+          "present_without_candidate_marker": 2,
+          "present_with_positive_post_print": 1,
+          "present_in_navigate": 1,
+          "absent": 7,
+          "unknown": 2
+        },
+        "anchor": {
+          "absent": 2,
+          "frames": 2,
+          "accepted": 2
+        }
+      }
+    },
+    "success_only_navigate": {
+      "failure": {
+        "unique_uids": 3,
+        "rendered_uids": 3,
+        "uids_with_any_accepted": 3,
+        "uids_with_any_positive": 3,
+        "frames": {
+          "unknown": 2,
+          "frames": 18,
+          "accepted": 16,
+          "present": 13,
+          "present_with_candidate_marker": 1,
+          "present_without_candidate_marker": 12,
+          "present_with_positive_post_print": 0,
+          "present_in_navigate": 0,
+          "absent": 3
+        },
+        "anchor": {
+          "present": 2,
+          "frames": 3,
+          "accepted": 3,
+          "present_with_candidate_marker": 0,
+          "present_without_candidate_marker": 2,
+          "present_with_positive_post_print": 0,
+          "present_in_navigate": 0,
+          "absent": 1
+        }
+      },
+      "success": {
+        "unique_uids": 3,
+        "rendered_uids": 3,
+        "uids_with_any_accepted": 3,
+        "uids_with_any_positive": 3,
+        "frames": {
+          "present": 18,
+          "frames": 18,
+          "accepted": 18,
+          "present_with_candidate_marker": 9,
+          "present_without_candidate_marker": 9,
+          "present_with_positive_post_print": 9,
+          "present_in_navigate": 15
+        },
+        "anchor": {
+          "present": 3,
+          "frames": 3,
+          "accepted": 3,
+          "present_with_candidate_marker": 1,
+          "present_without_candidate_marker": 2,
+          "present_with_positive_post_print": 1,
+          "present_in_navigate": 3
+        }
+      }
+    },
+    "both_navigate": {
+      "failure": {
+        "unique_uids": 3,
+        "rendered_uids": 3,
+        "uids_with_any_accepted": 3,
+        "uids_with_any_positive": 3,
+        "frames": {
+          "present": 11,
+          "frames": 18,
+          "accepted": 18,
+          "present_with_candidate_marker": 10,
+          "present_without_candidate_marker": 1,
+          "present_with_positive_post_print": 9,
+          "present_in_navigate": 10,
+          "absent": 7
+        },
+        "anchor": {
+          "absent": 2,
+          "frames": 3,
+          "accepted": 3,
+          "present": 1,
+          "present_with_candidate_marker": 1,
+          "present_without_candidate_marker": 0,
+          "present_with_positive_post_print": 1,
+          "present_in_navigate": 1
+        }
+      },
+      "success": {
+        "unique_uids": 3,
+        "rendered_uids": 3,
+        "uids_with_any_accepted": 3,
+        "uids_with_any_positive": 3,
+        "frames": {
+          "present": 18,
+          "frames": 18,
+          "accepted": 18,
+          "present_with_candidate_marker": 18,
+          "present_without_candidate_marker": 0,
+          "present_with_positive_post_print": 16,
+          "present_in_navigate": 18
+        },
+        "anchor": {
+          "present": 3,
+          "frames": 3,
+          "accepted": 3,
+          "present_with_candidate_marker": 3,
+          "present_without_candidate_marker": 0,
+          "present_with_positive_post_print": 3,
+          "present_in_navigate": 3
+        }
+      }
+    },
+    "neither_navigate": {
+      "failure": {
+        "unique_uids": 3,
+        "rendered_uids": 3,
+        "uids_with_any_accepted": 3,
+        "uids_with_any_positive": 3,
+        "frames": {
+          "present": 13,
+          "frames": 18,
+          "accepted": 16,
+          "present_with_candidate_marker": 0,
+          "present_without_candidate_marker": 13,
+          "present_with_positive_post_print": 0,
+          "present_in_navigate": 0,
+          "unknown": 2,
+          "absent": 3
+        },
+        "anchor": {
+          "present": 2,
+          "frames": 3,
+          "accepted": 3,
+          "present_with_candidate_marker": 0,
+          "present_without_candidate_marker": 2,
+          "present_with_positive_post_print": 0,
+          "present_in_navigate": 0,
+          "absent": 1
+        }
+      },
+      "success": {
+        "unique_uids": 3,
+        "rendered_uids": 3,
+        "uids_with_any_accepted": 3,
+        "uids_with_any_positive": 3,
+        "frames": {
+          "present": 15,
+          "frames": 18,
+          "accepted": 18,
+          "present_with_candidate_marker": 1,
+          "present_without_candidate_marker": 14,
+          "present_with_positive_post_print": 0,
+          "present_in_navigate": 0,
+          "absent": 3
+        },
+        "anchor": {
+          "present": 3,
+          "frames": 3,
+          "accepted": 3,
+          "present_with_candidate_marker": 1,
+          "present_without_candidate_marker": 2,
+          "present_with_positive_post_print": 0,
+          "present_in_navigate": 0
+        }
+      }
+    },
+    "radius_to_lt_0.5m": {
+      "failure": {
+        "unique_uids": 3,
+        "rendered_uids": 3,
+        "uids_with_any_accepted": 3,
+        "uids_with_any_positive": 2,
+        "frames": {
+          "unknown": 3,
+          "frames": 18,
+          "accepted": 15,
+          "absent": 11,
+          "present": 4,
+          "present_with_candidate_marker": 2,
+          "present_without_candidate_marker": 2,
+          "present_with_positive_post_print": 2,
+          "present_in_navigate": 4
+        },
+        "anchor": {
+          "present": 2,
+          "frames": 3,
+          "accepted": 3,
+          "present_with_candidate_marker": 1,
+          "present_without_candidate_marker": 1,
+          "present_with_positive_post_print": 1,
+          "present_in_navigate": 2,
+          "absent": 1
+        }
+      },
+      "success": {
+        "unique_uids": 1,
+        "rendered_uids": 1,
+        "uids_with_any_accepted": 1,
+        "uids_with_any_positive": 0,
+        "frames": {
+          "absent": 6,
+          "frames": 6,
+          "accepted": 6
+        },
+        "anchor": {
+          "absent": 1,
+          "frames": 1,
+          "accepted": 1
+        }
+      }
+    },
+    "0.5_to_lt_1m": {
+      "failure": {
+        "unique_uids": 3,
+        "rendered_uids": 3,
+        "uids_with_any_accepted": 2,
+        "uids_with_any_positive": 1,
+        "frames": {
+          "unknown": 6,
+          "frames": 18,
+          "accepted": 12,
+          "absent": 11,
+          "present": 1,
+          "present_with_candidate_marker": 0,
+          "present_without_candidate_marker": 1,
+          "present_with_positive_post_print": 0,
+          "present_in_navigate": 0
+        },
+        "anchor": {
+          "unknown": 1,
+          "frames": 3,
+          "accepted": 2,
+          "absent": 2
+        }
+      },
+      "success": {
+        "unique_uids": 1,
+        "rendered_uids": 1,
+        "uids_with_any_accepted": 1,
+        "uids_with_any_positive": 0,
+        "frames": {
+          "absent": 6,
+          "frames": 6,
+          "accepted": 6
+        },
+        "anchor": {
+          "absent": 1,
+          "frames": 1,
+          "accepted": 1
+        }
+      }
+    },
+    "1_to_lt_3m": {
+      "failure": {
+        "unique_uids": 3,
+        "rendered_uids": 3,
+        "uids_with_any_accepted": 3,
+        "uids_with_any_positive": 1,
+        "frames": {
+          "absent": 17,
+          "frames": 18,
+          "accepted": 18,
+          "present": 1,
+          "present_with_candidate_marker": 0,
+          "present_without_candidate_marker": 1,
+          "present_with_positive_post_print": 0,
+          "present_in_navigate": 1
+        },
+        "anchor": {
+          "absent": 3,
+          "frames": 3,
+          "accepted": 3
+        }
+      },
+      "success": {
+        "unique_uids": 1,
+        "rendered_uids": 1,
+        "uids_with_any_accepted": 1,
+        "uids_with_any_positive": 0,
+        "frames": {
+          "absent": 6,
+          "frames": 6,
+          "accepted": 6
+        },
+        "anchor": {
+          "absent": 1,
+          "frames": 1,
+          "accepted": 1
+        }
+      }
+    },
+    "3m_or_more": {
+      "failure": {
+        "unique_uids": 3,
+        "rendered_uids": 3,
+        "uids_with_any_accepted": 3,
+        "uids_with_any_positive": 0,
+        "frames": {
+          "absent": 18,
+          "frames": 18,
+          "accepted": 18
+        },
+        "anchor": {
+          "absent": 3,
+          "frames": 3,
+          "accepted": 3
+        }
+      },
+      "success": {
+        "unique_uids": 1,
+        "rendered_uids": 1,
+        "uids_with_any_accepted": 1,
+        "uids_with_any_positive": 1,
+        "frames": {
+          "present": 6,
+          "frames": 6,
+          "accepted": 6,
+          "present_with_candidate_marker": 1,
+          "present_without_candidate_marker": 5,
+          "present_with_positive_post_print": 1,
+          "present_in_navigate": 6
+        },
+        "anchor": {
+          "present": 1,
+          "frames": 1,
+          "accepted": 1,
+          "present_with_candidate_marker": 0,
+          "present_without_candidate_marker": 1,
+          "present_with_positive_post_print": 0,
+          "present_in_navigate": 1
+        }
+      }
+    },
+    "all_unique": {
+      "failure": {
+        "unique_uids": 23,
+        "rendered_uids": 23,
+        "uids_with_any_accepted": 22,
+        "uids_with_any_positive": 15,
+        "frames": {
+          "unknown": 15,
+          "frames": 138,
+          "accepted": 123,
+          "present": 52,
+          "present_with_candidate_marker": 19,
+          "present_without_candidate_marker": 33,
+          "present_with_positive_post_print": 16,
+          "present_in_navigate": 22,
+          "absent": 71
+        },
+        "anchor": {
+          "unknown": 1,
+          "frames": 23,
+          "accepted": 22,
+          "present": 9,
+          "present_with_candidate_marker": 3,
+          "present_without_candidate_marker": 6,
+          "present_with_positive_post_print": 3,
+          "present_in_navigate": 5,
+          "absent": 13
+        }
+      },
+      "success": {
+        "unique_uids": 15,
+        "rendered_uids": 15,
+        "uids_with_any_accepted": 15,
+        "uids_with_any_positive": 12,
+        "frames": {
+          "present": 60,
+          "frames": 90,
+          "accepted": 88,
+          "present_with_candidate_marker": 30,
+          "present_without_candidate_marker": 30,
+          "present_with_positive_post_print": 27,
+          "present_in_navigate": 40,
+          "absent": 28,
+          "unknown": 2
+        },
+        "anchor": {
+          "present": 10,
+          "frames": 15,
+          "accepted": 15,
+          "present_with_candidate_marker": 5,
+          "present_without_candidate_marker": 5,
+          "present_with_positive_post_print": 4,
+          "present_in_navigate": 7,
+          "absent": 5
+        }
+      }
+    }
+  },
+  "runs": {
+    "diagnostics/stage_c_semantic_01": {
+      "completed": 38,
+      "probe_failed": 0,
+      "sampled_frames": 228,
+      "released_frames": 211
+    }
+  },
+  "inputs_sha256": {
+    "data/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "diagnostics/stage_c_module_sample_01/pilot.csv": "0f28874539635d629d25e37899f42d86126a1bfb8eb8d2e02a9e983bf4f0c9c2",
+    "diagnostics/stage_c_module_sample_01/links.csv": "213c25e0dbd9ee34acc142d8be829c35c1872605bba7f2b28e8512069f11687a",
+    "diagnostics/full_opportunities_01/episodes.jsonl": "aeb5e6d1795f0a1ba6add603e1b4a28fc3f53dd8021b2ced0d267cdee27a97ef",
+    "diagnostics/module_events_02/timeline.jsonl.gz": "02ae2945d9319f579d0a0cb4860d1d1fc2d1a4df7483f6962cb0b62c68c74d71",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/join_module_semantics.py": "5546b391abc18e44c6a7ff90e2b73695f3ebd014137c22b6282b555a4dda2842",
+    "diagnostics/stage_c_module_sample_01/design.json": "39d93f040ea369757500f118d64ef7a22ff06db52a7a9ffafbe7d2cb1d370336",
+    "diagnostics/stage_c_semantic_01/summary.json": "6968a86162d2d25062303f61fdb53d18859f9542809fc9c768d99136ee8f0c84",
+    "diagnostics/stage_c_semantic_01/windows.jsonl": "f8adcba43e5aed3b38d4b1aa42c44fda2919859afcc0fbba8abd72b3fd2b408b"
+  },
+  "evidence_scope": [
+    "A zero is sampled in-frame goal-instance area at an accepted pose. Unknown is not zero.",
+    "A positive target pixel count does not reveal the physical identity of a policy cloud, detector box, or stop goal.",
+    "Missing candidate prints do not establish detector absence. Historical last/first refs contain decision index and original stdout LF.",
+    "Each stratum counts unique UIDs and sampled steps; controls can be reused across pairs. The complete pilot is purposively sampled.",
+    "Distances use the full validated cached geodesic replay; RGB endpoint validation is only a release gate."
+  ]
+}

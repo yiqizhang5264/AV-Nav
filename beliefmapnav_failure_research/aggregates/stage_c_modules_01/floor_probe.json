@@ -1,0 +1,58 @@
+{
+  "c9800d0": {
+    "file": "/home/zyq/BeliefMapNav-repro/c9800d0/vlfm/policy/itm_policy.py",
+    "file_sha256": "4f12ea61bd85ddc61bbf083a7a930c7d3f911f6177667a2074e1489cc52ac605",
+    "result": {
+      "method_sha256": "86d205ed9f215eaa44b16b7755aee1b6905fcf74c7b6e75f36d5a4f9df25cdb1",
+      "synthetic_cases": [
+        {
+          "current_has_up_stair": true,
+          "returned": "STOP",
+          "pointnav_goals": [],
+          "stdout": [
+            "In all floors, no frontiers found during exploration, stopping."
+          ]
+        },
+        {
+          "current_has_up_stair": false,
+          "returned": "POINTNAV_REQUEST",
+          "pointnav_goals": [
+            [
+              2.0,
+              2.0
+            ]
+          ],
+          "stdout": []
+        }
+      ]
+    }
+  },
+  "c9800d0-gpu0-vqa-v2-fa7d56b": {
+    "file": "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/vlfm/policy/itm_policy.py",
+    "file_sha256": "4f12ea61bd85ddc61bbf083a7a930c7d3f911f6177667a2074e1489cc52ac605",
+    "result": {
+      "method_sha256": "86d205ed9f215eaa44b16b7755aee1b6905fcf74c7b6e75f36d5a4f9df25cdb1",
+      "synthetic_cases": [
+        {
+          "current_has_up_stair": true,
+          "returned": "STOP",
+          "pointnav_goals": [],
+          "stdout": [
+            "In all floors, no frontiers found during exploration, stopping."
+          ]
+        },
+        {
+          "current_has_up_stair": false,
+          "returned": "POINTNAV_REQUEST",
+          "pointnav_goals": [
+            [
+              2.0,
+              2.0
+            ]
+          ],
+          "stdout": []
+        }
+      ]
+    }
+  }
+}

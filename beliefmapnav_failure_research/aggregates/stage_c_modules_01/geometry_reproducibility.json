@@ -1,0 +1,42 @@
+{
+  "runtimes": [
+    {
+      "executable": "/home/zyq/venvs/beliefmapnav-c9800d0/bin/python",
+      "real_executable": "/home/zyq/miniconda3/envs/vlfm/bin/python3.9",
+      "prefix": "/home/zyq/venvs/beliefmapnav-c9800d0",
+      "python": "3.9.23",
+      "numpy": "1.26.4",
+      "numpy_source": "/home/zyq/miniconda3/envs/vlfm/lib/python3.9/site-packages/numpy/__init__.py",
+      "habitat_sim_version": "0.2.5",
+      "habitat_sim_source": "/home/zyq/venvs/beliefmapnav-c9800d0/lib/python3.9/site-packages/habitat_sim-0.2.5-py3.9-linux-x86_64.egg/habitat_sim/__init__.py"
+    },
+    {
+      "executable": "/home/zyq/miniconda3/envs/vlfm/bin/python",
+      "real_executable": "/home/zyq/miniconda3/envs/vlfm/bin/python3.9",
+      "prefix": "/home/zyq/miniconda3/envs/vlfm",
+      "python": "3.9.23",
+      "numpy": "1.26.4",
+      "numpy_source": "/home/zyq/miniconda3/envs/vlfm/lib/python3.9/site-packages/numpy/__init__.py",
+      "habitat_sim_version": "0.2.5",
+      "habitat_sim_source": "/home/zyq/venvs/beliefmapnav-c9800d0/lib/python3.9/site-packages/habitat_sim-0.2.5-py3.9-linux-x86_64.egg/habitat_sim/__init__.py"
+    }
+  ],
+  "digests": {
+    "terminal_geometry.json": {
+      "historical": "412bbc153447c903b4c8d880f39830273d0d8d39d74b0db484c98584dbec4a41",
+      "vlfm": "412bbc153447c903b4c8d880f39830273d0d8d39d74b0db484c98584dbec4a41",
+      "bytes_equal": true
+    },
+    "instance_heights.json": {
+      "historical": "53a089ca5166490a3f413f5a45392c74e18ba654d2a64cbc39b506d2eabb2e95",
+      "vlfm": "53a089ca5166490a3f413f5a45392c74e18ba654d2a64cbc39b506d2eabb2e95",
+      "bytes_equal": true
+    }
+  },
+  "pair_selection_equal": true,
+  "all_episode_fields_equal": true,
+  "all_instance_height_fields_equal": true,
+  "zero_renderer": true,
+  "visible_cuda": "",
+  "habitat_egg": "/home/zyq/venvs/beliefmapnav-c9800d0/lib/python3.9/site-packages/habitat_sim-0.2.5-py3.9-linux-x86_64.egg"
+}

@@ -1,0 +1,212 @@
+{
+  "seed": 20261203,
+  "eligible_coverage": {
+    "0": {
+      "never": 583,
+      "ever": 127
+    },
+    "1": {
+      "ever": 1290
+    }
+  },
+  "unmatched_eligible_failure_count": 9,
+  "scene_flow": {
+    "failure_only_navigate": {
+      "available": {
+        "bxsVRursffK": 1,
+        "wcojb4TFT35": 1
+      },
+      "selected": {
+        "wcojb4TFT35": 1,
+        "bxsVRursffK": 1
+      }
+    },
+    "success_only_navigate": {
+      "available": {
+        "5cdEh9F2hJL": 5,
+        "DYehNKdT76V": 4,
+        "Nfvxx8J5NCo": 2,
+        "TEEsavR23oF": 2,
+        "XB4GS9ShBRE": 5,
+        "bxsVRursffK": 1,
+        "cvZr5TUy5C5": 2,
+        "mv2HUxq3B53": 6,
+        "p53SfW6mjZe": 1,
+        "qyAac8rV8Zk": 2,
+        "wcojb4TFT35": 8,
+        "ziup5kvtCCR": 1
+      },
+      "selected": {
+        "ziup5kvtCCR": 1,
+        "TEEsavR23oF": 1,
+        "5cdEh9F2hJL": 1
+      }
+    },
+    "both_navigate": {
+      "available": {
+        "5cdEh9F2hJL": 2,
+        "DYehNKdT76V": 3,
+        "Nfvxx8J5NCo": 1,
+        "TEEsavR23oF": 6,
+        "XB4GS9ShBRE": 1,
+        "bxsVRursffK": 1,
+        "cvZr5TUy5C5": 1,
+        "p53SfW6mjZe": 2,
+        "svBbv1Pavdk": 2,
+        "zt1RVoi7PcG": 1
+      },
+      "selected": {
+        "Nfvxx8J5NCo": 1,
+        "zt1RVoi7PcG": 1,
+        "XB4GS9ShBRE": 1
+      }
+    },
+    "neither_navigate": {
+      "available": {
+        "6s7QHgap2fW": 1,
+        "Dd4bFSTQ8gi": 1,
+        "XB4GS9ShBRE": 11,
+        "cvZr5TUy5C5": 1,
+        "mv2HUxq3B53": 5,
+        "q3zU7Yy5E5s": 16,
+        "qyAac8rV8Zk": 15,
+        "wcojb4TFT35": 6,
+        "ziup5kvtCCR": 1
+      },
+      "selected": {
+        "qyAac8rV8Zk": 1,
+        "q3zU7Yy5E5s": 1,
+        "mv2HUxq3B53": 1
+      }
+    },
+    "radius_to_lt_0.5m": {
+      "available": {
+        "TEEsavR23oF": 4,
+        "zt1RVoi7PcG": 6,
+        "4ok3usBNeis": 1,
+        "6s7QHgap2fW": 1,
+        "DYehNKdT76V": 1,
+        "p53SfW6mjZe": 4,
+        "bxsVRursffK": 12,
+        "cvZr5TUy5C5": 2,
+        "wcojb4TFT35": 3,
+        "XB4GS9ShBRE": 9,
+        "svBbv1Pavdk": 1,
+        "mv2HUxq3B53": 6,
+        "Nfvxx8J5NCo": 1,
+        "q3zU7Yy5E5s": 6
+      },
+      "selected": {
+        "cvZr5TUy5C5": 1,
+        "p53SfW6mjZe": 1,
+        "6s7QHgap2fW": 1
+      },
+      "has_temporal_reference": true
+    },
+    "0.5_to_lt_1m": {
+      "available": {
+        "qyAac8rV8Zk": 2,
+        "4ok3usBNeis": 7,
+        "6s7QHgap2fW": 1,
+        "DYehNKdT76V": 2,
+        "p53SfW6mjZe": 3,
+        "bxsVRursffK": 10,
+        "cvZr5TUy5C5": 1,
+        "5cdEh9F2hJL": 4,
+        "XB4GS9ShBRE": 2,
+        "svBbv1Pavdk": 1,
+        "mv2HUxq3B53": 4,
+        "Nfvxx8J5NCo": 2,
+        "ziup5kvtCCR": 1,
+        "q3zU7Yy5E5s": 1,
+        "Dd4bFSTQ8gi": 2
+      },
+      "selected": {
+        "4ok3usBNeis": 1,
+        "Dd4bFSTQ8gi": 1,
+        "DYehNKdT76V": 1
+      },
+      "has_temporal_reference": true
+    },
+    "1_to_lt_3m": {
+      "available": {
+        "TEEsavR23oF": 12,
+        "qyAac8rV8Zk": 2,
+        "zt1RVoi7PcG": 10,
+        "6s7QHgap2fW": 2,
+        "DYehNKdT76V": 17,
+        "p53SfW6mjZe": 6,
+        "bxsVRursffK": 1,
+        "cvZr5TUy5C5": 4,
+        "5cdEh9F2hJL": 2,
+        "XB4GS9ShBRE": 1,
+        "svBbv1Pavdk": 5,
+        "mL8ThkuaVTM": 14,
+        "mv2HUxq3B53": 8,
+        "Nfvxx8J5NCo": 3,
+        "q3zU7Yy5E5s": 6,
+        "Dd4bFSTQ8gi": 2
+      },
+      "selected": {
+        "mL8ThkuaVTM": 1,
+        "svBbv1Pavdk": 1,
+        "Nfvxx8J5NCo": 1
+      },
+      "has_temporal_reference": true
+    },
+    "3m_or_more": {
+      "available": {
+        "TEEsavR23oF": 32,
+        "qyAac8rV8Zk": 29,
+        "zt1RVoi7PcG": 28,
+        "6s7QHgap2fW": 58,
+        "DYehNKdT76V": 15,
+        "p53SfW6mjZe": 30,
+        "bxsVRursffK": 3,
+        "cvZr5TUy5C5": 44,
+        "wcojb4TFT35": 14,
+        "5cdEh9F2hJL": 27,
+        "XB4GS9ShBRE": 14,
+        "svBbv1Pavdk": 5,
+        "mL8ThkuaVTM": 29,
+        "mv2HUxq3B53": 18,
+        "Nfvxx8J5NCo": 6,
+        "ziup5kvtCCR": 1,
+        "q3zU7Yy5E5s": 10,
+        "Dd4bFSTQ8gi": 25
+      },
+      "selected": {
+        "cvZr5TUy5C5": 1,
+        "p53SfW6mjZe": 1,
+        "zt1RVoi7PcG": 1
+      },
+      "has_temporal_reference": true
+    }
+  },
+  "windows": 38,
+  "failure_windows": 23,
+  "success_windows": 15,
+  "prior_pilot_source_uids": 28,
+  "previously_reviewed_selected_uids": [
+    "bxsVRursffK:83"
+  ],
+  "reused_window_uids": {},
+  "method": [
+    "Take all failure-only navigate pairs and up to three pairs in each other entry-mode stratum. Prioritize unused control UID, underrepresented scene in stratum then overall, fewer previously reviewed identities, then seeded hash.",
+    "Select up to three distinct never-eligible failures per pre-decision minimum-distance band. Prioritize underrepresented scene in stratum then overall, new identity, then seeded hash. Assign up to one unused, nearest-start-distance success per band within the same scene, target, and attempt.",
+    "The first exact minimum is an outcome-informed anchor for a never-eligible failure; the minimum may repeat for many steps. The success temporal reference is the aligned fraction of decision indices, which need not represent the same exposure or mode. The first entry and closest approach do not identify the cause of the earlier navigation trajectory.",
+    "This seed-reproducible, scene-diversified case review does not estimate population prevalence."
+  ],
+  "input_sha256": {
+    "data/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "diagnostics/full_opportunities_01/episodes.jsonl": "aeb5e6d1795f0a1ba6add603e1b4a28fc3f53dd8021b2ced0d267cdee27a97ef",
+    "diagnostics/full_opportunity_summary_01/matched_entry_pairs.csv": "d750d21eec384b5e89c4e9567502b51ffd7b371460c7cbbd1cbfb6c67863c9c9",
+    "diagnostics/decision_pilot_01/pilot.csv": "647288a323decc9e24afe35fef72cfe6f0b650cdf82dd18dcfd51239a69f140a",
+    "diagnostics/paired_03/matches.jsonl": "5e8547c03126a035694d60bd8c00e92957c8bb3fe88146b28f4e4b6af233b374",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/select_stage_c_module_windows.py": "5b7a5a28b15ed3e24b79aded54e67d35eab8d7465e741d9b50cc11ab5ba98257"
+  },
+  "output_sha256": {
+    "pilot.csv": "0f28874539635d629d25e37899f42d86126a1bfb8eb8d2e02a9e983bf4f0c9c2",
+    "links.csv": "213c25e0dbd9ee34acc142d8be829c35c1872605bba7f2b28e8512069f11687a"
+  }
+}

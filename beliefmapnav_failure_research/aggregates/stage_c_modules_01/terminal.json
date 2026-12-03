@@ -1,0 +1,187 @@
+{
+  "by_original_success": {
+    "0": {
+      "n": 710,
+      "terminal": {
+        "STOP_outside_protocol": 440,
+        "budget_no_STOP": 270
+      },
+      "branches": {
+        "frontier_all_floors_empty": {
+          "n": 11,
+          "ever_inside": 1,
+          "median_terminal_pre_m": 4.518153190612793,
+          "pre_at_least_3m": 9,
+          "pre_distance_counts": {
+            "at_least_1m": 10,
+            "outside_protocol_below_1m": 1
+          },
+          "modes": {
+            "explore": 10,
+            "get_close_to_stair": 1
+          }
+        },
+        "frontier_current_floor_empty": {
+          "n": 106,
+          "ever_inside": 27,
+          "median_terminal_pre_m": 6.88289213180542,
+          "pre_at_least_3m": 88,
+          "pre_distance_counts": {
+            "at_least_1m": 103,
+            "outside_protocol_below_1m": 3
+          },
+          "modes": {
+            "explore": 106
+          }
+        },
+        "navigate_pointnav_delegated": {
+          "n": 4,
+          "ever_inside": 1,
+          "median_terminal_pre_m": 3.2926822900772095,
+          "pre_at_least_3m": 2,
+          "pre_distance_counts": {
+            "at_least_1m": 4
+          },
+          "modes": {
+            "navigate": 4
+          }
+        },
+        "navigate_xy_at_most_0.6": {
+          "n": 234,
+          "ever_inside": 21,
+          "median_terminal_pre_m": 5.744358777999878,
+          "pre_at_least_3m": 172,
+          "pre_distance_counts": {
+            "at_least_1m": 218,
+            "outside_protocol_below_1m": 16
+          },
+          "modes": {
+            "navigate": 234
+          }
+        },
+        "navigate_xy_change_below_0.1": {
+          "n": 85,
+          "ever_inside": 13,
+          "median_terminal_pre_m": 12.718972206115723,
+          "pre_at_least_3m": 71,
+          "pre_distance_counts": {
+            "at_least_1m": 77,
+            "outside_protocol_below_1m": 8
+          },
+          "modes": {
+            "navigate": 85
+          }
+        },
+        "no_STOP": {
+          "n": 270,
+          "ever_inside": 64,
+          "median_terminal_pre_m": 6.646741151809692,
+          "pre_at_least_3m": 208,
+          "pre_distance_counts": {
+            "at_least_1m": 243,
+            "inside_protocol": 15,
+            "outside_protocol_below_1m": 12
+          },
+          "modes": {
+            "explore": 139,
+            "get_close_to_stair": 56,
+            "initialize": 13,
+            "navigate": 29,
+            "climb_stair": 30,
+            "look_up_back": 2,
+            "look_for_downstair": 1
+          }
+        }
+      },
+      "navigate_steps": 11317,
+      "missing_nav_xy": 0,
+      "missing_nav_bearing": 0,
+      "near_forward_steps": 545,
+      "near_forward_episodes": 309,
+      "near_forward_unknown_bearing": 0,
+      "near_bearing_behind_steps": 1,
+      "near_bearing_behind_episodes": 1,
+      "near_bearing_behind_moved_farther_1cm": 1,
+      "near_bearing_behind_moved_closer_1cm": 0,
+      "near_forward_exit_steps": 5,
+      "near_forward_exit_episodes": 5,
+      "near_forward_enter_steps": 0
+    },
+    "1": {
+      "n": 1290,
+      "terminal": {
+        "protocol_success": 1290
+      },
+      "branches": {
+        "frontier_current_floor_empty": {
+          "n": 5,
+          "ever_inside": 5,
+          "median_terminal_pre_m": 0.04763905704021454,
+          "pre_at_least_3m": 0,
+          "pre_distance_counts": {
+            "inside_protocol": 5
+          },
+          "modes": {
+            "explore": 5
+          }
+        },
+        "navigate_pointnav_delegated": {
+          "n": 1,
+          "ever_inside": 1,
+          "median_terminal_pre_m": 0.04731912165880203,
+          "pre_at_least_3m": 0,
+          "pre_distance_counts": {
+            "inside_protocol": 1
+          },
+          "modes": {
+            "navigate": 1
+          }
+        },
+        "navigate_xy_at_most_0.6": {
+          "n": 1103,
+          "ever_inside": 1103,
+          "median_terminal_pre_m": 0.035777732729911804,
+          "pre_at_least_3m": 0,
+          "pre_distance_counts": {
+            "inside_protocol": 1103
+          },
+          "modes": {
+            "navigate": 1103
+          }
+        },
+        "navigate_xy_change_below_0.1": {
+          "n": 181,
+          "ever_inside": 181,
+          "median_terminal_pre_m": 0.043949343264102936,
+          "pre_at_least_3m": 0,
+          "pre_distance_counts": {
+            "inside_protocol": 181
+          },
+          "modes": {
+            "navigate": 181
+          }
+        }
+      },
+      "navigate_steps": 23005,
+      "missing_nav_xy": 0,
+      "missing_nav_bearing": 0,
+      "near_forward_steps": 2189,
+      "near_forward_episodes": 1262,
+      "near_forward_unknown_bearing": 0,
+      "near_bearing_behind_steps": 2,
+      "near_bearing_behind_episodes": 2,
+      "near_bearing_behind_moved_farther_1cm": 1,
+      "near_bearing_behind_moved_closer_1cm": 0,
+      "near_forward_exit_steps": 1,
+      "near_forward_exit_episodes": 1,
+      "near_forward_enter_steps": 23
+    }
+  },
+  "scope": "Printed terminal branch under the audited policy. A legal viewpoint distance and an internal 2D goal distance are distinct. Nearby forward actions come from the active navigate rule with 0.6 < XY < 1.0. Physical collisions, candidate identity and intervention effects are unobserved.",
+  "sha256": {
+    "data/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "diagnostics/full_opportunities_01/episodes.jsonl": "aeb5e6d1795f0a1ba6add603e1b4a28fc3f53dd8021b2ced0d267cdee27a97ef",
+    "diagnostics/module_events_01/timeline.jsonl.gz": "e672da5856ae2d6f1de527e1adffaf881ccaeaee786878f3b5f9bbeaa3ca6e9f",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/audit_terminal_controller.py": "cd4abd44598f22f7a1dda30560f1af08b17b6f1220696dac6dc69faf121522b4"
+  }
+}

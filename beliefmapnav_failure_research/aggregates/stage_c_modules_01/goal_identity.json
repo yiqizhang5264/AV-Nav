@@ -1,0 +1,18 @@
+{
+  "counts": {
+    "episodes": 2000,
+    "keys": 97,
+    "goal_instances": 432,
+    "checked_by_render_keys": 22,
+    "strict_same_keys": 92,
+    "strict_same_episodes": 1901
+  },
+  "distinct_goals_keys": 97,
+  "table_variants": {},
+  "inputs": {
+    "data/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "diagnostics/full_opportunities_01/episodes.jsonl": "aeb5e6d1795f0a1ba6add603e1b4a28fc3f53dd8021b2ced0d267cdee27a97ef",
+    "diagnostics/stage_c_semantic_01/windows.jsonl": "f8adcba43e5aed3b38d4b1aa42c44fda2919859afcc0fbba8abd72b3fd2b408b",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/audit_goal_semantic_identity.py": "ce3a07d5f88c3f57a5de1aaf8875251286134749a2cc70d79fc2f9aa348e649d"
+  }
+}

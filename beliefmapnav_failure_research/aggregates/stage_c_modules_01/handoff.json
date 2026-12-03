@@ -1,0 +1,479 @@
+{
+  "whole": {
+    "failure": {
+      "episodes_or_link_positions": 710,
+      "steps": {
+        "decisions": 218128,
+        "positive": 4247,
+        "positive_navigate": 3598,
+        "positive_explore": 336,
+        "positive_explore_no_ordered_print": 329,
+        "ordered": 7,
+        "ordered_after_final_post": 7
+      },
+      "presence": {
+        "decisions": 710,
+        "positive": 399,
+        "positive_navigate": 379,
+        "positive_explore": 34,
+        "positive_explore_no_ordered_print": 33,
+        "ordered": 7,
+        "ordered_after_final_post": 7
+      }
+    },
+    "success": {
+      "episodes_or_link_positions": 1290,
+      "steps": {
+        "decisions": 202431,
+        "positive": 15177,
+        "positive_navigate": 14154,
+        "positive_explore": 108,
+        "positive_explore_no_ordered_print": 103,
+        "ordered": 5,
+        "ordered_after_final_post": 5
+      },
+      "presence": {
+        "decisions": 1290,
+        "positive": 1285,
+        "positive_navigate": 1278,
+        "positive_explore": 11,
+        "positive_explore_no_ordered_print": 11,
+        "ordered": 5,
+        "ordered_after_final_post": 5
+      }
+    }
+  },
+  "whole_by_policy_hash_and_basis": {
+    "46b91989a08ad81f91d60759dde3a3ce5b45ca2755ad734cef546df0ff9738b5|early suite AV-Nav commit 542abd9; pre-repair backup /home/zyq/BeliefMapNav-repro/c9800d0/vlfm/policy/base_objectnav_policy.py.pre_vqa_parser_ca97a0e; exact SHA256 matches CRLF file in pinned source archive": {
+      "failure": {
+        "episodes_or_link_positions": 8,
+        "steps": {
+          "decisions": 2805,
+          "positive": 79,
+          "positive_navigate": 62,
+          "positive_explore": 17,
+          "positive_explore_no_ordered_print": 17
+        },
+        "presence": {
+          "decisions": 8,
+          "positive": 5,
+          "positive_navigate": 5,
+          "positive_explore": 2,
+          "positive_explore_no_ordered_print": 2
+        }
+      },
+      "success": {
+        "episodes_or_link_positions": 1,
+        "steps": {
+          "decisions": 60,
+          "positive": 1,
+          "positive_navigate": 1
+        },
+        "presence": {
+          "decisions": 1,
+          "positive": 1,
+          "positive_navigate": 1
+        }
+      }
+    },
+    "26be5f865f16cf797a6b1049daf3d4c7fe030ec7d7d224da39fb123691db9112|suite_manifest": {
+      "failure": {
+        "episodes_or_link_positions": 49,
+        "steps": {
+          "decisions": 13335,
+          "positive": 207,
+          "positive_navigate": 196,
+          "positive_explore": 5,
+          "positive_explore_no_ordered_print": 5
+        },
+        "presence": {
+          "decisions": 49,
+          "positive": 31,
+          "positive_navigate": 30,
+          "positive_explore": 2,
+          "positive_explore_no_ordered_print": 2
+        }
+      },
+      "success": {
+        "episodes_or_link_positions": 52,
+        "steps": {
+          "decisions": 7883,
+          "positive": 533,
+          "positive_navigate": 524
+        },
+        "presence": {
+          "decisions": 52,
+          "positive": 52,
+          "positive_navigate": 51
+        }
+      }
+    },
+    "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d|suite_manifest": {
+      "failure": {
+        "episodes_or_link_positions": 653,
+        "steps": {
+          "decisions": 201988,
+          "positive": 3961,
+          "positive_navigate": 3340,
+          "positive_explore": 314,
+          "positive_explore_no_ordered_print": 307,
+          "ordered": 7,
+          "ordered_after_final_post": 7
+        },
+        "presence": {
+          "decisions": 653,
+          "positive": 363,
+          "positive_navigate": 344,
+          "positive_explore": 30,
+          "positive_explore_no_ordered_print": 29,
+          "ordered": 7,
+          "ordered_after_final_post": 7
+        }
+      },
+      "success": {
+        "episodes_or_link_positions": 1237,
+        "steps": {
+          "decisions": 194488,
+          "positive": 14643,
+          "positive_navigate": 13629,
+          "positive_explore": 108,
+          "positive_explore_no_ordered_print": 103,
+          "ordered": 5,
+          "ordered_after_final_post": 5
+        },
+        "presence": {
+          "decisions": 1237,
+          "positive": 1232,
+          "positive_navigate": 1226,
+          "positive_explore": 11,
+          "positive_explore_no_ordered_print": 11,
+          "ordered": 5,
+          "ordered_after_final_post": 5
+        }
+      }
+    }
+  },
+  "matched_entry_up_to_six": {
+    "links": 118,
+    "sides": {
+      "failure": {
+        "weighted": {
+          "episodes_or_link_positions": 118,
+          "steps": {
+            "decisions": 708,
+            "positive": 76,
+            "positive_explore": 13,
+            "positive_explore_no_ordered_print": 11,
+            "positive_navigate": 63,
+            "ordered": 2,
+            "ordered_after_final_post": 2
+          },
+          "presence": {
+            "decisions": 118,
+            "positive": 18,
+            "positive_explore": 5,
+            "positive_explore_no_ordered_print": 3,
+            "positive_navigate": 15,
+            "ordered": 2,
+            "ordered_after_final_post": 2
+          }
+        },
+        "unique": {
+          "episodes_or_link_positions": 118,
+          "steps": {
+            "decisions": 708,
+            "positive": 76,
+            "positive_explore": 13,
+            "positive_explore_no_ordered_print": 11,
+            "positive_navigate": 63,
+            "ordered": 2,
+            "ordered_after_final_post": 2
+          },
+          "presence": {
+            "decisions": 118,
+            "positive": 18,
+            "positive_explore": 5,
+            "positive_explore_no_ordered_print": 3,
+            "positive_navigate": 15,
+            "ordered": 2,
+            "ordered_after_final_post": 2
+          }
+        }
+      },
+      "success": {
+        "weighted": {
+          "episodes_or_link_positions": 118,
+          "steps": {
+            "decisions": 708,
+            "positive": 199,
+            "positive_navigate": 198
+          },
+          "presence": {
+            "decisions": 118,
+            "positive": 51,
+            "positive_navigate": 50
+          }
+        },
+        "unique": {
+          "episodes_or_link_positions": 72,
+          "steps": {
+            "decisions": 432,
+            "positive": 151,
+            "positive_navigate": 150
+          },
+          "presence": {
+            "decisions": 72,
+            "positive": 41,
+            "positive_navigate": 40
+          }
+        }
+      }
+    },
+    "paired_presence": {
+      "positive_explore": {
+        "neither": 113,
+        "failure_only": 5
+      },
+      "ordered": {
+        "neither": 116,
+        "failure_only": 2
+      },
+      "positive_navigate": {
+        "success_only": 38,
+        "neither": 65,
+        "both": 12,
+        "failure_only": 3
+      }
+    }
+  },
+  "matched_both_full_six": {
+    "links": 118,
+    "sides": {
+      "failure": {
+        "weighted": {
+          "episodes_or_link_positions": 118,
+          "steps": {
+            "decisions": 708,
+            "positive": 76,
+            "positive_explore": 13,
+            "positive_explore_no_ordered_print": 11,
+            "positive_navigate": 63,
+            "ordered": 2,
+            "ordered_after_final_post": 2
+          },
+          "presence": {
+            "decisions": 118,
+            "positive": 18,
+            "positive_explore": 5,
+            "positive_explore_no_ordered_print": 3,
+            "positive_navigate": 15,
+            "ordered": 2,
+            "ordered_after_final_post": 2
+          }
+        },
+        "unique": {
+          "episodes_or_link_positions": 118,
+          "steps": {
+            "decisions": 708,
+            "positive": 76,
+            "positive_explore": 13,
+            "positive_explore_no_ordered_print": 11,
+            "positive_navigate": 63,
+            "ordered": 2,
+            "ordered_after_final_post": 2
+          },
+          "presence": {
+            "decisions": 118,
+            "positive": 18,
+            "positive_explore": 5,
+            "positive_explore_no_ordered_print": 3,
+            "positive_navigate": 15,
+            "ordered": 2,
+            "ordered_after_final_post": 2
+          }
+        }
+      },
+      "success": {
+        "weighted": {
+          "episodes_or_link_positions": 118,
+          "steps": {
+            "decisions": 708,
+            "positive": 199,
+            "positive_navigate": 198
+          },
+          "presence": {
+            "decisions": 118,
+            "positive": 51,
+            "positive_navigate": 50
+          }
+        },
+        "unique": {
+          "episodes_or_link_positions": 72,
+          "steps": {
+            "decisions": 432,
+            "positive": 151,
+            "positive_navigate": 150
+          },
+          "presence": {
+            "decisions": 72,
+            "positive": 41,
+            "positive_navigate": 40
+          }
+        }
+      }
+    },
+    "paired_presence": {
+      "positive_explore": {
+        "neither": 113,
+        "failure_only": 5
+      },
+      "ordered": {
+        "neither": 116,
+        "failure_only": 2
+      },
+      "positive_navigate": {
+        "success_only": 38,
+        "neither": 65,
+        "both": 12,
+        "failure_only": 3
+      }
+    }
+  },
+  "examples": {
+    "0_positive_navigate": {
+      "uid": "4ok3usBNeis:30",
+      "success": 0,
+      "step": 64,
+      "action": 1,
+      "mode": "navigate",
+      "action_lf": 190634,
+      "stdout": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0218_0400/attempt_001/stdout.log",
+      "prints": [
+        [
+          190631,
+          "map_post_true"
+        ]
+      ],
+      "flags": [
+        "positive",
+        "positive_navigate"
+      ]
+    },
+    "0_positive_explore_no_ordered_print": {
+      "uid": "4ok3usBNeis:41",
+      "success": 0,
+      "step": 471,
+      "action": 1,
+      "mode": "explore",
+      "action_lf": 209231,
+      "stdout": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0218_0400/attempt_001/stdout.log",
+      "prints": [
+        [
+          209230,
+          "map_post_true"
+        ]
+      ],
+      "flags": [
+        "positive",
+        "positive_explore",
+        "positive_explore_no_ordered_print"
+      ]
+    },
+    "1_positive_navigate": {
+      "uid": "4ok3usBNeis:0",
+      "success": 1,
+      "step": 49,
+      "action": 1,
+      "mode": "navigate",
+      "action_lf": 158372,
+      "stdout": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0218_0400/attempt_001/stdout.log",
+      "prints": [
+        [
+          158369,
+          "map_post_true"
+        ]
+      ],
+      "flags": [
+        "positive",
+        "positive_navigate"
+      ]
+    },
+    "0_ordered": {
+      "uid": "5cdEh9F2hJL:14",
+      "success": 0,
+      "step": 39,
+      "action": 2,
+      "mode": "explore",
+      "action_lf": 329071,
+      "stdout": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/stdout.log",
+      "prints": [
+        [
+          329061,
+          "map_post_true"
+        ],
+        [
+          329068,
+          "goal_invalidation"
+        ]
+      ],
+      "flags": [
+        "positive",
+        "positive_explore",
+        "ordered",
+        "ordered_after_final_post"
+      ]
+    },
+    "1_positive_explore_no_ordered_print": {
+      "uid": "QaLdnwvtxbs:44",
+      "success": 1,
+      "step": 125,
+      "action": 1,
+      "mode": "explore",
+      "action_lf": 528031,
+      "stdout": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/1050_1450/attempt_001/stdout.log",
+      "prints": [
+        [
+          528028,
+          "map_post_true"
+        ]
+      ],
+      "flags": [
+        "positive",
+        "positive_explore",
+        "positive_explore_no_ordered_print"
+      ]
+    },
+    "1_ordered": {
+      "uid": "bxsVRursffK:52",
+      "success": 1,
+      "step": 97,
+      "action": 3,
+      "mode": "explore",
+      "action_lf": 279885,
+      "stdout": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stdout.log",
+      "prints": [
+        [
+          279880,
+          "map_post_true"
+        ],
+        [
+          279882,
+          "goal_invalidation"
+        ]
+      ],
+      "flags": [
+        "positive",
+        "positive_explore",
+        "ordered",
+        "ordered_after_final_post"
+      ]
+    }
+  },
+  "units": "One decision per final Step print. 'ordered' requires a map_post_true at smaller LF than an invalidation in the same final explore cycle. 'ordered_after_final_post' also requires an invalidation after the last printed True or False. Neither identifies the physical instance. Absent print does not assert absence of a goal change. Matched windows cover t-5 through first eligible pre-action step t, clipped at zero. Reused controls count per link in weighted.",
+  "sha256": {
+    "diagnostics/module_events_02/timeline.jsonl.gz": "02ae2945d9319f579d0a0cb4860d1d1fc2d1a4df7483f6962cb0b62c68c74d71",
+    "diagnostics/module_events_02/episodes.jsonl": "3d56628f73ae03293ed7321b527f62ae225d97b72164bb6df29980c6685c8a6a",
+    "diagnostics/full_opportunity_summary_01/matched_entry_pairs.csv": "d750d21eec384b5e89c4e9567502b51ffd7b371460c7cbbd1cbfb6c67863c9c9",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/audit_cloud_handoff.py": "8565de4561e9810975a40d8c0850a31484c4ca74e6f09c39c2c7d024d4de7aea"
+  }
+}
