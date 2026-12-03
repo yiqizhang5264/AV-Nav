@@ -1,0 +1,510 @@
+{
+  "uid": "bxsVRursffK:83",
+  "last_included_begin": 39,
+  "last_included_finish": 38,
+  "run_inputs": {
+    "control": {
+      "prefix_byte_segment_sha256": "c8fe080fb4779f29614a69dff92ce8fec206e7a43e3aaded2d815c465cae46c6",
+      "observer_byte_segment_sha256": "889e9adc2df61c26ea557d327915ad8c7f13a670fa386939095d04459243f62f"
+    },
+    "treatment": {
+      "prefix_byte_segment_sha256": "d97f0c1a28b86ac3b6f80ac096399c218ec88574e61abbe8670fbfcba2bba8ce",
+      "observer_byte_segment_sha256": "889e9adc2df61c26ea557d327915ad8c7f13a670fa386939095d04459243f62f"
+    }
+  },
+  "source_sha256": {
+    "policy/itm_policy.py": "4f12ea61bd85ddc61bbf083a7a930c7d3f911f6177667a2074e1489cc52ac605",
+    "policy/utils/acyclic_enforcer.py": "905c4cd56bec9d021f2be688018d1e0c2bda6cb1e87aff97a634f729fe305278",
+    "policy/habitat_policies.py": "b54171942fdcaf6e92cf9b40f54a89362bba38d13bfaf0db3eb7456978a859e5",
+    "mapping/openfusion/slam.py": "0210ba492dd592609673dc17f9d66fd255476fe8cd0f7e559992d261682709d1",
+    "mapping/openfusion/state.py": "155adc88e717ccaec7e48c934a1b1749956bfe991b6d8e7b0d28c3934fd48880",
+    "planner/SA_inte.py": "de3c95763d47e489337032b8de31333ac09a733dfab9c4b00647aa7ce48f53a9"
+  },
+  "field_accesses": [
+    [
+      "policy/itm_policy.py",
+      "__init__",
+      157,
+      "room_coords",
+      "Store"
+    ],
+    [
+      "policy/itm_policy.py",
+      "__init__",
+      158,
+      "room_categories",
+      "Store"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_explore",
+      285,
+      "gain_dict",
+      "Store"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_get_policy_info",
+      542,
+      "gain_dict",
+      "Load"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_get_policy_info",
+      543,
+      "gain_dict",
+      "Load"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_get_policy_info",
+      558,
+      "room_categories",
+      "Store"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_get_policy_info",
+      558,
+      "room_coords",
+      "Store"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_get_policy_info",
+      570,
+      "room_coords",
+      "Load"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_get_policy_info",
+      573,
+      "room_categories",
+      "Load"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_get_policy_info",
+      573,
+      "room_categories",
+      "Load"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_get_policy_info",
+      576,
+      "room_categories",
+      "Load"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_reset",
+      178,
+      "gain_dict",
+      "Store"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_reset",
+      179,
+      "room_coords",
+      "Store"
+    ],
+    [
+      "policy/itm_policy.py",
+      "_reset",
+      180,
+      "room_categories",
+      "Store"
+    ]
+  ],
+  "all_differences": {
+    "begin/policy/gain_dict": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "begin/policy/room_categories": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "begin/policy/room_coords": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "finish/route_solver_calls": [
+      16,
+      17,
+      18,
+      19,
+      25,
+      26,
+      32,
+      34,
+      35,
+      36,
+      38
+    ],
+    "begin/acyclic/history": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "begin/planner": [
+      17,
+      18,
+      19,
+      20,
+      26,
+      27,
+      33,
+      35,
+      36,
+      37,
+      39
+    ],
+    "begin/policy/_last_value": [
+      39
+    ]
+  },
+  "occurrence_decisions": {
+    "first_produced_display_difference": 12,
+    "first_joint_sa_difference": 16,
+    "first_selected_score_difference": 38
+  },
+  "windows": {
+    "12": {
+      "control": {
+        "image_relative": "merge_images/1/12.jpg",
+        "jpg_sha256": "9a21a17f3de31d2d521d3f334a1e470e81b29a6b6438bd0d838c8ddf5465f393",
+        "sa": "e993ae4788de50553ad597a63ccbe3c42cebc7cd80e7ae82f89b82fc19d2cc3a",
+        "sa_draws": "dcd962da8b4b0910373b4b0ba43e19eb7e8dbda8a35c786d512a3e3d8a97cb90",
+        "observed": {
+          "action": 2,
+          "mode": "explore",
+          "xy": [
+            0.0,
+            -0.0
+          ],
+          "pointnav": [
+            {
+              "kind": "pointnav",
+              "goal": [
+                0.5,
+                1.764645
+              ],
+              "allow_stop": false
+            }
+          ]
+        },
+        "value_at_next_begin": "aeb255b92a35031e23d52717e41cf772807b6cb551dab49e1b15156cc07828ef",
+        "recovered_selected_value": null
+      },
+      "treatment": {
+        "image_relative": "merge_images/1/12.jpg",
+        "jpg_sha256": "9a21a17f3de31d2d521d3f334a1e470e81b29a6b6438bd0d838c8ddf5465f393",
+        "sa": "e993ae4788de50553ad597a63ccbe3c42cebc7cd80e7ae82f89b82fc19d2cc3a",
+        "sa_draws": "dcd962da8b4b0910373b4b0ba43e19eb7e8dbda8a35c786d512a3e3d8a97cb90",
+        "observed": {
+          "action": 2,
+          "mode": "explore",
+          "xy": [
+            0.0,
+            -0.0
+          ],
+          "pointnav": [
+            {
+              "kind": "pointnav",
+              "goal": [
+                0.5,
+                1.764645
+              ],
+              "allow_stop": false
+            }
+          ]
+        },
+        "value_at_next_begin": "aeb255b92a35031e23d52717e41cf772807b6cb551dab49e1b15156cc07828ef",
+        "recovered_selected_value": null
+      }
+    },
+    "13": {
+      "control": {
+        "image_relative": "merge_images/1/13.jpg",
+        "jpg_sha256": "c435650e4c23208b4f79f79a398c2eadde6ca56ffe796a3db055c59a0f09bf49",
+        "sa": "1737daabc6ee92f0a99ea41bb948f0285b78117c514057062d07991854659683",
+        "sa_draws": "4156e9782bf7111c8627dd1f872f7b89eac8926b5033347cce1d6ef69ec346bf",
+        "observed": {
+          "action": 2,
+          "mode": "explore",
+          "xy": [
+            0.0,
+            -0.0
+          ],
+          "pointnav": [
+            {
+              "kind": "pointnav",
+              "goal": [
+                0.5,
+                1.764645
+              ],
+              "allow_stop": false
+            }
+          ]
+        },
+        "value_at_next_begin": "4f959a2f29b00f7e392b86550d7caad041e59a78f9d20d5fad73561807eef99b",
+        "recovered_selected_value": null
+      },
+      "treatment": {
+        "image_relative": "merge_images/1/13.jpg",
+        "jpg_sha256": "c435650e4c23208b4f79f79a398c2eadde6ca56ffe796a3db055c59a0f09bf49",
+        "sa": "1737daabc6ee92f0a99ea41bb948f0285b78117c514057062d07991854659683",
+        "sa_draws": "4156e9782bf7111c8627dd1f872f7b89eac8926b5033347cce1d6ef69ec346bf",
+        "observed": {
+          "action": 2,
+          "mode": "explore",
+          "xy": [
+            0.0,
+            -0.0
+          ],
+          "pointnav": [
+            {
+              "kind": "pointnav",
+              "goal": [
+                0.5,
+                1.764645
+              ],
+              "allow_stop": false
+            }
+          ]
+        },
+        "value_at_next_begin": "4f959a2f29b00f7e392b86550d7caad041e59a78f9d20d5fad73561807eef99b",
+        "recovered_selected_value": null
+      }
+    },
+    "16": {
+      "control": {
+        "image_relative": "merge_images/1/16.jpg",
+        "jpg_sha256": "266438bc99b76724a9bd7e4ac615050e55d400535053b5af36bd4565117a56af",
+        "sa": "36dc1e946772aabea9df7f21c72d1aa1476df8806328e303d904d0de7ed0b486",
+        "sa_draws": "eaed88384a127e29d0ca6936254a5fe1f7a6863e8e0839a4f6474546f9c4406d",
+        "observed": {
+          "action": 1,
+          "mode": "explore",
+          "xy": [
+            -0.0,
+            0.25
+          ],
+          "pointnav": [
+            {
+              "kind": "pointnav",
+              "goal": [
+                0.517678,
+                1.767678
+              ],
+              "allow_stop": false
+            }
+          ]
+        },
+        "value_at_next_begin": "a5d071c1d7b2a195fe76a1ccef001c6dd534706e0255391132991384fba84e97",
+        "recovered_selected_value": {
+          "value": 17.043502807617188,
+          "float32_bits": "41885918",
+          "logged_hash": "a5d071c1d7b2a195fe76a1ccef001c6dd534706e0255391132991384fba84e97"
+        }
+      },
+      "treatment": {
+        "image_relative": "merge_images/1/16.jpg",
+        "jpg_sha256": "eb421bd617ffcf9a3a26889dbf71a1aef4e9ac485235d398e927b496fdabedfa",
+        "sa": "c13ce7e10d9f1f44e231ef2c878a47c4948b0d705b3af3626c612c5dde9d555e",
+        "sa_draws": "eaed88384a127e29d0ca6936254a5fe1f7a6863e8e0839a4f6474546f9c4406d",
+        "observed": {
+          "action": 1,
+          "mode": "explore",
+          "xy": [
+            -0.0,
+            0.25
+          ],
+          "pointnav": [
+            {
+              "kind": "pointnav",
+              "goal": [
+                0.517678,
+                1.767678
+              ],
+              "allow_stop": false
+            }
+          ]
+        },
+        "value_at_next_begin": "a5d071c1d7b2a195fe76a1ccef001c6dd534706e0255391132991384fba84e97",
+        "recovered_selected_value": {
+          "value": 17.043502807617188,
+          "float32_bits": "41885918",
+          "logged_hash": "a5d071c1d7b2a195fe76a1ccef001c6dd534706e0255391132991384fba84e97"
+        }
+      }
+    },
+    "38": {
+      "control": {
+        "image_relative": "merge_images/1/38.jpg",
+        "jpg_sha256": "e5a30cb3d50af641f0f80a2b4ee970cd5c998ca01bb5a3d5ec28ed5883763d4a",
+        "sa": "9c941b813b11ebdfe79cf20e2c9a717222bf73062e02f40367049936fb6b5e63",
+        "sa_draws": "42e249d8b9097491398bd62fe9a459e699475f069119d7cb3d3ec1fdda9bea70",
+        "observed": {
+          "action": 1,
+          "mode": "explore",
+          "xy": [
+            -0.216507,
+            3.424039
+          ],
+          "pointnav": [
+            {
+              "kind": "pointnav",
+              "goal": [
+                -0.65,
+                5.325
+              ],
+              "allow_stop": false
+            }
+          ]
+        },
+        "value_at_next_begin": "19cb38751318829a2bfea3d97c52b197aaf2fbab801e584fb54870fc7981e471",
+        "recovered_selected_value": {
+          "value": 41.23954391479492,
+          "float32_bits": "4224f54b",
+          "logged_hash": "19cb38751318829a2bfea3d97c52b197aaf2fbab801e584fb54870fc7981e471"
+        }
+      },
+      "treatment": {
+        "image_relative": "merge_images/1/38.jpg",
+        "jpg_sha256": "e5a30cb3d50af641f0f80a2b4ee970cd5c998ca01bb5a3d5ec28ed5883763d4a",
+        "sa": "493531906d1e214500c16280271474c09ed63e0cd3d842b4942fa418dfe16e71",
+        "sa_draws": "42e249d8b9097491398bd62fe9a459e699475f069119d7cb3d3ec1fdda9bea70",
+        "observed": {
+          "action": 1,
+          "mode": "explore",
+          "xy": [
+            -0.216507,
+            3.424039
+          ],
+          "pointnav": [
+            {
+              "kind": "pointnav",
+              "goal": [
+                -0.65,
+                5.325
+              ],
+              "allow_stop": false
+            }
+          ]
+        },
+        "value_at_next_begin": "bb344014ba33a25303a3a5808b706dbe6126d74b37bbaa7dd383b74753a9da10",
+        "recovered_selected_value": {
+          "value": 41.23954772949219,
+          "float32_bits": "4224f54c",
+          "logged_hash": "bb344014ba33a25303a3a5808b706dbe6126d74b37bbaa7dd383b74753a9da10"
+        }
+      }
+    }
+  },
+  "float32_integer_bins": [
+    17,
+    41
+  ],
+  "comparison": "Matched-step values after the first divergence are descriptive; acceptance remains the original full-prefix comparison."
+}

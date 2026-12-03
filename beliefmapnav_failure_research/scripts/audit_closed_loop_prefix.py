@@ -89,7 +89,10 @@ def _event_groups(stats, t, phase, events_a, events_b):
 
 
 def _record_ledger(counts, phase, t, a, b):
-    for field in sorted(set(a) | set(b)):
+    group_names = set(a) | set(b)
+    if phase in ("finish", "branch"):
+        group_names.update(("policy_events","cupy_draws","route_solver_calls"))
+    for field in sorted(group_names):
         counts.compare(f"ledger.{phase}/{field}", phase, t, a.get(field,MISSING), b.get(field,MISSING))
 
 
@@ -117,15 +120,20 @@ def audit(control, treatment):
         comparisons["begin"] += 1
         counts.compare("observer.xy","begin",t,ra["xy"],rb["xy"])
         for name in ("rgb_sha256","camera_xyz","gps_body_height","floor"):
-            counts.compare("observer."+name,"pre_lookup",t,_camera(ra,name),_camera(rb,name))
+            left,right = _camera(ra,name),_camera(rb,name)
+            counts.compare("observer."+name,"pre_lookup",t,left,right)
+            for camera in {v["camera"] for r in (ra,rb) for v in r.get("views",[])}:
+                counts.compare(f"observer.camera{camera}/{name}","pre_lookup",t,
+                               left.get(camera,MISSING) if left is not MISSING else MISSING,
+                               right.get(camera,MISSING) if right is not MISSING else MISSING)
         counts.compare("observer.detector_summaries","pre_lookup",t,ra.get("detectors",MISSING),rb.get("detectors",MISSING))
-        _event_groups(counts,t,"pre_lookup",_events_before_lookup(ra),_events_before_lookup(rb))
+        early_a,early_b = _events_before_lookup(ra),_events_before_lookup(rb)
+        _event_groups(counts,t,"pre_lookup",early_a,early_b)
         if (t,"finish") in a and (t,"finish") in b:
             _record_ledger(counts, "finish", t, a[t,"finish"], b[t,"finish"])
             for k,field in (("issued_action","action"),("mode","mode"),("goal_after","goal_after")):
                 counts.compare("observer."+k, "finish",t,ra[field],rb[field])
-            _event_groups(counts,t,"finish",ra["events"][len(_events_before_lookup(ra)):],
-                          rb["events"][len(_events_before_lookup(rb)):])
+            _event_groups(counts,t,"finish",ra["events"][len(early_a):],rb["events"][len(early_b):])
             comparisons["finish"] += 1
         elif (t,"branch") in a and (t,"branch") in b:
             _record_ledger(counts, "branch", t, a[t,"branch"], b[t,"branch"])
