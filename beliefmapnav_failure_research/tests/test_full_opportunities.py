@@ -73,6 +73,7 @@ class FullOpportunityTests(unittest.TestCase):
             replay.replay(None, engines, row, [("move", 1, 8), ("explore", 0, 9)], rec, .01)
         self.assertEqual(rec["status"], "aligned")
         self.assertEqual(rec["actions_sha256"], hashlib.sha256(bytes([1, 0])).hexdigest())
+        self.assertEqual(rec["cached_distance_trace_m"], [3., .02, .02])
         self.assertEqual(rec["opportunities"]["stop_opportunity_ordinal"], 1)
         self.assertEqual(rec["opportunities"]["boundaries"][0]["first_stdout_lf"], 9)
         self.assertAlmostEqual(rec["start_info_delta_m"], -0.17)

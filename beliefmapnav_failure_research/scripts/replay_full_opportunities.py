@@ -191,6 +191,7 @@ def replay(hs, engines, row, steps, r, tolerance):
     path_length = sum(float(np.linalg.norm(b - a)) for a, b in zip(poses, poses[1:]))
     start_info = float(row["initial_geodesic_distance"])
     r.update(goals_key=goals_key, dataset_sha256=dataset_sha, episode_row_sha256=row["dataset_row_sha256"],
+             cached_distance_trace_m=distances,
              start_position_error_m=position_error, start_rotation_quaternion_error=q_error,
              start_info_distance_m=start_info, replay_start_distance_m=distances[0],
              start_info_delta_m=None if distances[0] is None else distances[0]-start_info,
@@ -261,7 +262,8 @@ def main():
                 rec = dict(episode_uid=row["episode_uid"], scene_id=row["scene_id"], target_category=row["target_category"],
                            success=int(row["success"]), action_count=int(row["action_print_count"]),
                            stdout_path=row["stdout_path"], stdout_start_line=int(row["stdout_start_line"]),
-                           stdout_stats_line=int(row["stdout_stats_line"]), opportunities=None, status="probe_failed")
+                           stdout_stats_line=int(row["stdout_stats_line"]), opportunities=None,
+                           cached_distance_trace_m=None, status="probe_failed")
                 try:
                     if error:
                         raise ValueError(error)
