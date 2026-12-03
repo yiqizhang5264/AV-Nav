@@ -53,13 +53,16 @@ def navigate_dispatch(path):
     # Preserve each original condition and assignment up to the action call.
     # Never execute PointNav on a made-up recurrent state.
     leaf_labels = {492: "direct_stop", 495: "direct_move_forward", 498: "pointnav_allow_stop"}
+
     class LabelAction(ast.NodeTransformer):
         def visit_Assign(self, node):
             if node.lineno in leaf_labels:
-                if len(node.targets) != 1 or not isinstance(node.targets[0], ast.Name) or node.targets[0].id != "pointnav_action":
+                if (len(node.targets) != 1 or not isinstance(node.targets[0], ast.Name)
+                        or node.targets[0].id != "pointnav_action"):
                     raise ValueError("Action site no longer writes a navigation action")
                 return ast.copy_location(ast.Return(ast.Constant(leaf_labels[node.lineno])), node)
             return node
+
     wrapper = ast.parse("def dispatch(self, cur_dis_to_goal):\n    pass")
     wrapper.body[0].body = [LabelAction().visit(decision)]
     env = {"np": np}
@@ -80,8 +83,8 @@ def classify_dispatch(dispatch, record, released):
     # hidden fraction can change a strict comparison. The near-guard distances
     # are evaluated only while the far guard is false.
     margin = 0.000005
-    ambiguous = abs(rho-1) <= margin or (rho < 1 and (abs(rho-0.6) <= margin
-                                               or abs(abs(rho-prev_min)-0.1) <= margin))
+    near_bound = abs(rho - 0.6) <= margin or abs(abs(rho - prev_min) - 0.1) <= margin
+    ambiguous = abs(rho - 1) <= margin or (rho < 1 and near_bound)
     if ambiguous:
         return dict(base, status="rounding_ambiguity_in_navigation_dispatch", estimated_rho_m=rho)
     leaf = dispatch(SimpleNamespace(min_distance_xy=prev_min), rho)
@@ -138,8 +141,18 @@ def boundary_checks(path):
         if got != expected:
             raise AssertionError(f"{name}: {got} differs from {expected}")
         rows.append(dict(case=name, once=admit, output=result))
+    dispatch = navigate_dispatch(path)
+    downstream = [
+        (0.5, math.inf, "direct_stop"), (0.8, math.inf, "direct_move_forward"),
+        (0.8, 0.81, "direct_stop"), (1.05, math.inf, "pointnav_allow_stop"),
+    ]
+    for rho, minimum, expected_leaf in downstream:
+        leaf = dispatch(SimpleNamespace(min_distance_xy=minimum), rho)
+        if leaf != expected_leaf:
+            raise AssertionError(f"Navigation at {rho} m dispatched to {leaf} instead of {expected_leaf}")
     return dict(policy_sha256=POLICY_SHA256, source_lines=[280, 329], modified_predicate=285,
-                inactive_hook_equal_to_original=len(rows), synthetic_cases=rows)
+                inactive_hook_equal_to_original=len(rows), synthetic_cases=rows,
+                navigation_dispatch_checks_passed=len(downstream))
 
 
 def main():

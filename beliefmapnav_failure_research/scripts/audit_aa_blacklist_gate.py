@@ -97,6 +97,8 @@ def analyse(header, rows):
                        attempts=e["attempts"], xy=row["xy"], mode_before=row["mode_before"],
                        prior_actions_sha256=prefix.hexdigest(), baseline_action=row["action"],
                        baseline_mode=row["mode"], baseline_goal_after=row["goal_after"],
+                       baseline_pointnav_calls=[dict(goal=p["goal"], allow_stop=p["allow_stop"])
+                                                for p in events if p["kind"] == "pointnav"],
                        anchor_t=None, anchor_distance_m=None, sample=sample,
                        baseline_rejection=True, witness=None,
                        reset_memory_known=known_reset_state, previous_reset_t=last_reset,
@@ -171,15 +173,19 @@ def compare_first_gate(episode, kernels):
     # matters to the counter only if the preceding mode was navigate.
     if inputs["mode"] == "navigate" and abs(math.dist(r["xy"], r["goal"])-RADIUS) <= DISTANCE_MARGIN:
         return dict(status="goal_to_robot_distance_rounding_ambiguity", t=first)
-    original, switched = kernels
+    original, switched = kernels[:2]
     baseline = evaluate(original, inputs, False)
     disabled = evaluate(switched, inputs, False)
     if baseline != disabled or baseline["goal"] is not None or baseline["reset_calls"] != 1:
         raise ValueError("Original and disabled probe do not reproduce the logged blacklist rejection")
     released = evaluate(switched, inputs, True)
-    return dict(status="paired_evaluation_of_v2_gate_only", t=first, previous_reset_t=r["previous_reset_t"],
+    result = dict(status="paired_evaluation_of_v2_gate_only", t=first, previous_reset_t=r["previous_reset_t"],
                 last_before=None, min_distance_before="inf", entries_before=entries, baseline=baseline,
                 disabled_equal=True, admit_once=released, episode_outcome_under_intervention=None)
+    if len(kernels) == 3:
+        from validate_blacklist_gate import classify_dispatch
+        result["dispatch"] = classify_dispatch(kernels[2], r, released)
+    return result
 
 
 def main():
@@ -190,8 +196,8 @@ def main():
     args = parser.parse_args()
     kernels = None
     if args.v2_policy:
-        from validate_blacklist_gate import compile_gate
-        kernels = compile_gate(args.v2_policy, False), compile_gate(args.v2_policy, True)
+        from validate_blacklist_gate import compile_gate, navigate_dispatch
+        kernels = compile_gate(args.v2_policy, False), compile_gate(args.v2_policy, True), navigate_dispatch(args.v2_policy)
     episodes = []
     for path in args.traces:
         rows = iter(jsonl(path))
