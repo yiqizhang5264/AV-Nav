@@ -22,5 +22,5 @@
 服务器 `diagnostics/aa_ep83_first_divergence_01/` 保留原图指纹、逐步校验、环带读数及小裁片；完整 JPG 仍位于各臂自己的结果目录。两份比较均只读已执行的共同动作前缀。可按下列命令从原件重建摘要，输出使用新的文件名。[复核脚本](../scripts/check_aa_frontier_prefix.py)
 
 ```bash
-/home/zyq/miniconda3/envs/vlfm/bin/python scripts/check_aa_frontier_prefix.py +  experiments/aa_wave1_20261203_01/paired_02 diagnostics/aa_ep83_first_divergence_01/verified.json
+/home/zyq/miniconda3/envs/vlfm/bin/python scripts/check_aa_frontier_prefix.py experiments/aa_wave1_20261203_01/paired_02 diagnostics/aa_ep83_first_divergence_01/verified.json
 ```
