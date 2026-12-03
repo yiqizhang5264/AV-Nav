@@ -34,15 +34,28 @@ def read_logged_steps(row):
     return steps
 
 
-def measure_window(steps, poses, distance, radius):
+def distance_query_indices(poses):
+    # Habitat-Lab DistanceToGoal.update_metric caches the last position which
+    # triggered a query, even if several sub-tolerance motions accumulate.
+    index = 0
+    indices = []
+    for i, current in enumerate(poses):
+        if not np.allclose(poses[index], current, atol=1e-4):
+            index = i
+        indices.append(index)
+    return indices
+
+
+def measure_window(steps, poses, distance, radius, query_indices):
     tail = []
     boundary = None
     for t in reversed(range(len(steps))):
         mode, action, line = steps[t]
         pre, post = poses[t:t + 2]
-        d = distance(pre)
+        d = distance(poses[query_indices[t]])
         item = dict(policy_step=t, mode=mode, action=action, stdout_lf_line=line,
-                    replay_pre_distance_m=d, replay_post_distance_m=distance(post),
+                    replay_pre_distance_m=d, replay_post_distance_m=distance(poses[query_indices[t+1]]),
+                    pre_refreshed_at_state=query_indices[t], post_refreshed_at_state=query_indices[t+1],
                     replay_base_displacement_m=float(np.linalg.norm(post - pre)))
         if d is None or d >= radius:
             boundary = item
@@ -81,12 +94,13 @@ def replay(hs, row, selected, tolerance):
             raise ValueError("Expected a loaded navigation mesh with zero rendering")
         poses = motion.run_motion(engine, episode, actions)
         distance = geometry.distance_query(hs, engine.pathfinder, np.concatenate([g for _, _, g in groups]))
-        end_pre, end_post = distance(poses[-2]), distance(poses[-1])
+        query_indices = distance_query_indices(poses)
+        end_pre, end_post = distance(poses[query_indices[-2]]), distance(poses[query_indices[-1]])
         errors = [None if v is None else v-ref for v, ref in ((end_pre, pre), (end_post, post))]
         height_range = float(np.ptp(poses[:, 1]))
         passed = all(v is not None and abs(v) < tolerance for v in errors) and (height_range > 0.9) == bool(stairs)
         turn_drifts = [float(np.linalg.norm(poses[t+1] - poses[t])) for t, a in enumerate(actions) if a in (2, 3)]
-        window = measure_window(steps, poses, distance, radius) if passed else None
+        window = measure_window(steps, poses, distance, radius, query_indices) if passed else None
         return dict(episode_uid=row["episode_uid"], target=row["target_category"],
                     status="endpoint_checks_passed" if passed else "unaligned",
                     stdout_path=row["stdout_path"], stdout_stats_line=int(row["stdout_stats_line"]),
