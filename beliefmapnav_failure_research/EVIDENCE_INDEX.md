@@ -4,6 +4,7 @@
 
 | 结论或问题 | 首选证据 | 复核方式 |
 |---|---|---|
+| 两段获批原版补录完整记录了 :81 t77–79 和 :52 t97–101 的候选撤销与空间门控 | `experiments/matched_handoff_prefix_20261203_01/arms/{ep81,ep52}/`、`diagnostics/matched_handoff_passive_points_01/` | 原始与当批动作逐项对齐，验证点云来源、首个合格命中、空间表面实例和身体至合法视点的测地距离。[逐臂报告](diagnostics/matched_handoff_appearance.md) |
 | :83 t143 在同一现场状态独立恢复两次，原版的路线及右转动作都重现，决策后有一个绘图字段不同 | `experiments/same_decision_restore_20261203_01/arm/decision_restores.json`、`diagnostic_end.json`、`observer.jsonl` | 原程序先执行，比较 222 组前／后指纹、完整路线求解调用、局部目标与 144 个历史观测。[同状态决策核验](diagnostics/decision_restore_results.md) |
 | t143 分别清零 RNN 或上一动作，使局部原策略由右转变成前进或左转 | `experiments/same_decision_restore_20261203_01/arm/pointnav_*.npz`、`diagnostics/pointnav_cpu_restore_01/report.json` | 两个独立 CPU 进程复算 5 份实际输入，分开记录 CPU 与 GPU 的动作、隐状态数值差。[表格与复现命令](diagnostics/pointnav_state_restore.md) |
 | 原地图保存的不同语义状态可生成同一文件，坐标索引侧文件通过换槽和继续写入检验 | `diagnostics/semantic_checkpoint_01/mapper.json`、`diagnostics/semantic_sidecar_02/sidecar.json` | 部署原生 CFState 的非空／空图和四种负控。单个小图试验没有估算完整 GPU 地图复制成本。[地图与模拟器检查](diagnostics/native_state_restore.md) |

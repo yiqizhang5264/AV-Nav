@@ -67,6 +67,10 @@
 
 在已走到第 143 步的 GPU worker 中，先记录未中断原版，再独立还原两次门控、原生前沿求解与局部策略。两次的 222 个决策前分组都与现场原版一致，前沿排序、局部目标及右转动作也都相同。决策后各有 1 组绘图收益数据不同。保持单次恢复边界内其余输入不变，控制器 CPU 复核中仅清零 RNN 改为前进，仅清零上一动作改为左转。原生模拟器、视觉和地图分别有独立恢复测试；将这些部分合在真实 GPU 上连续自主执行仍待检验。[同一状态原版对原版的结果、来源与边界](diagnostics/decision_restore_results.md)
 
+## 在新的一败一成中核验门控对象
+
+原版被动补录覆盖 `:81` 的 105 步和 `:52` 的 125 步，动作、模式均与各自历史前缀一致。六次空间命中实际选中的都是合法马桶 219。两例的首次合格命中在第 79、99 步，均处于合法停车位置。此前第 77、97 步首次撤销同一真实物体时，只有失败例 `:81` 已可停车。成功例 `:52` 在第 98 步前进了 0.25 米，到了第 99 步才进入合法半径，来自这两个相隔 0.25 米视点的新选点相距 3.89 厘米，仍被同一空间门拦截。本轮验证了当前选点的实例身份以及发生时机，未干预这两个案例，尚不能由此判定撤销导致历史成败。[逐点事件与原始证据](diagnostics/matched_handoff_appearance.md) · [分母和资源](aggregates/matched_handoff_passive_points_01/summary.json)
+
 ## 复现此前的终止干预
 
 服务器研究根目录为 `/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/`。终止干预输入为 `data/episode_master_index.csv`、`diagnostics/full_opportunities_01/episodes.jsonl` 和 `diagnostics/module_events_02/timeline.jsonl.gz`。结果文件 `diagnostics/invalidation_stop_01/{summary,triggers}.json` 分别以 `35208b3a2c83`、`8992f8b7f428` 为 SHA-256 前缀，脚本版本为 `76afad3`。单进程 CPU 实测 31.86 秒。运行时 Habitat 报告了一批场景模板通配符没有对应文件；全部 89 个实际使用的导航网格均通过加载和逐状态几何核验。

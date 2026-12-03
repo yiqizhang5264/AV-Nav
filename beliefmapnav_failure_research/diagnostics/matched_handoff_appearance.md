@@ -31,3 +31,18 @@ env CUDA_VISIBLE_DEVICES= PYTHONPATH="$H" LP_NUM_THREADS=2 OMP_NUM_THREADS=1 OPE
 
 服务器完整结果在 `diagnostics/matched_handoff_cpu_01/matched_handoff_01.json`，SHA-256 为 `eaa591fce6c21f594038aa081d0ed21fa7cb1d1e1c16e47776102eed9f4d16fc`。原始场景、录像、JPG、日志及基线代码均未修改。
 
+
+## 被动补录验证了哪些实际选点
+
+在同一部署版另起两次原版轨迹，冻结规则只登记事件。`:81` 的 105 步及 `:52` 的 125 步都在预定上限退出，均未实施放行或运行至终点。两组逐步动作和模式全程匹配各自原始记录；根据原生动作重放检查新 worker 的位置，最大 XY 偏差分别为 0.65 和 0.89 微米。原始图像没有保存逐点来源，新轨迹用来源 ID、选点 XY、高度、源相机位姿和语义网格第一层表面认证具体选点。[失败样本补录](../aggregates/matched_handoff_passive_points_01/ep81.json) · [成功样本补录](../aggregates/matched_handoff_passive_points_01/ep52.json)
+
+|样本|登记点及实际来源步|随后的空间命中|首次合格步及来源关系|合格时是否可停|
+|---|---|---|---|---|
+|`:81`|77 步登记来自第 56 步的实例 219 选点|78、79 两点均属 219，均可合法停车|79；两点各来自当步写入，选点相差 2.68 厘米，相机中心平移 0 m|是，0.04749 m|
+|`:52`|97 步登记来自第 76 步的实例 219 选点|98–101 四点均属 219；98 时距合法视点 0.24530 m，99–101 可停|99；98 与 99 的选点各来自当步写入，间距 3.89 厘米，相机实际平移 0.25 m|是，0.03850 m|
+
+两条前缀共 2 次登记、6 次空间命中。8 个所选点均与合法马桶 219 的表面一致，最大深度残差小于 1 毫米。第 78／98 步已有空间命中但尚无成对的新支持；第 79／99 步首次合格，成功样本第 100、101 步也合格。两例增加了真实候选被拒的直接证据，仍没有出现可用作负对照的错误候选。针对实际选点的结论属于新鲜被动轨迹，原图相同亦无法认证原版当时选择了相同点云行。
+
+全前缀逐图比较中，`:81` 有 86/105 张完整 JPG 与历史归档逐字节一致，另外 6 张第一面板解码后逐像素一致，余下 13 张的共同非饱和区域均在预设绝对外观阈值内；`:52` 对应 109/125、1 和 15 张。该量只描述历史调试图可见部分。针对候选窗口另做 CPU 原姿态渲染与错误时间帧对照，失败例 8/8、成功例 6/8 通过上节严格注册，后者第 94、95 步的时间身份仍无法由图像区分。[失败例全前缀图像对照](../aggregates/matched_handoff_passive_points_01/ep81_display.json) · [成功例全前缀图像对照](../aggregates/matched_handoff_passive_points_01/ep52_display.json)
+
+详细复核使用前一节的 CPU 环境，传入各 `arms/ep81`、`arms/ep52` 与尚不存在的 JSON 路径，分别调用 `scripts/annotate_passive_handoff_points.py ROOT ARM OUTPUT` 和 `scripts/compare_handoff_display_prefixes.py OUTPUT HISTORICAL_APPEARANCE DISPLAY_OUTPUT`。服务器输入在 `experiments/matched_handoff_prefix_20261203_01/`，两步输出在 `diagnostics/matched_handoff_passive_points_01/`。
