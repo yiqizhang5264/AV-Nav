@@ -1,0 +1,388 @@
+{
+  "treatment_minus_control_steps": 4,
+  "earliest_gate": 143,
+  "fields": {
+    "issued_action": {
+      "control_start": 139,
+      "treatment_start": 143,
+      "steps": 331,
+      "latest_mismatch_control_t": 138,
+      "mismatches_since_actual_gate": 0
+    },
+    "mode": {
+      "control_start": 139,
+      "treatment_start": 143,
+      "steps": 331,
+      "latest_mismatch_control_t": 138,
+      "mismatches_since_actual_gate": 0
+    },
+    "action_and_mode": {
+      "control_start": 139,
+      "treatment_start": 143,
+      "steps": 331,
+      "latest_mismatch_control_t": 138,
+      "mismatches_since_actual_gate": 0
+    },
+    "position_camera_translation_body_height_and_floor": {
+      "control_start": 139,
+      "treatment_start": 143,
+      "steps": 331,
+      "latest_mismatch_control_t": 138,
+      "mismatches_since_actual_gate": 0
+    },
+    "rgb_hash_availability_and_values": {
+      "control_start": 139,
+      "treatment_start": 143,
+      "steps": 331,
+      "latest_mismatch_control_t": 138,
+      "mismatches_since_actual_gate": 0
+    },
+    "logged_detector_summaries": {
+      "control_start": 139,
+      "treatment_start": 143,
+      "steps": 331,
+      "latest_mismatch_control_t": 138,
+      "mismatches_since_actual_gate": 0
+    },
+    "accepted_box_counts": {
+      "control_start": 134,
+      "treatment_start": 138,
+      "steps": 336,
+      "latest_mismatch_control_t": 133,
+      "mismatches_since_actual_gate": 0
+    },
+    "local_pointnav_goal_and_stop_permission": {
+      "control_start": 141,
+      "treatment_start": 145,
+      "steps": 329,
+      "latest_mismatch_control_t": 140,
+      "mismatches_since_actual_gate": 0
+    },
+    "pointnav_network_output": {
+      "control_start": 139,
+      "treatment_start": 143,
+      "steps": 331,
+      "latest_mismatch_control_t": 138,
+      "mismatches_since_actual_gate": 0
+    },
+    "goal_after_gate_and_control": {
+      "control_start": 140,
+      "treatment_start": 144,
+      "steps": 330,
+      "latest_mismatch_control_t": 139,
+      "mismatches_since_actual_gate": 0
+    },
+    "class_lookup_goal_xy_before_gate": {
+      "control_start": 398,
+      "treatment_start": 402,
+      "steps": 72,
+      "latest_mismatch_control_t": 397,
+      "mismatches_since_actual_gate": 23
+    },
+    "class_lookup_point_count": {
+      "control_start": 388,
+      "treatment_start": 392,
+      "steps": 82,
+      "latest_mismatch_control_t": 387,
+      "mismatches_since_actual_gate": 7
+    },
+    "near_count_attempts": {
+      "control_start": 140,
+      "treatment_start": 144,
+      "steps": 330,
+      "latest_mismatch_control_t": 139,
+      "mismatches_since_actual_gate": 0
+    },
+    "net_commanded_turn_and_tilt_counts": {
+      "control_start": 139,
+      "treatment_start": 143,
+      "steps": 331,
+      "latest_mismatch_control_t": 138,
+      "mismatches_since_actual_gate": 0
+    }
+  },
+  "actual_branch_alignment": {
+    "control_start": 143,
+    "treatment_start": 147,
+    "steps": 327,
+    "equal_prefix_steps": 143,
+    "equal_issued_action_mode_after_removing_interval": true,
+    "omitted_treatment_steps": [
+      {
+        "t": 143,
+        "mode": "navigate",
+        "action": 2,
+        "xyz": [
+          -3.14378,
+          2.262292,
+          -0.20000487565994263
+        ]
+      },
+      {
+        "t": 144,
+        "mode": "explore",
+        "action": 2,
+        "xyz": [
+          -3.14378,
+          2.262292,
+          -0.20000487565994263
+        ]
+      },
+      {
+        "t": 145,
+        "mode": "explore",
+        "action": 3,
+        "xyz": [
+          -3.14378,
+          2.262292,
+          -0.20000487565994263
+        ]
+      },
+      {
+        "t": 146,
+        "mode": "explore",
+        "action": 3,
+        "xyz": [
+          -3.14378,
+          2.262292,
+          -0.20000487565994263
+        ]
+      }
+    ],
+    "rgb_return_coverage_by_camera_frame": {
+      "both_equal": 27,
+      "both_missing": 300
+    },
+    "query_with_any_goal_steps": 26,
+    "query_with_one_arm_only": 0,
+    "different_nonempty_queries": [
+      {
+        "control_t": 143,
+        "treatment_t": 147,
+        "delta_m": 0.002131690643597219
+      },
+      {
+        "control_t": 178,
+        "treatment_t": 182,
+        "delta_m": 0.011334824568558862
+      },
+      {
+        "control_t": 179,
+        "treatment_t": 183,
+        "delta_m": 0.003754448028672161
+      },
+      {
+        "control_t": 180,
+        "treatment_t": 184,
+        "delta_m": 0.004437304136522631
+      },
+      {
+        "control_t": 181,
+        "treatment_t": 185,
+        "delta_m": 0.00758260067523012
+      },
+      {
+        "control_t": 182,
+        "treatment_t": 186,
+        "delta_m": 1.2206555615839138e-05
+      },
+      {
+        "control_t": 183,
+        "treatment_t": 187,
+        "delta_m": 0.0026481225424816687
+      },
+      {
+        "control_t": 184,
+        "treatment_t": 188,
+        "delta_m": 0.003281101187101587
+      },
+      {
+        "control_t": 185,
+        "treatment_t": 189,
+        "delta_m": 0.002604018625125594
+      },
+      {
+        "control_t": 186,
+        "treatment_t": 190,
+        "delta_m": 0.005918335323382812
+      },
+      {
+        "control_t": 187,
+        "treatment_t": 191,
+        "delta_m": 0.010098372789712144
+      },
+      {
+        "control_t": 377,
+        "treatment_t": 381,
+        "delta_m": 0.004105201578485573
+      },
+      {
+        "control_t": 379,
+        "treatment_t": 383,
+        "delta_m": 0.0151914031609988
+      },
+      {
+        "control_t": 380,
+        "treatment_t": 384,
+        "delta_m": 0.004494039274416762
+      },
+      {
+        "control_t": 381,
+        "treatment_t": 385,
+        "delta_m": 0.007714600313690999
+      },
+      {
+        "control_t": 382,
+        "treatment_t": 386,
+        "delta_m": 0.0032226216036013826
+      },
+      {
+        "control_t": 384,
+        "treatment_t": 388,
+        "delta_m": 0.004346269204732005
+      },
+      {
+        "control_t": 385,
+        "treatment_t": 389,
+        "delta_m": 0.013356492541082602
+      },
+      {
+        "control_t": 386,
+        "treatment_t": 390,
+        "delta_m": 0.006082142056874278
+      },
+      {
+        "control_t": 387,
+        "treatment_t": 391,
+        "delta_m": 0.003396340530630268
+      },
+      {
+        "control_t": 394,
+        "treatment_t": 398,
+        "delta_m": 0.02665313467493092
+      },
+      {
+        "control_t": 395,
+        "treatment_t": 399,
+        "delta_m": 0.01426453914432575
+      },
+      {
+        "control_t": 397,
+        "treatment_t": 401,
+        "delta_m": 0.0018473012748329812
+      }
+    ],
+    "paired_navigation_bearings_available": 0
+  },
+  "all_forward_commands": {
+    "control_n": 241,
+    "treatment_n": 241,
+    "ordered_xyz_edges_exact": true,
+    "net_commanded_headings_and_tilts_exact": true,
+    "n_nonzero_control": 216,
+    "n_nonzero_treatment": 216,
+    "sum_recorded_edge_lengths_m": [
+      52.73740652079878,
+      52.73740652079878
+    ]
+  },
+  "end_xyz": [
+    [
+      -1.089691,
+      6.014219,
+      -0.20000487565994263
+    ],
+    [
+      -1.089691,
+      6.014219,
+      -0.20000487565994263
+    ]
+  ],
+  "uid": "bxsVRursffK:83",
+  "arms": [
+    {
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/blacklist_closed_loop_20261203_01/arms/ep83_control",
+      "uid": "bxsVRursffK:83",
+      "arm": "control",
+      "n": 470,
+      "gate": 143,
+      "actions_count": {
+        "2": 109,
+        "1": 241,
+        "3": 117,
+        "5": 1,
+        "4": 1,
+        "0": 1
+      },
+      "actions_sha256": "048e18e6a31c29c7f2020ff7deb4a358ea5727d8aa68b0fbec1d46d839829ffb",
+      "observer_sha256": "ebd647e73eb0913544f88a34bb3ea6c2c873fd5c1ae601b0aaea40a17bbed028",
+      "gate_sha256": "e389a74ba1cf713ef196139f9266e7baee5c802cc9798a760ee0e233929634b3",
+      "stdout_sha256": "d505ad9c937200b09eed14acc6fa86f2c0278f2f6472bd6aa4c08ade68c3913b",
+      "prefix_footer": {
+        "branch_t": 143,
+        "completed": 143,
+        "gaps": [],
+        "open_step": null,
+        "phase": "footer"
+      },
+      "limits": [
+        "Physics and external service private states are outside the policy process; compare actual observations and returned policy inputs.",
+        "CuPy cuRAND opaque native state is not serialized. Track actual random() outputs used by deployed SA and the launch seed.",
+        "Active voxel geometry and embedding bank are audited in depth at the branch; per-step checks include active semantic associations, flags, maps and histories.",
+        "Model weights, code, config and episode identity must also match the independent run manifests.",
+        "A no-trigger footer requires external confirmation of normal terminal evaluation."
+      ]
+    },
+    {
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/blacklist_closed_loop_20261203_01/arms/ep83_treatment",
+      "uid": "bxsVRursffK:83",
+      "arm": "treatment",
+      "n": 474,
+      "gate": 143,
+      "actions_count": {
+        "2": 111,
+        "1": 241,
+        "3": 119,
+        "5": 1,
+        "4": 1,
+        "0": 1
+      },
+      "actions_sha256": "86e96f53d3900bbb8d6dddfd4aef98bde2eb16ed43772b6d69ebb6e4f43cc952",
+      "observer_sha256": "ff2d144653f1c3225311f94481f1fe6cec7c019fbdfae0efdb0a32e10582ba6d",
+      "gate_sha256": "d9622b1b6ad4704ef7599233060ad19db6052bbaf599424e3ee215a74cae5dd8",
+      "stdout_sha256": "a81f8d5ffc7fe0da290e411785239694844fb013199cc0a9d0e3c0cb42dc5587",
+      "prefix_footer": {
+        "branch_t": 143,
+        "completed": 143,
+        "gaps": [],
+        "open_step": null,
+        "phase": "footer"
+      },
+      "limits": [
+        "Physics and external service private states are outside the policy process; compare actual observations and returned policy inputs.",
+        "CuPy cuRAND opaque native state is not serialized. Track actual random() outputs used by deployed SA and the launch seed.",
+        "Active voxel geometry and embedding bank are audited in depth at the branch; per-step checks include active semantic associations, flags, maps and histories.",
+        "Model weights, code, config and episode identity must also match the independent run manifests.",
+        "A no-trigger footer requires external confirmation of normal terminal evaluation."
+      ]
+    }
+  ],
+  "pair_status": "prefix_mismatch",
+  "comparison_scope": "descriptive alignment only",
+  "prefix_first_difference": {
+    "phase": "begin",
+    "t": 13,
+    "groups": [
+      "policy/gain_dict",
+      "policy/room_categories",
+      "policy/room_coords"
+    ]
+  },
+  "reported_path_m": [
+    52.737408502845796,
+    52.737408502845796
+  ],
+  "report_sha256": "f87465498ce8ba0575e732bb693aa21a33123b5d3eecbda35eda907060781755",
+  "script_sha256": "f5b2a1a1e0f58a0c1313fe89fdb8f8785641c4e9563f49ac35f3fe91b4569056",
+  "limits": "Reported XY/XYZ are observer values, some rounded to six decimals. Only captured image digests can verify raw RGB. Absent digests do not establish equality. Equal commands and initial orientation imply matching commanded heading, not bitwise observed quaternions. The rich prefix stops at the gate; the post-branch hidden state and complete frontiers are not recorded. A mode/action suffix can extend earlier than the aligned post-gate suffix because the actions repeat."
+}
