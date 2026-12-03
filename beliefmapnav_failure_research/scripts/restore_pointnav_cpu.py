@@ -1,6 +1,7 @@
 """Restore one captured deployed PointNav transition in independent CPU processes."""
 import argparse
 import ast
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -128,6 +129,9 @@ def worker(args):
                     actual_action=int(c["observed_action"].item()), reset_delta_m=float(np.linalg.norm(c["goal"]-c["last_goal"])),
                     original_previous_action=int(previous.item()), original_nonzero_hidden=int(np.count_nonzero(hidden)),
                     no_network_reset=np.linalg.norm(c["goal"]-c["last_goal"]).item() <= .1, results=conditions)
+        record["normalized_depth_bytes_sha256"] = hashlib.sha256(np.ascontiguousarray(c["nav_depth"]).tobytes()).hexdigest()
+        record["robot_xy"] = c["robot_xy"].tolist()
+        record["robot_heading"] = c["robot_heading"].item()
         captures.append(record)
     after_buffers={k:array_digest(tensor_array(t)) for k,t in wrapper.policy.named_buffers()}
     if buffers != after_buffers:
@@ -137,11 +141,42 @@ def worker(args):
                 model_training=wrapper.policy.training,threads=torch.get_num_threads())
 
 
+def historical_inputs(prefix, pn, uid, records):
+    with prefix.open(encoding="utf8") as stream:
+        header=json.loads(next(stream))
+        if header["uid"]!=uid or header["phase"]!="header":
+            raise ValueError("Historical prefix UID differs")
+        states={(r["t"],r["phase"]):r["groups"] for r in map(json.loads,stream) if "groups" in r}
+    old=read_json(pn)
+    if old["uid"]!=uid or old["weight_sha256"]!=WEIGHT:
+        raise ValueError("Historical depth or weights belong to another probe")
+    frames={r["t"]:r for r in old["frame_checks"]}
+    comparison=[]
+    for capture in records:
+        t=capture["t"]
+        phase="branch" if (t,"branch") in states else "begin"
+        state=states.get((t,phase),{})
+        fields={k:(state[s]==capture["input_sha256"][k] if s in state else None)
+                for k,s in (("hidden","pointnav/hidden"),("previous_action","pointnav/previous_action"),
+                            ("last_goal","policy/_last_goal"))}
+        frame=frames.get(t)
+        fields["normalized_depth_vs_previous_rerender"]=None if frame is None else (
+                   capture["normalized_depth_bytes_sha256"]==frame["normalized_depth_sha256"])
+        fields["robot_xy_vs_previous_rerender"]=None if frame is None else capture["robot_xy"]==frame["xy"]
+        fields["heading_vs_previous_rerender"]=None if frame is None else capture["robot_heading"]==frame["heading"]
+        comparison.append(dict(t=t,phase=phase if state else None,comparisons=fields))
+    return dict(rows=comparison,prefix_sha256=checksum(prefix),earlier_depth_report_sha256=checksum(pn),
+                meaning="Hidden, previous action, last goal are historical pre-act digests; branch supersedes begin "
+                        "where present. Depth, XY and heading are linked to four previously calibrated re-rendered frames.")
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for key in ("reference_arm", "out"):
         p.add_argument(key,type=Path)
     p.add_argument("--capsule",type=Path,action="append",required=True)
+    p.add_argument("--reference-prefix",type=Path)
+    p.add_argument("--previous-depth-report",type=Path)
     p.add_argument("--worker",action="store_true",help=argparse.SUPPRESS)
     args=p.parse_args()
     if args.out.exists():
@@ -167,12 +202,20 @@ def main():
                     scope="Restores the live local PointNav transition, using the pinned model with CPU placement. "
                           "Same-CPU replication and equality to the live GPU response are assessed separately. "
                           "The test starts at _pointnav; perception, global planning and simulator state are outside its boundary.")
+    if not args.worker:
+        if bool(args.reference_prefix)!=bool(args.previous_depth_report):
+            raise ValueError("Supply both the historical prefix and earlier calibrated depth audit")
+        if args.reference_prefix:
+            uid=read_json(args.reference_arm/"selected.json")["uid"]
+            result["historical_inputs"]=historical_inputs(args.reference_prefix,args.previous_depth_report,uid,
+                                                        result["worker"]["captures"])
     with args.out.open("x",encoding="utf8") as f:
         json.dump(result,f,indent=2,allow_nan=False)
         f.write("\n")
     if not args.worker:
         print("Two independent CPU worker results match:", result["worker_outputs_identical"])
+        return 0 if result["worker_outputs_identical"] else 2
 
 
 if __name__=="__main__":
-    main()
+    raise SystemExit(main())
