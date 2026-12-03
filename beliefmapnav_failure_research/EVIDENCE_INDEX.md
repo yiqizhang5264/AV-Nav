@@ -4,6 +4,9 @@
 
 | 结论或问题 | 首选证据 | 复核方式 |
 |---|---|---|
+| :83 t143 在同一现场状态独立恢复两次，原版的路线及右转动作都重现，决策后有一个绘图字段不同 | `experiments/same_decision_restore_20261203_01/arm/decision_restores.json`、`diagnostic_end.json`、`observer.jsonl` | 原程序先执行，比较 222 组前／后指纹、完整路线求解调用、局部目标与 144 个历史观测。[同状态决策核验](diagnostics/decision_restore_results.md) |
+| t143 分别清零 RNN 或上一动作，使局部原策略由右转变成前进或左转 | `experiments/same_decision_restore_20261203_01/arm/pointnav_*.npz`、`diagnostics/pointnav_cpu_restore_01/report.json` | 两个独立 CPU 进程复算 5 份实际输入，分开记录 CPU 与 GPU 的动作、隐状态数值差。[表格与复现命令](diagnostics/pointnav_state_restore.md) |
+| 原地图保存的不同语义状态可生成同一文件，坐标索引侧文件通过换槽和继续写入检验 | `diagnostics/semantic_checkpoint_01/mapper.json`、`diagnostics/semantic_sidecar_02/sidecar.json` | 部署原生 CFState 的非空／空图和四种负控。单个小图试验没有估算完整 GPU 地图复制成本。[地图与模拟器检查](diagnostics/native_state_restore.md) |
 | 首次放行使目标导航持续一步；下一步出现真检测并写入 4,957 点，选点沿用上次来源，随后全部 9,326 点清除 | `experiments/blacklist_closed_loop_20261203_01/arms/ep83_treatment/{observer,gate}.jsonl`、`diagnostics/closed_loop_goal_geometry_01/` | 对齐 t143–147 的写入来源、选点、空间命中、动作与真实实例表面。[完整事件链](diagnostics/closed_loop_gate_results.md) |
 | 同一失败案例两臂分别 470、474 步，均在 5.783020 m 处停；实际运行的闭环二臂前缀未获认证，第二例未运行 | `experiments/blacklist_closed_loop_20261203_01/{status.json,report_ep83.json,review_01/}` | 原生几何重放、逐组件散列、t13 首次差、t16 路线调用差与 t38 浮点收益差。[配对验收](aggregates/closed_loop_gate_01/paired.json) · [前沿源码](diagnostics/closed_loop_frontier_first_difference.md) |
 | 两轨迹 27 和 30 次空间命中全部指向合法目标 219，命中时分别有 13 和 16 次可合法停车 | `diagnostics/closed_loop_goal_geometry_01/ep83_{control,treatment}_{final,all_surfaces}.json` | 源相机射线、实例纹理、两个像素阳性校准、两个截短阴性对照；分实例视点测地距离逐步核对。[几何与指纹](aggregates/closed_loop_gate_01/geometry.json) |

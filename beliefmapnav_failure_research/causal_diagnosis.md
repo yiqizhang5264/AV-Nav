@@ -63,6 +63,10 @@
 
 2026-12-03 完成同一 `bxsVRursffK:83` 起点的两条完整轨迹。原门控 470 步失败，单次放行 474 步失败，两臂均在走过 52.737409 米后由无前沿分支发出 STOP。处理臂第 143 步保住了真实选点，第 144 步又写入 4,957 个可信点，选点查询沿用旧来源，原空间门随即将全部 9,326 点清空。除多出的四次原地转向，实际发出动作、模式及平移路线重新汇合。两臂第 13 步已有内部状态差异，按预登记只描述各自结局，未扩至原成功例。原成功例的单步试验仍然有效。具体的源码行、原日志行、57 次相关空间命中的实例归属、停车合法性与前沿数值差见闭环记录。[完整结果](diagnostics/closed_loop_gate_results.md) · [配对判定](aggregates/closed_loop_gate_01/paired.json)
 
+## 能否从同一门控状态还原决策
+
+在已走到第 143 步的 GPU worker 中，先记录未中断原版，再独立还原两次门控、原生前沿求解与局部策略。两次的 222 个决策前分组都与现场原版一致，前沿排序、局部目标及右转动作也都相同。决策后各有 1 组绘图收益数据不同。保持单次恢复边界内其余输入不变，控制器 CPU 复核中仅清零 RNN 改为前进，仅清零上一动作改为左转。原生模拟器、视觉和地图分别有独立恢复测试；将这些部分合在真实 GPU 上连续自主执行仍待检验。[同一状态原版对原版的结果、来源与边界](diagnostics/decision_restore_results.md)
+
 ## 复现此前的终止干预
 
 服务器研究根目录为 `/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/`。终止干预输入为 `data/episode_master_index.csv`、`diagnostics/full_opportunities_01/episodes.jsonl` 和 `diagnostics/module_events_02/timeline.jsonl.gz`。结果文件 `diagnostics/invalidation_stop_01/{summary,triggers}.json` 分别以 `35208b3a2c83`、`8992f8b7f428` 为 SHA-256 前缀，脚本版本为 `76afad3`。单进程 CPU 实测 31.86 秒。运行时 Habitat 报告了一批场景模板通配符没有对应文件；全部 89 个实际使用的导航网格均通过加载和逐状态几何核验。
