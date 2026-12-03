@@ -150,6 +150,11 @@ def describe(directory, master, native, report_rows):
             if prefix_status!="unassessed" and prefix_status!=entry["status"]:
                 raise ValueError("Conflicting pair reports")
             prefix_status=entry["status"]
+            expected = reviewed["outcome"]
+            observed = full["outcome"]
+            if any(observed[k] != expected[k] for k in observed if k != "path_m"):
+                raise ValueError("Terminal metrics disagree with the linked pair report")
+            observed["path_m"] = expected["path_m"]
     last=full["rows"][-1]
     xy=unique_scalar(last,"goal_xy_m")
     ending=terminal_branch(last,xy.get("value"))
@@ -180,6 +185,7 @@ def main():
     p.add_argument("out",type=Path)
     p.add_argument("--arm",type=Path,action="append",required=True)
     p.add_argument("--pair-report",type=Path,action="append",default=[])
+    p.add_argument("--compact",action="store_true",help="Omit the full pre-gate action list and repeated copies of hit sources.")
     a=p.parse_args()
     directories=[d.resolve() for d in a.arm]
     if len(set(directories))!=len(directories):
@@ -191,7 +197,14 @@ def main():
     for d in directories:
         try:
             uid=read_json(d/"launch.json")["uid"]
-            arms.append(describe(d,masters[uid],natives[uid],paired))
+            unit = describe(d,masters[uid],natives[uid],paired)
+            if a.compact:
+                del unit["pre_eligibility"]["ordered_steps"]
+                unit["spatial_hits_all"] = [
+                    {k:h[k] for k in ("t","release","eligibility","anchor_t","mode","action","relation")}
+                    for h in unit["spatial_hits_all"]
+                ]
+            arms.append(unit)
         except (OSError,ValueError,RuntimeError,IndexError,KeyError,TypeError) as exc:
             arms.append(dict(incomplete(d),status="incomplete_or_unverified",comparison_scope="individual_arm_only",error=str(exc)))
     report=dict(arms=arms,script_sha256=checksum(Path(__file__)),pair_reports={str(p):checksum(p) for p in a.pair_report},
