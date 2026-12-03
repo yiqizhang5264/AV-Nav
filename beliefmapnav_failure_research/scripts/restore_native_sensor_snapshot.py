@@ -157,7 +157,10 @@ def audit(root, out):
     depth_ref=root/"diagnostics/blacklist_pointnav_01/pn83.json"
     gpu=json.loads(geo_ref.read_text())
     net=json.loads(depth_ref.read_text())
-    if any(s["uid"]!=uid or s["t"]!=t for s in (gpu,net)) or gpu["sha256"]["dataset"]!=dataset_sha or gpu["sha256"]["config"]!=block["extracted_block_sha256"]:
+    gpu_flat,gpu_cfg=geo.extract_config(root/"experiments/aa_wave1_20261203_01/paired_02/ep83_L/stderr.log")
+    if any(flat[k]!=gpu_flat.get(k) for k in keys):
+        raise ValueError("GPU archive camera or action settings differ")
+    if any(s["uid"]!=uid or s["t"]!=t for s in (gpu,net)) or gpu["sha256"]["dataset"]!=dataset_sha or gpu["sha256"]["config"]!=gpu_cfg["extracted_block_sha256"]:
         raise ValueError("Archived sensor comparison uses a different episode, configuration or gate")
     if commands[:t] and hashlib.sha256(bytes(commands[:t])).hexdigest()!=gpu["source_action_prefix_sha256"]:
         raise ValueError("Archived GPU comparison uses a different action prefix")
@@ -177,7 +180,7 @@ def audit(root, out):
     out_data=dict(uid=uid,onset=t,suffix_actions=after,times=ts,renderer=renderer,
         sources=dict(software_selector=checksum(root/"scripts/mesa_software_device.c"),script=checksum(Path(__file__)),
                      episode=archived["episode_sha256"],native_path=hs.__file__,dataset=dataset_sha,config=block["extracted_block_sha256"],
-                     observer=metadata["observer_sha256"],saved_pose=checksum(state_file),gpu_view=checksum(geo_ref),gpu_depth=checksum(depth_ref)),
+                     observer=metadata["observer_sha256"],saved_pose=checksum(state_file),gpu_view=checksum(geo_ref),gpu_depth=checksum(depth_ref),gpu_config=gpu_cfg["extracted_block_sha256"]),
         reference=[{k:dict(raw_sha256=fingerprint(v),shape=list(v.shape),dtype=v.dtype.str) for k,v in x.items()} for x in reference],
         independent_restorations=replicas,gpu_archive_comparisons=comp,
         independently_restored_ledgers_equal=replicas[0]["sha256"]==replicas[1]["sha256"],
