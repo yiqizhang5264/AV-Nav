@@ -53,6 +53,9 @@ def label(root,directory):
     check(footer["kind"]=="close" and footer["steps"]==n and n and
           [r["t"] for r in obs]==list(range(n)) and end["status"] in ("prefix_cap","natural_terminal"),"Incomplete decision records")
     cap=end["status"]=="prefix_cap"
+    check(end["prior_actions"]==n and end["spatial_hits"]==footer["spatial_hits"] and
+          end["release_count"]==footer["release_count"] and footer["completed"]== (not cap),
+          "Closure metadata disagrees with the diagnostic end marker")
     check(footer["release_count"]==0 and not any(x.get("release") for x in entries),"Expected a passive capture")
     steps=stdout_steps(directory/"worker.log")
     sequence=[(r["mode"],r["action"]) for r in obs]
