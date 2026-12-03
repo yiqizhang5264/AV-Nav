@@ -15,8 +15,14 @@ typedef Proc (*Lookup)(const char *);
 typedef EGLBoolean (*QueryDevices)(int, EGLDevice *, int *);
 typedef const char *(*QueryString)(EGLDevice, int);
 
+static Lookup mesa_lookup(void) {
+    static void *egl = NULL;
+    if (!egl) egl = dlopen("libEGL.so.1", RTLD_LAZY | RTLD_LOCAL);
+    return egl ? (Lookup)dlsym(egl, "eglGetProcAddress") : NULL;
+}
+
 static EGLBoolean software_devices(int capacity, EGLDevice *devices, int *count) {
-    Lookup real = (Lookup)dlsym(RTLD_NEXT, "eglGetProcAddress");
+    Lookup real = mesa_lookup();
     if (!real || !count) return 0;
     QueryDevices list = (QueryDevices)real("eglQueryDevicesEXT");
     QueryString info = (QueryString)real("eglQueryDeviceStringEXT");
@@ -37,7 +43,7 @@ static EGLBoolean software_devices(int capacity, EGLDevice *devices, int *count)
 
 Proc eglGetProcAddress(const char *name) {
     if (strcmp(name, "eglQueryDevicesEXT") == 0) return (Proc)&software_devices;
-    Lookup real = (Lookup)dlsym(RTLD_NEXT, "eglGetProcAddress");
+    Lookup real = mesa_lookup();
     return real ? real(name) : NULL;
 }
 
