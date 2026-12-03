@@ -4,6 +4,9 @@
 
 | 结论或问题 | 首选证据 | 复核方式 |
 |---|---|---|
+| 两例近程计数撤销的选中三维点均来自合法实例 219 | `experiments/aa_wave1_20261203_01/point83.json`、`point56.json` | 对实际源帧 RGB、原始深度与掩码侵蚀区域双向投影，各唯一确定一个像素，再读同姿态语义标注。[逐点核验](diagnostics/aa_wave1_results.md) |
+| 同一 seed 的未修改原版存在动作及结局变异，L 两例均匹配一条未插桩原版 | `experiments/aa_wave1_20261203_01/comparison_final.json`、各臂 `validated.json`、`diagnostics/aa_ep83_first_divergence_01/` | 对齐 H/A0/A1/L 全程动作、模式、地图打印与终点。原图首次选点差见 :83 第 31 步、:56 第 13 步。[六臂结果](diagnostics/aa_wave1_results.md) |
+| 两次明确撤销的候选以及部分随后遭黑名单拒绝的新候选均有合法实例掩码证据 | `experiments/aa_wave1_20261203_01/sources83/`、`sources56/` 和同批次 `semantic83.json`、`semantic56.json` | 将所选点的来源 ID 联到写入步、原始决策 RGB 散列及仿真语义像素。八个认证帧的目标像素均匹配 toilet 219。[掩码及撤销结果](diagnostics/aa_wave1_results.md) |
 | 环境目标编号与语义像素诊断的适用范围 | `diagnostics/stage_c_goal_identity_01/keys.jsonl`、同目录 `summary.json` | 核对 97 个组合的 dataset goal key、场景表散列、实例细类与既有 runtime 覆盖。五个组出现冲突。[实例身份审查](diagnostics/stage_c_goal_identity_review.md) |
 | 全部 710 个失败的终步分支、L3 上游证据与未知机制 | `diagnostics/stage_c_terminal_01/terminal_evidence.csv`、`diagnostics/stage_c_attribution_01/failure_module_evidence.jsonl`、同目录的 `strata.json` | 用 UID、终步与 stdout 行核对。分支、类别和版本均保留分母。[阶段 C 总报告](diagnostics/stage_c_module_results.md) |
 | 类云非空、随后明确失效、最终转探索 | `diagnostics/module_events_02/timeline.jsonl.gz`、`diagnostics/stage_c_cloud_handoff_01/positive_cycles.jsonl.gz` | 按同周期物理行序核对 12 次命中，用 :83 与 :56 比较相同计数和不同结局。[证据表](diagnostics/stage_c_cloud_handoff.md) |
