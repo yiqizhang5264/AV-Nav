@@ -50,6 +50,7 @@ def launch(cmd, cwd, env, log):
 
 
 def command_for_service(name, reference, services, plan):
+    port=plan.get("ports", {"qwen":16360,"sam":16383,"yolov7":16384})[name]
     env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(plan["gpu"]),HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",
              PYTHONDONTWRITEBYTECODE="1")
     if name=="qwen":
@@ -58,11 +59,11 @@ def command_for_service(name, reference, services, plan):
         script=Path(meta["args"][-1])
         if checksum(script)!=meta["script_sha256"] or not Path(previous["snapshot"]).is_dir():
             raise ValueError("Qwen launcher or snapshot unavailable")
-        env.update(QWEN_GPU=str(plan["gpu"]),QWEN_PORT="16360",QWEN_HOST="127.0.0.1",
+        env.update(QWEN_GPU=str(plan["gpu"]),QWEN_PORT=str(port),QWEN_HOST="127.0.0.1",
                    QWEN_MODEL=previous["snapshot"],SERVED_MODEL="Qwen/Qwen3.5-9B",
                    QWEN_GPU_MEMORY_UTILIZATION=str(previous["fraction"]),QWEN_MAX_MODEL_LEN="16384")
         return ["bash",str(script)],services,env,dict(script_sha256=meta["script_sha256"],snapshot=previous["snapshot"],
-                     fraction=previous["fraction"],port=16360)
+                     fraction=previous["fraction"],port=port)
     meta=load(reference/(name+".json"))
     source=Path(meta["weight"]).parents[1]
     work=services/(name+"_work")
@@ -72,7 +73,6 @@ def command_for_service(name, reference, services, plan):
     source_file=source/"vlfm/vlm"/(name+".py")
     if checksum(source_file)!=meta["module_sha256"] or not Path(meta["weight"]).is_file():
         raise ValueError(f"Wrong {name} deployment source or weights")
-    port={"yolov7":16384,"sam":16383}[name]
     env.update(PYTHONPATH=str(source),TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD="1")
     return [str(CONDA),"-u","-m","vlfm.vlm."+name,"--port",str(port)],work,env,dict(
         weight=meta["weight"],weight_sha256=checksum(Path(meta["weight"])),source_module=str(source_file),
