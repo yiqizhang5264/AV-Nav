@@ -36,9 +36,15 @@ def examine(row, window, steps, threshold):
         raise ValueError(f"Window disagrees with indexed endpoint at {uid}")
     # At decision i the agent has already executed actions 0..i-1. The last
     # action itself can move forward: its PRE-action distance is still known.
+    # LOOK operates on sensors alone. Habitat-Sim applies a position filter
+    # to body turns as well as to forward motion, so a turn is a boundary
+    # for what we can establish from this action log alone.
     start = last_t
-    while start > 0 and steps[start - 1][2] in (2, 3, 4, 5):
+    while start > 0 and steps[start - 1][2] in (4, 5):
         start -= 1
+    candidate_start = start
+    while candidate_start > 0 and steps[candidate_start - 1][2] in (2, 3, 4, 5):
+        candidate_start -= 1
     previous = steps[start - 1] if start else None
     return dict(episode_uid=uid, target=row["target_category"], stdout_path=row["stdout_path"],
                 stats_line=int(row["stdout_stats_line"]), pre_final_distance_m=pre, post_final_distance_m=post,
@@ -49,7 +55,10 @@ def examine(row, window, steps, threshold):
                 blocking_previous_possible_move_step=previous[0] if previous else "",
                 blocking_previous_possible_move_action=previous[2] if previous else "",
                 blocking_previous_possible_move_line=previous[3] if previous else "",
-                annotated_action_rows=json.dumps(steps[start:], separators=(",", ":")))
+                annotated_action_rows=json.dumps(steps[start:], separators=(",", ":")),
+                candidate_first_policy_step=candidate_start, candidate_first_action_line=steps[candidate_start][3],
+                candidate_consecutive_decisions_if_turn_distance_unchanged=last_t-candidate_start+1,
+                candidate_action_rows=json.dumps(steps[candidate_start:], separators=(",", ":")))
 
 
 def main():
@@ -98,11 +107,17 @@ def main():
                 out.append(examine(row, w, steps, threshold))
     out.sort(key=lambda r:r["episode_uid"])
     bounds = [r["consecutive_legal_stop_decisions_lower_bound"] for r in out]
-    report = dict(windows=len(out), threshold_m=threshold, lower_bound_counts=dict(Counter(bounds)),
+    candidates = [r["candidate_consecutive_decisions_if_turn_distance_unchanged"] for r in out]
+    report = dict(schema_version=2, windows=len(out), threshold_m=threshold, lower_bound_counts=dict(Counter(bounds)),
                   at_least_two=sum(v >= 2 for v in bounds), at_least_three=sum(v >= 3 for v in bounds),
                   maximum_lower_bound=max(bounds, default=None),
+                  candidate_length_counts=dict(Counter(candidates)),
+                  candidate_at_least_two=sum(v >= 2 for v in candidates),
+                  candidate_at_least_three=sum(v >= 3 for v in candidates),
+                  maximum_candidate_length=max(candidates, default=None),
                   direct_evidence="Logged actions, modes, LF locations, terminal geodesic distance and final distance delta.",
-                  inference="At the last decision d_pre = d_post + distance_to_goal_reward. Actions 2-5 preserve base position. Earlier MOVE_FORWARD could have collided, so its pre-action distance remains unknown.",
+                  inference="Last d_pre = d_post + distance_to_goal_reward. Only camera actions 4 and 5 extend the strict bound. Body actions 1, 2 and 3 pass a navigation position filter.",
+                  candidate_definition="Candidate windows also cross body turns 2 and 3, conditional on unchanged geodesic distance. These lengths reproduce the schema-1 values; earlier individual distances require validation.",
                   annotated_action_rows_schema=["policy_step", "logged_mode", "logged_action", "stdout_lf_line"],
                   input_sha256={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in (args.index, args.windows, summary_path)})
     args.out.mkdir(parents=True, exist_ok=False)
