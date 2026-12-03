@@ -1,4 +1,4 @@
-﻿"""Exercise the logical CFState sidecar on native multi-block, empty and incompatible maps."""
+"""Exercise the logical CFState sidecar on native multi-block, empty and incompatible maps."""
 import argparse
 import importlib.util
 import json
@@ -26,8 +26,8 @@ def run(arm,out):
     check(Path(m.o3d.__file__).resolve()==Path(selector["package_origins"]["open3d"]).resolve(),
           "Unexpected native Open3D")
     oc=m.o3c
-    def fresh():
-        return m.CFState(np.eye(3),1000,5,.1,voxel_size=.05,block_resolution=2,block_count=12,dim=3,device="CPU:0")
+    def fresh(voxel=.05):
+        return m.CFState(np.eye(3),1000,5,.1,voxel_size=voxel,block_resolution=2,block_count=12,dim=3,device="CPU:0")
     key=lambda *coords: oc.Tensor([coords],oc.int32)
     geom=[(10,2,-2),(-4,6,1),(3,-5,0)]
     s=fresh()
@@ -84,16 +84,37 @@ def run(arm,out):
         return [int(i) for i in ids]
     ia=continue_original(s); ib=continue_original(t)
     check(ia==ib and same(pack(s),pack(t)),"Native feature-allocation continuation diverged")
+    def rejection(state,archive_path):
+        before=state.emb_keys
+        try:
+            restore_sidecar(state,archive_path)
+        except ValueError as exc:
+            check(before is state.emb_keys,"Rejected archive mutated receiver")
+            return str(exc)
+        raise AssertionError("Incompatible archive unexpectedly restored")
+    with np.load(side,allow_pickle=False) as z:
+        damaged={k:z[k] for k in z.files}
+    damaged["counts"][0]+=2
+    corrupt=out/"damaged.npz"
+    with corrupt.open("xb") as f:
+        np.savez(f,**damaged)
+    corruption_failure=rejection(t,corrupt)
+    # Vary only the native geometry's metric scale and copy the full voxel
+    # field. The receiver deliberately retains its original CFState config.
+    bad=fresh(.1)
+    bad.voxel_size=t.voxel_size
+    bad.trunc=t.trunc
+    bad.poses=t.poses
+    for k in geom:
+        dst,_=bad.world.hashmap().activate(key(*k))
+        current,ok=t.world.hashmap().find(key(*k))
+        check(ok[0].item(),"Missing test key")
+        for attr in ("tsdf","weight","color"):
+            bad.world.attribute(attr)[int(dst[0].item())]=t.world.attribute(attr)[int(current[0].item())]
+    wrong_scale_failure=rejection(bad,side)
     # A changed TSDF with identical coordinates must invalidate the sidecar.
     t.world.attribute("tsdf")[int(restored_slots[0])]=oc.Tensor.full((2,2,2,1),12.,oc.float32)
-    before_ref=t.emb_keys
-    try:
-        restore_sidecar(t,side)
-    except ValueError as exc:
-        geometry_failure=str(exc)
-    else:
-        raise AssertionError("Accepted wrong base geometry")
-    check(t.emb_keys is before_ref,"Rejected load mutated state")
+    geometry_failure=rejection(t,side)
     # Embedding allocation in the deployed updater scans even inactive rows.
     # Reject orphan associations rather than lose them across slot reassignment.
     clean=fresh(); clean.emb_keys[4,1]=2
@@ -111,7 +132,8 @@ def run(arm,out):
               allocated_embedding_ids=ia,bank_rows_saved=original["bank_rows"].tolist(),
               slots_before=original_slots.tolist(),slots_after=restored_slots.tolist(),logical_keys=logical.tolist(),
               confidence_keys=original["conf_hash_map_keys"].tolist(),scale_keys=original["hash_scale_score_keys"].tolist(),
-              wrong_geometry_rejected=geometry_failure,orphan_rejected=orphan_failure,empty_restore=True,
+              wrong_geometry_rejected=geometry_failure,wrong_native_scale_rejected=wrong_scale_failure,
+              altered_payload_rejected=corruption_failure,orphan_rejected=orphan_failure,empty_restore=True,
               geometry_file_sha256=checksum(base),sidecar_sha256=checksum(side),sidecar_bytes=side.stat().st_size,
               native_source_sha256=checksum(source),native_open3d=m.o3d.__version__,
               sidecar_script_sha256=checksum(Path(__file__).with_name("semantic_state_sidecar.py")))

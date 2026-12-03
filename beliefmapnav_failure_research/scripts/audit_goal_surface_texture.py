@@ -210,14 +210,7 @@ def summarize_hits(points,legal_ids):
             "unit":"Spatial hits on one existing trajectory. Repeated hits and reused source rows can be correlated."}
 
 
-def run(root,arm,geometry,all_hits=False):
-    data = json.loads(geometry.read_text())
-    selected = json.loads((arm/"selected.json").read_text())
-    uid,rows = read_rows(arm/"observer.jsonl",data["steps"])
-    if (uid not in {"bxsVRursffK:83","bxsVRursffK:56"} or selected["category"]!="toilet" or
-            Path(selected["scene_id"]).name!="bxsVRursffK.basis.glb" or uid!=selected["uid"] or uid!=data["uid"] or
-            hashlib.sha256(bytes(r["action"] for r in rows)).hexdigest()!=data["actions_sha256"]):
-        raise ValueError("Geometry report and observed arm differ")
+def calibrated_bxs_surface(root):
     old = root/"experiments/aa_wave1_20261203_01"
     prior_scene = json.loads((old/"semantic83.json").read_text())
     navmesh = Path(prior_scene["mesh"])
@@ -244,6 +237,18 @@ def run(root,arm,geometry,all_hits=False):
               hit["rgb_sha256"] == ref["source_rgb_sha256"] and negative["assigned_id"] is None)
         calibration.append(dict(uid=base_uid,t=t,reference_id=ref["semantic_id"],agrees=ok,result=hit,
                                 five_cm_before_surface=negative))
+    return surf,calibration
+
+
+def run(root,arm,geometry,all_hits=False):
+    data = json.loads(geometry.read_text())
+    selected = json.loads((arm/"selected.json").read_text())
+    uid,rows = read_rows(arm/"observer.jsonl",data["steps"])
+    if (uid not in {"bxsVRursffK:83","bxsVRursffK:56"} or selected["category"]!="toilet" or
+            Path(selected["scene_id"]).name!="bxsVRursffK.basis.glb" or uid!=selected["uid"] or uid!=data["uid"] or
+            hashlib.sha256(bytes(r["action"] for r in rows)).hexdigest()!=data["actions_sha256"]):
+        raise ValueError("Geometry report and observed arm differ")
+    surf,calibration = calibrated_bxs_surface(root)
     passed = all(x["agrees"] for x in calibration)
     first = data["first_eligible"]
     nxt = next((c["t"] for c in data["checkpoints"] if first is not None and c["t"]>first and "spatial_hit" in c["labels"]),None)

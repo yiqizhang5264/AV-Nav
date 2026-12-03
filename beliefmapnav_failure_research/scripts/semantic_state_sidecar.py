@@ -47,6 +47,13 @@ def geometry_digest(state, slots, keys):
     # Native BaseState.load converts individual 4x4 poses to Python lists.
     # Include the numerical history here, and restore each element type below.
     add(np.asarray(state.poses,dtype=np.float64))
+    if len(slots):
+        # VoxelBlockGrid.load can replace the native voxel size while the
+        # separately constructed CFState still exposes its old config values.
+        import open3d.core as oc
+        sample=oc.Tensor(slots[:1].astype(np.int32),device=state.device)
+        metric_coords,_=state.world.voxel_coordinates_and_flattened_indices(sample)
+        add(metric_coords.cpu().numpy())
     for i in range(0,len(slots),32):
         for name in ("tsdf","weight","color"):
             add(_tensor_rows(state.world.attribute(name),slots[i:i+32]))

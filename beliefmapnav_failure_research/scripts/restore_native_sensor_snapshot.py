@@ -100,8 +100,14 @@ def audit(root, out):
     archived=json.loads((e/"selected.json").read_text())
     if Path(hs.__file__).resolve()!=Path(archived["package_origins"]["habitat_sim"]).resolve():
         raise ValueError("Different native simulator")
-    run=geo.settings(e/"stderr.log")
-    flat,block=geo.extract_config(e/"stderr.log")
+    original_log=Path(row["provenance_path"]).with_name("stderr.log")
+    run=geo.settings(original_log)
+    flat,block=geo.extract_config(original_log)
+    fresh_flat,_=geo.extract_config(e/"stderr.log")
+    keys=[k for k in flat if k.startswith("habitat.simulator.agents.main_agent.sim_sensors.") or
+          k.startswith("habitat.task.actions.") or k in ("habitat.simulator.forward_step_size","habitat.simulator.turn_angle")]
+    if any(flat[k]!=fresh_flat.get(k) for k in keys):
+        raise ValueError("Fresh worker sensor or motion configuration differs")
     ep,mesh,key,_,dataset_sha=geo.episode_geometry(row,run)
     if dataset_sha!=archived["dataset_sha256"] or key!=archived["goals_key"] or block["extracted_block_sha256"]!=archived["config_block_sha256"]:
         raise ValueError("Different episode, goals or configuration")
