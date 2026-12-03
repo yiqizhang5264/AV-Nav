@@ -137,7 +137,7 @@ def q_wxyz(q):
     return [float(q.w), float(q.x), float(q.y), float(q.z)]
 
 
-def observe(hs, engine, episode, actions, steps, views, tilt):
+def observe(hs, engine, episode, actions, steps, views, tilt, *, retain_labels=None):
     import magnum as mn
     distance = geometry.distance_query(hs, engine.pathfinder, views)
     agent = engine.get_agent(0)
@@ -153,6 +153,8 @@ def observe(hs, engine, episode, actions, steps, views, tilt):
             rgb = np.ascontiguousarray(obs["rgb"][:, :, :3])
             renders[t] = rgb.copy()
             histograms[t] = label_histogram(obs["semantic"], rgb.shape[:2])
+            if retain_labels is not None:
+                retain_labels[t] = obs["semantic"].copy()
             cam, sem = before.sensor_states["rgb"], before.sensor_states["semantic"]
             if (not np.allclose(cam.position, sem.position, atol=1e-6, rtol=0) or
                     abs(np.dot(q_wxyz(cam.rotation), q_wxyz(sem.rotation))) < 1.-1e-6):
