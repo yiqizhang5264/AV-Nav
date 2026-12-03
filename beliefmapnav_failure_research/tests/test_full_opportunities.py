@@ -13,6 +13,30 @@ import replay_full_opportunities as replay
 
 
 class FullOpportunityTests(unittest.TestCase):
+    def test_revisited_coordinates_refresh_same_request_after_native_body_action(self):
+        queries, sequence = [], []
+        agent = SimpleNamespace()
+        agent.x = 0.
+        def act(action):
+            sequence.append(("act", action))
+            agent.x += {1:1., 2:0., 3:-1.}[action]
+        def find_path(request):
+            sequence.append(("query", float(request.requested_start[0])))
+            queries.append(request)
+            request.geodesic_distance = len(queries)
+            return False
+        agent.act = act
+        agent.get_state = lambda: SimpleNamespace(position=[agent.x, 0, 0])
+        sim = SimpleNamespace(get_agent=lambda i: agent, pathfinder=SimpleNamespace(find_path=find_path))
+        poses, distances = replay.measure_motion(SimpleNamespace(MultiGoalShortestPath=SimpleNamespace),
+                                                 sim, [1, 2, 3, 5, 0], [[2, 0, 0]])
+        self.assertEqual(poses[:, 0].tolist(), [0, 1, 1, 0, 0, 0])
+        self.assertEqual(distances, [1, 2, 2, 3, 3, 3])
+        self.assertEqual(sequence, [("query", 0), ("act", 1), ("query", 1), ("act", 2),
+                                    ("act", 3), ("query", 0)])
+        self.assertEqual(len({id(request) for request in queries}), 1)
+        self.assertEqual(queries[0].requested_ends.dtype, np.float32)
+
     def test_stop_ordinal_counts_all_in_range_decisions_across_visits(self):
         result = replay.opportunities([0.10, 0.09, 0.02, 0.11, 0.07, 0.07],
                                       [1, 2, 1, 1, 0], 0.10)
@@ -68,8 +92,7 @@ class FullOpportunityTests(unittest.TestCase):
         with patch.object(replay, "run_config", return_value=({}, flat, {"extracted_block_sha256":"cfg"})), \
                 patch.object(replay.geometry, "episode_geometry", return_value=geo), \
                 patch.object(replay, "check_start", return_value=(0., 0.)), \
-                patch.object(replay.motion, "run_motion", return_value=poses), \
-                patch.object(replay.geometry, "distance_query", return_value=lambda pos: float(pos[0])):
+                patch.object(replay, "measure_motion", return_value=(poses, poses[:, 0].tolist())):
             replay.replay(None, engines, row, [("move", 1, 8), ("explore", 0, 9)], rec, .01)
         self.assertEqual(rec["status"], "aligned")
         self.assertEqual(rec["actions_sha256"], hashlib.sha256(bytes([1, 0])).hexdigest())

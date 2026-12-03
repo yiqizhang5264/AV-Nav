@@ -22,7 +22,6 @@ import numpy as np
 import probe_action_geometry as geometry
 import probe_habitat_motion as motion
 from screen_endpoints import STEP
-from validate_tail_geometry import distance_query_indices
 
 
 def opportunities(distances, actions, radius):
@@ -159,6 +158,36 @@ def check_start(engine, episode):
     return distance, q_error
 
 
+def measure_motion(hs, engine, actions, viewpoints):
+    """Advance native motion and refresh DistanceToGoal in historical call order.
+
+    Habitat-Sim retains one MultiGoalShortestPath per episode. A return to an
+    exactly repeated coordinate still refreshes it if movement since the last
+    query exceeds the Habitat-Lab position tolerance.
+    """
+    path = hs.MultiGoalShortestPath()
+    path.requested_ends = np.asarray(viewpoints, dtype=np.float32)
+    agent = engine.get_agent(0)
+    poses, distances = [], []
+    last_query = None
+    for state in range(len(actions) + 1):
+        if state and actions[state - 1] in (1, 2, 3):
+            agent.act(actions[state - 1])
+        pos = np.array(agent.get_state().position, dtype=np.float32, copy=True)
+        if not np.isfinite(pos).all():
+            raise ValueError("Nonfinite native agent position")
+        if last_query is None or not np.allclose(last_query, pos, atol=1e-4):
+            path.requested_start = pos
+            engine.pathfinder.find_path(path)
+            # HabitatSim.geodesic_distance reads the request object's result.
+            raw_distance = float(path.geodesic_distance)
+            value = raw_distance if math.isfinite(raw_distance) and raw_distance >= 0 else None
+            last_query = pos
+        poses.append(pos)
+        distances.append(value)
+    return np.asarray(poses, dtype=np.float32), distances
+
+
 def replay(hs, engines, row, steps, r, tolerance):
     modes, actions, lines = map(list, zip(*steps))
     m = json.loads(row["metrics_json"])
@@ -178,11 +207,7 @@ def replay(hs, engines, row, steps, r, tolerance):
     episode, mesh, goals_key, groups, dataset_sha = geometry.episode_geometry(row, run)
     engine = engines.get(row, episode, mesh, run, flat, r["config_sha256"])
     position_error, q_error = check_start(engine, episode)
-    poses = motion.run_motion(engine, episode, actions)
-    indices = distance_query_indices(poses)
-    query = geometry.distance_query(hs, engine.pathfinder, np.concatenate([v for _, _, v in groups]))
-    refreshed = {i: query(poses[i]) for i in dict.fromkeys(indices)}
-    distances = [refreshed[i] for i in indices]
+    poses, distances = measure_motion(hs, engine, actions, np.concatenate([v for _, _, v in groups]))
     before, after = distances[-2:]
     pre_error = None if before is None else before-pre
     post_error = None if after is None else after-post
@@ -244,7 +269,7 @@ def main():
         rows = [r for r in rows if r["episode_uid"] in selected]
     args.out.mkdir(parents=True, exist_ok=False)
     inputs = [args.index, Path(__file__), Path(geometry.__file__), Path(motion.__file__),
-              Path(__file__).with_name("validate_tail_geometry.py"), Path(__file__).with_name("runtime_summary.py")]
+              Path(__file__).with_name("screen_endpoints.py"), Path(__file__).with_name("runtime_summary.py")]
     if args.selection:
         inputs.append(args.selection)
     meta = dict(selection=str(args.selection) if args.selection else None, expected=len(rows),
