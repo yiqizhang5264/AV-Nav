@@ -1,0 +1,1307 @@
+{
+  "arms": [
+    {
+      "uid": "bxsVRursffK:83",
+      "arm": "control",
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/blacklist_closed_loop_20261203_01/arms/ep83_control",
+      "verified": true,
+      "pair_status": "prefix_mismatch",
+      "comparison_scope": "individual_arm_only",
+      "terminal": {
+        "t": 469,
+        "mode": "explore",
+        "action": 0,
+        "action_log_line": 4517,
+        "controller_branch": "frontier_current_floor_empty",
+        "printed_goal_xy_m": null,
+        "pointnav_events": [],
+        "printed_terminal_events": [
+          {
+            "event": "frontier_stop_current_floor",
+            "value": null,
+            "lf": 4516
+          }
+        ],
+        "success": 0.0,
+        "spl": 0.0,
+        "distance_to_goal": 5.783020496368408,
+        "steps": 470,
+        "path_m": 52.737408502845796,
+        "elapsed_s": 1548.5256111579947,
+        "failure_reason": "false_negative",
+        "observed_termination": "unsuccessful_STOP"
+      },
+      "files_sha256": {
+        "stdout": "d505ad9c937200b09eed14acc6fa86f2c0278f2f6472bd6aa4c08ade68c3913b",
+        "observer": "ebd647e73eb0913544f88a34bb3ea6c2c873fd5c1ae601b0aaea40a17bbed028",
+        "prefix": "3a913f2730583dcf83c870153c196bb3ece22373712aeb7e075a02a0bd8325de",
+        "qwen": "cf5680f5a885097ab43e0c718419c853cd755ea24c2344dc2c852d68f8d56e7d",
+        "gate": "e389a74ba1cf713ef196139f9266e7baee5c802cc9798a760ee0e233929634b3",
+        "launch": "280694afee46889173ef1a1fc6edf898362e65408ba523077c562adbea0d8629",
+        "selected": "39e9fdbbdea37b7ca182396a88a9696a0d83447ee7bc31c432ef946dfd11a9e7",
+        "validated": "1527302ea3bab0ef1f5e1ac102092aad827614a2ea018ba873cc946025125538",
+        "final_result": "599ebe7a645e3eeb40228773acc6625e7436021dc2d23c964e4b3b9df9d91c82"
+      },
+      "first_eligible_step": 143,
+      "zero_trigger_description": null,
+      "pre_eligibility": {
+        "decisions": 143,
+        "first_t": 0,
+        "last_t": 142,
+        "modes": {
+          "initialize": 12,
+          "explore": 94,
+          "look_for_downstair": 11,
+          "look_up_back": 1,
+          "navigate": 25
+        },
+        "steps_with_boxes": 19,
+        "steps_with_selected_target": 27,
+        "events": {
+          "lookup": 143,
+          "pointnav": 129,
+          "pointnav_network": 129,
+          "mask": 19,
+          "vqa": 1,
+          "offset_gate": 19,
+          "write_pass": 16,
+          "append": 16,
+          "new_best": 2,
+          "navigation": 25,
+          "reuse_near": 39,
+          "near_limit": 1,
+          "reset_done": 2,
+          "blacklist_hit": 1
+        },
+        "spatial_hit_conditions": {
+          "no_qualifying_observed_prior_support": 1
+        }
+      },
+      "first_gate": {
+        "t": 143,
+        "steps_from_onset": 0,
+        "first": true,
+        "release": false,
+        "qualified": true,
+        "eligibility": "paired_new_support",
+        "anchor_t": 140,
+        "mode": "explore",
+        "action": 3,
+        "goal": [
+          -3.701565,
+          1.363266
+        ],
+        "floor": 1,
+        "class_points": 4369,
+        "selected_sources": [
+          {
+            "id": 20,
+            "step": 143,
+            "label": "toilet",
+            "score": 0.8388671875,
+            "floor": 1,
+            "rgb_sha256": "3ead5a1956f660e895874cbda93a5f548a3da0ff0696fcc8c7b3c46c5be10ee1",
+            "mask_sha256": "c8bc3cb8021648b749d0974453da717c974fc3c5e0c978c819e0b30da0d7697b",
+            "writes": [
+              {
+                "t": 143,
+                "rows": 4369,
+                "trusted": 4369
+              }
+            ]
+          }
+        ],
+        "ages_in_steps": [
+          0
+        ],
+        "support": {
+          "t": 143,
+          "source": 20,
+          "rgb_sha256": "3ead5a1956f660e895874cbda93a5f548a3da0ff0696fcc8c7b3c46c5be10ee1",
+          "camera_xyz": [
+            -3.14378,
+            2.262292,
+            0.88
+          ],
+          "view_floor": 1,
+          "label": "toilet",
+          "score": 0.8388671875,
+          "trusted_rows": 4369,
+          "goal": [
+            -3.701565,
+            1.363266
+          ]
+        },
+        "prior_support": {
+          "t": 142,
+          "source": 19,
+          "goal_distance_m": 0.00470656413958192,
+          "rgb_sha256": "655c643989454802b2559b7df5ece7188e53563b3c0eb0f1c6b71f8422693bc7",
+          "camera_translation_m": 0.0
+        },
+        "outcome": {
+          "kind": "gate_outcome",
+          "t": 143,
+          "goal_after_gate": null,
+          "map_reset": true,
+          "entries_after": [
+            [
+              -3.630851,
+              1.311237
+            ]
+          ],
+          "counter": 0,
+          "attempts": 0
+        },
+        "relation": {
+          "label": "shares_selected_segmentation_source",
+          "xy_distance_to_onset_m": 0.0,
+          "xy_distance_to_onset_anchor_m": 0.08779229258311935,
+          "shared_selected_source_ids": [
+            20
+          ]
+        }
+      },
+      "source_at_first_gate": [
+        {
+          "id": 20,
+          "step": 143,
+          "label": "toilet",
+          "score": 0.8388671875,
+          "floor": 1,
+          "rgb_sha256": "3ead5a1956f660e895874cbda93a5f548a3da0ff0696fcc8c7b3c46c5be10ee1",
+          "mask_sha256": "c8bc3cb8021648b749d0974453da717c974fc3c5e0c978c819e0b30da0d7697b",
+          "writes": [
+            {
+              "t": 143,
+              "rows": 4369,
+              "trusted": 4369
+            }
+          ]
+        }
+      ],
+      "insertions": [
+        {
+          "kind": "insert",
+          "t": 140,
+          "reason": "near_limit",
+          "goal": [
+            -3.630851,
+            1.311237
+          ],
+          "floor": 1
+        }
+      ],
+      "spatial_hits_all": [
+        {
+          "t": 142,
+          "release": false,
+          "eligibility": "no_qualifying_observed_prior_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 3,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.00470656413958192,
+            "xy_distance_to_onset_anchor_m": 0.092451344398013,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 143,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 3,
+          "relation": {
+            "label": "shares_selected_segmentation_source",
+            "xy_distance_to_onset_m": 0.0,
+            "xy_distance_to_onset_anchor_m": 0.08779229258311935,
+            "shared_selected_source_ids": [
+              20
+            ]
+          }
+        },
+        {
+          "t": 178,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.00591423917338486,
+            "xy_distance_to_onset_anchor_m": 0.0818858605865508,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 179,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.004884768367077264,
+            "xy_distance_to_onset_anchor_m": 0.08291814803165865,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 180,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.015317225140344424,
+            "xy_distance_to_onset_anchor_m": 0.07249602737391911,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 181,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 3,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.014363694858914224,
+            "xy_distance_to_onset_anchor_m": 0.07344800055141075,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 182,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.019053788704611944,
+            "xy_distance_to_onset_anchor_m": 0.06874076174294286,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 183,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.0004123117752381727,
+            "xy_distance_to_onset_anchor_m": 0.0873801989926781,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 184,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.0036245937703419167,
+            "xy_distance_to_onset_anchor_m": 0.08424700686077816,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 185,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.0019222075850437402,
+            "xy_distance_to_onset_anchor_m": 0.089632782334367,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 186,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.0049082193308776535,
+            "xy_distance_to_onset_anchor_m": 0.08402302214274376,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 187,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.1430742863864785,
+            "xy_distance_to_onset_anchor_m": 0.15507038843699367,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 377,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.03705018819115508,
+            "xy_distance_to_onset_anchor_m": 0.05075080352073266,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 378,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.0025657844804270373,
+            "xy_distance_to_onset_anchor_m": 0.08523994711988052,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 379,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.006374185202831899,
+            "xy_distance_to_onset_anchor_m": 0.08142546238124791,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 380,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.003545022990052343,
+            "xy_distance_to_onset_anchor_m": 0.08434621025867156,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 381,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.01941046712472423,
+            "xy_distance_to_onset_anchor_m": 0.0683952005406814,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 382,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 3,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.04559620814278332,
+            "xy_distance_to_onset_anchor_m": 0.04219940039858384,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 383,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.05235482255723925,
+            "xy_distance_to_onset_anchor_m": 0.03544187672796135,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 384,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.00047160682777054597,
+            "xy_distance_to_onset_anchor_m": 0.08825180003829948,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 385,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.004760303561748792,
+            "xy_distance_to_onset_anchor_m": 0.09250453120253084,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 386,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.0018294930991944185,
+            "xy_distance_to_onset_anchor_m": 0.08600332887743377,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 387,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.12789306718505108,
+            "xy_distance_to_onset_anchor_m": 0.17574125385065403,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 394,
+          "release": false,
+          "eligibility": "no_qualifying_observed_prior_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "different_point_in_onset_blacklist_disk",
+            "xy_distance_to_onset_m": 0.5054840195030899,
+            "xy_distance_to_onset_anchor_m": 0.5387839218629303,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 395,
+          "release": false,
+          "eligibility": "no_qualifying_observed_prior_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "different_point_in_onset_blacklist_disk",
+            "xy_distance_to_onset_m": 0.5155270303563139,
+            "xy_distance_to_onset_anchor_m": 0.5451728666918411,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 396,
+          "release": false,
+          "eligibility": "no_qualifying_observed_prior_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 3,
+          "relation": {
+            "label": "different_point_in_onset_blacklist_disk",
+            "xy_distance_to_onset_m": 0.5194064957362396,
+            "xy_distance_to_onset_anchor_m": 0.5477437770819497,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 397,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "get_close_to_stair",
+          "action": 3,
+          "relation": {
+            "label": "different_point_in_onset_blacklist_disk",
+            "xy_distance_to_onset_m": 0.5149267834022617,
+            "xy_distance_to_onset_anchor_m": 0.5449109813483298,
+            "shared_selected_source_ids": []
+          }
+        }
+      ],
+      "first_rehit_step": 178,
+      "subsequent_spatial_hits": 25,
+      "subsequent_spatial_hit_steps": [
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        394,
+        395,
+        396,
+        397
+      ],
+      "subsequent_relation_counts": {
+        "near_onset_xy_without_shared_selected_source": 21,
+        "different_point_in_onset_blacklist_disk": 4
+      },
+      "navigation_runs_from_first_or_whole_if_zero": [],
+      "uninterrupted_navigate_steps_at_first_gate": 0,
+      "first_reentry_after_gate_or_after_its_initial_run": null
+    },
+    {
+      "uid": "bxsVRursffK:83",
+      "arm": "treatment",
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/blacklist_closed_loop_20261203_01/arms/ep83_treatment",
+      "verified": true,
+      "pair_status": "prefix_mismatch",
+      "comparison_scope": "individual_arm_only",
+      "terminal": {
+        "t": 473,
+        "mode": "explore",
+        "action": 0,
+        "action_log_line": 4539,
+        "controller_branch": "frontier_current_floor_empty",
+        "printed_goal_xy_m": null,
+        "pointnav_events": [],
+        "printed_terminal_events": [
+          {
+            "event": "frontier_stop_current_floor",
+            "value": null,
+            "lf": 4538
+          }
+        ],
+        "success": 0.0,
+        "spl": 0.0,
+        "distance_to_goal": 5.783020496368408,
+        "steps": 474,
+        "path_m": 52.737408502845796,
+        "elapsed_s": 1522.1856172913685,
+        "failure_reason": "false_negative",
+        "observed_termination": "unsuccessful_STOP"
+      },
+      "files_sha256": {
+        "stdout": "a81f8d5ffc7fe0da290e411785239694844fb013199cc0a9d0e3c0cb42dc5587",
+        "observer": "ff2d144653f1c3225311f94481f1fe6cec7c019fbdfae0efdb0a32e10582ba6d",
+        "prefix": "e610ba2260ff636e2b536e9b295e91fb150d89e868847e511a67e81bcf4d8f82",
+        "qwen": "a6d2aa57c162c9b7e4906e7c7cce2f57a5425e20ddfd55e7888aae277e3b765b",
+        "gate": "d9622b1b6ad4704ef7599233060ad19db6052bbaf599424e3ee215a74cae5dd8",
+        "launch": "f7380372d308e9993c12c2102bb82b86a0b16e68c8b8af463aee867528cb85b9",
+        "selected": "39e9fdbbdea37b7ca182396a88a9696a0d83447ee7bc31c432ef946dfd11a9e7",
+        "validated": "473ba2ca28a10a97b01a72ea83f0a753685f1a4bbe91a49071602f56fe96a2b4",
+        "final_result": "a228f01b25e94f18e5e445093098d0e152a72e68f3a6baa202ca59f6f713359f"
+      },
+      "first_eligible_step": 143,
+      "zero_trigger_description": null,
+      "pre_eligibility": {
+        "decisions": 143,
+        "first_t": 0,
+        "last_t": 142,
+        "modes": {
+          "initialize": 12,
+          "explore": 94,
+          "look_for_downstair": 11,
+          "look_up_back": 1,
+          "navigate": 25
+        },
+        "steps_with_boxes": 19,
+        "steps_with_selected_target": 27,
+        "events": {
+          "lookup": 143,
+          "pointnav": 129,
+          "pointnav_network": 129,
+          "mask": 19,
+          "vqa": 1,
+          "offset_gate": 19,
+          "write_pass": 16,
+          "append": 16,
+          "new_best": 2,
+          "navigation": 25,
+          "reuse_near": 39,
+          "near_limit": 1,
+          "reset_done": 2,
+          "blacklist_hit": 1
+        },
+        "spatial_hit_conditions": {
+          "no_qualifying_observed_prior_support": 1
+        }
+      },
+      "first_gate": {
+        "t": 143,
+        "steps_from_onset": 0,
+        "first": true,
+        "release": true,
+        "qualified": true,
+        "eligibility": "paired_new_support",
+        "anchor_t": 140,
+        "mode": "navigate",
+        "action": 2,
+        "goal": [
+          -3.701565,
+          1.363266
+        ],
+        "floor": 1,
+        "class_points": 4369,
+        "selected_sources": [
+          {
+            "id": 20,
+            "step": 143,
+            "label": "toilet",
+            "score": 0.8388671875,
+            "floor": 1,
+            "rgb_sha256": "3ead5a1956f660e895874cbda93a5f548a3da0ff0696fcc8c7b3c46c5be10ee1",
+            "mask_sha256": "c8bc3cb8021648b749d0974453da717c974fc3c5e0c978c819e0b30da0d7697b",
+            "writes": [
+              {
+                "t": 143,
+                "rows": 4369,
+                "trusted": 4369
+              }
+            ]
+          }
+        ],
+        "ages_in_steps": [
+          0
+        ],
+        "support": {
+          "t": 143,
+          "source": 20,
+          "rgb_sha256": "3ead5a1956f660e895874cbda93a5f548a3da0ff0696fcc8c7b3c46c5be10ee1",
+          "camera_xyz": [
+            -3.14378,
+            2.262292,
+            0.88
+          ],
+          "view_floor": 1,
+          "label": "toilet",
+          "score": 0.8388671875,
+          "trusted_rows": 4369,
+          "goal": [
+            -3.701565,
+            1.363266
+          ]
+        },
+        "prior_support": {
+          "t": 142,
+          "source": 19,
+          "goal_distance_m": 0.00470656413958192,
+          "rgb_sha256": "655c643989454802b2559b7df5ece7188e53563b3c0eb0f1c6b71f8422693bc7",
+          "camera_translation_m": 0.0
+        },
+        "outcome": {
+          "kind": "gate_outcome",
+          "t": 143,
+          "goal_after_gate": [
+            -3.701565,
+            1.363266
+          ],
+          "map_reset": false,
+          "entries_after": [
+            [
+              -3.630851,
+              1.311237
+            ]
+          ],
+          "counter": 0,
+          "attempts": 0
+        },
+        "relation": {
+          "label": "shares_selected_segmentation_source",
+          "xy_distance_to_onset_m": 0.0,
+          "xy_distance_to_onset_anchor_m": 0.08779229258311935,
+          "shared_selected_source_ids": [
+            20
+          ]
+        }
+      },
+      "source_at_first_gate": [
+        {
+          "id": 20,
+          "step": 143,
+          "label": "toilet",
+          "score": 0.8388671875,
+          "floor": 1,
+          "rgb_sha256": "3ead5a1956f660e895874cbda93a5f548a3da0ff0696fcc8c7b3c46c5be10ee1",
+          "mask_sha256": "c8bc3cb8021648b749d0974453da717c974fc3c5e0c978c819e0b30da0d7697b",
+          "writes": [
+            {
+              "t": 143,
+              "rows": 4369,
+              "trusted": 4369
+            }
+          ]
+        }
+      ],
+      "insertions": [
+        {
+          "kind": "insert",
+          "t": 140,
+          "reason": "near_limit",
+          "goal": [
+            -3.630851,
+            1.311237
+          ],
+          "floor": 1
+        }
+      ],
+      "spatial_hits_all": [
+        {
+          "t": 142,
+          "release": false,
+          "eligibility": "no_qualifying_observed_prior_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 3,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.00470656413958192,
+            "xy_distance_to_onset_anchor_m": 0.092451344398013,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 143,
+          "release": true,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "navigate",
+          "action": 2,
+          "relation": {
+            "label": "shares_selected_segmentation_source",
+            "xy_distance_to_onset_m": 0.0,
+            "xy_distance_to_onset_anchor_m": 0.08779229258311935,
+            "shared_selected_source_ids": [
+              20
+            ]
+          }
+        },
+        {
+          "t": 144,
+          "release": false,
+          "eligibility": "no_unique_current_source_write",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "shares_selected_segmentation_source",
+            "xy_distance_to_onset_m": 0.0,
+            "xy_distance_to_onset_anchor_m": 0.08779229258311935,
+            "shared_selected_source_ids": [
+              20
+            ]
+          }
+        },
+        {
+          "t": 146,
+          "release": false,
+          "eligibility": "no_qualifying_observed_prior_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 3,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.001926327075031615,
+            "xy_distance_to_onset_anchor_m": 0.08969323633920247,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 147,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 3,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.002131690643597219,
+            "xy_distance_to_onset_anchor_m": 0.08992329675896027,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 182,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.017245547744273254,
+            "xy_distance_to_onset_anchor_m": 0.07055178526444242,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 183,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.008633959115029333,
+            "xy_distance_to_onset_anchor_m": 0.07916371232452435,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 184,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.010887681938778218,
+            "xy_distance_to_onset_anchor_m": 0.07693320690703102,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 185,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 3,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.02193843296591621,
+            "xy_distance_to_onset_anchor_m": 0.06586540112988022,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 186,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.019054246901937542,
+            "xy_distance_to_onset_anchor_m": 0.06874052081560075,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 187,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.003058027141802368,
+            "xy_distance_to_onset_anchor_m": 0.08476225578050668,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 188,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.006840490114019722,
+            "xy_distance_to_onset_anchor_m": 0.08097233811617405,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 189,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.004469075631492545,
+            "xy_distance_to_onset_anchor_m": 0.09223547779461029,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 190,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.010209948187919655,
+            "xy_distance_to_onset_anchor_m": 0.07810801324448086,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 191,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.14193948306232487,
+            "xy_distance_to_onset_anchor_m": 0.15967542099208643,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 381,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.03294508195467121,
+            "xy_distance_to_onset_anchor_m": 0.05485507963716776,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 382,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.0025657844804270373,
+            "xy_distance_to_onset_anchor_m": 0.08523994711988052,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 383,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.021562390706969626,
+            "xy_distance_to_onset_anchor_m": 0.06623543705600496,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 384,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.00124755320527818,
+            "xy_distance_to_onset_anchor_m": 0.08883709366025005,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 385,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.027120278759629378,
+            "xy_distance_to_onset_anchor_m": 0.06068060096109804,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 386,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 3,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.048818153723794146,
+            "xy_distance_to_onset_anchor_m": 0.03897680397364589,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 387,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.05235482255723925,
+            "xy_distance_to_onset_anchor_m": 0.03544187672796135,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 388,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.00480560350008195,
+            "xy_distance_to_onset_anchor_m": 0.09259765069374079,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 389,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.008671842999040048,
+            "xy_distance_to_onset_anchor_m": 0.07914822869780494,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 390,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.007879826203667104,
+            "xy_distance_to_onset_anchor_m": 0.07992118699068505,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 391,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 2,
+          "relation": {
+            "label": "near_onset_xy_without_shared_selected_source",
+            "xy_distance_to_onset_m": 0.1311588499987708,
+            "xy_distance_to_onset_anchor_m": 0.17906139519170547,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 398,
+          "release": false,
+          "eligibility": "no_qualifying_observed_prior_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "different_point_in_onset_blacklist_disk",
+            "xy_distance_to_onset_m": 0.5162888053996524,
+            "xy_distance_to_onset_anchor_m": 0.5456728006653806,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 399,
+          "release": false,
+          "eligibility": "no_qualifying_observed_prior_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 1,
+          "relation": {
+            "label": "different_point_in_onset_blacklist_disk",
+            "xy_distance_to_onset_m": 0.5096395146934743,
+            "xy_distance_to_onset_anchor_m": 0.5413758909482397,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 400,
+          "release": false,
+          "eligibility": "no_qualifying_observed_prior_support",
+          "anchor_t": 140,
+          "mode": "explore",
+          "action": 3,
+          "relation": {
+            "label": "different_point_in_onset_blacklist_disk",
+            "xy_distance_to_onset_m": 0.5194064957362396,
+            "xy_distance_to_onset_anchor_m": 0.5477437770819497,
+            "shared_selected_source_ids": []
+          }
+        },
+        {
+          "t": 401,
+          "release": false,
+          "eligibility": "paired_new_support",
+          "anchor_t": 140,
+          "mode": "get_close_to_stair",
+          "action": 3,
+          "relation": {
+            "label": "different_point_in_onset_blacklist_disk",
+            "xy_distance_to_onset_m": 0.5157207008342791,
+            "xy_distance_to_onset_anchor_m": 0.5454362393827532,
+            "shared_selected_source_ids": []
+          }
+        }
+      ],
+      "first_rehit_step": 144,
+      "subsequent_spatial_hits": 28,
+      "subsequent_spatial_hit_steps": [
+        144,
+        146,
+        147,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        398,
+        399,
+        400,
+        401
+      ],
+      "subsequent_relation_counts": {
+        "shares_selected_segmentation_source": 1,
+        "near_onset_xy_without_shared_selected_source": 23,
+        "different_point_in_onset_blacklist_disk": 4
+      },
+      "navigation_runs_from_first_or_whole_if_zero": [
+        {
+          "first": 143,
+          "last": 143,
+          "length": 1,
+          "first_source_ids": [
+            20
+          ],
+          "first_xy": [
+            -3.701565,
+            1.363266
+          ],
+          "first_relation": {
+            "label": "shares_selected_segmentation_source",
+            "xy_distance_to_onset_m": 0.0,
+            "xy_distance_to_onset_anchor_m": 0.08779229258311935,
+            "shared_selected_source_ids": [
+              20
+            ]
+          },
+          "relation_counts": {
+            "shares_selected_segmentation_source": 1
+          },
+          "next_mode": "explore"
+        }
+      ],
+      "uninterrupted_navigate_steps_at_first_gate": 1,
+      "first_reentry_after_gate_or_after_its_initial_run": null
+    }
+  ],
+  "script_sha256": "ca164d90e771f9cb3bb3687cb462c1859e8dcfff1acfb8b987c3357decab3410",
+  "pair_reports": {
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/blacklist_closed_loop_20261203_01/review_01/paired.json": "149db978b73421d25041f79fee8a698c2592b2f2706ed50d308af06a2b1d24c3"
+  },
+  "meaning": "XY labels describe proximity to the onset lookup and its unique blacklist entry. Different segmentation source IDs can describe the same physical instance. Navigation runs count consecutive issued decisions in mode navigate, including STOP. The first return requires a new run strictly after the onset decision. With zero eligibility the prefix covers the entire arm; subsequent events are undefined."
+}

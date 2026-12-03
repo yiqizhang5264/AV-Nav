@@ -1,0 +1,291 @@
+{
+  "continue_batch": false,
+  "episodes": [
+    {
+      "episode_uid": "bxsVRursffK:83",
+      "status": "prefix_mismatch",
+      "arms": {
+        "control": {
+          "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/blacklist_closed_loop_20261203_01/arms/ep83_control",
+          "outcome": {
+            "success": 0.0,
+            "spl": 0.0,
+            "distance_to_goal": 5.783020496368408,
+            "steps": 470,
+            "path_m": 52.737408502845796,
+            "elapsed_s": 1548.5256111579947,
+            "failure_reason": "false_negative"
+          },
+          "gpu": 3,
+          "files_sha256": {
+            "stdout": "d505ad9c937200b09eed14acc6fa86f2c0278f2f6472bd6aa4c08ade68c3913b",
+            "observer": "ebd647e73eb0913544f88a34bb3ea6c2c873fd5c1ae601b0aaea40a17bbed028",
+            "prefix": "3a913f2730583dcf83c870153c196bb3ece22373712aeb7e075a02a0bd8325de",
+            "qwen": "cf5680f5a885097ab43e0c718419c853cd755ea24c2344dc2c852d68f8d56e7d",
+            "gate": "e389a74ba1cf713ef196139f9266e7baee5c802cc9798a760ee0e233929634b3",
+            "launch": "280694afee46889173ef1a1fc6edf898362e65408ba523077c562adbea0d8629",
+            "selected": "39e9fdbbdea37b7ca182396a88a9696a0d83447ee7bc31c432ef946dfd11a9e7"
+          },
+          "actions_sha256": "048e18e6a31c29c7f2020ff7deb4a358ea5727d8aa68b0fbec1d46d839829ffb",
+          "same_historical_actions": true,
+          "observed_calls": {
+            "detector_return_YOLO": 470,
+            "detector_return_DINO": 424,
+            "pointnav": 383,
+            "mask": 46,
+            "vqa": 1,
+            "blacklist_hit": 27,
+            "qwen_local_qwen": 1
+          },
+          "gate": {
+            "first": 143,
+            "hit_count": 27,
+            "release_count": 0,
+            "branch": {
+              "pre": {
+                "kind": "spatial_gate",
+                "t": 143,
+                "qualifies": true,
+                "first_eligible": true,
+                "release": false,
+                "eligibility": "paired_new_support",
+                "anchor_t": 140,
+                "goal": [
+                  -3.701565,
+                  1.363266
+                ],
+                "sample": {
+                  "t": 143,
+                  "source": 20,
+                  "rgb_sha256": "3ead5a1956f660e895874cbda93a5f548a3da0ff0696fcc8c7b3c46c5be10ee1",
+                  "camera_xyz": [
+                    -3.14378,
+                    2.262292,
+                    0.88
+                  ],
+                  "view_floor": 1,
+                  "label": "toilet",
+                  "score": 0.8388671875,
+                  "trusted_rows": 4369,
+                  "goal": [
+                    -3.701565,
+                    1.363266
+                  ]
+                },
+                "witness": {
+                  "t": 142,
+                  "source": 19,
+                  "goal_distance_m": 0.00470656413958192,
+                  "rgb_sha256": "655c643989454802b2559b7df5ece7188e53563b3c0eb0f1c6b71f8422693bc7",
+                  "camera_translation_m": 0.0
+                },
+                "counter": 0,
+                "attempts": 0,
+                "robot_xy": [
+                  -3.14378,
+                  2.262292
+                ],
+                "mode_before": "explore",
+                "prior_actions_sha256": "ce16efc768b643b3b80d7ad9fa42e95b4b6bb142f87ddd759e487884f0ea2b7a"
+              },
+              "post": {
+                "kind": "gate_outcome",
+                "t": 143,
+                "goal_after_gate": null,
+                "map_reset": true,
+                "entries_after": [
+                  [
+                    -3.630851,
+                    1.311237
+                  ]
+                ],
+                "counter": 0,
+                "attempts": 0
+              },
+              "issued": {
+                "kind": "gate_action",
+                "t": 143,
+                "mode": "explore",
+                "action": 3
+              }
+            },
+            "sha256": "e389a74ba1cf713ef196139f9266e7baee5c802cc9798a760ee0e233929634b3",
+            "source_sha256": {
+              "observer_sha256": "1ebfe7e558c7e5b22f627778354e3f5861fe8b3385c5e704451d7d8bdea8f3a6",
+              "rule_sha256": "27316888adcb8cef7a5059447bd4dc559aae7da19ddb628b17369f65122ea622",
+              "hook_sha256": "5fffa75fd08918a470124d87327c196f155b5d07b700e8cd19992a940b6bcd8b",
+              "prefix_module_sha256": "17ec9a4b902a60996c109078c9c3bc43426eb465c5290ad23d1d7d2b030c7013"
+            }
+          }
+        },
+        "treatment": {
+          "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/blacklist_closed_loop_20261203_01/arms/ep83_treatment",
+          "outcome": {
+            "success": 0.0,
+            "spl": 0.0,
+            "distance_to_goal": 5.783020496368408,
+            "steps": 474,
+            "path_m": 52.737408502845796,
+            "elapsed_s": 1522.1856172913685,
+            "failure_reason": "false_negative"
+          },
+          "gpu": 3,
+          "files_sha256": {
+            "stdout": "a81f8d5ffc7fe0da290e411785239694844fb013199cc0a9d0e3c0cb42dc5587",
+            "observer": "ff2d144653f1c3225311f94481f1fe6cec7c019fbdfae0efdb0a32e10582ba6d",
+            "prefix": "e610ba2260ff636e2b536e9b295e91fb150d89e868847e511a67e81bcf4d8f82",
+            "qwen": "a6d2aa57c162c9b7e4906e7c7cce2f57a5425e20ddfd55e7888aae277e3b765b",
+            "gate": "d9622b1b6ad4704ef7599233060ad19db6052bbaf599424e3ee215a74cae5dd8",
+            "launch": "f7380372d308e9993c12c2102bb82b86a0b16e68c8b8af463aee867528cb85b9",
+            "selected": "39e9fdbbdea37b7ca182396a88a9696a0d83447ee7bc31c432ef946dfd11a9e7"
+          },
+          "actions_sha256": "86e96f53d3900bbb8d6dddfd4aef98bde2eb16ed43772b6d69ebb6e4f43cc952",
+          "same_historical_actions": false,
+          "observed_calls": {
+            "detector_return_YOLO": 474,
+            "detector_return_DINO": 424,
+            "pointnav": 387,
+            "mask": 50,
+            "vqa": 1,
+            "blacklist_hit": 29,
+            "qwen_identical_prebranch_request": 1
+          },
+          "gate": {
+            "first": 143,
+            "hit_count": 30,
+            "release_count": 1,
+            "branch": {
+              "pre": {
+                "kind": "spatial_gate",
+                "t": 143,
+                "qualifies": true,
+                "first_eligible": true,
+                "release": true,
+                "eligibility": "paired_new_support",
+                "anchor_t": 140,
+                "goal": [
+                  -3.701565,
+                  1.363266
+                ],
+                "sample": {
+                  "t": 143,
+                  "source": 20,
+                  "rgb_sha256": "3ead5a1956f660e895874cbda93a5f548a3da0ff0696fcc8c7b3c46c5be10ee1",
+                  "camera_xyz": [
+                    -3.14378,
+                    2.262292,
+                    0.88
+                  ],
+                  "view_floor": 1,
+                  "label": "toilet",
+                  "score": 0.8388671875,
+                  "trusted_rows": 4369,
+                  "goal": [
+                    -3.701565,
+                    1.363266
+                  ]
+                },
+                "witness": {
+                  "t": 142,
+                  "source": 19,
+                  "goal_distance_m": 0.00470656413958192,
+                  "rgb_sha256": "655c643989454802b2559b7df5ece7188e53563b3c0eb0f1c6b71f8422693bc7",
+                  "camera_translation_m": 0.0
+                },
+                "counter": 0,
+                "attempts": 0,
+                "robot_xy": [
+                  -3.14378,
+                  2.262292
+                ],
+                "mode_before": "explore",
+                "prior_actions_sha256": "ce16efc768b643b3b80d7ad9fa42e95b4b6bb142f87ddd759e487884f0ea2b7a"
+              },
+              "post": {
+                "kind": "gate_outcome",
+                "t": 143,
+                "goal_after_gate": [
+                  -3.701565,
+                  1.363266
+                ],
+                "map_reset": false,
+                "entries_after": [
+                  [
+                    -3.630851,
+                    1.311237
+                  ]
+                ],
+                "counter": 0,
+                "attempts": 0
+              },
+              "issued": {
+                "kind": "gate_action",
+                "t": 143,
+                "mode": "navigate",
+                "action": 2
+              }
+            },
+            "sha256": "d9622b1b6ad4704ef7599233060ad19db6052bbaf599424e3ee215a74cae5dd8",
+            "source_sha256": {
+              "observer_sha256": "1ebfe7e558c7e5b22f627778354e3f5861fe8b3385c5e704451d7d8bdea8f3a6",
+              "rule_sha256": "27316888adcb8cef7a5059447bd4dc559aae7da19ddb628b17369f65122ea622",
+              "hook_sha256": "5fffa75fd08918a470124d87327c196f155b5d07b700e8cd19992a940b6bcd8b",
+              "prefix_module_sha256": "17ec9a4b902a60996c109078c9c3bc43426eb465c5290ad23d1d7d2b030c7013"
+            }
+          }
+        }
+      },
+      "errors": [],
+      "history": {
+        "success": 0,
+        "spl": 0.0,
+        "steps": 470,
+        "distance_to_goal": 5.783020496368408,
+        "path_m": 52.737408502845796,
+        "actions_sha256": "048e18e6a31c29c7f2020ff7deb4a358ea5727d8aa68b0fbec1d46d839829ffb"
+      },
+      "prefix": {
+        "status": "prefix_diverged",
+        "matched_decisions": 13,
+        "branch_t": null,
+        "first_difference": {
+          "phase": "begin",
+          "t": 13,
+          "groups": [
+            "policy/gain_dict",
+            "policy/room_categories",
+            "policy/room_coords"
+          ]
+        },
+        "scope": "observed policy state and executed prefix",
+        "limitations": [
+          "Physics and external service private states are outside the policy process; compare actual observations and returned policy inputs.",
+          "CuPy cuRAND opaque native state is not serialized. Track actual random() outputs used by deployed SA and the launch seed.",
+          "Active voxel geometry and embedding bank are audited in depth at the branch; per-step checks include active semantic associations, flags, maps and histories.",
+          "Model weights, code, config and episode identity must also match the independent run manifests.",
+          "A no-trigger footer requires external confirmation of normal terminal evaluation."
+        ]
+      },
+      "branch": null
+    }
+  ],
+  "resources": {
+    "validated_worker_seconds": 3070.7112284493633,
+    "geometry": "cpu_native_replay",
+    "plan_sha256": "346597bf057c9b2393d1f376831ddc4c7e92cf0bfb53820faa67a8928731342a",
+    "budget_start": 1796300191.3351781,
+    "wall_limit_seconds": 9000,
+    "report_unix": 1796303366.982725,
+    "deadline_at_report": false
+  },
+  "pulse_arm_counts": {
+    "0_to_0": 0,
+    "0_to_1": 0,
+    "1_to_0": 0,
+    "1_to_1": 0
+  },
+  "status_counts": {
+    "prefix_mismatch": 1
+  },
+  "scope": "Historical outcomes describe replication variation. Each paired difference compares fresh control and treatment only after matching the recorded pre-gate prefix. A single stochastic continuation per arm cannot isolate post-gate random variation or estimate population efficacy."
+}

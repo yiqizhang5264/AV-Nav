@@ -1,0 +1,517 @@
+{
+  "run": "blacklist_closed_loop_20261203_01",
+  "execution_commit": "67f051ef6506eb5f826f91a93aad2d4f51f59a0c",
+  "plan_sha256": "346597bf057c9b2393d1f376831ddc4c7e92cf0bfb53820faa67a8928731342a",
+  "status_sha256": "c96d4333d9788de8cf93aef6be55a315400c3cea40d85754547995ea8dadb1e0",
+  "frozen_pair_report_sha256": "f87465498ce8ba0575e732bb693aa21a33123b5d3eecbda35eda907060781755",
+  "posthoc_pair_report_sha256": "149db978b73421d25041f79fee8a698c2592b2f2706ed50d308af06a2b1d24c3",
+  "finish_status": "pair_not_certified",
+  "ran": [
+    "ep83_control",
+    "ep83_treatment"
+  ],
+  "not_run": [
+    "ep56_control",
+    "ep56_treatment"
+  ],
+  "physical_gpu": 3,
+  "wall_seconds": 3161.023927927017,
+  "worker_output_kib_at_release": 1134608,
+  "dedicated_services_exited": true,
+  "arms": {
+    "control": {
+      "uid": "bxsVRursffK:83",
+      "geometry_record": "diagnostics/closed_loop_goal_geometry_01/ep83_control_final.json",
+      "geometry_sha256": "89aa07bd0fb36ebf51f1bc3b6255f46f714e71e15897ea6910f9590dcc0cdbdf",
+      "surface_record": "diagnostics/closed_loop_goal_geometry_01/ep83_control_all_surfaces.json",
+      "surface_sha256": "67ee31d79d97f5b1efc082b080d27585e516f5e1037a3ce02aaf0ba0909361c4",
+      "max_xy_replay_error_m": 9.221637633289102e-07,
+      "mesh_sha256": "a51cc5d566442cd7e6bdf5fddff6373cd7ec48cf5532e6ce917c1889e23458b0",
+      "palette_sha256": "be1dfe5cfadd8bd7e851781262fb29d3148a1d3c204ce065509d7ca4d164b4b4",
+      "scene_config_sha256": "c16fa23b09e36d528c3f12c9799eaa9cf0d733dcd22c9f329c0508d551b640a4",
+      "calibration_agreement": true,
+      "hits": {
+        "events": 27,
+        "event_counts": [
+          {
+            "assigned_id": "219",
+            "confirmed_goal": true,
+            "protocol_stop_legal": false,
+            "count": 14
+          },
+          {
+            "assigned_id": "219",
+            "confirmed_goal": true,
+            "protocol_stop_legal": true,
+            "count": 13
+          }
+        ],
+        "by_phase": [
+          {
+            "phase": "after",
+            "assigned_id": "219",
+            "protocol_stop_legal": false,
+            "count": 14
+          },
+          {
+            "phase": "after",
+            "assigned_id": "219",
+            "protocol_stop_legal": true,
+            "count": 11
+          },
+          {
+            "phase": "before",
+            "assigned_id": "219",
+            "protocol_stop_legal": true,
+            "count": 1
+          },
+          {
+            "phase": "first",
+            "assigned_id": "219",
+            "protocol_stop_legal": true,
+            "count": 1
+          }
+        ],
+        "unknown_reasons": {},
+        "unit": "Spatial hits on one existing trajectory. Repeated hits and reused source rows can be correlated."
+      },
+      "legal_decision_intervals_inclusive": [
+        [
+          139,
+          148
+        ],
+        [
+          185,
+          207
+        ],
+        [
+          296,
+          324
+        ],
+        [
+          384,
+          405
+        ]
+      ],
+      "opportunities_after_onset": {
+        "pre_gate_state_legal": true,
+        "legal_decisions_from_gate": 80,
+        "observed_decisions_from_gate": 327,
+        "changes": [
+          {
+            "t": 148,
+            "from_inside": true,
+            "to_inside": false,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.25000011920928955,
+            "pre_m": 0.04074877128005028,
+            "post_m": 0.21715183556079865,
+            "path_since_gate_m": 0.25000011920928955
+          },
+          {
+            "t": 184,
+            "from_inside": false,
+            "to_inside": true,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.25000011920928955,
+            "pre_m": 0.17322790622711182,
+            "post_m": 0.05144479498267174,
+            "path_since_gate_m": 3.0849982975050807
+          },
+          {
+            "t": 207,
+            "from_inside": true,
+            "to_inside": false,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.25000008940696716,
+            "pre_m": 0.05443238839507103,
+            "post_m": 0.18042337894439697,
+            "path_since_gate_m": 5.326376455835998
+          },
+          {
+            "t": 295,
+            "from_inside": false,
+            "to_inside": true,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.2610589861869812,
+            "pre_m": 0.15387611091136932,
+            "post_m": 0.05633872374892235,
+            "path_since_gate_m": 14.819650280176432
+          },
+          {
+            "t": 324,
+            "from_inside": true,
+            "to_inside": false,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.2553737461566925,
+            "pre_m": 0.03315092623233795,
+            "post_m": 0.245548814535141,
+            "path_since_gate_m": 18.160374360977443
+          },
+          {
+            "t": 383,
+            "from_inside": false,
+            "to_inside": true,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.25000008940696716,
+            "pre_m": 0.16653519868850708,
+            "post_m": 0.04724226891994476,
+            "path_since_gate_m": 27.33900599449757
+          },
+          {
+            "t": 405,
+            "from_inside": true,
+            "to_inside": false,
+            "mode": "get_close_to_stair",
+            "action": 1,
+            "body_displacement_m": 0.2500001788139343,
+            "pre_m": 0.03986916318535805,
+            "post_m": 0.11273419111967087,
+            "path_since_gate_m": 29.663047346173556
+          }
+        ],
+        "path_from_gate_m": 38.66409843683127
+      },
+      "key_steps": [
+        {
+          "t": 140,
+          "events": [
+            "insert"
+          ],
+          "stop_legal": true,
+          "distance_pre_m": 0.04074877128005028,
+          "per_instance_m": {
+            "27": 8.395835876464844,
+            "219": 0.04074877128005028,
+            "446": 11.858951568603516
+          },
+          "selected_id": 219,
+          "surface_residual_m": 0.0010360463951584187,
+          "source_id": 3,
+          "selection_reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm"
+        },
+        {
+          "t": 143,
+          "events": [
+            "first_eligible"
+          ],
+          "stop_legal": true,
+          "distance_pre_m": 0.04074877128005028,
+          "per_instance_m": {
+            "27": 8.395835876464844,
+            "219": 0.04074877128005028,
+            "446": 11.858951568603516
+          },
+          "selected_id": 219,
+          "surface_residual_m": 0.0006261345910221205,
+          "source_id": 20,
+          "selection_reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm"
+        },
+        {
+          "t": 178,
+          "events": [
+            "spatial_hit"
+          ],
+          "stop_legal": false,
+          "distance_pre_m": 0.6518451571464539,
+          "per_instance_m": {
+            "27": 7.758242130279541,
+            "219": 0.6518451571464539,
+            "446": 11.221357345581055
+          },
+          "selected_id": 219,
+          "surface_residual_m": 0.0007516506302436277,
+          "source_id": 21,
+          "selection_reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm"
+        },
+        {
+          "t": 469,
+          "events": [
+            "terminal"
+          ],
+          "stop_legal": false,
+          "distance_pre_m": 5.783020496368408,
+          "per_instance_m": {
+            "27": 9.286126136779785,
+            "219": 5.783020496368408,
+            "446": 12.435001373291016
+          },
+          "selected_id": null,
+          "surface_residual_m": null,
+          "source_id": null,
+          "selection_reason": "ambiguous_point_height_source_or_absent"
+        }
+      ]
+    },
+    "treatment": {
+      "uid": "bxsVRursffK:83",
+      "geometry_record": "diagnostics/closed_loop_goal_geometry_01/ep83_treatment_final.json",
+      "geometry_sha256": "11d7bfb15d084a19961b74d3f0aabbde00557efcaed57c170966be86f1ee3256",
+      "surface_record": "diagnostics/closed_loop_goal_geometry_01/ep83_treatment_all_surfaces.json",
+      "surface_sha256": "c9b9e6fcd41f64cf06d9a8b8a8c0168a6af6b886546ef18556a98a332b6b460e",
+      "max_xy_replay_error_m": 9.221637633289102e-07,
+      "mesh_sha256": "a51cc5d566442cd7e6bdf5fddff6373cd7ec48cf5532e6ce917c1889e23458b0",
+      "palette_sha256": "be1dfe5cfadd8bd7e851781262fb29d3148a1d3c204ce065509d7ca4d164b4b4",
+      "scene_config_sha256": "c16fa23b09e36d528c3f12c9799eaa9cf0d733dcd22c9f329c0508d551b640a4",
+      "calibration_agreement": true,
+      "hits": {
+        "events": 30,
+        "event_counts": [
+          {
+            "assigned_id": "219",
+            "confirmed_goal": true,
+            "protocol_stop_legal": false,
+            "count": 14
+          },
+          {
+            "assigned_id": "219",
+            "confirmed_goal": true,
+            "protocol_stop_legal": true,
+            "count": 16
+          }
+        ],
+        "by_phase": [
+          {
+            "phase": "after",
+            "assigned_id": "219",
+            "protocol_stop_legal": false,
+            "count": 14
+          },
+          {
+            "phase": "after",
+            "assigned_id": "219",
+            "protocol_stop_legal": true,
+            "count": 14
+          },
+          {
+            "phase": "before",
+            "assigned_id": "219",
+            "protocol_stop_legal": true,
+            "count": 1
+          },
+          {
+            "phase": "first",
+            "assigned_id": "219",
+            "protocol_stop_legal": true,
+            "count": 1
+          }
+        ],
+        "unknown_reasons": {},
+        "unit": "Spatial hits on one existing trajectory. Repeated hits and reused source rows can be correlated."
+      },
+      "legal_decision_intervals_inclusive": [
+        [
+          139,
+          152
+        ],
+        [
+          189,
+          211
+        ],
+        [
+          300,
+          328
+        ],
+        [
+          388,
+          409
+        ]
+      ],
+      "opportunities_after_onset": {
+        "pre_gate_state_legal": true,
+        "legal_decisions_from_gate": 84,
+        "observed_decisions_from_gate": 331,
+        "changes": [
+          {
+            "t": 152,
+            "from_inside": true,
+            "to_inside": false,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.25000011920928955,
+            "pre_m": 0.04074877128005028,
+            "post_m": 0.21715183556079865,
+            "path_since_gate_m": 0.25000011920928955
+          },
+          {
+            "t": 188,
+            "from_inside": false,
+            "to_inside": true,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.25000011920928955,
+            "pre_m": 0.17322790622711182,
+            "post_m": 0.05144479498267174,
+            "path_since_gate_m": 3.0849982975050807
+          },
+          {
+            "t": 211,
+            "from_inside": true,
+            "to_inside": false,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.25000008940696716,
+            "pre_m": 0.05443238839507103,
+            "post_m": 0.18042337894439697,
+            "path_since_gate_m": 5.326376455835998
+          },
+          {
+            "t": 299,
+            "from_inside": false,
+            "to_inside": true,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.2610589861869812,
+            "pre_m": 0.15387611091136932,
+            "post_m": 0.05633872374892235,
+            "path_since_gate_m": 14.819650280176432
+          },
+          {
+            "t": 328,
+            "from_inside": true,
+            "to_inside": false,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.2553737461566925,
+            "pre_m": 0.03315092623233795,
+            "post_m": 0.245548814535141,
+            "path_since_gate_m": 18.160374360977443
+          },
+          {
+            "t": 387,
+            "from_inside": false,
+            "to_inside": true,
+            "mode": "explore",
+            "action": 1,
+            "body_displacement_m": 0.25000008940696716,
+            "pre_m": 0.16653519868850708,
+            "post_m": 0.04724226891994476,
+            "path_since_gate_m": 27.33900599449757
+          },
+          {
+            "t": 409,
+            "from_inside": true,
+            "to_inside": false,
+            "mode": "get_close_to_stair",
+            "action": 1,
+            "body_displacement_m": 0.2500001788139343,
+            "pre_m": 0.03986916318535805,
+            "post_m": 0.11273419111967087,
+            "path_since_gate_m": 29.663047346173556
+          }
+        ],
+        "path_from_gate_m": 38.66409843683127
+      },
+      "key_steps": [
+        {
+          "t": 140,
+          "events": [
+            "insert"
+          ],
+          "stop_legal": true,
+          "distance_pre_m": 0.04074877128005028,
+          "per_instance_m": {
+            "27": 8.395835876464844,
+            "219": 0.04074877128005028,
+            "446": 11.858951568603516
+          },
+          "selected_id": 219,
+          "surface_residual_m": 0.0010360463951584187,
+          "source_id": 3,
+          "selection_reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm"
+        },
+        {
+          "t": 143,
+          "events": [
+            "first_eligible"
+          ],
+          "stop_legal": true,
+          "distance_pre_m": 0.04074877128005028,
+          "per_instance_m": {
+            "27": 8.395835876464844,
+            "219": 0.04074877128005028,
+            "446": 11.858951568603516
+          },
+          "selected_id": 219,
+          "surface_residual_m": 0.0006261345910221205,
+          "source_id": 20,
+          "selection_reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm"
+        },
+        {
+          "t": 144,
+          "events": [
+            "spatial_hit"
+          ],
+          "stop_legal": true,
+          "distance_pre_m": 0.04074877128005028,
+          "per_instance_m": {
+            "27": 8.395835876464844,
+            "219": 0.04074877128005028,
+            "446": 11.858951568603516
+          },
+          "selected_id": 219,
+          "surface_residual_m": 0.0006261345910221205,
+          "source_id": 20,
+          "selection_reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm"
+        },
+        {
+          "t": 146,
+          "events": [
+            "spatial_hit"
+          ],
+          "stop_legal": true,
+          "distance_pre_m": 0.04074877128005028,
+          "per_instance_m": {
+            "27": 8.395835876464844,
+            "219": 0.04074877128005028,
+            "446": 11.858951568603516
+          },
+          "selected_id": 219,
+          "surface_residual_m": 0.00045419648068811824,
+          "source_id": 23,
+          "selection_reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm"
+        },
+        {
+          "t": 147,
+          "events": [
+            "spatial_hit"
+          ],
+          "stop_legal": true,
+          "distance_pre_m": 0.04074877128005028,
+          "per_instance_m": {
+            "27": 8.395835876464844,
+            "219": 0.04074877128005028,
+            "446": 11.858951568603516
+          },
+          "selected_id": 219,
+          "surface_residual_m": 0.00022235835102057955,
+          "source_id": 24,
+          "selection_reason": "consistent_3x3_texels_on_all_nearest_surfaces_within_1cm"
+        },
+        {
+          "t": 473,
+          "events": [
+            "terminal"
+          ],
+          "stop_legal": false,
+          "distance_pre_m": 5.783020496368408,
+          "per_instance_m": {
+            "27": 9.286126136779785,
+            "219": 5.783020496368408,
+            "446": 12.435001373291016
+          },
+          "selected_id": null,
+          "surface_residual_m": null,
+          "source_id": null,
+          "selection_reason": "ambiguous_point_height_source_or_absent"
+        }
+      ]
+    }
+  }
+}
