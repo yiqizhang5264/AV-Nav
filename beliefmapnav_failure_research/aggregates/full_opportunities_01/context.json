@@ -1,0 +1,136 @@
+{
+  "actions": {
+    "0": "STOP",
+    "1": "MOVE_FORWARD",
+    "2": "TURN_LEFT",
+    "3": "TURN_RIGHT",
+    "4": "LOOK_UP",
+    "5": "LOOK_DOWN"
+  },
+  "bands_m": [
+    "[0,r)",
+    "[r,0.5)",
+    "[0.5,1)",
+    "[1,3)",
+    "[3,infinity)"
+  ],
+  "by_original_success": {
+    "0": {
+      "aligned": 710,
+      "distance_bands": {
+        "0.5_to_lt_1_m": 43,
+        "1_to_lt_3_m": 95,
+        "3_m_or_more": 388,
+        "below_protocol_radius": 127,
+        "radius_to_lt_0.5_m": 57
+      },
+      "first_action": {
+        "1": 57,
+        "2": 33,
+        "3": 37
+      },
+      "first_mode": {
+        "climb_stair": 12,
+        "explore": 89,
+        "get_close_to_stair": 2,
+        "navigate": 24
+      },
+      "first_mode_action": {
+        "climb_stair": {
+          "1": 2,
+          "2": 5,
+          "3": 5
+        },
+        "explore": {
+          "1": 37,
+          "2": 23,
+          "3": 29
+        },
+        "get_close_to_stair": {
+          "1": 1,
+          "2": 1
+        },
+        "navigate": {
+          "1": 17,
+          "2": 4,
+          "3": 3
+        }
+      },
+      "total": 710,
+      "unknown": 0,
+      "unknown_by_status": {}
+    },
+    "1": {
+      "aligned": 1290,
+      "distance_bands": {
+        "0.5_to_lt_1_m": 0,
+        "1_to_lt_3_m": 0,
+        "3_m_or_more": 0,
+        "below_protocol_radius": 1290,
+        "radius_to_lt_0.5_m": 0
+      },
+      "first_action": {
+        "0": 9,
+        "1": 1031,
+        "2": 128,
+        "3": 120,
+        "4": 1,
+        "5": 1
+      },
+      "first_mode": {
+        "climb_stair": 9,
+        "explore": 137,
+        "look_down": 1,
+        "navigate": 1143
+      },
+      "first_mode_action": {
+        "climb_stair": {
+          "1": 3,
+          "2": 3,
+          "3": 2,
+          "4": 1
+        },
+        "explore": {
+          "1": 89,
+          "2": 28,
+          "3": 20
+        },
+        "look_down": {
+          "5": 1
+        },
+        "navigate": {
+          "0": 9,
+          "1": 939,
+          "2": 97,
+          "3": 98
+        }
+      },
+      "total": 1290,
+      "unknown": 0,
+      "unknown_by_status": {}
+    }
+  },
+  "input_sha256": {
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/summarize_opportunity_context.py": "0005d18bfa3547c46ad913e1a4449c03f7792d910c1827ce9f37c885979844c1",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/verify_full_opportunities.py": "3e741ddce0b3a6fa6943bccd5e03c40ccf3abefc7cede131e2d3335174c3311e",
+    "data/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "diagnostics/full_opportunities_01/episodes.jsonl": "aeb5e6d1795f0a1ba6add603e1b4a28fc3f53dd8021b2ced0d267cdee27a97ef",
+    "diagnostics/full_opportunities_01/run.json": "14126c3d3dbb474a2ece1e9b43c591912bf19d032a67c35620653e778a2a295b",
+    "diagnostics/full_opportunities_01/summary.json": "e384cb06c20e6db6c714890abd646c79792bb41a8a6f5abaff2f25e468a5a881"
+  },
+  "protocol_radii_by_run_config_sha256": {
+    "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a": 0.1,
+    "2f8ee70ac3915aaea0c293d97ecd4665bec8f42ef86463068e334b7db2b5ad48": 0.1,
+    "33ba528bb4e74a61c2d8867285bb5347d2e439c3983866673795155e98f21d53": 0.1,
+    "6254a53f9c1a1114e34e7a7e86738e422db11bf069a78ec24dcf879080974071": 0.1,
+    "73b22eab55c6edfd605da18358ae9c71f5ed1c4bad77894a86918abcc1dbd0e7": 0.1,
+    "835cb277a9810dad8b04736d2696f8c070f4b75717d34c3b607977888cb07c3e": 0.1,
+    "87fb6b8e40b8cd2e0cc71577878b2a054f9a14d98256d49224148f7872dcc792": 0.1,
+    "c572daf247482fb105c7c37a269071f0fd6a44d5761a4c62712ad4a2a59ca635": 0.1,
+    "cb2f0401e2d06448e3a2efa1077f62b701aed504903f0f0090327a2343be6bac": 0.1,
+    "d8bc23ecbeda3de950e0034b3f4fb0afc1a8d374cacd93d4e9ff82d94a4fa07f": 0.1,
+    "e6fb0ba448152043c7a025a6165573d82b02a56d7de44cb43336b9c02e773ab0": 0.1,
+    "f9c3cfaddf0eae69b1e7361739f6bc42eb251a65fe40eb41ac16cafc5d349d22": 0.1
+  },
+  "scope": "Per episode, minimum legal-viewpoint geodesic distance before an issued action. First mode/action is counted once per eligible episode at its earliest eligible decision."
+}

@@ -1,0 +1,328 @@
+{
+  "selected": 2000,
+  "aligned": 2000,
+  "radius_m": 0.1,
+  "by_original_success": {
+    "0": {
+      "episodes": 710,
+      "aligned": 710,
+      "unknown": 0,
+      "logged_final_pre_inside": 15,
+      "logged_final_post_inside": 14,
+      "unknown_with_logged_terminal_opportunity": 0,
+      "ever_pre_inside": 127,
+      "never_pre_inside": 583,
+      "complete_ever_fraction": 0.17887323943661973,
+      "all_ever_lower_count": 127,
+      "all_ever_upper_count": 127,
+      "all_ever_lower_fraction": 0.17887323943661973,
+      "all_ever_upper_fraction": 0.17887323943661973,
+      "any_exit_before_final_decision": 123,
+      "any_exit_including_final_action": 123,
+      "visited_then_final_pre_outside": 112,
+      "visited_then_final_post_outside": 113,
+      "returned_on_later_decision": 55,
+      "multiple_returns": 32,
+      "first_entry_only_after_last_action": 0,
+      "exited_on_final_action": 1,
+      "success_stops_at_first_opportunity": 0,
+      "success_stops_at_later_opportunity": 0,
+      "total_inside_decisions": 4911,
+      "total_visits": 251,
+      "total_decisions_aligned": 218128,
+      "status_counts": {
+        "aligned": 710
+      },
+      "trajectory_classes": {
+        "no_pre_action_opportunity": 583,
+        "previously_inside_final_pre_outside": 112,
+        "returned_final_pre_inside": 11,
+        "first_visit_continued_to_final_decision": 4
+      },
+      "conditional_on_ever": {
+        "first_step": {
+          "n": 127,
+          "min": 31,
+          "q25": 85.0,
+          "median": 134,
+          "q75": 214.0,
+          "max": 498
+        },
+        "first_window_length": {
+          "n": 127,
+          "min": 1,
+          "q25": 6.0,
+          "median": 11,
+          "q75": 25.0,
+          "max": 188
+        },
+        "total_inside": {
+          "n": 127,
+          "min": 1,
+          "q25": 8.5,
+          "median": 21,
+          "q75": 56.0,
+          "max": 216
+        },
+        "longest_window": {
+          "n": 127,
+          "min": 1,
+          "q25": 7.5,
+          "median": 21,
+          "q75": 34.0,
+          "max": 188
+        },
+        "window_count": {
+          "n": 127,
+          "min": 1,
+          "q25": 1.0,
+          "median": 1,
+          "q75": 2.5,
+          "max": 9
+        }
+      },
+      "stop_opportunity_ordinal_histogram": {},
+      "stop_visit_ordinal_histogram": {},
+      "stop_ordinal_summary": {
+        "n": 0,
+        "min": null,
+        "q25": null,
+        "median": null,
+        "q75": null,
+        "max": null
+      },
+      "stopped_by_opportunity_ordinal": {
+        "1": 0,
+        "2": 0,
+        "5": 0,
+        "10": 0
+      },
+      "success_stops_after_prior_exit": 0,
+      "ever_inside_summary_by_terminal_action": {
+        "STOP": {
+          "ever": 63,
+          "visited_then_final_pre_outside": 63,
+          "final_pre_inside": 0
+        },
+        "non_STOP": {
+          "ever": 64,
+          "visited_then_final_pre_outside": 49,
+          "final_pre_inside": 15
+        }
+      },
+      "first_inside_to_actual_stop_steps": {
+        "n": 0,
+        "min": null,
+        "q25": null,
+        "median": null,
+        "q75": null,
+        "max": null
+      }
+    },
+    "1": {
+      "episodes": 1290,
+      "aligned": 1290,
+      "unknown": 0,
+      "logged_final_pre_inside": 1290,
+      "logged_final_post_inside": 1290,
+      "unknown_with_logged_terminal_opportunity": 0,
+      "ever_pre_inside": 1290,
+      "never_pre_inside": 0,
+      "complete_ever_fraction": 1.0,
+      "all_ever_lower_count": 1290,
+      "all_ever_upper_count": 1290,
+      "all_ever_lower_fraction": 1.0,
+      "all_ever_upper_fraction": 1.0,
+      "any_exit_before_final_decision": 108,
+      "any_exit_including_final_action": 108,
+      "visited_then_final_pre_outside": 0,
+      "visited_then_final_post_outside": 0,
+      "returned_on_later_decision": 108,
+      "multiple_returns": 34,
+      "first_entry_only_after_last_action": 0,
+      "exited_on_final_action": 0,
+      "success_stops_at_first_opportunity": 9,
+      "success_stops_at_later_opportunity": 1281,
+      "total_inside_decisions": 8806,
+      "total_visits": 1459,
+      "total_decisions_aligned": 202431,
+      "status_counts": {
+        "aligned": 1290
+      },
+      "trajectory_classes": {
+        "first_visit_continued_to_final_decision": 1182,
+        "returned_final_pre_inside": 108
+      },
+      "conditional_on_ever": {
+        "first_step": {
+          "n": 1290,
+          "min": 26,
+          "q25": 57.0,
+          "median": 102.0,
+          "q75": 199.0,
+          "max": 497
+        },
+        "first_window_length": {
+          "n": 1290,
+          "min": 1,
+          "q25": 3.0,
+          "median": 3.0,
+          "q75": 5.0,
+          "max": 119
+        },
+        "total_inside": {
+          "n": 1290,
+          "min": 1,
+          "q25": 3.0,
+          "median": 4.0,
+          "q75": 5.0,
+          "max": 171
+        },
+        "longest_window": {
+          "n": 1290,
+          "min": 1,
+          "q25": 3.0,
+          "median": 4.0,
+          "q75": 5.0,
+          "max": 119
+        },
+        "window_count": {
+          "n": 1290,
+          "min": 1,
+          "q25": 1.0,
+          "median": 1.0,
+          "q75": 1.0,
+          "max": 9
+        }
+      },
+      "stop_opportunity_ordinal_histogram": {
+        "1": 9,
+        "2": 65,
+        "3": 563,
+        "4": 310,
+        "5": 120,
+        "6": 46,
+        "7": 15,
+        "8": 17,
+        "9": 14,
+        "10": 11,
+        "11": 2,
+        "12": 6,
+        "13": 6,
+        "14": 3,
+        "15": 6,
+        "16": 4,
+        "17": 2,
+        "18": 5,
+        "19": 5,
+        "20": 2,
+        "21": 1,
+        "22": 5,
+        "23": 6,
+        "24": 2,
+        "25": 2,
+        "26": 4,
+        "27": 4,
+        "28": 1,
+        "29": 3,
+        "30": 3,
+        "31": 3,
+        "32": 1,
+        "33": 2,
+        "34": 3,
+        "35": 1,
+        "36": 1,
+        "37": 2,
+        "38": 1,
+        "39": 1,
+        "40": 2,
+        "41": 2,
+        "42": 1,
+        "46": 1,
+        "48": 2,
+        "49": 1,
+        "50": 2,
+        "53": 1,
+        "54": 1,
+        "55": 2,
+        "56": 1,
+        "60": 1,
+        "71": 1,
+        "75": 1,
+        "79": 1,
+        "83": 2,
+        "84": 1,
+        "85": 1,
+        "89": 1,
+        "91": 1,
+        "94": 1,
+        "99": 1,
+        "119": 1,
+        "122": 1,
+        "141": 1,
+        "145": 1,
+        "171": 1
+      },
+      "stop_visit_ordinal_histogram": {
+        "1": 1182,
+        "2": 74,
+        "3": 22,
+        "4": 6,
+        "5": 2,
+        "6": 2,
+        "8": 1,
+        "9": 1
+      },
+      "stop_ordinal_summary": {
+        "n": 1290,
+        "min": 1,
+        "q25": 3.0,
+        "median": 4.0,
+        "q75": 5.0,
+        "max": 171
+      },
+      "stopped_by_opportunity_ordinal": {
+        "1": 9,
+        "2": 74,
+        "5": 1067,
+        "10": 1170
+      },
+      "success_stops_after_prior_exit": 108,
+      "ever_inside_summary_by_terminal_action": {
+        "STOP": {
+          "ever": 1290,
+          "visited_then_final_pre_outside": 0,
+          "final_pre_inside": 1290
+        },
+        "non_STOP": {
+          "ever": 0,
+          "visited_then_final_pre_outside": 0,
+          "final_pre_inside": 0
+        }
+      },
+      "first_inside_to_actual_stop_steps": {
+        "n": 1290,
+        "min": 0,
+        "q25": 2.0,
+        "median": 3.0,
+        "q75": 4.0,
+        "max": 435
+      }
+    }
+  },
+  "independent_checks": {
+    "previous_terminal_failure_membership": 15,
+    "earlier_native_suffix_lengths_compared": 15
+  },
+  "definition": "Opportunity at original pre-action state t means Habitat VIEW_POINTS distance < radius. Intervals are inclusive. A final post-action entry cannot create another decision. Return means a new in-radius decision interval following an out-of-radius decision. STOP opportunity ordinal counts all in-radius decisions, starting at one. A position need not be visually identifiable.",
+  "scope": "Descriptive finite-cohort counts. All-episode bounds credit unknown replays for independently observed final opportunities. No closed-loop recovery, policy propensity or population inference.",
+  "input_sha256": {
+    "data/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "diagnostics/full_opportunities_01/episodes.jsonl": "aeb5e6d1795f0a1ba6add603e1b4a28fc3f53dd8021b2ced0d267cdee27a97ef",
+    "diagnostics/screen_02/endpoint_observations.csv": "40149becf18a805af6bb787f5ba345f162268605869138703b4bfb2f9cf81fc2",
+    "diagnostics/last_opportunity_01/windows.csv": "1d3ea9f954777a2b494c94be7b62b54560c45dd6a5b9eddd0857d53719f64a90",
+    "diagnostics/last_opportunity_01/summary.json": "d7f4f2ea1f4c8ee0ade4d82bc5f469b3001c5eac1d36aa13ce1b2c74c16622ae",
+    "diagnostics/native_stop_tail_02/tail.jsonl": "061ee6f26f6c4c406af875a40efddbe5dccf4e5160fb6fb2a836edcb0f6fb7ef",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/scripts/summarize_full_opportunities.py": "576bbf73aaf098ab69dcf93cfde92b31fa745e92a71f544b4adb801b24b00d38"
+  }
+}
