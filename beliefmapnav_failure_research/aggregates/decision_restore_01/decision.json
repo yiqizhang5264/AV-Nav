@@ -1,0 +1,97 @@
+{
+  "uid": "bxsVRursffK:83",
+  "gate": 143,
+  "source_commit": "ebece3a43f29595755423ed58c8986aebc21cce5",
+  "original_decision": {
+    "action": 3,
+    "mode": "explore",
+    "calls": [
+      [
+        "solver",
+        "442a5f61803bb92c66335f4f0d6fa46187928a49ff66b901211851e043d7b823",
+        "ed78ee7774b30a2454820d2c537c115a47f5da5790b82a28f55bc609855bb19b"
+      ],
+      [
+        "pointnav",
+        "345d55719653797635ae2bb2c9c303d04235a58b4844756cdc74be78b5686ebb"
+      ],
+      [
+        "network",
+        3
+      ]
+    ]
+  },
+  "states_compared_pre": 222,
+  "states_compared_post": 222,
+  "copies": [
+    {
+      "copy": 1,
+      "before_diff": [],
+      "after_diff": [
+        "policy/gain_dict"
+      ],
+      "control_matches_uninterrupted": true
+    },
+    {
+      "copy": 2,
+      "before_diff": [],
+      "after_diff": [
+        "policy/gain_dict"
+      ],
+      "control_matches_uninterrupted": true
+    }
+  ],
+  "copy_to_copy_post_differences": [
+    "policy/gain_dict"
+  ],
+  "reference_after_resume_diff": [],
+  "capture_gaps": [],
+  "strict_all_equal": false,
+  "compared_prior_random_draws": 1880,
+  "decision_draws": 20,
+  "history": {
+    "reference": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/blacklist_closed_loop_20261203_01/arms/ep83_control",
+    "prior_action_mode_frames": 144,
+    "differences": [],
+    "prior_input_frames": 144,
+    "input_differences": [],
+    "previous_run_gate_diff": [
+      "acyclic/history",
+      "policy/gain_dict",
+      "policy/room_categories",
+      "policy/room_coords"
+    ]
+  },
+  "after_execution": {
+    "next_decision": 144,
+    "gate": 143,
+    "prior_actions": 144,
+    "returned_observation_sha256": "906fb9a030b47cd935eb6461db77c097fa38a7461a61ccd99880d1f934525860",
+    "new_robot_xy": [
+      -3.14378,
+      2.262292
+    ],
+    "status": "gate_tested"
+  },
+  "budget": {
+    "seconds": 530.1645357608795,
+    "kib": 678228,
+    "gpu": 3,
+    "owned_services_exited": true
+  },
+  "evidence": {
+    "experiments/same_decision_restore_20261203_01/arm/decision_restores.json": "36717843670b42f8085dc3dba958e8eabdc65b83ac3a21e875a744f24f077eda",
+    "experiments/same_decision_restore_20261203_01/arm/diagnostic_end.json": "4411c3ea6f62f3f08ea9d3a19bd4f5a6e7a3b6987c302714a554172c854226ba",
+    "experiments/same_decision_restore_20261203_01/arm/observer.jsonl": "f619a6386e2246b08f64c9b306329603ba62ea2202ef431e192f1228590876bc",
+    "experiments/same_decision_restore_20261203_01/arm/gate.jsonl": "9b3887674f9e839b1780382f529c0f47d080839168764e06c03b643b94f1cddb",
+    "experiments/same_decision_restore_20261203_01/arm/prefix.jsonl": "b1915c7d4960af42a176fe8436332805f4b80d01b75127adf4ebdf3b7ec803dc",
+    "experiments/same_decision_restore_20261203_01/arm/response_matches.jsonl": "c32d52237af270f7cec80775a5820a1aefbf66dd5f099af600e65653f994cfc6",
+    "experiments/same_decision_restore_20261203_01/arm/selected.json": "39e9fdbbdea37b7ca182396a88a9696a0d83447ee7bc31c432ef946dfd11a9e7",
+    "experiments/same_decision_restore_20261203_01/arm/restore_launch.json": "8a1af353f03ca9902c060000018db41d4bb0335e99403563f482f8d3a0b22c47",
+    "experiments/same_decision_restore_20261203_01/arm/worker.log": "23cef56d3a561af0d45b4d577d2d839e92aa3b7983f638a06014633ef8b59fb8",
+    "experiments/same_decision_restore_20261203_01/plan.json": "239551ad5051cdbeb8445add66b180fe6ffd49dfcfab0712734f91283e0c2c9e",
+    "experiments/same_decision_restore_20261203_01/exit.json": "a587c53e80b46e776e3175c68a059e4e21ada76f076f9811c316c591f6fbbc0a"
+  },
+  "exp_directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/same_decision_restore_20261203_01",
+  "warning": "One original post-perception decision under a shared resident map and weights. Restored at the first eligible gate before dispatch. Each replay is compared to the actual uninterrupted original call. No multi-step closed-loop restoration or intervention outcome was tested."
+}

@@ -1,0 +1,273 @@
+{
+  "uid": "bxsVRursffK:83",
+  "arm": "control",
+  "branch_step": 143,
+  "actions_after_branch": 327,
+  "reference_source": "native sensorless replay of issued actions",
+  "historical_config_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a",
+  "episode_sha256": "9daa81c261ddcc5603ddcf89b76f6092c0eb9caa19042de8a297d86f40d603b9",
+  "dataset_sha256": "074cbf3fdbcb84b9fddd17ef242b77e26616733f6b3e091210fc4d4d6f720dd5",
+  "navigation_mesh": "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/data/scene_datasets/hm3d/val/00873-bxsVRursffK/bxsVRursffK.basis.navmesh",
+  "habitat_sim_path": "/home/zyq/venvs/beliefmapnav-c9800d0/lib/python3.9/site-packages/habitat_sim-0.2.5-py3.9-linux-x86_64.egg/habitat_sim/__init__.py",
+  "habitat_sim_version": "0.2.5",
+  "source_sha256": "8f7b40537cadaef8a22f8457296f6d679459ebf417acfa9ac6a75b3180cbfd35",
+  "actions_after_sha256": "4f9fe525236043b7072c7f2d4cef77181c8ad0735b368cee926313fca5b6091a",
+  "observer_sha256": "ebd647e73eb0913544f88a34bb3ea6c2c873fd5c1ae601b0aaea40a17bbed028",
+  "gate_sha256": "e389a74ba1cf713ef196139f9266e7baee5c802cc9798a760ee0e233929634b3",
+  "checkpoint_sha256": "0fc353a32f13a27dd66673f49cad8860a90a5fbf467048848363959c30967f18",
+  "checkpoint_bytes": 4900,
+  "initial_orientation_xyzw": [
+    0.0,
+    -0.9903759956359863,
+    0.0,
+    0.13840341567993164
+  ],
+  "branch_native_position": [
+    -5.468906402587891,
+    0.02467513084411621,
+    -0.7811257243156433
+  ],
+  "reference_max_recorded_xy_error_m": 8.537667621971361e-07,
+  "branch_distance_m": 0.04074877128005028,
+  "endpoint_distance_m": 5.783020496368408,
+  "measured_collisions": 34,
+  "methods": {
+    "agent_state": {
+      "uninterrupted_vs_restore": [
+        {
+          "channels": {
+            "position": {
+              "total": 328,
+              "exact_rows": 328,
+              "first_different_offset": null,
+              "reference_sha256": "475402540ec7e00a36bd996e4ff740044ade2c867b186553605a8dc6b76f1d87",
+              "restored_sha256": "475402540ec7e00a36bd996e4ff740044ade2c867b186553605a8dc6b76f1d87"
+            },
+            "quaternion_xyzw": {
+              "total": 328,
+              "exact_rows": 328,
+              "first_different_offset": null,
+              "reference_sha256": "f096936eb91937694d7429e4f6127b4a1c8564dcacb33c87af28057dae1abed2",
+              "restored_sha256": "f096936eb91937694d7429e4f6127b4a1c8564dcacb33c87af28057dae1abed2"
+            },
+            "geodesic": {
+              "total": 328,
+              "exact_rows": 328,
+              "first_different_offset": null,
+              "reference_sha256": "17db97a850b7c69bcb2a94ce957f8decbf51feefec836feae0c3e1981ce67229",
+              "restored_sha256": "17db97a850b7c69bcb2a94ce957f8decbf51feefec836feae0c3e1981ce67229"
+            },
+            "collision": {
+              "total": 327,
+              "exact_rows": 327,
+              "first_different_offset": null,
+              "reference_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f",
+              "restored_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f"
+            }
+          },
+          "max_errors": {
+            "position_error_m": 0.0,
+            "quat_sign_invariant_l2": 0.0,
+            "geodesic_error_m": 0.0
+          },
+          "all_bitwise_equal": true
+        },
+        {
+          "channels": {
+            "position": {
+              "total": 328,
+              "exact_rows": 328,
+              "first_different_offset": null,
+              "reference_sha256": "475402540ec7e00a36bd996e4ff740044ade2c867b186553605a8dc6b76f1d87",
+              "restored_sha256": "475402540ec7e00a36bd996e4ff740044ade2c867b186553605a8dc6b76f1d87"
+            },
+            "quaternion_xyzw": {
+              "total": 328,
+              "exact_rows": 328,
+              "first_different_offset": null,
+              "reference_sha256": "f096936eb91937694d7429e4f6127b4a1c8564dcacb33c87af28057dae1abed2",
+              "restored_sha256": "f096936eb91937694d7429e4f6127b4a1c8564dcacb33c87af28057dae1abed2"
+            },
+            "geodesic": {
+              "total": 328,
+              "exact_rows": 328,
+              "first_different_offset": null,
+              "reference_sha256": "17db97a850b7c69bcb2a94ce957f8decbf51feefec836feae0c3e1981ce67229",
+              "restored_sha256": "17db97a850b7c69bcb2a94ce957f8decbf51feefec836feae0c3e1981ce67229"
+            },
+            "collision": {
+              "total": 327,
+              "exact_rows": 327,
+              "first_different_offset": null,
+              "reference_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f",
+              "restored_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f"
+            }
+          },
+          "max_errors": {
+            "position_error_m": 0.0,
+            "quat_sign_invariant_l2": 0.0,
+            "geodesic_error_m": 0.0
+          },
+          "all_bitwise_equal": true
+        }
+      ],
+      "restore_vs_restore": {
+        "channels": {
+          "position": {
+            "total": 328,
+            "exact_rows": 328,
+            "first_different_offset": null,
+            "reference_sha256": "475402540ec7e00a36bd996e4ff740044ade2c867b186553605a8dc6b76f1d87",
+            "restored_sha256": "475402540ec7e00a36bd996e4ff740044ade2c867b186553605a8dc6b76f1d87"
+          },
+          "quaternion_xyzw": {
+            "total": 328,
+            "exact_rows": 328,
+            "first_different_offset": null,
+            "reference_sha256": "f096936eb91937694d7429e4f6127b4a1c8564dcacb33c87af28057dae1abed2",
+            "restored_sha256": "f096936eb91937694d7429e4f6127b4a1c8564dcacb33c87af28057dae1abed2"
+          },
+          "geodesic": {
+            "total": 328,
+            "exact_rows": 328,
+            "first_different_offset": null,
+            "reference_sha256": "17db97a850b7c69bcb2a94ce957f8decbf51feefec836feae0c3e1981ce67229",
+            "restored_sha256": "17db97a850b7c69bcb2a94ce957f8decbf51feefec836feae0c3e1981ce67229"
+          },
+          "collision": {
+            "total": 327,
+            "exact_rows": 327,
+            "first_different_offset": null,
+            "reference_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f",
+            "restored_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f"
+          }
+        },
+        "max_errors": {
+          "position_error_m": 0.0,
+          "quat_sign_invariant_l2": 0.0,
+          "geodesic_error_m": 0.0
+        },
+        "all_bitwise_equal": true
+      }
+    },
+    "body_matrix": {
+      "uninterrupted_vs_restore": [
+        {
+          "channels": {
+            "position": {
+              "total": 328,
+              "exact_rows": 39,
+              "first_different_offset": 6,
+              "reference_sha256": "475402540ec7e00a36bd996e4ff740044ade2c867b186553605a8dc6b76f1d87",
+              "restored_sha256": "947ec05326d44291356df255626a8b442a60bb8008346766c5f94eb310d75687"
+            },
+            "quaternion_xyzw": {
+              "total": 328,
+              "exact_rows": 0,
+              "first_different_offset": 0,
+              "reference_sha256": "f096936eb91937694d7429e4f6127b4a1c8564dcacb33c87af28057dae1abed2",
+              "restored_sha256": "e017b7377d04ad4f757881fe80010c06bb2b7e11b2fe93211159c666380bdf48"
+            },
+            "geodesic": {
+              "total": 328,
+              "exact_rows": 63,
+              "first_different_offset": 6,
+              "reference_sha256": "17db97a850b7c69bcb2a94ce957f8decbf51feefec836feae0c3e1981ce67229",
+              "restored_sha256": "38dbcb4b0d829a77451a02e6b278f909b0ddf8849fbd122b6463f594364dd4d9"
+            },
+            "collision": {
+              "total": 327,
+              "exact_rows": 327,
+              "first_different_offset": null,
+              "reference_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f",
+              "restored_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f"
+            }
+          },
+          "max_errors": {
+            "position_error_m": 0.00010530438885325566,
+            "quat_sign_invariant_l2": 1.1920928955078125e-07,
+            "geodesic_error_m": 0.0001049041748046875
+          },
+          "all_bitwise_equal": false
+        },
+        {
+          "channels": {
+            "position": {
+              "total": 328,
+              "exact_rows": 39,
+              "first_different_offset": 6,
+              "reference_sha256": "475402540ec7e00a36bd996e4ff740044ade2c867b186553605a8dc6b76f1d87",
+              "restored_sha256": "947ec05326d44291356df255626a8b442a60bb8008346766c5f94eb310d75687"
+            },
+            "quaternion_xyzw": {
+              "total": 328,
+              "exact_rows": 0,
+              "first_different_offset": 0,
+              "reference_sha256": "f096936eb91937694d7429e4f6127b4a1c8564dcacb33c87af28057dae1abed2",
+              "restored_sha256": "e017b7377d04ad4f757881fe80010c06bb2b7e11b2fe93211159c666380bdf48"
+            },
+            "geodesic": {
+              "total": 328,
+              "exact_rows": 63,
+              "first_different_offset": 6,
+              "reference_sha256": "17db97a850b7c69bcb2a94ce957f8decbf51feefec836feae0c3e1981ce67229",
+              "restored_sha256": "38dbcb4b0d829a77451a02e6b278f909b0ddf8849fbd122b6463f594364dd4d9"
+            },
+            "collision": {
+              "total": 327,
+              "exact_rows": 327,
+              "first_different_offset": null,
+              "reference_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f",
+              "restored_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f"
+            }
+          },
+          "max_errors": {
+            "position_error_m": 0.00010530438885325566,
+            "quat_sign_invariant_l2": 1.1920928955078125e-07,
+            "geodesic_error_m": 0.0001049041748046875
+          },
+          "all_bitwise_equal": false
+        }
+      ],
+      "restore_vs_restore": {
+        "channels": {
+          "position": {
+            "total": 328,
+            "exact_rows": 328,
+            "first_different_offset": null,
+            "reference_sha256": "947ec05326d44291356df255626a8b442a60bb8008346766c5f94eb310d75687",
+            "restored_sha256": "947ec05326d44291356df255626a8b442a60bb8008346766c5f94eb310d75687"
+          },
+          "quaternion_xyzw": {
+            "total": 328,
+            "exact_rows": 328,
+            "first_different_offset": null,
+            "reference_sha256": "e017b7377d04ad4f757881fe80010c06bb2b7e11b2fe93211159c666380bdf48",
+            "restored_sha256": "e017b7377d04ad4f757881fe80010c06bb2b7e11b2fe93211159c666380bdf48"
+          },
+          "geodesic": {
+            "total": 328,
+            "exact_rows": 328,
+            "first_different_offset": null,
+            "reference_sha256": "38dbcb4b0d829a77451a02e6b278f909b0ddf8849fbd122b6463f594364dd4d9",
+            "restored_sha256": "38dbcb4b0d829a77451a02e6b278f909b0ddf8849fbd122b6463f594364dd4d9"
+          },
+          "collision": {
+            "total": 327,
+            "exact_rows": 327,
+            "first_different_offset": null,
+            "reference_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f",
+            "restored_sha256": "5b28d344f276308fa08c03678c038284f35aa4ca024e04d28775af0b6d546b2f"
+          }
+        },
+        "max_errors": {
+          "position_error_m": 0.0,
+          "quat_sign_invariant_l2": 0.0,
+          "geodesic_error_m": 0.0
+        },
+        "all_bitwise_equal": true
+      }
+    }
+  },
+  "scope": "CPU navmesh motion conditioned on recorded actions; renderer, RGB-D, sensor pitch, task state, random generators, policy, planners, and services are outside this comparison."
+}

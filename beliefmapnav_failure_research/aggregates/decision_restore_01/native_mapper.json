@@ -1,0 +1,180 @@
+{
+  "test_kind": "Controlled serializer counterexample, synthetic one-block CFState on CPU. Episode metadata selects the exact deployed implementation. No historical voxel data is supplied to this fixture.",
+  "uid": "bxsVRursffK:83",
+  "gate_t": 143,
+  "archived_gate_sha256": "e389a74ba1cf713ef196139f9266e7baee5c802cc9798a760ee0e233929634b3",
+  "source_sha256": "155adc88e717ccaec7e48c934a1b1749956bfe991b6d8e7b0d28c3934fd48880",
+  "open3d_version": "0.19.0",
+  "open3d_origin": "/home/zyq/miniconda3/envs/vlfm/lib/python3.9/site-packages/open3d/__init__.py",
+  "script_sha256": "4e6f1b95a69daa56ba9a6af205318f14a94ffb1fd85799d2e490ea8ce1f96ca1",
+  "state_before_save": {
+    "A": {
+      "block_embedding_indices": [
+        1,
+        1,
+        1
+      ],
+      "referenced_features": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "referenced_counts": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "image_count": 1,
+      "confidence": [
+        1.0
+      ],
+      "scale_scores": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "B": {
+      "block_embedding_indices": [
+        2,
+        2,
+        2
+      ],
+      "referenced_features": [
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          2.0
+        ],
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "referenced_counts": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "image_count": 2,
+      "confidence": [
+        2.0
+      ],
+      "scale_scores": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  },
+  "restored_in_fresh_instances": {
+    "A": {
+      "block_embedding_indices": [
+        0,
+        0,
+        0
+      ],
+      "referenced_features": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "referenced_counts": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_count": 0,
+      "confidence": null,
+      "scale_scores": null
+    },
+    "B": {
+      "block_embedding_indices": [
+        0,
+        0,
+        0
+      ],
+      "referenced_features": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "referenced_counts": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "image_count": 0,
+      "confidence": null,
+      "scale_scores": null
+    }
+  },
+  "keys_and_typed_array_sha256": {
+    "A": {
+      "intrinsic": "11cd22598cb1dbe47799a4f72155a285f3d968992ae81338f18ec5f6ff1d810b",
+      "extrinsic": "c5b02f397c2082652ae014038440db5e26cca675ef196d5de105745784fee971",
+      "value_000": "a17de287294fca7be24c5c5ea685eee7a98d55cdeee7b3de21d4e415eaa7559a",
+      "value_001": "a17de287294fca7be24c5c5ea685eee7a98d55cdeee7b3de21d4e415eaa7559a",
+      "value_002": "6681cd191bb9a3a79a7c26b5fe7c24fbf2168975437ec255d65e5a6596f6b4c6",
+      "key": "3580215be38b623fc08723f0fa567b7536b46002964fb77b8da9c7d0470c4d80",
+      "attr_name_weight": "fd051447276a3046948c9259b84789c7648b72a60baadae3cb505709291b45f1",
+      "attr_name_tsdf": "b30781574069af8737d301db71322a6878a3a0c4bf637214dc7798e72af88972",
+      "CPU:0": "45ae7fb412d81b29035da35745b2c515915c1c5039952f917e40f2c6af2b8bc3",
+      "attr_name_color": "3cdceea5feef611b16131390968cf396496674b2e0871944bb247867ab1da543",
+      "block_resolution": "4f10b8495fcada0f94ecbd2d447cf96ccb5db074301893659d892c5cf8d25ff2",
+      "voxel_size": "6c0386863b8f2c5222f6a3d7520c16b6df15f6b588a9548cdbac3d36f8669e5b"
+    },
+    "B": {
+      "intrinsic": "11cd22598cb1dbe47799a4f72155a285f3d968992ae81338f18ec5f6ff1d810b",
+      "extrinsic": "c5b02f397c2082652ae014038440db5e26cca675ef196d5de105745784fee971",
+      "value_000": "a17de287294fca7be24c5c5ea685eee7a98d55cdeee7b3de21d4e415eaa7559a",
+      "value_001": "a17de287294fca7be24c5c5ea685eee7a98d55cdeee7b3de21d4e415eaa7559a",
+      "value_002": "6681cd191bb9a3a79a7c26b5fe7c24fbf2168975437ec255d65e5a6596f6b4c6",
+      "key": "3580215be38b623fc08723f0fa567b7536b46002964fb77b8da9c7d0470c4d80",
+      "attr_name_weight": "fd051447276a3046948c9259b84789c7648b72a60baadae3cb505709291b45f1",
+      "attr_name_tsdf": "b30781574069af8737d301db71322a6878a3a0c4bf637214dc7798e72af88972",
+      "CPU:0": "45ae7fb412d81b29035da35745b2c515915c1c5039952f917e40f2c6af2b8bc3",
+      "attr_name_color": "3cdceea5feef611b16131390968cf396496674b2e0871944bb247867ab1da543",
+      "block_resolution": "4f10b8495fcada0f94ecbd2d447cf96ccb5db074301893659d892c5cf8d25ff2",
+      "voxel_size": "6c0386863b8f2c5222f6a3d7520c16b6df15f6b588a9548cdbac3d36f8669e5b"
+    }
+  },
+  "same_saved_payload": true,
+  "semantics_differ_before_save": true,
+  "a_recovers_semantics": false,
+  "b_recovers_semantics": false,
+  "archive_sha256": {
+    "A": "15971b37ef288e297d34d1c2b9be1278e56e969611bc4c2643d30fb839495305",
+    "B": "15971b37ef288e297d34d1c2b9be1278e56e969611bc4c2643d30fb839495305"
+  }
+}

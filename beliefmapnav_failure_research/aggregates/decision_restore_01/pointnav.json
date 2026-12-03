@@ -1,0 +1,504 @@
+{
+  "independent_processes": 2,
+  "worker_outputs_identical": true,
+  "worker": {
+    "captures": [
+      {
+        "t": 139,
+        "file": "pointnav_139.npz",
+        "file_sha256": "2f244181d143c9c31a9c5ce89127ec537ca4b9923f6abcb6abbe99cb850098b8",
+        "input_sha256": {
+          "hidden": "ff8b90f6f024177727574aa3a2b93678b562edc788cd1f931d17a8bf64e7519e",
+          "previous_action": "7bd8021d5f1cb19a00f902ccdf78060b2484fb589d67981e7b7c35ab6a0810ce",
+          "last_goal": "158a6392d2ccba11ff4b8281cd057233da7aeee75faf7028b76c3ecd78a0bbfd",
+          "goal": "158a6392d2ccba11ff4b8281cd057233da7aeee75faf7028b76c3ecd78a0bbfd",
+          "nav_depth": "a0f48bd4b3b088318cd9117c81dd4cfab99f275d13eec71a2fb83e4c4cf2a820",
+          "robot_xy": "cae593bdfcfa22104ad69423a7896706264bf05f103a611277ddc89bacb19525",
+          "robot_heading": "345f7bb40054ce2f19b0ef14b79cbe1702c2dd6404f01eca26aabc0d28e45ca3"
+        },
+        "observed_hidden_sha256": "95e19d71be2c3b3b53221a8e8f4d39f621f6df877527bc1ed7c3fb9428435ab6",
+        "actual_action": 2,
+        "reset_delta_m": 0.0,
+        "original_previous_action": 1,
+        "original_nonzero_hidden": 2048,
+        "no_network_reset": true,
+        "results": {
+          "intact": {
+            "action": 2,
+            "hidden_sha256": "c105e345305de25599b786754fed68ae30613e24706280568dd2ad5f2dff8917",
+            "previous_action_sha256": "cec1bb731cb320a26dc58e51a469f44a646369289b29597c6ca2cb6d35e95822",
+            "last_goal_sha256": "158a6392d2ccba11ff4b8281cd057233da7aeee75faf7028b76c3ecd78a0bbfd",
+            "rho_theta": [
+              1.0685249364577099,
+              0.5738881710749394
+            ],
+            "called_stop": false,
+            "matches_live_action": true,
+            "prev_matches_live": true,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 0.004011794924736023,
+            "hidden_rmse_vs_live": 0.00031198901594191243
+          },
+          "zero_hidden": {
+            "action": 2,
+            "hidden_sha256": "37b7882ae2293d6c2ec4a6a3e11b2421e29bcc17e37f9a4f2f766a1d97fd4316",
+            "previous_action_sha256": "cec1bb731cb320a26dc58e51a469f44a646369289b29597c6ca2cb6d35e95822",
+            "last_goal_sha256": "158a6392d2ccba11ff4b8281cd057233da7aeee75faf7028b76c3ecd78a0bbfd",
+            "rho_theta": [
+              1.0685249364577099,
+              0.5738881710749394
+            ],
+            "called_stop": false,
+            "matches_live_action": true,
+            "prev_matches_live": true,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 13.450660291674467,
+            "hidden_rmse_vs_live": 0.9988347794050007,
+            "hidden_max_abs_vs_intact": 13.451013565063477
+          },
+          "zero_previous": {
+            "action": 1,
+            "hidden_sha256": "74f224ff5aa7b99b5dc13d8a91df52c38d34a3f9d6e0994884595e79776e632f",
+            "previous_action_sha256": "7bd8021d5f1cb19a00f902ccdf78060b2484fb589d67981e7b7c35ab6a0810ce",
+            "last_goal_sha256": "158a6392d2ccba11ff4b8281cd057233da7aeee75faf7028b76c3ecd78a0bbfd",
+            "rho_theta": [
+              1.0685249364577099,
+              0.5738881710749394
+            ],
+            "called_stop": false,
+            "matches_live_action": false,
+            "prev_matches_live": false,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 1.7610750794410706,
+            "hidden_rmse_vs_live": 0.21007192714086054,
+            "hidden_max_abs_vs_intact": 1.761134386062622
+          }
+        },
+        "normalized_depth_bytes_sha256": "8fc1747dcc84bc6a2978e0fa76f6189ec661a8b0975e1f1f486ec91481ff689f",
+        "robot_xy": [
+          -3.143779754638672,
+          2.2622923851013184
+        ],
+        "robot_heading": -2.617995023727417
+      },
+      {
+        "t": 140,
+        "file": "pointnav_140.npz",
+        "file_sha256": "e35f35e30a50a178ed95c48c9cc5435bfc284c3d3f1d8f43bea345504a3fd428",
+        "input_sha256": {
+          "hidden": "95e19d71be2c3b3b53221a8e8f4d39f621f6df877527bc1ed7c3fb9428435ab6",
+          "previous_action": "cec1bb731cb320a26dc58e51a469f44a646369289b29597c6ca2cb6d35e95822",
+          "last_goal": "158a6392d2ccba11ff4b8281cd057233da7aeee75faf7028b76c3ecd78a0bbfd",
+          "goal": "838a33d61fd69ea2813de0b45dae276725977785fa803ae34896b416ebbed26a",
+          "nav_depth": "cd12e30378227099cd39b0fc6946c3a90a37caaf77940ab4be70623d2d0d8955",
+          "robot_xy": "cae593bdfcfa22104ad69423a7896706264bf05f103a611277ddc89bacb19525",
+          "robot_heading": "10b499870c5d11715a501b65ac67582a11113a50265cae34a2afc0e3ffc4a6fd"
+        },
+        "observed_hidden_sha256": "87e6187f0633b32120762a07ed799276638a3b7c7ccf7f08b17a43c18bddfd68",
+        "actual_action": 2,
+        "reset_delta_m": 0.8194268739265709,
+        "original_previous_action": 2,
+        "original_nonzero_hidden": 2048,
+        "no_network_reset": false,
+        "results": {
+          "intact": {
+            "action": 2,
+            "hidden_sha256": "ea0a036f331e5351cafbd8a17edc4b3942f98bd0b359e4d3135ab3bf93d78d3e",
+            "previous_action_sha256": "cec1bb731cb320a26dc58e51a469f44a646369289b29597c6ca2cb6d35e95822",
+            "last_goal_sha256": "838a33d61fd69ea2813de0b45dae276725977785fa803ae34896b416ebbed26a",
+            "rho_theta": [
+              1.7560847489412483,
+              0.3771730737714913
+            ],
+            "called_stop": false,
+            "matches_live_action": true,
+            "prev_matches_live": true,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 0.005871593952178955,
+            "hidden_rmse_vs_live": 0.00045303604339924755
+          },
+          "zero_hidden": {
+            "action": 2,
+            "hidden_sha256": "ea0a036f331e5351cafbd8a17edc4b3942f98bd0b359e4d3135ab3bf93d78d3e",
+            "previous_action_sha256": "cec1bb731cb320a26dc58e51a469f44a646369289b29597c6ca2cb6d35e95822",
+            "last_goal_sha256": "838a33d61fd69ea2813de0b45dae276725977785fa803ae34896b416ebbed26a",
+            "rho_theta": [
+              1.7560847489412483,
+              0.3771730737714913
+            ],
+            "called_stop": false,
+            "matches_live_action": true,
+            "prev_matches_live": true,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 0.005871593952178955,
+            "hidden_rmse_vs_live": 0.00045303604339924755,
+            "hidden_max_abs_vs_intact": 0.0
+          },
+          "zero_previous": {
+            "action": 2,
+            "hidden_sha256": "ea0a036f331e5351cafbd8a17edc4b3942f98bd0b359e4d3135ab3bf93d78d3e",
+            "previous_action_sha256": "cec1bb731cb320a26dc58e51a469f44a646369289b29597c6ca2cb6d35e95822",
+            "last_goal_sha256": "838a33d61fd69ea2813de0b45dae276725977785fa803ae34896b416ebbed26a",
+            "rho_theta": [
+              1.7560847489412483,
+              0.3771730737714913
+            ],
+            "called_stop": false,
+            "matches_live_action": true,
+            "prev_matches_live": true,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 0.005871593952178955,
+            "hidden_rmse_vs_live": 0.00045303604339924755,
+            "hidden_max_abs_vs_intact": 0.0
+          }
+        },
+        "normalized_depth_bytes_sha256": "b6202ddb9cbd91d006b4d9b5cd804ed3d8b785ad5f181550a87e475b33db86ea",
+        "robot_xy": [
+          -3.143779754638672,
+          2.2622923851013184
+        ],
+        "robot_heading": -2.0943963527679443
+      },
+      {
+        "t": 141,
+        "file": "pointnav_141.npz",
+        "file_sha256": "66484b08fecbc127e99189e67aa1650ee3f388e0da22c1ac643b0c93da138ae1",
+        "input_sha256": {
+          "hidden": "87e6187f0633b32120762a07ed799276638a3b7c7ccf7f08b17a43c18bddfd68",
+          "previous_action": "cec1bb731cb320a26dc58e51a469f44a646369289b29597c6ca2cb6d35e95822",
+          "last_goal": "838a33d61fd69ea2813de0b45dae276725977785fa803ae34896b416ebbed26a",
+          "goal": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+          "nav_depth": "d2362ff8348b69d436fe63f82ea270d0c9256722d04cf3063787b7b251384d03",
+          "robot_xy": "cae593bdfcfa22104ad69423a7896706264bf05f103a611277ddc89bacb19525",
+          "robot_heading": "28f63335437d93b9ffe83e9bb09cbd5818c1990036e373193e397c8f6be47efb"
+        },
+        "observed_hidden_sha256": "ac3a3ff528507544d664cd49adcd3a36c8a21b528db32e4656573861098a455e",
+        "actual_action": 3,
+        "reset_delta_m": 0.025000000000000022,
+        "original_previous_action": 2,
+        "original_nonzero_hidden": 2048,
+        "no_network_reset": true,
+        "results": {
+          "intact": {
+            "action": 3,
+            "hidden_sha256": "1489ac33cf407f527787c42e7f3e768cf74d2091003663629adc81c602b81488",
+            "previous_action_sha256": "ddbdf2acdc1c99d8dc877f42ea6f21b89b5c266206aaf0d2a47468a221d5416b",
+            "last_goal_sha256": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+            "rho_theta": [
+              1.7808209524595988,
+              -0.14437756172513402
+            ],
+            "called_stop": false,
+            "matches_live_action": true,
+            "prev_matches_live": true,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 0.004580110311508179,
+            "hidden_rmse_vs_live": 0.000505627314384659
+          },
+          "zero_hidden": {
+            "action": 3,
+            "hidden_sha256": "54cc1c6158a8a95b0b185177f430d884af0c27cc3284ac12d0f3f3b34f7dd66a",
+            "previous_action_sha256": "ddbdf2acdc1c99d8dc877f42ea6f21b89b5c266206aaf0d2a47468a221d5416b",
+            "last_goal_sha256": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+            "rho_theta": [
+              1.7808209524595988,
+              -0.14437756172513402
+            ],
+            "called_stop": false,
+            "matches_live_action": true,
+            "prev_matches_live": true,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 2.0866436660289764,
+            "hidden_rmse_vs_live": 0.2753071847274135,
+            "hidden_max_abs_vs_intact": 2.0866761207580566
+          },
+          "zero_previous": {
+            "action": 3,
+            "hidden_sha256": "1f60ad6d332ce6e2f976229daca215897234fed3ea3a3a33a3dfb840e72ba81a",
+            "previous_action_sha256": "ddbdf2acdc1c99d8dc877f42ea6f21b89b5c266206aaf0d2a47468a221d5416b",
+            "last_goal_sha256": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+            "rho_theta": [
+              1.7808209524595988,
+              -0.14437756172513402
+            ],
+            "called_stop": false,
+            "matches_live_action": true,
+            "prev_matches_live": true,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 1.4338159263134003,
+            "hidden_rmse_vs_live": 0.14682037713321333,
+            "hidden_max_abs_vs_intact": 1.4337413311004639
+          }
+        },
+        "normalized_depth_bytes_sha256": "7fbd09f717909203502e72a34a354849877864320a4fdca97b86110a8bcb1543",
+        "robot_xy": [
+          -3.143779754638672,
+          2.2622923851013184
+        ],
+        "robot_heading": -1.5707974433898926
+      },
+      {
+        "t": 142,
+        "file": "pointnav_142.npz",
+        "file_sha256": "9fe59821f5df59a3979bfade22f1484adf8d3916aa8a7fc0258923c40c4d062f",
+        "input_sha256": {
+          "hidden": "ac3a3ff528507544d664cd49adcd3a36c8a21b528db32e4656573861098a455e",
+          "previous_action": "ddbdf2acdc1c99d8dc877f42ea6f21b89b5c266206aaf0d2a47468a221d5416b",
+          "last_goal": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+          "goal": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+          "nav_depth": "cd12e30378227099cd39b0fc6946c3a90a37caaf77940ab4be70623d2d0d8955",
+          "robot_xy": "cae593bdfcfa22104ad69423a7896706264bf05f103a611277ddc89bacb19525",
+          "robot_heading": "10b499870c5d11715a501b65ac67582a11113a50265cae34a2afc0e3ffc4a6fd"
+        },
+        "observed_hidden_sha256": "744e4fa3b92b41ee85e383147797fdb1f01dcbce0f7f7673ce4d377cadfec35a",
+        "actual_action": 3,
+        "reset_delta_m": 0.0,
+        "original_previous_action": 3,
+        "original_nonzero_hidden": 2048,
+        "no_network_reset": true,
+        "results": {
+          "intact": {
+            "action": 3,
+            "hidden_sha256": "d1020affd06b0496280f93f2afea5e05b4de83e6bcfc98a196c06d3e7f6df6e7",
+            "previous_action_sha256": "ddbdf2acdc1c99d8dc877f42ea6f21b89b5c266206aaf0d2a47468a221d5416b",
+            "last_goal_sha256": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+            "rho_theta": [
+              1.7808209524595988,
+              0.37922134765291776
+            ],
+            "called_stop": false,
+            "matches_live_action": true,
+            "prev_matches_live": true,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 0.003669723868370056,
+            "hidden_rmse_vs_live": 0.00041387646586201924
+          },
+          "zero_hidden": {
+            "action": 1,
+            "hidden_sha256": "01f02cb68333611d13f9557389aba6619365113cf11d82dbce68fb375471927a",
+            "previous_action_sha256": "7bd8021d5f1cb19a00f902ccdf78060b2484fb589d67981e7b7c35ab6a0810ce",
+            "last_goal_sha256": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+            "rho_theta": [
+              1.7808209524595988,
+              0.37922134765291776
+            ],
+            "called_stop": false,
+            "matches_live_action": false,
+            "prev_matches_live": false,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 2.8297533839941025,
+            "hidden_rmse_vs_live": 0.37174613986476407,
+            "hidden_max_abs_vs_intact": 2.829728841781616
+          },
+          "zero_previous": {
+            "action": 2,
+            "hidden_sha256": "c42f2619a4be4425422f450bc42883baca4ff13c99eddd94fa44bba203df681a",
+            "previous_action_sha256": "cec1bb731cb320a26dc58e51a469f44a646369289b29597c6ca2cb6d35e95822",
+            "last_goal_sha256": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+            "rho_theta": [
+              1.7808209524595988,
+              0.37922134765291776
+            ],
+            "called_stop": false,
+            "matches_live_action": false,
+            "prev_matches_live": false,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 1.4852803945541382,
+            "hidden_rmse_vs_live": 0.1745187778946446,
+            "hidden_max_abs_vs_intact": 1.486554741859436
+          }
+        },
+        "normalized_depth_bytes_sha256": "b6202ddb9cbd91d006b4d9b5cd804ed3d8b785ad5f181550a87e475b33db86ea",
+        "robot_xy": [
+          -3.143779754638672,
+          2.2622923851013184
+        ],
+        "robot_heading": -2.0943963527679443
+      },
+      {
+        "t": 143,
+        "file": "pointnav_143.npz",
+        "file_sha256": "9686e207c7f3737d77d784857552e52477cbe4e6d8b0fe857b7a3647607c7ee0",
+        "input_sha256": {
+          "hidden": "744e4fa3b92b41ee85e383147797fdb1f01dcbce0f7f7673ce4d377cadfec35a",
+          "previous_action": "ddbdf2acdc1c99d8dc877f42ea6f21b89b5c266206aaf0d2a47468a221d5416b",
+          "last_goal": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+          "goal": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+          "nav_depth": "a0f48bd4b3b088318cd9117c81dd4cfab99f275d13eec71a2fb83e4c4cf2a820",
+          "robot_xy": "cae593bdfcfa22104ad69423a7896706264bf05f103a611277ddc89bacb19525",
+          "robot_heading": "345f7bb40054ce2f19b0ef14b79cbe1702c2dd6404f01eca26aabc0d28e45ca3"
+        },
+        "observed_hidden_sha256": "b067acefda15d1b16b59e341289bcd3773212f0a91504717f04915581def6344",
+        "actual_action": 3,
+        "reset_delta_m": 0.0,
+        "original_previous_action": 3,
+        "original_nonzero_hidden": 2048,
+        "no_network_reset": true,
+        "results": {
+          "intact": {
+            "action": 3,
+            "hidden_sha256": "8b33585f9b49e2ceea903a9b7207327f9788bbb71ffe0c6256aee680a9d60db7",
+            "previous_action_sha256": "ddbdf2acdc1c99d8dc877f42ea6f21b89b5c266206aaf0d2a47468a221d5416b",
+            "last_goal_sha256": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+            "rho_theta": [
+              1.7808209524595988,
+              0.9028200186123904
+            ],
+            "called_stop": false,
+            "matches_live_action": true,
+            "prev_matches_live": true,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 0.0032524708658456802,
+            "hidden_rmse_vs_live": 0.00034645198940084154
+          },
+          "zero_hidden": {
+            "action": 1,
+            "hidden_sha256": "562f493a9731b352af183994dfd21283a7f91497f2d6f02d78fbb6bb75d649eb",
+            "previous_action_sha256": "7bd8021d5f1cb19a00f902ccdf78060b2484fb589d67981e7b7c35ab6a0810ce",
+            "last_goal_sha256": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+            "rho_theta": [
+              1.7808209524595988,
+              0.9028200186123904
+            ],
+            "called_stop": false,
+            "matches_live_action": false,
+            "prev_matches_live": false,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 3.5631264746189117,
+            "hidden_rmse_vs_live": 0.4473610201921453,
+            "hidden_max_abs_vs_intact": 3.5631134510040283
+          },
+          "zero_previous": {
+            "action": 2,
+            "hidden_sha256": "07abd2c00b53c20a163e272a704e05e5b39543e26628ac8122867c223d4041eb",
+            "previous_action_sha256": "cec1bb731cb320a26dc58e51a469f44a646369289b29597c6ca2cb6d35e95822",
+            "last_goal_sha256": "0b52ea96ca628c1ade3458a2ebaea8c035d149d566093efd2f5d59f50a12e223",
+            "rho_theta": [
+              1.7808209524595988,
+              0.9028200186123904
+            ],
+            "called_stop": false,
+            "matches_live_action": false,
+            "prev_matches_live": false,
+            "last_goal_matches_live": true,
+            "hidden_matches_live": false,
+            "hidden_max_abs_vs_live": 1.9117358922958374,
+            "hidden_rmse_vs_live": 0.2108066701647415,
+            "hidden_max_abs_vs_intact": 1.9116417169570923
+          }
+        },
+        "normalized_depth_bytes_sha256": "8fc1747dcc84bc6a2978e0fa76f6189ec661a8b0975e1f1f486ec91481ff689f",
+        "robot_xy": [
+          -3.143779754638672,
+          2.2622923851013184
+        ],
+        "robot_heading": -2.617995023727417
+      }
+    ],
+    "weights_sha256": "ecb6f217fad7abed04dea5db36f1a88cf1d49e58943be4d283ba3de64c2ac2c2",
+    "source_sha256": {
+      "vlfm/policy/base_objectnav_policy.py": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
+      "vlfm/policy/habitat_policies.py": "b54171942fdcaf6e92cf9b40f54a89362bba38d13bfaf0db3eb7456978a859e5",
+      "vlfm/policy/utils/pointnav_policy.py": "9d4a5d9db11032137cc16df9ebe2d2a2c9279414cd38d8c272c8ae999605056f",
+      "vlfm/obs_transformers/utils.py": "bad47885b433ebeb5d6faf2cf519bc81ec46a7d072cc737d616a8f3615428903",
+      "vlfm/utils/geometry_utils.py": "3e7e65ed108bcb58b42aa88c17caeb8e5723f27c1443617e568cd706a38c13ea"
+    },
+    "config_sha256": "290a7ed06d834fb17092dc3f5a6a2a5688b57135f01b30fd7d573830e27db0bb",
+    "device": "cpu",
+    "torch": "2.6.0+cu124",
+    "model_training": true,
+    "threads": 1
+  },
+  "second_if_different": null,
+  "source": "acffa89e935bf8c0330881d3f0536af96880cb8dbf7b9f549d12085a82f4f143",
+  "reference_arm": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/blacklist_closed_loop_20261203_01/arms/ep83_control",
+  "captures": [
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/same_decision_restore_20261203_01/arm/pointnav_139.npz",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/same_decision_restore_20261203_01/arm/pointnav_140.npz",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/same_decision_restore_20261203_01/arm/pointnav_141.npz",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/same_decision_restore_20261203_01/arm/pointnav_142.npz",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/same_decision_restore_20261203_01/arm/pointnav_143.npz"
+  ],
+  "scope": "Restores the live local PointNav transition, using the pinned model with CPU placement. Same-CPU replication and equality to the live GPU response are assessed separately. The test starts at _pointnav; perception, global planning and simulator state are outside its boundary.",
+  "historical_inputs": {
+    "rows": [
+      {
+        "t": 139,
+        "phase": "begin",
+        "comparisons": {
+          "hidden": true,
+          "previous_action": true,
+          "last_goal": true,
+          "normalized_depth_vs_previous_rerender": null,
+          "robot_xy_vs_previous_rerender": null,
+          "heading_vs_previous_rerender": null
+        }
+      },
+      {
+        "t": 140,
+        "phase": "begin",
+        "comparisons": {
+          "hidden": true,
+          "previous_action": true,
+          "last_goal": true,
+          "normalized_depth_vs_previous_rerender": true,
+          "robot_xy_vs_previous_rerender": true,
+          "heading_vs_previous_rerender": true
+        }
+      },
+      {
+        "t": 141,
+        "phase": "begin",
+        "comparisons": {
+          "hidden": true,
+          "previous_action": true,
+          "last_goal": true,
+          "normalized_depth_vs_previous_rerender": true,
+          "robot_xy_vs_previous_rerender": true,
+          "heading_vs_previous_rerender": true
+        }
+      },
+      {
+        "t": 142,
+        "phase": "begin",
+        "comparisons": {
+          "hidden": true,
+          "previous_action": true,
+          "last_goal": true,
+          "normalized_depth_vs_previous_rerender": true,
+          "robot_xy_vs_previous_rerender": true,
+          "heading_vs_previous_rerender": true
+        }
+      },
+      {
+        "t": 143,
+        "phase": "branch",
+        "comparisons": {
+          "hidden": true,
+          "previous_action": true,
+          "last_goal": true,
+          "normalized_depth_vs_previous_rerender": true,
+          "robot_xy_vs_previous_rerender": true,
+          "heading_vs_previous_rerender": true
+        }
+      }
+    ],
+    "prefix_sha256": "3a913f2730583dcf83c870153c196bb3ece22373712aeb7e075a02a0bd8325de",
+    "earlier_depth_report_sha256": "dba484e4853965d56b0368d12e7cd4a42624e3607afe325892332c638c9e8219",
+    "meaning": "Hidden, previous action, last goal are historical pre-act digests; branch supersedes begin where present. Depth, XY and heading are linked to four previously calibrated re-rendered frames."
+  }
+}

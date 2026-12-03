@@ -1,0 +1,1699 @@
+{
+  "cases": [
+    {
+      "uid": "bxsVRursffK:83",
+      "runtime_renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+      "policy_sha256": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
+      "dataset_sha256": "074cbf3fdbcb84b9fddd17ef242b77e26616733f6b3e091210fc4d4d6f720dd5",
+      "actions_sha256": "048e18e6a31c29c7f2020ff7deb4a358ea5727d8aa68b0fbec1d46d839829ffb",
+      "semantic_palette_sha256": "be1dfe5cfadd8bd7e851781262fb29d3148a1d3c204ce065509d7ca4d164b4b4",
+      "episode_sha256": "9daa81c261ddcc5603ddcf89b76f6092c0eb9caa19042de8a297d86f40d603b9",
+      "config_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a",
+      "registered": 4,
+      "sample": [
+        {
+          "t": 115,
+          "action": 3,
+          "pre_geodesic_m": 1.1834332942962646,
+          "post_geodesic_m": 1.1834332942962646,
+          "stop_legal": false,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/147/115.jpg",
+            "sha256": "e778f9ee280b22de6bc05a83142f6f025364c19949059786ffd05ef84694879e",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9654583333333333,
+            "masked_errors": {
+              "mae": 0.6044289077822373,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.0
+            },
+            "unmasked_below_title": {
+              "mae": 2.0224166666666665,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 1.3333333333333333,
+              "p99": 73.66666666666667
+            },
+            "wrong_step_mae": {
+              "142": 61.73992394707944,
+              "143": 68.01931533190435,
+              "178": 84.2055826488091
+            },
+            "best_wrong_minus_own_mae": 61.135495039297204,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 9928,
+              "446": 0
+            },
+            "target_pixels": 9928,
+            "target_fraction": 0.032317708333333334,
+            "total_pixels": 307200,
+            "known_instance_pixels": 286252
+          },
+          "annotation_overlap": {
+            "red_pixels": 1565,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.9424920127795527,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 9928,
+              "446": 0
+            }
+          },
+          "calibration": {
+            "original_visible_px": {
+              "27": 0,
+              "219": 9928,
+              "446": 0
+            },
+            "actual_minus_original_px": {
+              "27": 0,
+              "219": 0,
+              "446": 0
+            },
+            "mask_sha256": "ff8fbaf3e9d44183511d279c9e97311ae78e89bd2041f2ad29351ba3db374103",
+            "precision_within_2px": 1.0,
+            "recall_within_2px": 1.0
+          }
+        },
+        {
+          "t": 142,
+          "action": 3,
+          "pre_geodesic_m": 0.04074877128005028,
+          "post_geodesic_m": 0.04074877128005028,
+          "stop_legal": true,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/147/142.jpg",
+            "sha256": "82350aa775f28200488b242032410641ea2b1a55455e7c85235af463891d9783",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9404722222222223,
+            "masked_errors": {
+              "mae": 0.6887645095548927,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 1.6666666666666667,
+              "p99": 3.0
+            },
+            "unmasked_below_title": {
+              "mae": 3.0937546296296294,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.3333333333333335,
+              "p99": 100.66666666666667
+            },
+            "wrong_step_mae": {
+              "115": 61.98442961081412,
+              "143": 65.97173898061455,
+              "178": 78.37203532504356
+            },
+            "best_wrong_minus_own_mae": 61.295665101259225,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 31315,
+              "446": 0
+            },
+            "target_pixels": 31315,
+            "target_fraction": 0.10193684895833334,
+            "total_pixels": 307200,
+            "known_instance_pixels": 293127
+          },
+          "annotation_overlap": {
+            "red_pixels": 5898,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.5608680908782638,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 31315,
+              "446": 0
+            }
+          },
+          "calibration": {
+            "original_visible_px": {
+              "27": 0,
+              "219": 31314,
+              "446": 0
+            },
+            "actual_minus_original_px": {
+              "27": 0,
+              "219": 1,
+              "446": 0
+            },
+            "mask_sha256": "c00f3e91830fd9b5e05e096e7833f049ab9788e449fd388427a8ce0fd0a58c88",
+            "precision_within_2px": 0.6208884367582231,
+            "recall_within_2px": 1.0
+          }
+        },
+        {
+          "t": 143,
+          "action": 3,
+          "pre_geodesic_m": 0.04074877128005028,
+          "post_geodesic_m": 0.04074877128005028,
+          "stop_legal": true,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/147/143.jpg",
+            "sha256": "62369fb15c8bb973b3f31d99c266f994c4c5816d3e1c95b150a376f56464609d",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9434027777777778,
+            "masked_errors": {
+              "mae": 0.5517212611949454,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.0
+            },
+            "unmasked_below_title": {
+              "mae": 3.0141018518518523,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 1.6666666666666667,
+              "p99": 107.0
+            },
+            "wrong_step_mae": {
+              "115": 68.84450006134216,
+              "142": 65.63130413446203,
+              "178": 44.356672800883324
+            },
+            "best_wrong_minus_own_mae": 43.804951539688375,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 34562,
+              "446": 0
+            },
+            "target_pixels": 34562,
+            "target_fraction": 0.11250651041666666,
+            "total_pixels": 307200,
+            "known_instance_pixels": 250972
+          },
+          "annotation_overlap": {
+            "red_pixels": 3521,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.6035217267821642,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 34562,
+              "446": 0
+            }
+          },
+          "calibration": {
+            "original_visible_px": {
+              "27": 0,
+              "219": 34562,
+              "446": 0
+            },
+            "actual_minus_original_px": {
+              "27": 0,
+              "219": 0,
+              "446": 0
+            },
+            "mask_sha256": "c8bc3cb8021648b749d0974453da717c974fc3c5e0c978c819e0b30da0d7697b",
+            "precision_within_2px": 1.0,
+            "recall_within_2px": 1.0
+          }
+        },
+        {
+          "t": 178,
+          "action": 1,
+          "pre_geodesic_m": 0.6518451571464539,
+          "post_geodesic_m": 0.6413741707801819,
+          "stop_legal": false,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/147/178.jpg",
+            "sha256": "0e5325bd60e2601c68972a39925f174dde01801111a434c768fd48b5c1c2a0e8",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.954875,
+            "masked_errors": {
+              "mae": 0.6803440434805798,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 1.3333333333333333,
+              "p99": 2.6666666666666665
+            },
+            "unmasked_below_title": {
+              "mae": 2.355513888888889,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 84.66666666666667
+            },
+            "wrong_step_mae": {
+              "115": 85.96140177354997,
+              "142": 78.80034714646574,
+              "143": 44.03746369749773
+            },
+            "best_wrong_minus_own_mae": 43.35711965401715,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 18062,
+              "446": 0
+            },
+            "target_pixels": 18062,
+            "target_fraction": 0.058795572916666664,
+            "total_pixels": 307200,
+            "known_instance_pixels": 263660
+          },
+          "annotation_overlap": {
+            "red_pixels": 2196,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.918943533697632,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 18062,
+              "446": 0
+            }
+          },
+          "calibration": {
+            "original_visible_px": {
+              "27": 0,
+              "219": 18062,
+              "446": 0
+            },
+            "actual_minus_original_px": {
+              "27": 0,
+              "219": 0,
+              "446": 0
+            },
+            "mask_sha256": "a3a60768361062da5c603179077aa0f82174226783170b6a6c9d7419a5ee703c",
+            "precision_within_2px": 1.0,
+            "recall_within_2px": 1.0
+          }
+        }
+      ],
+      "rgb_gate": {
+        "endpoint_tolerance_m": 0.01,
+        "min_image_fraction": 0.75,
+        "max_mae": 5.0,
+        "max_p95": 15.0,
+        "min_wrong_frame_margin": 2.0,
+        "near_duplicate_mae": 2.0
+      },
+      "max_geometry_error_m": 0.0,
+      "legal_windows": [
+        [
+          139,
+          148
+        ],
+        [
+          185,
+          207
+        ],
+        [
+          296,
+          324
+        ],
+        [
+          384,
+          405
+        ]
+      ],
+      "legal_objects": [
+        {
+          "semantic_id": 27,
+          "dataset_object_name": "toilet_27",
+          "dataset_object_category": "toilet",
+          "raw_category": "toilet",
+          "runtime_object_id": "toilet_27",
+          "runtime_category": "toilet",
+          "viewpoints": 136,
+          "reasons": []
+        },
+        {
+          "semantic_id": 219,
+          "dataset_object_name": "toilet_219",
+          "dataset_object_category": "toilet",
+          "raw_category": "toilet",
+          "runtime_object_id": "toilet_219",
+          "runtime_category": "toilet",
+          "viewpoints": 73,
+          "reasons": []
+        },
+        {
+          "semantic_id": 446,
+          "dataset_object_name": "toilet_446",
+          "dataset_object_category": "toilet",
+          "raw_category": "toilet",
+          "runtime_object_id": "toilet_446",
+          "runtime_category": "toilet",
+          "viewpoints": 60,
+          "reasons": []
+        }
+      ],
+      "image_dir": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/147",
+      "scene": "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/data/scene_datasets/hm3d/val/00873-bxsVRursffK/bxsVRursffK.basis.navmesh",
+      "outcome": false
+    },
+    {
+      "uid": "bxsVRursffK:81",
+      "runtime_renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+      "policy_sha256": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
+      "dataset_sha256": "074cbf3fdbcb84b9fddd17ef242b77e26616733f6b3e091210fc4d4d6f720dd5",
+      "actions_sha256": "f447c50dab0588c03c38703018b23758aa15c68ac1bbc89d039c498a2d3eb4b5",
+      "semantic_palette_sha256": "be1dfe5cfadd8bd7e851781262fb29d3148a1d3c204ce065509d7ca4d164b4b4",
+      "episode_sha256": "1731b503a81e8d9a6ee57b40506377423eacb810492b049c5e0708ef910ab57a",
+      "config_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a",
+      "registered": 8,
+      "sample": [
+        {
+          "t": 74,
+          "action": 3,
+          "pre_geodesic_m": 0.14706404507160187,
+          "post_geodesic_m": 0.14706404507160187,
+          "stop_legal": false,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/145/74.jpg",
+            "sha256": "3563c435a2a14008c732e7b75646f545e51618ccf7c7b548d80d7b5c6bffc434",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9418333333333333,
+            "masked_errors": {
+              "mae": 0.6809414262962307,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.3333333333333335
+            },
+            "unmasked_below_title": {
+              "mae": 3.0105324074074074,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 101.0
+            },
+            "wrong_step_mae": {
+              "75": 63.61734894512278,
+              "76": 64.83568788218408,
+              "77": 64.2063302463674,
+              "78": 27.5568237676714,
+              "79": 58.00810082777875,
+              "80": 63.21667256532767,
+              "81": 72.75439941799878
+            },
+            "best_wrong_minus_own_mae": 26.87588234137517,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 27290,
+              "446": 0
+            },
+            "target_pixels": 27290,
+            "target_fraction": 0.08883463541666667,
+            "total_pixels": 307200,
+            "known_instance_pixels": 297808
+          },
+          "annotation_overlap": {
+            "red_pixels": 3118,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.7495189223861449,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 27290,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 75,
+          "action": 1,
+          "pre_geodesic_m": 0.14706404507160187,
+          "post_geodesic_m": 0.049790963530540466,
+          "stop_legal": false,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/145/75.jpg",
+            "sha256": "4ac717578095113b0975831daab13bbfa471d45829b6ddfbf77186f6002ee31e",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9421388888888889,
+            "masked_errors": {
+              "mae": 0.5919941818753623,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.3333333333333335
+            },
+            "unmasked_below_title": {
+              "mae": 2.873453703703704,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 93.33666666666491
+            },
+            "wrong_step_mae": {
+              "74": 64.49809829878822,
+              "76": 18.15869622902969,
+              "77": 25.05103635345107,
+              "78": 62.35512673094122,
+              "79": 100.83100903185226,
+              "80": 115.2288036481214,
+              "81": 122.77400222110839
+            },
+            "best_wrong_minus_own_mae": 17.56670204715433,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 26841,
+              "446": 0
+            },
+            "target_pixels": 26841,
+            "target_fraction": 0.087373046875,
+            "total_pixels": 307200,
+            "known_instance_pixels": 252800
+          },
+          "annotation_overlap": {
+            "red_pixels": 3396,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.633097762073027,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 26841,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 76,
+          "action": 1,
+          "pre_geodesic_m": 0.049790963530540466,
+          "post_geodesic_m": 0.047487497329711914,
+          "stop_legal": true,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/145/76.jpg",
+            "sha256": "974100dd4ab068db2e3a2a3b28233c7b691ba15cbaaddd1956d5581641318448",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9359861111111111,
+            "masked_errors": {
+              "mae": 0.5683251472748585,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.0
+            },
+            "unmasked_below_title": {
+              "mae": 3.092731481481482,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 102.0
+            },
+            "wrong_step_mae": {
+              "74": 65.19776132322319,
+              "75": 18.33292774010377,
+              "77": 20.97503128508752,
+              "78": 62.38535808441286,
+              "79": 99.99724988005323,
+              "80": 114.68991408348296,
+              "81": 122.95119031720355
+            },
+            "best_wrong_minus_own_mae": 17.76460259282891,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 34068,
+              "446": 0
+            },
+            "target_pixels": 34068,
+            "target_fraction": 0.1108984375,
+            "total_pixels": 307200,
+            "known_instance_pixels": 255917
+          },
+          "annotation_overlap": {
+            "red_pixels": 3434,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.8287711124053582,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 34068,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 77,
+          "action": 2,
+          "pre_geodesic_m": 0.047487497329711914,
+          "post_geodesic_m": 0.047487497329711914,
+          "stop_legal": true,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/145/77.jpg",
+            "sha256": "352c755ec925e57117d09f95fd8ddef31a7184c502ea444d8c7965c4d63a2034",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9380277777777778,
+            "masked_errors": {
+              "mae": 0.5674188358158863,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.0
+            },
+            "unmasked_below_title": {
+              "mae": 3.1866203703703704,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 101.33666666666491
+            },
+            "wrong_step_mae": {
+              "74": 64.65662293819776,
+              "75": 25.18553999230063,
+              "76": 21.117662155625965,
+              "78": 60.152916382875816,
+              "79": 98.34300689981936,
+              "80": 114.39963181221435,
+              "81": 121.46836348919621
+            },
+            "best_wrong_minus_own_mae": 20.55024331981008,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 39150,
+              "446": 0
+            },
+            "target_pixels": 39150,
+            "target_fraction": 0.12744140625,
+            "total_pixels": 307200,
+            "known_instance_pixels": 260614
+          },
+          "annotation_overlap": {
+            "red_pixels": 3755,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.8181091877496671,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 39150,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 78,
+          "action": 2,
+          "pre_geodesic_m": 0.047487497329711914,
+          "post_geodesic_m": 0.047487497329711914,
+          "stop_legal": true,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/145/78.jpg",
+            "sha256": "2e54c157373687b274587e68cf22ded0da8349577ff2423cf2f52919d3ca3ead",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9279027777777777,
+            "masked_errors": {
+              "mae": 0.6887195836888245,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 1.3333333333333333,
+              "p99": 2.3333333333333335
+            },
+            "unmasked_below_title": {
+              "mae": 3.4773564814814817,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.6666666666666665,
+              "p99": 104.0
+            },
+            "wrong_step_mae": {
+              "74": 27.632509592021034,
+              "75": 62.37996876668314,
+              "76": 62.81072410403788,
+              "77": 60.391174841712946,
+              "79": 56.82250894340582,
+              "80": 69.24289142680378,
+              "81": 72.01538215909034
+            },
+            "best_wrong_minus_own_mae": 26.943790008332208,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 40104,
+              "446": 0
+            },
+            "target_pixels": 40104,
+            "target_fraction": 0.130546875,
+            "total_pixels": 307200,
+            "known_instance_pixels": 302018
+          },
+          "annotation_overlap": {
+            "red_pixels": 3781,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.9018778101031473,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 40104,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 79,
+          "action": 2,
+          "pre_geodesic_m": 0.047487497329711914,
+          "post_geodesic_m": 0.047487497329711914,
+          "stop_legal": true,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/145/79.jpg",
+            "sha256": "17550658233c3c0d7cd6a4c9ba3889bbdf2bb8d637bb454c53f1d7b9f5974293",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9550833333333333,
+            "masked_errors": {
+              "mae": 0.6816740831224732,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 1.3333333333333333,
+              "p99": 2.6666666666666665
+            },
+            "unmasked_below_title": {
+              "mae": 2.9073796296296295,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 110.0
+            },
+            "wrong_step_mae": {
+              "74": 57.2952670408826,
+              "75": 99.2789799222484,
+              "76": 98.32762799445462,
+              "77": 96.68285199080941,
+              "78": 56.00304414003045,
+              "80": 46.64988511764535,
+              "81": 48.348161397589884
+            },
+            "best_wrong_minus_own_mae": 45.968211034522874,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 23824,
+              "446": 0
+            },
+            "target_pixels": 23824,
+            "target_fraction": 0.07755208333333333,
+            "total_pixels": 307200,
+            "known_instance_pixels": 306990
+          },
+          "annotation_overlap": {
+            "red_pixels": 2920,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.9811643835616438,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 23824,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 80,
+          "action": 2,
+          "pre_geodesic_m": 0.047487497329711914,
+          "post_geodesic_m": 0.047487497329711914,
+          "stop_legal": true,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/145/80.jpg",
+            "sha256": "42c1b62bc7f0c36bf7e908326e45e77efb541a60e803b9dc718198ce795a08a8",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 1.0,
+            "masked_errors": {
+              "mae": 0.6211203703703704,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.6666666666666665
+            },
+            "unmasked_below_title": {
+              "mae": 0.6211203703703704,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.6666666666666665
+            },
+            "wrong_step_mae": {
+              "74": 65.30652777777779,
+              "75": 113.56770833333333,
+              "76": 113.06680555555558,
+              "77": 112.76185648148149,
+              "78": 71.1410787037037,
+              "79": 46.68158796296297,
+              "81": 48.92110648148149
+            },
+            "best_wrong_minus_own_mae": 46.0604675925926,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 0,
+              "446": 0
+            },
+            "target_pixels": 0,
+            "target_fraction": 0.0,
+            "total_pixels": 307200,
+            "known_instance_pixels": 307017
+          },
+          "annotation_overlap": {
+            "red_pixels": 0,
+            "near_instance": {
+              "27": null,
+              "219": null,
+              "446": null
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 0,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 81,
+          "action": 2,
+          "pre_geodesic_m": 0.047487497329711914,
+          "post_geodesic_m": 0.047487497329711914,
+          "stop_legal": true,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/145/81.jpg",
+            "sha256": "02a517b546807bcc766370de22ea5a883c6e006366e8b1a8970b2828986f9684",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 1.0,
+            "masked_errors": {
+              "mae": 0.5364768518518518,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 1.6666666666666667
+            },
+            "unmasked_below_title": {
+              "mae": 0.5364768518518518,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 1.6666666666666667
+            },
+            "wrong_step_mae": {
+              "74": 74.4379537037037,
+              "75": 120.075625,
+              "76": 120.23019444444445,
+              "77": 119.2806064814815,
+              "78": 73.43831018518519,
+              "79": 49.41788425925926,
+              "80": 49.011768518518515
+            },
+            "best_wrong_minus_own_mae": 48.475291666666664,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 0,
+              "446": 0
+            },
+            "target_pixels": 0,
+            "target_fraction": 0.0,
+            "total_pixels": 307200,
+            "known_instance_pixels": 307076
+          },
+          "annotation_overlap": {
+            "red_pixels": 0,
+            "near_instance": {
+              "27": null,
+              "219": null,
+              "446": null
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 0,
+              "446": 0
+            }
+          }
+        }
+      ],
+      "rgb_gate": {
+        "endpoint_tolerance_m": 0.01,
+        "min_image_fraction": 0.75,
+        "max_mae": 5.0,
+        "max_p95": 15.0,
+        "min_wrong_frame_margin": 2.0,
+        "near_duplicate_mae": 2.0
+      },
+      "max_geometry_error_m": 0.0,
+      "legal_windows": [
+        [
+          76,
+          86
+        ],
+        [
+          209,
+          224
+        ],
+        [
+          226,
+          252
+        ],
+        [
+          304,
+          319
+        ]
+      ],
+      "legal_objects": [
+        {
+          "semantic_id": 27,
+          "dataset_object_name": "toilet_27",
+          "dataset_object_category": "toilet",
+          "raw_category": "toilet",
+          "runtime_object_id": "toilet_27",
+          "runtime_category": "toilet",
+          "viewpoints": 136,
+          "reasons": []
+        },
+        {
+          "semantic_id": 219,
+          "dataset_object_name": "toilet_219",
+          "dataset_object_category": "toilet",
+          "raw_category": "toilet",
+          "runtime_object_id": "toilet_219",
+          "runtime_category": "toilet",
+          "viewpoints": 73,
+          "reasons": []
+        },
+        {
+          "semantic_id": 446,
+          "dataset_object_name": "toilet_446",
+          "dataset_object_category": "toilet",
+          "raw_category": "toilet",
+          "runtime_object_id": "toilet_446",
+          "runtime_category": "toilet",
+          "viewpoints": 60,
+          "reasons": []
+        }
+      ],
+      "image_dir": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/145",
+      "scene": "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/data/scene_datasets/hm3d/val/00873-bxsVRursffK/bxsVRursffK.basis.navmesh",
+      "outcome": false,
+      "invalidation": 77,
+      "invalidation_action_lf": 394241,
+      "invalidation_print_lfs": [
+        [
+          394234,
+          "map_post_true"
+        ],
+        [
+          394236,
+          "goal_invalidation"
+        ]
+      ],
+      "proxy_in_window": [
+        {
+          "t": 78,
+          "action_lf": 394246
+        },
+        {
+          "t": 79,
+          "action_lf": 394251
+        }
+      ]
+    },
+    {
+      "uid": "bxsVRursffK:52",
+      "runtime_renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+      "policy_sha256": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
+      "dataset_sha256": "074cbf3fdbcb84b9fddd17ef242b77e26616733f6b3e091210fc4d4d6f720dd5",
+      "actions_sha256": "307f76e570de5fa81a7906921f93ed45415690982539c14388f0ef0b697d28fd",
+      "semantic_palette_sha256": "be1dfe5cfadd8bd7e851781262fb29d3148a1d3c204ce065509d7ca4d164b4b4",
+      "episode_sha256": "2f0796e34b28bd490b7f740d8c72c25b1c7b8a475d0518a47d00e7ec5a64f8f0",
+      "config_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a",
+      "registered": 6,
+      "sample": [
+        {
+          "t": 94,
+          "action": 1,
+          "pre_geodesic_m": 0.49400410056114197,
+          "post_geodesic_m": 0.49400410056114197,
+          "stop_legal": false,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/94.jpg",
+            "sha256": "716b3c2fa3ca322e2741ee11f931569a33b285a33c86a2cab47724df9e1a5b18",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9434444444444444,
+            "masked_errors": {
+              "mae": 0.5966758921210693,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 1.3333333333333333,
+              "p99": 2.6666666666666665
+            },
+            "unmasked_below_title": {
+              "mae": 2.553986111111111,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 84.33333333333333
+            },
+            "wrong_step_mae": {
+              "95": 0.5966758921210693,
+              "96": 64.87331193813058,
+              "97": 71.78971852549759,
+              "98": 20.73513622266714,
+              "99": 25.866805048482707,
+              "100": 31.519589369135947,
+              "101": 70.87376830369409
+            },
+            "best_wrong_minus_own_mae": 0.0,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": true,
+            "near_duplicate_archived_steps": [
+              95
+            ],
+            "near_duplicate_replay_steps": [
+              95
+            ],
+            "aligned": false
+          },
+          "semantic": null,
+          "annotation_overlap": null
+        },
+        {
+          "t": 95,
+          "action": 2,
+          "pre_geodesic_m": 0.49400410056114197,
+          "post_geodesic_m": 0.49400410056114197,
+          "stop_legal": false,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/95.jpg",
+            "sha256": "13d19dafb0415b721df646e607bfe005841e9ee20ec5edc8fef396dedd832a4e",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9450972222222223,
+            "masked_errors": {
+              "mae": 0.5970481187022696,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 1.3333333333333333,
+              "p99": 2.6666666666666665
+            },
+            "unmasked_below_title": {
+              "mae": 2.6158796296296294,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 95.33666666666491
+            },
+            "wrong_step_mae": {
+              "94": 0.5970481187022696,
+              "96": 64.85151929303767,
+              "97": 71.78378179787501,
+              "98": 20.73460500340451,
+              "99": 25.867282907402235,
+              "100": 31.51120059174786,
+              "101": 70.85193567191305
+            },
+            "best_wrong_minus_own_mae": 0.0,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": true,
+            "near_duplicate_archived_steps": [
+              94
+            ],
+            "near_duplicate_replay_steps": [
+              94
+            ],
+            "aligned": false
+          },
+          "semantic": null,
+          "annotation_overlap": null
+        },
+        {
+          "t": 96,
+          "action": 1,
+          "pre_geodesic_m": 0.49400410056114197,
+          "post_geodesic_m": 0.24530106782913208,
+          "stop_legal": false,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/96.jpg",
+            "sha256": "a0afcd50bbb85727ab28772892f5fe2c98cb33711151c354be4a208cc9e6b60e",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9455694444444445,
+            "masked_errors": {
+              "mae": 0.6676801652933025,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.3333333333333335
+            },
+            "unmasked_below_title": {
+              "mae": 2.8203101851851855,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 90.33666666666491
+            },
+            "wrong_step_mae": {
+              "94": 63.013934382084074,
+              "95": 63.013934382084074,
+              "97": 22.11241511336986,
+              "98": 56.89781779546912,
+              "99": 56.65136136856589,
+              "100": 54.98676576431016,
+              "101": 35.887173611825126
+            },
+            "best_wrong_minus_own_mae": 21.444734948076558,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 19952,
+              "446": 0
+            },
+            "target_pixels": 19952,
+            "target_fraction": 0.06494791666666666,
+            "total_pixels": 307200,
+            "known_instance_pixels": 294260
+          },
+          "annotation_overlap": {
+            "red_pixels": 3070,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.7830618892508143,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 19952,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 97,
+          "action": 3,
+          "pre_geodesic_m": 0.24530106782913208,
+          "post_geodesic_m": 0.24530106782913208,
+          "stop_legal": false,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/97.jpg",
+            "sha256": "ec7ba6fa30066ed2448bd7146b0b110316cecdca5a34de40ed0f419a1bc0965c",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.939125,
+            "masked_errors": {
+              "mae": 0.6781430705296004,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.3333333333333335
+            },
+            "unmasked_below_title": {
+              "mae": 3.3652777777777776,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 107.33333333333333
+            },
+            "wrong_step_mae": {
+              "94": 70.44882697152096,
+              "95": 70.44882697152096,
+              "96": 22.480717373835972,
+              "98": 64.77296143474769,
+              "99": 65.52859980971255,
+              "100": 63.835386564522736,
+              "101": 29.20233077480515
+            },
+            "best_wrong_minus_own_mae": 21.802574303306372,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 26382,
+              "446": 0
+            },
+            "target_pixels": 26382,
+            "target_fraction": 0.08587890625,
+            "total_pixels": 307200,
+            "known_instance_pixels": 302599
+          },
+          "annotation_overlap": {
+            "red_pixels": 4153,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.5020467132193595,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 26382,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 98,
+          "action": 1,
+          "pre_geodesic_m": 0.24530106782913208,
+          "post_geodesic_m": 0.03850378468632698,
+          "stop_legal": false,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/98.jpg",
+            "sha256": "8e19eb78869b69327a8b35864ceb73307e93da6a0a2b9efbf1d4f7cde5af78ad",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9424861111111111,
+            "masked_errors": {
+              "mae": 0.5964671844068827,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.3333333333333335
+            },
+            "unmasked_below_title": {
+              "mae": 2.943291666666666,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 97.66666666666667
+            },
+            "wrong_step_mae": {
+              "94": 21.206025238607502,
+              "95": 21.206025238607502,
+              "96": 57.84559650648157,
+              "97": 65.17095742642833,
+              "99": 17.013385598569585,
+              "100": 24.046321539270153,
+              "101": 65.89192787004427
+            },
+            "best_wrong_minus_own_mae": 16.4169184141627,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 23967,
+              "446": 0
+            },
+            "target_pixels": 23967,
+            "target_fraction": 0.078017578125,
+            "total_pixels": 307200,
+            "known_instance_pixels": 255435
+          },
+          "annotation_overlap": {
+            "red_pixels": 5854,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.5006832934745473,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 23967,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 99,
+          "action": 1,
+          "pre_geodesic_m": 0.03850378468632698,
+          "post_geodesic_m": 0.023148415610194206,
+          "stop_legal": true,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/99.jpg",
+            "sha256": "8c7d4540b762fe71f9ed4c4c0758405f06d270d0203bb08207dc8cfef0031855",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9412222222222222,
+            "masked_errors": {
+              "mae": 0.578714634242317,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.3333333333333335
+            },
+            "unmasked_below_title": {
+              "mae": 3.0750740740740743,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.0,
+              "p99": 105.66999999999825
+            },
+            "wrong_step_mae": {
+              "94": 26.312227009798132,
+              "95": 26.312227009798132,
+              "96": 57.46144689725731,
+              "97": 65.74294652343289,
+              "98": 17.193872230748042,
+              "100": 19.568700074764884,
+              "101": 66.0698805729351
+            },
+            "best_wrong_minus_own_mae": 16.615157596505725,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 29817,
+              "446": 0
+            },
+            "target_pixels": 29817,
+            "target_fraction": 0.097060546875,
+            "total_pixels": 307200,
+            "known_instance_pixels": 258824
+          },
+          "annotation_overlap": {
+            "red_pixels": 3591,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.5366193260930103,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 29817,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 100,
+          "action": 2,
+          "pre_geodesic_m": 0.023148415610194206,
+          "post_geodesic_m": 0.023148415610194206,
+          "stop_legal": true,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/100.jpg",
+            "sha256": "3a12ed52a109524dd96357d789d6229a2bd8b4e90352fbeede073bb11288ebc4",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.92825,
+            "masked_errors": {
+              "mae": 0.5761388913826295,
+              "p50": 0.6666666666666666,
+              "p90": 1.0,
+              "p95": 1.3333333333333333,
+              "p99": 2.0
+            },
+            "unmasked_below_title": {
+              "mae": 3.4978101851851857,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 2.3333333333333335,
+              "p99": 101.0
+            },
+            "wrong_step_mae": {
+              "94": 31.68516024777808,
+              "95": 31.68516024777808,
+              "96": 55.33135330320894,
+              "97": 63.52557081724872,
+              "98": 24.16302081774745,
+              "99": 19.61284176716442,
+              "101": 63.23501511206871
+            },
+            "best_wrong_minus_own_mae": 19.03670287578179,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 37126,
+              "446": 0
+            },
+            "target_pixels": 37126,
+            "target_fraction": 0.12085286458333333,
+            "total_pixels": 307200,
+            "known_instance_pixels": 263458
+          },
+          "annotation_overlap": {
+            "red_pixels": 4346,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.7648412333179936,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 37126,
+              "446": 0
+            }
+          }
+        },
+        {
+          "t": 101,
+          "action": 2,
+          "pre_geodesic_m": 0.023148415610194206,
+          "post_geodesic_m": 0.023148415610194206,
+          "stop_legal": true,
+          "rgb_registration": {
+            "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116/101.jpg",
+            "sha256": "bfa833324d9ef8d29d972278defc2c431c1dc99707f925b6c7caf1f0b1f7fb28",
+            "source_panel_size": [
+              1333,
+              1000
+            ],
+            "excluded_source_top_rows": 60,
+            "used_fraction_below_title": 0.9317916666666667,
+            "masked_errors": {
+              "mae": 0.7234022467667328,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 1.6666666666666667,
+              "p99": 2.6666666666666665
+            },
+            "unmasked_below_title": {
+              "mae": 3.3396666666666666,
+              "p50": 0.6666666666666666,
+              "p90": 1.3333333333333333,
+              "p95": 3.0,
+              "p99": 95.33333333333333
+            },
+            "wrong_step_mae": {
+              "94": 70.12635454396398,
+              "95": 70.12635454396398,
+              "96": 36.01258527229997,
+              "97": 29.088588790015255,
+              "98": 65.6176372679078,
+              "99": 65.85883428480577,
+              "100": 63.47773852643503
+            },
+            "best_wrong_minus_own_mae": 28.365186543248523,
+            "absolute_match_passed": true,
+            "wrong_step_indistinguishable": false,
+            "near_duplicate_archived_steps": [],
+            "near_duplicate_replay_steps": [],
+            "aligned": true
+          },
+          "semantic": {
+            "instance_pixels": {
+              "27": 0,
+              "219": 38301,
+              "446": 0
+            },
+            "target_pixels": 38301,
+            "target_fraction": 0.124677734375,
+            "total_pixels": 307200,
+            "known_instance_pixels": 307010
+          },
+          "annotation_overlap": {
+            "red_pixels": 6001,
+            "near_instance": {
+              "27": 0.0,
+              "219": 0.6963839360106648,
+              "446": 0.0
+            },
+            "visible_px": {
+              "27": 0,
+              "219": 38301,
+              "446": 0
+            }
+          }
+        }
+      ],
+      "rgb_gate": {
+        "endpoint_tolerance_m": 0.01,
+        "min_image_fraction": 0.75,
+        "max_mae": 5.0,
+        "max_p95": 15.0,
+        "min_wrong_frame_margin": 2.0,
+        "near_duplicate_mae": 2.0
+      },
+      "max_geometry_error_m": 0.0,
+      "legal_windows": [
+        [
+          99,
+          109
+        ],
+        [
+          143,
+          168
+        ],
+        [
+          241,
+          269
+        ],
+        [
+          365,
+          369
+        ]
+      ],
+      "legal_objects": [
+        {
+          "semantic_id": 27,
+          "dataset_object_name": "toilet_27",
+          "dataset_object_category": "toilet",
+          "raw_category": "toilet",
+          "runtime_object_id": "toilet_27",
+          "runtime_category": "toilet",
+          "viewpoints": 136,
+          "reasons": []
+        },
+        {
+          "semantic_id": 219,
+          "dataset_object_name": "toilet_219",
+          "dataset_object_category": "toilet",
+          "raw_category": "toilet",
+          "runtime_object_id": "toilet_219",
+          "runtime_category": "toilet",
+          "viewpoints": 73,
+          "reasons": []
+        },
+        {
+          "semantic_id": 446,
+          "dataset_object_name": "toilet_446",
+          "dataset_object_category": "toilet",
+          "raw_category": "toilet",
+          "runtime_object_id": "toilet_446",
+          "runtime_category": "toilet",
+          "viewpoints": 60,
+          "reasons": []
+        }
+      ],
+      "image_dir": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/116",
+      "scene": "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/data/scene_datasets/hm3d/val/00873-bxsVRursffK/bxsVRursffK.basis.navmesh",
+      "outcome": true,
+      "invalidation": 97,
+      "invalidation_action_lf": 279885,
+      "invalidation_print_lfs": [
+        [
+          279880,
+          "map_post_true"
+        ],
+        [
+          279882,
+          "goal_invalidation"
+        ]
+      ],
+      "proxy_in_window": [
+        {
+          "t": 98,
+          "action_lf": 279953
+        },
+        {
+          "t": 99,
+          "action_lf": 280021
+        },
+        {
+          "t": 100,
+          "action_lf": 280089
+        },
+        {
+          "t": 101,
+          "action_lf": 280094
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "experiments/aa_wave1_20261203_01/semantic83.json": "def28c39c0d5ae0c3de7dd55e11a96880ed19396e2ec334a6d90d6a50035f965",
+    "experiments/aa_wave1_20261203_01/sources83/sources.json": "c2ee0a406a91c9d94ef53ce859e73dd8c2ed922cb03a3ce2e52dd20a8e59d39a",
+    "data/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "diagnostics/full_opportunities_01/episodes.jsonl": "aeb5e6d1795f0a1ba6add603e1b4a28fc3f53dd8021b2ced0d267cdee27a97ef",
+    "diagnostics/negative_control_screen_01.json": "dadbd4ecfd6c432a4efc783d4a4661f465ad676541032903bce55e4cc35d2803"
+  },
+  "code_sha256": "859cb61ac2e32d166789b0cd7942a644a84bedcf9da6521c6cba1b973b168f41",
+  "selector_sha256": "0989acd0df0acf50a19b10ae63cd4ea09dfe8ae4521efc73cc8e4dec2141df2c",
+  "meaning": "Photo alignment uses the existing independently thresholded archived-JPEG registration gates. Red pixels are image markup not present in the corresponding software RGB, including possible box strokes. near_instance gives their fraction within a 2-pixel dilation of each instance in native sensor coordinates. Neither this fraction nor visibility identifies any exact point chosen by get_best_object."
+}
