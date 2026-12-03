@@ -186,7 +186,8 @@ def probe(root,arm,prior_path,gpu):
     w,x,y,z=frame["body_rotation_wxyz"]
     qbody=quaternion_from_coeff([x,y,z,w])
     yaw=float(HeadingSensor._quat_to_xy_heading(None,qbody.inverse()*qstart)[0])
-    local=quaternion_rotate_vector(qstart.inverse(),np.array(frame["pre_xyz"],dtype=np.float32)-np.asarray(ep["start_position"])).astype(np.float32)
+    local=quaternion_rotate_vector(qstart.inverse(),np.array(frame["pre_xyz"],dtype=np.float32)-
+                                   np.asarray(ep["start_position"],dtype=np.float32)).astype(np.float32)
     camera_xyz=np.array([-local[2],-local[0],camera["position"][1]])
     cfg_increment=flat["habitat.task.actions.look_down.tilt_angle"]
     if not float(cfg_increment).is_integer() or cfg_increment<=0 or 360%int(cfg_increment):
