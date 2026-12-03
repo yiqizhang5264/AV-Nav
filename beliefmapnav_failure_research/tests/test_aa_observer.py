@@ -1,4 +1,5 @@
 import ast
+import builtins
 import hashlib
 import json
 import os
@@ -103,7 +104,7 @@ class ObserverTests(unittest.TestCase):
                 np.random.seed(123)
                 state=SimpleNamespace(clouds={},_extract_object_cloud=lambda *args:projected,
                                       _get_closest_point=lambda cloud,center:cloud[0])
-                context={"np":np,"too_offset":lambda mask:False,"transform_points":lambda tf,points:points,
+                context={"__builtins__":vars(builtins),"np":np,"too_offset":lambda mask:False,"transform_points":lambda tf,points:points,
                          "_bmn_aa_observe":lambda kind,obj,values:None}
                 update=FunctionType(nested(nested(code,"ObjectPointCloudMap"),"update_map"),context)
                 update(state,"toilet",np.ones((2,2)),np.ones((2,2)),np.eye(4),0.1,5.,10.,10.)
