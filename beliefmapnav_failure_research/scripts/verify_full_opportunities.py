@@ -90,13 +90,15 @@ def path_efficiency(start_distance, post_distance, path_length, success):
     return {"spl": float(success) * multiplier, "soft_spl": max(0.0, 1.0 - post_distance/start_distance) * multiplier}
 
 
-def compare(index, result, screen, tails, geo_sets, selection, radius, tol):
+def compare(index, result, screen, tails, geo_sets, selection, radius, tol, historical_refs=()):
     findings, status_counts, masks = [], Counter(), {}
     inaccessible = Counter()
     coverage = {}
     compared_decisions = 0
     efficiency = {name: dict(compared=0, informative_about_route_length=0, max_absolute_error=None, max_error_uid=None)
                   for name in ("spl", "soft_spl")}
+    historical_tolerance = 1e-5
+    historical_checks, corroborated, legacy = [], set(), []
 
     def check(ok, uid, source, field, expected=None, observed=None):
         if not ok:
@@ -191,6 +193,43 @@ def compare(index, result, screen, tails, geo_sets, selection, radius, tol):
         except (TypeError, ValueError, KeyError, IndexError) as exc:
             check(False, uid, source, "decode_intervals", None, str(exc))
 
+    for source, ref in historical_refs:
+        uid = ref["uid"]
+        check(uid in masks, uid, source, "historical_reference_has_aligned_replay")
+        if uid not in masks:
+            continue
+        r = result[uid]
+        states = r["cached_distance_trace_m"]
+        truth = ref["distance_traces_m"]["historical_source"]
+        truth_mask = trace_decisions(truth, r["action_count"], radius)
+        exact(uid, source, "historical_state_count", len(truth), ref["state_count"])
+        deltas = [abs(a-b) for a, b in zip(states, truth)]
+        bad = [k for k, delta in enumerate(deltas) if delta > historical_tolerance]
+        class_diff = [k for k, (a, b) in enumerate(zip(masks[uid], truth_mask)) if a != b]
+        post_matches = (states[-1] < radius) == (truth[-1] < radius)
+        check(not bad, uid, source, "state_distance_m", [], bad)
+        check(not class_diff, uid, source, "decision_opportunity_membership", [], class_diff)
+        check(post_matches, uid, source, "post_state_inside", truth[-1] < radius, states[-1] < radius)
+        passed = not bad and not class_diff and post_matches and len(truth) == ref["state_count"]
+        if passed:
+            corroborated.add(uid)
+        historical_checks.append(dict(episode_uid=uid, source=source, states=len(states), decisions=len(truth_mask),
+                                      max_abs_error_m=max(deltas), max_error_state=deltas.index(max(deltas)),
+                                      state_errors=len(bad), decision_class_disagreements=len(class_diff),
+                                      terminal_class_agrees=post_matches, passed=passed,
+                                      reference_source_sha256=ref["source_sha256"]))
+
+    def legacy_value(uid, source, field, old, measured, state, threshold):
+        if old is not None:
+            exact(uid, source, field + "_inside_protocol_radius", old < radius, measured < radius)
+        if not close(old, measured, threshold):
+            certified = uid in corroborated
+            legacy.append(dict(episode_uid=uid, source=source, field=field, state=state,
+                               auxiliary_distance_m=old, replay_distance_m=measured, tolerance_m=threshold,
+                               installed_reference_corroborates_full_trace=certified))
+            if not certified:
+                check(False, uid, source, field + "_requires_historical_investigation", old, measured)
+
     for uid in sorted(known_tails ^ (selection & tails.keys())):
         check(False, uid, "prior_tail", "selected_last_pre_inside_failure", uid in known_tails, uid in tails)
     for source, rows in [("prior_tail", tails), *geo_sets]:
@@ -217,30 +256,28 @@ def compare(index, result, screen, tails, geo_sets, selection, radius, tol):
                 for item in checked:
                     t = item["policy_step"]
                     for j, name in ((t, "replay_pre_distance_m"), (t + 1, "replay_post_distance_m")):
-                        check(close(trace[j], item[name]), uid, source, f"{name}_step_{t}", item[name], trace[j])
-                for field, old in (("replay_pre_m", "replay_final_pre_distance_m"),
-                                   ("replay_post_m", "replay_final_post_distance_m")):
-                    check(close(r[field], prior[old]), uid, source, field, prior[old], r[field])
+                        legacy_value(uid, source, f"{name}_step_{t}", item[name], trace[j], j, 1e-8)
+                for step, field, old in ((len(mask)-1, "replay_pre_m", "replay_final_pre_distance_m"),
+                                         (len(mask), "replay_post_m", "replay_final_post_distance_m")):
+                    legacy_value(uid, source, field, prior[old], r[field], step, 1e-8)
             else:
                 exact(uid, source, "alignment", "endpoint_checks_passed", prior.get("alignment"))
-                for field, old in (("replay_start_distance_m", "start_geometry_viewpoint_distance_m"),
-                                   ("replay_pre_m", "estimated_pre_distance_m"), ("replay_post_m", "estimated_post_distance_m")):
-                    check(close(r[field], prior[old], tol), uid, source, field, prior[old], r[field])
-                # Prior native probe queries raw poses; the full replay uses the historical distance cache.
-                # Omit sub-centimetre threshold ties from this independent raw-pose membership check.
+                for step, field, old in ((0, "replay_start_distance_m", "start_geometry_viewpoint_distance_m"),
+                                         (len(mask)-1, "replay_pre_m", "estimated_pre_distance_m"),
+                                         (len(mask), "replay_post_m", "estimated_post_distance_m")):
+                    legacy_value(uid, source, field, prior[old], r[field], step, tol)
                 center = prior["center_step"]
                 d = prior["center_estimated_distance_m"]
                 if d is not None:
-                    check(close(trace[center], d, tol), uid, source, "center_distance", d, trace[center])
-                if d is not None and abs(d-radius) > tol:
-                    exact(uid, source, "center_step_inside", d < radius, mask[center])
+                    legacy_value(uid, source, "center_distance", d, trace[center], center, tol)
                 old_within_m = set(prior["geometry_estimate_pre_action_steps_within_1m"])
-                differing = [i for i, measured in enumerate(trace[:-1]) if abs(measured - 1) > tol
-                             and (measured <= 1) != (i in old_within_m)]
-                check(not differing, uid, source, "all_pre_steps_vs_prior_1m_outside_tie_band", [], differing)
+                differing = [i for i, measured in enumerate(trace[:-1]) if (measured <= 1) != (i in old_within_m)]
+                check(not differing, uid, source, "all_pre_steps_vs_prior_1m", [], differing)
 
     return dict(replay_status_counts=dict(status_counts), selected=len(selection), original_final_pre_failures=len(known_tails),
                 decisions_compared_to_trace=compared_decisions,
+                installed_historical_reference_checks=historical_checks, installed_reference_tolerance_m=historical_tolerance,
+                legacy_distance_discrepancy_count=len(legacy), legacy_distance_discrepancies=legacy,
                 historical_path_efficiency=efficiency, path_efficiency_tolerance=1e-5,
                 reference_coverage=coverage, unavailable_comparisons=dict(inaccessible),
                 discrepancy_count=len(findings), discrepancies=findings)
@@ -254,6 +291,8 @@ def main():
     p.add_argument("--screen", type=Path, default=Path("diagnostics/screen_02/endpoint_observations.csv"))
     p.add_argument("--tail", type=Path, default=Path("diagnostics/native_stop_tail_02/tail.jsonl"))
     p.add_argument("--native", type=Path, action="append", help="Override the default calibration references")
+    p.add_argument("--historical-trace", type=Path, action="append", default=[],
+                   help="An audit_distance_refresh.py JSON with distances from installed measurement methods")
     p.add_argument("--radius-m", type=float, default=0.1)
     p.add_argument("--endpoint-tolerance-m", type=float, default=0.01)
     a = p.parse_args()
@@ -262,9 +301,12 @@ def main():
     index = load_unique(a.index)
     selected = set(load_unique(a.selection)) if a.selection else set(index)
     refs = [(str(path), load_unique(path)) for path in native]
+    installed = [(str(path), json.loads(path.read_text(encoding="utf-8"))) for path in a.historical_trace]
+    if len(installed) != len({r["uid"] for _, r in installed}):
+        p.error("Expected one independent installed-method trace per UID")
     report = compare(index, load_unique(a.episodes), load_unique(a.screen), load_unique(a.tail),
-                     refs, selected, a.radius_m, a.endpoint_tolerance_m)
-    inputs = [a.index, a.episodes, a.screen, a.tail, *native, Path(__file__)]
+                     refs, selected, a.radius_m, a.endpoint_tolerance_m, installed)
+    inputs = [a.index, a.episodes, a.screen, a.tail, *native, *a.historical_trace, Path(__file__)]
     if a.selection:
         inputs.append(a.selection)
     report["input_sha256"] = {str(f): sha256(f) for f in inputs}
@@ -272,7 +314,7 @@ def main():
     with a.out.open("x", encoding="utf-8") as out:
         json.dump(report, out, indent=2, allow_nan=False)
         out.write("\n")
-    print(json.dumps({k: v for k, v in report.items() if k not in ("input_sha256", "discrepancies")}))
+    print(json.dumps({k: v for k, v in report.items() if k not in ("input_sha256", "discrepancies", "legacy_distance_discrepancies")}))
     return int(report["discrepancy_count"] > 0)
 
 
