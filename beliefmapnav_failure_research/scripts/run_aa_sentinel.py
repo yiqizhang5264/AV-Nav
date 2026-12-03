@@ -16,6 +16,19 @@ from build_episode_index import checksum, jdump
 CONDA = Path("/home/zyq/miniconda3/envs/vlfm/bin/python")
 SENTINELS = {"bxsVRursffK:83", "bxsVRursffK:56"}
 PORTS = {"GROUNDING_DINO_PORT":"14181", "BLIP2ITM_PORT":"14182", "SAM_PORT":"14183", "YOLOV7_PORT":"14184"}
+OBSERVER_ENTRY = """import importlib.util, runpy, sys
+from pathlib import Path
+observer_path, uid, output = sys.argv[1:4]
+spec = importlib.util.spec_from_file_location("bmn_diagnostic_observer", observer_path)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+recorder = module.install(Path(output), uid)
+sys.argv = ["vlfm.run", *sys.argv[4:]]
+try:
+    runpy.run_module("vlfm.run", run_name="__main__", alter_sys=True)
+finally:
+    recorder.stream.close()
+"""
 
 
 def write_json(path, data):
@@ -55,6 +68,10 @@ def probe(row,dest):
     from runtime_summary import extract_config
     from probe_action_geometry import load_dataset
     historical = json.loads((dest/"historical_runtime.json").read_text())
+    policy_root=Path(os.environ["BMN_AA_POLICY_ROOT"]).resolve()
+    package_origin=Path(importlib.util.find_spec("vlfm").origin).resolve()
+    if package_origin!=policy_root/"vlfm/__init__.py" or Path("config").resolve()!=policy_root/"config":
+        raise ValueError("Active policy or Hydra config escaped the requested source snapshot")
     actual = {k:importlib.util.find_spec(k).origin for k in historical["origins"]}
     if actual!=historical["origins"]:
         raise RuntimeError(f"Import origins differ from historical interpreter: {actual}")
@@ -90,7 +107,8 @@ def probe(row,dest):
            legal_views_by_instance_sha256=hashlib.sha256(jdump(raw_tuple).encode()).hexdigest(),
            start_position=ep.start_position,start_rotation=ep.start_rotation,dataset_sha256=ds_sha,
            episode_sha256=row["dataset_row_sha256"],config_block_sha256=source_cfg["extracted_block_sha256"],
-           factory_file=make_env_fn.__code__.co_filename,package_origins=actual))
+           factory_file=make_env_fn.__code__.co_filename,package_origins=actual,
+           active_policy_package=str(package_origin),active_config=str(Path("config").resolve())))
 
 
 def main():
@@ -116,13 +134,14 @@ def main():
         raise ValueError("Selected python differs from the historical executable")
     if not root in out.parents or out.is_symlink():
         raise ValueError("Output must be under the isolated research root")
-    if args.arm!="L":
-        if checksum(policy/"vlfm/policy/base_objectnav_policy.py")!=row["policy_sha256"]:
-            raise ValueError("A baseline arm requires the exact deployment policy")
+    if args.run and root not in policy.parents:
+        raise ValueError("A closed-loop run requires an isolated source snapshot under the research root")
+    if checksum(policy/"vlfm/policy/base_objectnav_policy.py")!=row["policy_sha256"]:
+        raise ValueError("Every arm requires the exact deployment policy")
     out.mkdir(parents=True,exist_ok=False)
     work=out/"workspace"
     work.mkdir()
-    for name in ("config","vlfm","habitat_lab","GroundingDINO","yolov7","traced_model.pt"):
+    for name in ("config","vlfm","habitat_lab","GroundingDINO","yolov7"):
         item=policy/name
         if not item.exists():
             item=source/name
@@ -137,6 +156,7 @@ def main():
     write_json(out/"historical_runtime.json",hist)
     env=dict(os.environ)
     env.update(PYTHONDONTWRITEBYTECODE="1",PYTHONPATH=os.pathsep.join([str(work)]+[s for s in hist["paths"] if s]),
+               BMN_AA_POLICY_ROOT=str(policy),
                CUDA_VISIBLE_DEVICES=str(args.gpu),BELIEFMAPNAV_SAM2_WEIGHTS=str(source/"data/sam2.1_b.pt"),
                BELIEFMAPNAV_DISABLE_THINKING="1",start_split=row["global_index"],end_split=str(int(row["global_index"])+1),
                result_path=str(out),gpu_id="0",gpu_num="1",HYDRA_FULL_ERROR="1")
@@ -153,9 +173,15 @@ def main():
          "habitat.environment.max_episode_steps=500","habitat_baselines.eval.video_option=[]",
          f"habitat_baselines.video_dir={out}/videos","habitat_baselines.torch_gpu_id=0",
          "habitat_baselines.rl.policy.use_vqa=true",f"hydra.run.dir={out}/hydra"]
+    observer=Path(__file__).resolve().with_name("aa_observer.py")
+    if args.arm=="L":
+        if not observer.is_file():
+            raise FileNotFoundError(observer)
+        cmd=[str(CONDA),"-u","-c",OBSERVER_ENTRY,str(observer),args.uid,str(out/"observer.jsonl"),*cmd[4:]]
     write_json(out/"launch.json",dict(uid=args.uid,arm=args.arm,argv=cmd,cwd=str(work),physical_gpu=args.gpu,
                 ports={k:env[k] for k in PORTS},python=str(CONDA),policy_root=str(policy),
-                policy_sha256=checksum(policy/"vlfm/policy/base_objectnav_policy.py"),run_requested=args.run))
+                policy_sha256=checksum(policy/"vlfm/policy/base_objectnav_policy.py"),
+                observer_sha256=checksum(observer) if args.arm=="L" else None,run_requested=args.run))
     if args.run:
         start=time.monotonic()
         with (out/"stdout.log").open("x") as so,(out/"stderr.log").open("x") as se:
