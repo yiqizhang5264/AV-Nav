@@ -119,7 +119,8 @@ def combine(source, slot, replay, trace, record, run):
     rows = trace["rows"]
     prior = history(rows,steps)
     if "error" in record:
-        return [], dict(episode_uid=uid, side=slot["side"], anchor_kind=slot["anchor_kind"], anchor_step=center,
+        return [], dict(episode_uid=uid, scene_id=source["scene_id"], target_category=source["target_category"],
+                        side=slot["side"], anchor_kind=slot["anchor_kind"], anchor_step=center,
                         stratum_memberships=json.loads(slot["strata_json"]), planned_steps=steps,
                         render_error=record["error"], frames=0, anchor=None, positive_steps=[], accepted_zero_steps=[],
                         unknown_steps=steps, positive_observations=[], frame_counts={}, evidence_history_at_anchor=prior[center])
@@ -207,7 +208,8 @@ def link_evidence(links, summaries, frames):
                 pair[side]=None
                 continue
             s = summaries[uid]
-            if s["side"] != side or group not in s["stratum_memberships"]:
+            if (s["side"] != side or group not in s["stratum_memberships"] or
+                    any(s[k] != link[k] for k in ("scene_id","target_category"))):
                 raise ValueError(f"Changed stratum or case/control role on {uid}")
             members[group].add(uid)
             pair[side] = {k:s[k] for k in ("episode_uid","anchor_kind","render_error","anchor","frames",
@@ -243,6 +245,12 @@ def main():
     links=csv_rows(args.links)
     all_frames,summaries={},{}
     inputs=[args.index,args.pilot,args.links,args.replay,args.timeline,Path(__file__)]
+    design_path=args.pilot.with_name("design.json")
+    design=json.loads(design_path.read_text(encoding="utf-8"))
+    if (design["output_sha256"][args.pilot.name] != digest(args.pilot)
+            or design["output_sha256"][args.links.name] != digest(args.links)):
+        raise ValueError("Sample windows or comparison links differ from the frozen design")
+    inputs.append(design_path)
     run_details={}
     for folder in args.render_dirs:
         meta_path, data_path = folder/"summary.json", folder/"windows.jsonl"
