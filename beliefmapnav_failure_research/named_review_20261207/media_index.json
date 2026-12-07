@@ -1,0 +1,922 @@
+{
+ "6s7QHgap2fW:57": {
+  "filename": "6s7QHgap2fW_ep57_maps_4plus3.mp4",
+  "note": "",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/6s7QHgap2fW_ep57_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/16",
+  "frames": 161,
+  "bytes": 4416060,
+  "sha256": "5e2e7bb084677d7d143b63f5b7cf4e7861f0306b10a7ee38f6a47b57ff2e5193"
+ },
+ "6s7QHgap2fW:6": {
+  "filename": "6s7QHgap2fW_ep6_maps_4plus3.mp4",
+  "note": "",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/6s7QHgap2fW_ep6_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3/shards/0400_0650/attempt_001/merge_images/23",
+  "frames": 189,
+  "bytes": 4760980,
+  "sha256": "1e14c5860b51e549b614922ebb5818c432e200cd8a3750d1bd13530711723010"
+ },
+ "6s7QHgap2fW:96": {
+  "filename": "6s7QHgap2fW_ep96_maps_4plus3最后看见toilet了但是否是停的不够靠近马桶？.mp4",
+  "note": "最后看见toilet了但是否是停的不够靠近马桶？",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/6s7QHgap2fW_ep96_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/55",
+  "frames": 289,
+  "bytes": 6845851,
+  "sha256": "d2304ee951640b2a23e998b2f2cc35257fcde3d12a22e1607ccc8d9a95f6fcae"
+ },
+ "bxsVRursffK:16": {
+  "filename": "bxsVRursffK_ep16_maps_4plus3一瞬间看见了toilet为什么不去靠近它仔细观察一下？.mp4",
+  "note": "一瞬间看见了toilet为什么不去靠近它仔细观察一下？",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/bxsVRursffK_ep16_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/80",
+  "frames": 188,
+  "bytes": 6894396,
+  "sha256": "eb5067b08c785e05169e66b18b9b38f04002a367c8cac4736d287db186828043"
+ },
+ "bxsVRursffK:82": {
+  "filename": "bxsVRursffK_ep82_maps_4plus3一瞬间看见了toilet为什么不去靠近它仔细观察一下？.mp4",
+  "note": "一瞬间看见了toilet为什么不去靠近它仔细观察一下？",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/bxsVRursffK_ep82_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/146",
+  "frames": 210,
+  "bytes": 7198595,
+  "sha256": "2cd955f39c13763fdcbcdf3ded165c9b934b0916e9b15063d163bb1322ea761e"
+ },
+ "cvZr5TUy5C5:61": {
+  "filename": "cvZr5TUy5C5_ep61_maps_4plus3明明就停在了tv旁边为什么还判定失败了？原因是什么？.mp4",
+  "note": "明明就停在了tv旁边为什么还判定失败了？原因是什么？",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/cvZr5TUy5C5_ep61_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/24",
+  "frames": 75,
+  "bytes": 2214392,
+  "sha256": "0f06901c01df57e5616d5fbe987586969d18099c9e074ed3618f99845238c4d3"
+ },
+ "wcojb4TFT35:16": {
+  "filename": "wcojb4TFT35_ep16_maps_4plus3明明就停在了toilet旁边为什么还判定失败了？原因是什么？.mp4",
+  "note": "明明就停在了toilet旁边为什么还判定失败了？原因是什么？",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/wcojb4TFT35_ep16_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/78",
+  "frames": 158,
+  "bytes": 5148464,
+  "sha256": "c9a7b24d114b2b138ad7425aeced961fc349cbd27a30ef723466ff085025ccad"
+ },
+ "wcojb4TFT35:22": {
+  "filename": "wcojb4TFT35_ep22_maps_4plus3最后看见toilet了但是否是停的不够靠近马桶？.mp4",
+  "note": "最后看见toilet了但是否是停的不够靠近马桶？",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/wcojb4TFT35_ep22_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/84",
+  "frames": 197,
+  "bytes": 6246689,
+  "sha256": "dd56bfc2a3f1c8b7429a521c9929716dcf68dc6f37b18ae63656f86caf275c61"
+ },
+ "wcojb4TFT35:30": {
+  "filename": "wcojb4TFT35_ep30_maps_4plus3最后看见toilet了但是否是停的不够靠近马桶？.mp4",
+  "note": "最后看见toilet了但是否是停的不够靠近马桶？",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/wcojb4TFT35_ep30_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/92",
+  "frames": 173,
+  "bytes": 5208045,
+  "sha256": "25df345e92d07bef84737c2ec0bf9c324d769de8861ee15a805c16bf410849e5"
+ },
+ "wcojb4TFT35:69": {
+  "filename": "wcojb4TFT35_ep69_maps_4plus3最后看见toilet了但是否是停的不够靠近马桶？而且明明toilet距离机器人的起点很近为什么它后边还要去客厅转一圈？.mp4",
+  "note": "最后看见toilet了但是否是停的不够靠近马桶？而且明明toilet距离机器人的起点很近为什么它后边还要去客厅转一圈？",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/wcojb4TFT35_ep69_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/131",
+  "frames": 286,
+  "bytes": 8892200,
+  "sha256": "0566813cfbadb9d329e15538e2924e4ef208ec5e9f356f2d4b7a5d24c76c4975"
+ },
+ "XB4GS9ShBRE:93": {
+  "filename": "XB4GS9ShBRE_ep93_maps_4plus3.mp4",
+  "note": "",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/XB4GS9ShBRE_ep93_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/1050_1450/attempt_001/merge_images/153",
+  "frames": 43,
+  "bytes": 1445607,
+  "sha256": "614177767cda7f918dca36f709df52ac634c988f3d327177912ac90b1b62509e"
+ },
+ "zt1RVoi7PcG:60": {
+  "filename": "zt1RVoi7PcG_ep60_maps_4plus3.mp4",
+  "note": "",
+  "label": "bad_stop_true_positive",
+  "canonical": "bad_stop_true_positive/zt1RVoi7PcG_ep60_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0218_0400/attempt_001/merge_images/41",
+  "frames": 373,
+  "bytes": 11001414,
+  "sha256": "f59746961a52e7f2ec3f446fd193a7c372db43dc1e21369ed4599d9e948ece79"
+ },
+ "bxsVRursffK:14": {
+  "filename": "bxsVRursffK_ep14_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep14_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/78",
+  "frames": 500,
+  "bytes": 15774790,
+  "sha256": "c106933348c446e86e5568235e8f90479ec337c3898de4ba52bc2c6e8107254c"
+ },
+ "bxsVRursffK:15": {
+  "filename": "bxsVRursffK_ep15_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep15_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/79",
+  "frames": 500,
+  "bytes": 13647233,
+  "sha256": "6ca89b74f52f6d02e8310924dd9d877bb5ffea07aa53f4f3e851f88cdda916e5"
+ },
+ "bxsVRursffK:17": {
+  "filename": "bxsVRursffK_ep17_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep17_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/81",
+  "frames": 500,
+  "bytes": 12255538,
+  "sha256": "c3cc690d98712c88c30125154ae9011cfd96279cacd0f651162b51d27fc7dc30"
+ },
+ "bxsVRursffK:44": {
+  "filename": "bxsVRursffK_ep44_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep44_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/108",
+  "frames": 500,
+  "bytes": 15695481,
+  "sha256": "035161d90a7e6dc1fea7c3cc4dac45a261e73c88f92c1d7457658e9f89a993bb"
+ },
+ "bxsVRursffK:4": {
+  "filename": "bxsVRursffK_ep4_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep4_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/68",
+  "frames": 500,
+  "bytes": 12962985,
+  "sha256": "c7be5db85d99203885d2272042f4b7812e9ab05eed065da81333e7bea114656c"
+ },
+ "bxsVRursffK:50": {
+  "filename": "bxsVRursffK_ep50_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep50_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/114",
+  "frames": 500,
+  "bytes": 14784933,
+  "sha256": "bf09f32eb64042e0d8fbea7ba723c19336c626e10a9ca1580195ad8d0405da23"
+ },
+ "bxsVRursffK:51": {
+  "filename": "bxsVRursffK_ep51_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep51_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/115",
+  "frames": 500,
+  "bytes": 13602194,
+  "sha256": "d8ac9ee95021f0bf8b860860272850a4d203569603b3282f7ccde183b18e73f1"
+ },
+ "bxsVRursffK:57": {
+  "filename": "bxsVRursffK_ep57_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep57_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/121",
+  "frames": 301,
+  "bytes": 8835680,
+  "sha256": "36678189c20f87a40bea1ac32cb5b9a7fc0f95f23b219478b4c970cbe9bfaf8a"
+ },
+ "bxsVRursffK:63": {
+  "filename": "bxsVRursffK_ep63_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep63_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/127",
+  "frames": 500,
+  "bytes": 14227702,
+  "sha256": "ced526603ebc155bbe1624177e42a54b9626cb2c5b3d1bebbba6c90fb8ce813c"
+ },
+ "bxsVRursffK:65": {
+  "filename": "bxsVRursffK_ep65_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep65_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/129",
+  "frames": 500,
+  "bytes": 10075740,
+  "sha256": "32b68ed0debe881be9741798160b6de069edc31e7b836ae0c38da4ae07bd56ea"
+ },
+ "bxsVRursffK:73": {
+  "filename": "bxsVRursffK_ep73_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep73_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/137",
+  "frames": 500,
+  "bytes": 13123385,
+  "sha256": "af86042cb06ef58f27bf6412c3f6a73de64a778cc3f1b3f5e92a23cd1c1082e2"
+ },
+ "bxsVRursffK:78": {
+  "filename": "bxsVRursffK_ep78_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep78_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/142",
+  "frames": 500,
+  "bytes": 10764218,
+  "sha256": "48c60e1eb45bd62f360394216fdb21ea30d36237339c6f920db82c3783f403c3"
+ },
+ "bxsVRursffK:81": {
+  "filename": "bxsVRursffK_ep81_maps_4plus3明明都很清晰的看到toilet为什么又离开了？.mp4",
+  "note": "明明都很清晰的看到toilet为什么又离开了？",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep81_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/145",
+  "frames": 500,
+  "bytes": 15583219,
+  "sha256": "e11efd0f8eb4dbd1ba670faff2869f0a444337de84085f832b0991c947bede54"
+ },
+ "bxsVRursffK:83": {
+  "filename": "bxsVRursffK_ep83_maps_4plus3明明都很清晰的看到toilet为什么又离开了？.mp4",
+  "note": "明明都很清晰的看到toilet为什么又离开了？",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep83_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/147",
+  "frames": 470,
+  "bytes": 11366596,
+  "sha256": "c09afa53e52e68186f1842e096788e12bdebd5e5f884a82ed84fe6a7623c99e5"
+ },
+ "bxsVRursffK:88": {
+  "filename": "bxsVRursffK_ep88_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep88_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/152",
+  "frames": 478,
+  "bytes": 13179064,
+  "sha256": "74f0f1c85510e93d521cb8179ad60f7abd47068d9cd212ee366dbe42182f5bef"
+ },
+ "bxsVRursffK:89": {
+  "filename": "bxsVRursffK_ep89_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep89_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/153",
+  "frames": 500,
+  "bytes": 15010303,
+  "sha256": "cf264d55b23c465fe41d0eca78cef524339a6b84cdf30ee61893fe447ac4bd48"
+ },
+ "bxsVRursffK:8": {
+  "filename": "bxsVRursffK_ep8_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep8_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/72",
+  "frames": 500,
+  "bytes": 13108494,
+  "sha256": "01aff8a7c83e012a00cb1e1e3629d98c219de9474b297315baeb7f90183ee780"
+ },
+ "bxsVRursffK:90": {
+  "filename": "bxsVRursffK_ep90_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep90_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/154",
+  "frames": 305,
+  "bytes": 9138978,
+  "sha256": "d8bcf410dfe85d484908991c233cf1e68b7f8971c0f90cbfd576acab418d1f56"
+ },
+ "bxsVRursffK:95": {
+  "filename": "bxsVRursffK_ep95_maps_4plus3数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来.mp4",
+  "note": "数据集标记的目标chair实际是一个豆豆椅，但是机器人识别不出来",
+  "label": "false_negative",
+  "canonical": "false_negative/bxsVRursffK_ep95_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/159",
+  "frames": 500,
+  "bytes": 15857647,
+  "sha256": "39f3a1700cce9e949a0c0768bdb3553fab1ce8c46e655c33e2c0da6b24300563"
+ },
+ "cvZr5TUy5C5:35": {
+  "filename": "cvZr5TUy5C5_ep35_maps_4plus3目标chair被椅子遮挡导致机器人没有看到并且chair旁边没有前沿点导致机器人不会再回来查看.mp4",
+  "note": "目标chair被椅子遮挡导致机器人没有看到并且chair旁边没有前沿点导致机器人不会再回来查看",
+  "label": "false_negative",
+  "canonical": "false_negative/cvZr5TUy5C5_ep35_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/198",
+  "frames": 500,
+  "bytes": 13619397,
+  "sha256": "b5b7453db880156cf570848afd83810a5022bff2e9a962b35120e4bee1d59dbf"
+ },
+ "cvZr5TUy5C5:39": {
+  "filename": "cvZr5TUy5C5_ep39_maps_4plus3目标chair被椅子遮挡导致机器人没有看到并且chair旁边没有前沿点导致机器人不会再回来查看.mp4",
+  "note": "目标chair被椅子遮挡导致机器人没有看到并且chair旁边没有前沿点导致机器人不会再回来查看",
+  "label": "false_negative",
+  "canonical": "false_negative/cvZr5TUy5C5_ep39_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/2",
+  "frames": 500,
+  "bytes": 14484682,
+  "sha256": "28c016d01c90eeb92b7ecedb0cf96279bdef77e2f42e11ca463fccea28fbf05c"
+ },
+ "cvZr5TUy5C5:68": {
+  "filename": "cvZr5TUy5C5_ep68_maps_4plus3机器人眼前有chair但是没有识别出来，可能是与机器人距离太近没有识别出来.mp4",
+  "note": "机器人眼前有chair但是没有识别出来，可能是与机器人距离太近没有识别出来",
+  "label": "false_negative",
+  "canonical": "false_negative/cvZr5TUy5C5_ep68_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/31",
+  "frames": 500,
+  "bytes": 13896538,
+  "sha256": "7c7b7e9d555ee7d67ab0a9d74ad847deaf996bb25a15e49dbc8093899d967c1c"
+ },
+ "Dd4bFSTQ8gi:55": {
+  "filename": "Dd4bFSTQ8gi_ep55_maps_4plus3对于房间类型是bathroom的为什么不进bathroom好好看一下有没有toilet？.mp4",
+  "note": "对于房间类型是bathroom的为什么不进bathroom好好看一下有没有toilet？",
+  "label": "false_negative",
+  "canonical": "false_negative/Dd4bFSTQ8gi_ep55_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/1750_2000/attempt_001/merge_images/207",
+  "frames": 500,
+  "bytes": 14353659,
+  "sha256": "eebda03210dbfa384c1a8ba4dc03e5784b35809cf469a7794e90af76f1b5b772"
+ },
+ "DYehNKdT76V:23": {
+  "filename": "DYehNKdT76V_ep23_maps_4plus3看到了toilet为什么不过去仔细看看又离开了？而且对应的区域是bathroom高概率区域，后边检测不出来toilet就放弃了.mp4",
+  "note": "看到了toilet为什么不过去仔细看看又离开了？而且对应的区域是bathroom高概率区域，后边检测不出来toilet就放弃了",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep23_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/81",
+  "frames": 500,
+  "bytes": 12938161,
+  "sha256": "58edf348bee1320cc5d0fd13d5babf94191bd500b792bd200f7310c017455eee"
+ },
+ "DYehNKdT76V:25": {
+  "filename": "DYehNKdT76V_ep25_maps_4plus3多次检测到toilet为什么不STOP？.mp4",
+  "note": "多次检测到toilet为什么不STOP？",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep25_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/83",
+  "frames": 500,
+  "bytes": 12744248,
+  "sha256": "0083f52cb32bf270a6c2fb2bba14f86374ecb9c4b4ec11b08149fafbc7dc627f"
+ },
+ "DYehNKdT76V:26": {
+  "filename": "DYehNKdT76V_ep26_maps_4plus3为什么探索中途突然地图出现错误了？为什么地图上的机器人的已走路径突然乱了？.mp4",
+  "note": "为什么探索中途突然地图出现错误了？为什么地图上的机器人的已走路径突然乱了？",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep26_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/84",
+  "frames": 291,
+  "bytes": 7154015,
+  "sha256": "181f74ef3e9e71802ac4d916f23908e93f865aab0011566c9b1248c23ac6daea"
+ },
+ "DYehNKdT76V:2": {
+  "filename": "DYehNKdT76V_ep2_maps_4plus3卧室bedroom距离机器人的起始点很近，为什么机器人不能像人一样先试探性地去离自己近的房间看两眼？.mp4",
+  "note": "卧室bedroom距离机器人的起始点很近，为什么机器人不能像人一样先试探性地去离自己近的房间看两眼？",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep2_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/60",
+  "frames": 500,
+  "bytes": 12821478,
+  "sha256": "e5d321a8a205feecdfbef4e066416e443bd91e73743a65a63e265d442c60cb25"
+ },
+ "DYehNKdT76V:35": {
+  "filename": "DYehNKdT76V_ep35_maps_4plus3地图02 Obstacles and exploration上有一个紫色区域包含一个黄色的圆圈表示什么？机器人围绕着它左右徘徊最后失败.mp4",
+  "note": "地图02 Obstacles and exploration上有一个紫色区域包含一个黄色的圆圈表示什么？机器人围绕着它左右徘徊最后失败",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep35_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/93",
+  "frames": 500,
+  "bytes": 11653210,
+  "sha256": "0994f0d181a7b49f6fdaf89c5fd39f4e654c410b7d7dbaa41fdbf9c9d5585eab"
+ },
+ "DYehNKdT76V:36": {
+  "filename": "DYehNKdT76V_ep36_maps_4plus3看到了couch为什么不再仔细观察一下并靠近呢？.mp4",
+  "note": "看到了couch为什么不再仔细观察一下并靠近呢？",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep36_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/94",
+  "frames": 500,
+  "bytes": 11866278,
+  "sha256": "8b5a63f2ce31671fded44c4aff2a2a4d40c4ff3aefc5862fe047b9f3a607a9a8"
+ },
+ "DYehNKdT76V:47": {
+  "filename": "DYehNKdT76V_ep47_maps_4plus3没到500步为什么提前结束了？为什么靠近了地图02 Obstacles and exploration的紫色区域的黄色圆圈就结束了？.mp4",
+  "note": "没到500步为什么提前结束了？为什么靠近了地图02 Obstacles and exploration的紫色区域的黄色圆圈就结束了？",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep47_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/105",
+  "frames": 186,
+  "bytes": 5417056,
+  "sha256": "2a96356068412ceba7b3f7cc44d7ad7a1b801c17c01f8db9164c6b4ddda0bf2c"
+ },
+ "DYehNKdT76V:54": {
+  "filename": "DYehNKdT76V_ep54_maps_4plus3中途机器人将相机俯视并来回徘徊然后地图就乱了.mp4",
+  "note": "中途机器人将相机俯视并来回徘徊然后地图就乱了",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep54_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/112",
+  "frames": 500,
+  "bytes": 11348709,
+  "sha256": "78017630b666c5e2ed1d51fed59e27ea6232cf62af89613dc5d54e03195c4541"
+ },
+ "DYehNKdT76V:65": {
+  "filename": "DYehNKdT76V_ep65_maps_4plus3机器人围绕着紫色区域的黄色圆圈来回徘徊最后失败.mp4",
+  "note": "机器人围绕着紫色区域的黄色圆圈来回徘徊最后失败",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep65_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/123",
+  "frames": 500,
+  "bytes": 9561265,
+  "sha256": "497bf5d984288bceeb861835e46f7e5be910ead1a200cc1dfeb8a029d2a501a9"
+ },
+ "DYehNKdT76V:68": {
+  "filename": "DYehNKdT76V_ep68_maps_4plus3为什么不去房间类型bathroom概率高的区域去查看是否有目标toilet？.mp4",
+  "note": "为什么不去房间类型bathroom概率高的区域去查看是否有目标toilet？",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep68_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/126",
+  "frames": 451,
+  "bytes": 10562472,
+  "sha256": "e6cd33ff880f7114421ce4b65e5b664c6035a9d039ba9c112cab73d147323997"
+ },
+ "DYehNKdT76V:71": {
+  "filename": "DYehNKdT76V_ep71_maps_4plus3为什么看到目标toilet却不停止呢？.mp4",
+  "note": "为什么看到目标toilet却不停止呢？",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep71_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/129",
+  "frames": 500,
+  "bytes": 12827119,
+  "sha256": "58262ff4b8c36299d1f2dbdce5fd69df19774ecc1e77362e003f1de133b96672"
+ },
+ "DYehNKdT76V:73": {
+  "filename": "DYehNKdT76V_ep73_maps_4plus3机器人看到了toilet为什么不过去仔细看看又离开了？.mp4",
+  "note": "机器人看到了toilet为什么不过去仔细看看又离开了？",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep73_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/131",
+  "frames": 500,
+  "bytes": 12137733,
+  "sha256": "8caecbe2c089ff3d3af4baee6dcb04dc8f7466c7dac0f6f081a12754e18244e4"
+ },
+ "DYehNKdT76V:75": {
+  "filename": "DYehNKdT76V_ep75_maps_4plus3机器人已经看到了目标couch，为什么机器人不找个合适的位置确认是不是couch后靠近并停止呢？.mp4",
+  "note": "机器人已经看到了目标couch，为什么机器人不找个合适的位置确认是不是couch后靠近并停止呢？",
+  "label": "false_negative",
+  "canonical": "false_negative/DYehNKdT76V_ep75_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/133",
+  "frames": 500,
+  "bytes": 11890138,
+  "sha256": "cb75fa61decbedf02d45b11068fc177933ab841c935a0e53819263fe0cdb0a64"
+ },
+ "mv2HUxq3B53:11": {
+  "filename": "mv2HUxq3B53_ep11_maps_4plus3机器人是不是应该在房间类型living room概率高的区域重点查看是否有couch呢？.mp4",
+  "note": "机器人是不是应该在房间类型living room概率高的区域重点查看是否有couch呢？",
+  "label": "false_negative",
+  "canonical": "false_negative/mv2HUxq3B53_ep11_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/1450_1750/attempt_001/merge_images/67",
+  "frames": 500,
+  "bytes": 14587466,
+  "sha256": "57f9ce1b451d2f7fd8eeceb269bb5d64048635425b6ff3fcedcc1355cf7e22a0"
+ },
+ "mv2HUxq3B53:22": {
+  "filename": "mv2HUxq3B53_ep22_maps_4plus3机器人围着目标tv一直左右徘徊但是不靠近它并STOP这是为什么？.mp4",
+  "note": "机器人围着目标tv一直左右徘徊但是不靠近它并STOP这是为什么？",
+  "label": "false_negative",
+  "canonical": "false_negative/mv2HUxq3B53_ep22_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/1450_1750/attempt_001/merge_images/78",
+  "frames": 500,
+  "bytes": 11862518,
+  "sha256": "cb6e69fc9ea919527f458fc04414e2d9be4b98724c5cfbdd95678a0f1ef40660"
+ },
+ "mv2HUxq3B53:34": {
+  "filename": "mv2HUxq3B53_ep34_maps_4plus3机器人看到了bedroom床前的couch为什么不重新找个合适的位置仔细观察确认是否是couch呢？.mp4",
+  "note": "机器人看到了bedroom床前的couch为什么不重新找个合适的位置仔细观察确认是否是couch呢？",
+  "label": "false_negative",
+  "canonical": "false_negative/mv2HUxq3B53_ep34_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/1450_1750/attempt_001/merge_images/90",
+  "frames": 500,
+  "bytes": 15222960,
+  "sha256": "7ad3965c36bd31bbf4f1caa9b3fa04024f55903731bf107555f8b6cae8ae7af0"
+ },
+ "mv2HUxq3B53:47": {
+  "filename": "mv2HUxq3B53_ep47_maps_4plus3机器人为什么总是喜欢左右来回摆头？目标是bed为什么机器人总是在客厅徘徊？.mp4",
+  "note": "机器人为什么总是喜欢左右来回摆头？目标是bed为什么机器人总是在客厅徘徊？",
+  "label": "false_negative",
+  "canonical": "false_negative/mv2HUxq3B53_ep47_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/1450_1750/attempt_001/merge_images/103",
+  "frames": 500,
+  "bytes": 14977265,
+  "sha256": "323732b679b1e1402e341b47033738301a59b85867de70d25847085f137694cf"
+ },
+ "mv2HUxq3B53:78": {
+  "filename": "mv2HUxq3B53_ep78_maps_4plus3机器人没有看向客厅的couch导致机器人错过couch，对于高相关房间区域是不是应该观察的更细致？.mp4",
+  "note": "机器人没有看向客厅的couch导致机器人错过couch，对于高相关房间区域是不是应该观察的更细致？",
+  "label": "false_negative",
+  "canonical": "false_negative/mv2HUxq3B53_ep78_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/1450_1750/attempt_001/merge_images/134",
+  "frames": 500,
+  "bytes": 13002332,
+  "sha256": "0ba5a7f0afe6cf81f2163eac0605f9b15ce87499fed2b0a4087be77f53958ded"
+ },
+ "mv2HUxq3B53:83": {
+  "filename": "mv2HUxq3B53_ep83_maps_4plus3看到床了为什么不进房间再仔细看一看？.mp4",
+  "note": "看到床了为什么不进房间再仔细看一看？",
+  "label": "false_negative",
+  "canonical": "false_negative/mv2HUxq3B53_ep83_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/1450_1750/attempt_001/merge_images/139",
+  "frames": 500,
+  "bytes": 12827110,
+  "sha256": "fc4b8b9a15723d9191c4eb7da27f198859cdc471b93293ee04c5da8664876270"
+ },
+ "mv2HUxq3B53:8": {
+  "filename": "mv2HUxq3B53_ep8_maps_4plus3机器人停在了couch旁边为什么不算success呢？.mp4",
+  "note": "机器人停在了couch旁边为什么不算success呢？",
+  "label": "false_negative",
+  "canonical": "false_negative/mv2HUxq3B53_ep8_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/1450_1750/attempt_001/merge_images/64",
+  "frames": 500,
+  "bytes": 13090259,
+  "sha256": "569f91815c630d59be68155e284e6a2af7ba0e19fddb374a3c7a6963660f578e"
+ },
+ "mv2HUxq3B53:96": {
+  "filename": "mv2HUxq3B53_ep96_maps_4plus3出现了几个frontier竞争情况导致机器人原地左右摇摆.mp4",
+  "note": "出现了几个frontier竞争情况导致机器人原地左右摇摆",
+  "label": "false_negative",
+  "canonical": "false_negative/mv2HUxq3B53_ep96_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/1450_1750/attempt_001/merge_images/152",
+  "frames": 500,
+  "bytes": 12399827,
+  "sha256": "8750faf367a043c219f0a861f210ef7f54012116761850d75fe80da0962ac8d8"
+ },
+ "p53SfW6mjZe:11": {
+  "filename": "p53SfW6mjZe_ep11_maps_4plus3出现了几个frontier竞争情况导致机器人原地左右摇摆.mp4",
+  "note": "出现了几个frontier竞争情况导致机器人原地左右摇摆",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep11_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/168",
+  "frames": 500,
+  "bytes": 11603696,
+  "sha256": "df212fdde653e45c129ced3e6039fea02e15e3424ae608c6efaf1db3b58522ee"
+ },
+ "p53SfW6mjZe:18": {
+  "filename": "p53SfW6mjZe_ep18_maps_4plus3机器人在面对仿真场景空洞时是否应该不要执着应该将此位置设置为禁行区或者主动标志为障碍区不让机器人再过来.mp4",
+  "note": "机器人在面对仿真场景空洞时是否应该不要执着应该将此位置设置为禁行区或者主动标志为障碍区不让机器人再过来",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep18_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/175",
+  "frames": 500,
+  "bytes": 8256902,
+  "sha256": "81a6eb142f5dcf9a26872d5a2cc7a6880b925f47f9c001979e6314db833bb064"
+ },
+ "p53SfW6mjZe:21": {
+  "filename": "p53SfW6mjZe_ep21_maps_4plus3目标toilet可能会出现在bedroom旁边的bathroom里，所以看到了与目标所在房间类型可能相近的房间类型是否也应该提高其前沿探索置信度使机器人也进去遛一圈观察一下说不定就看到厕所的toilet了.mp4",
+  "note": "目标toilet可能会出现在bedroom旁边的bathroom里，所以看到了与目标所在房间类型可能相近的房间类型是否也应该提高其前沿探索置信度使机器人也进去遛一圈观察一下说不定就看到厕所的toilet了",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep21_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/178",
+  "frames": 500,
+  "bytes": 14147592,
+  "sha256": "908cdb8e3433880a62ed631c59fefff1ab403342c1462bb2c71873e49b04bf26"
+ },
+ "p53SfW6mjZe:42": {
+  "filename": "p53SfW6mjZe_ep42_maps_4plus3看到了couch为什么不停？是目标couch的置信度不够高吗？可以找一个更好的观察位置去重新观察并确认一下是不是目标物体？.mp4",
+  "note": "看到了couch为什么不停？是目标couch的置信度不够高吗？可以找一个更好的观察位置去重新观察并确认一下是不是目标物体？",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep42_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/7",
+  "frames": 500,
+  "bytes": 11552113,
+  "sha256": "7f33a594a0e74b21fe305027b674a13186ecb87d485808106c7a060afdab094b"
+ },
+ "p53SfW6mjZe:49": {
+  "filename": "p53SfW6mjZe_ep49_maps_4plus3目标是bed为什么在living room徘徊那么久？当机器人看到门框时是否应该像人一样在门口看一下房间内的大概情况如果符合目标查找方向再进去查看，如果不符合再按照原有探索思路探索.mp4",
+  "note": "目标是bed为什么在living room徘徊那么久？当机器人看到门框时是否应该像人一样在门口看一下房间内的大概情况如果符合目标查找方向再进去查看，如果不符合再按照原有探索思路探索",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep49_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/14",
+  "frames": 500,
+  "bytes": 15400330,
+  "sha256": "bade5b4730ea60c304dfa0e6594d569d518764af8455aacedff978075c477227"
+ },
+ "p53SfW6mjZe:50": {
+  "filename": "p53SfW6mjZe_ep50_maps_4plus3目标为toilet到了bedroom是不是应该观察的仔细一些没准能发现bedroom旁边会有bathroom存在toilet？而对于living room是不是应该大概的看一眼就可以离开了？.mp4",
+  "note": "目标为toilet到了bedroom是不是应该观察的仔细一些没准能发现bedroom旁边会有bathroom存在toilet？而对于living room是不是应该大概的看一眼就可以离开了？",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep50_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/15",
+  "frames": 500,
+  "bytes": 13892269,
+  "sha256": "67aaff5ebcd9da5fcd471b1a1ae66c2d63e502f56e1c43e7fe8576c80e2ef28c"
+ },
+ "p53SfW6mjZe:61": {
+  "filename": "p53SfW6mjZe_ep61_maps_4plus3机器人相机为什么俯视了？俯视了为什么不能恢复水平呢？.mp4",
+  "note": "机器人相机为什么俯视了？俯视了为什么不能恢复水平呢？",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep61_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/26",
+  "frames": 500,
+  "bytes": 14023913,
+  "sha256": "11c57fcdd73a7dd42ee865aa1d6b91ec43bc8fbd14b58daf48b21e0a74e6460d"
+ },
+ "p53SfW6mjZe:7": {
+  "filename": "p53SfW6mjZe_ep7_maps_4plus3出现了几个frontier竞争情况导致机器人左右来回摇摆.mp4",
+  "note": "出现了几个frontier竞争情况导致机器人左右来回摇摆",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep7_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/merge_images/164",
+  "frames": 500,
+  "bytes": 12528487,
+  "sha256": "c11cedadc8aa163cc24de8b9a9e5ddd9aa02bc90976f13dfc57d6326e6f629ae"
+ },
+ "p53SfW6mjZe:85": {
+  "filename": "p53SfW6mjZe_ep85_maps_4plus3机器人最后确认目标tv并导航至该目标吗？还是不确定又要离开呢？.mp4",
+  "note": "机器人最后确认目标tv并导航至该目标吗？还是不确定又要离开呢？",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep85_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/50",
+  "frames": 500,
+  "bytes": 14698275,
+  "sha256": "5dc25f16391b77c6a2f2aad705343dada23162bd78024f8e688fc53f5d2702c1"
+ },
+ "p53SfW6mjZe:91": {
+  "filename": "p53SfW6mjZe_ep91_maps_4plus3目标为toilet到了bedroom是不是应该观察的仔细一些没准能发现bedroom旁边会有bathroom存在toilet？而对于living room是不是应该大概的看一眼就可以离开了？.mp4",
+  "note": "目标为toilet到了bedroom是不是应该观察的仔细一些没准能发现bedroom旁边会有bathroom存在toilet？而对于living room是不是应该大概的看一眼就可以离开了？",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep91_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/56",
+  "frames": 500,
+  "bytes": 15079234,
+  "sha256": "06f6701795aef7edc7132289727f972cedf6ca449307713861ea1451bbecd316"
+ },
+ "p53SfW6mjZe:96": {
+  "filename": "p53SfW6mjZe_ep96_maps_4plus3为什么看到了明确的目标tv但是机器人靠近后又离开了？.mp4",
+  "note": "为什么看到了明确的目标tv但是机器人靠近后又离开了？",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep96_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/61",
+  "frames": 500,
+  "bytes": 14958602,
+  "sha256": "0c7983a36148f8d84608f3067e3ad10a1a670e9e25efde6e98e7f05f0fe7fd1c"
+ },
+ "p53SfW6mjZe:98": {
+  "filename": "p53SfW6mjZe_ep98_maps_4plus3目标是bed，但机器人为什么在living room来回徘徊？不应该像人一样大致的看一样是living room就应该离开去探索其它新区域寻找带有bed的bedroom了吗？.mp4",
+  "note": "目标是bed，但机器人为什么在living room来回徘徊？不应该像人一样大致的看一样是living room就应该离开去探索其它新区域寻找带有bed的bedroom了吗？",
+  "label": "false_negative",
+  "canonical": "false_negative/p53SfW6mjZe_ep98_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/63",
+  "frames": 500,
+  "bytes": 14273827,
+  "sha256": "3ee1ef2fcdb90b0d3534c582c1ba7f61a87ffd9df28adce0f5e924bba2aeac87"
+ },
+ "qyAac8rV8Zk:39": {
+  "filename": "qyAac8rV8Zk_ep39_maps_4plus3为什么看到了目标chair却离开了？是不是因为这个chair的置信度不够高？是否应该找一个更好的目标观察位置和相对于目标的机器人位姿去确认是不是目标？.mp4",
+  "note": "为什么看到了目标chair却离开了？是不是因为这个chair的置信度不够高？是否应该找一个更好的目标观察位置和相对于目标的机器人位姿去确认是不是目标？",
+  "label": "false_negative",
+  "canonical": "false_negative/qyAac8rV8Zk_ep39_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/0034_0200/attempt_001/merge_images/105",
+  "frames": 500,
+  "bytes": 12905538,
+  "sha256": "002fcb12d63ad4753ca3784ea5e673b0318f2bb903322a9dbf0bed4c76feed0f"
+ },
+ "qyAac8rV8Zk:57": {
+  "filename": "qyAac8rV8Zk_ep57_maps_4plus3为什么看到了目标chair却离开了？是不是因为这个chair的置信度不够高？是否应该找一个更好的目标观察位置和相对于目标的机器人位姿去确认是不是目标？.mp4",
+  "note": "为什么看到了目标chair却离开了？是不是因为这个chair的置信度不够高？是否应该找一个更好的目标观察位置和相对于目标的机器人位姿去确认是不是目标？",
+  "label": "false_negative",
+  "canonical": "false_negative/qyAac8rV8Zk_ep57_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/0034_0200/attempt_001/merge_images/123",
+  "frames": 500,
+  "bytes": 12337576,
+  "sha256": "08fa504153028a26a90feb680875467f4f0236640d8e57f20bbf3d2001f76cae"
+ },
+ "qyAac8rV8Zk:82": {
+  "filename": "qyAac8rV8Zk_ep82_maps_4plus3楼上的区域还没探索完全为什么就下楼了？机器人下楼后相机一直处于俯视状态为什么不能恢复？.mp4",
+  "note": "楼上的区域还没探索完全为什么就下楼了？机器人下楼后相机一直处于俯视状态为什么不能恢复？",
+  "label": "false_negative",
+  "canonical": "false_negative/qyAac8rV8Zk_ep82_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/0034_0200/attempt_001/merge_images/148",
+  "frames": 500,
+  "bytes": 15928799,
+  "sha256": "f27cfa9524af46b905eeafdc06a5fcab4eb863179ec4caaae95c2be6927351bb"
+ },
+ "qyAac8rV8Zk:90": {
+  "filename": "qyAac8rV8Zk_ep90_maps_4plus3楼上的区域还没探索完全为什么就下楼了？机器人下楼了又上来效率很低，机器人下楼时地图02乱了.mp4",
+  "note": "楼上的区域还没探索完全为什么就下楼了？机器人下楼了又上来效率很低，机器人下楼时地图02乱了",
+  "label": "false_negative",
+  "canonical": "false_negative/qyAac8rV8Zk_ep90_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/0034_0200/attempt_001/merge_images/156",
+  "frames": 500,
+  "bytes": 13096676,
+  "sha256": "8ad96afb475703bc30877cfcbe501e0375096e16a210877a300681142ba47cfe"
+ },
+ "TEEsavR23oF:79": {
+  "filename": "TEEsavR23oF_ep79_maps_4plus3为什么机器人检测不出来bedroom里的bed？.mp4",
+  "note": "为什么机器人检测不出来bedroom里的bed？",
+  "label": "false_negative",
+  "canonical": "false_negative/TEEsavR23oF_ep79_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/0034_0200/attempt_001/merge_images/46",
+  "frames": 500,
+  "bytes": 15100857,
+  "sha256": "f55c4d7f69ede5eb0d3b7a5b19186a0eb5cdbc7fb96acae46ced6f8a106a54d7"
+ },
+ "wcojb4TFT35:15": {
+  "filename": "wcojb4TFT35_ep15_maps_4plus3还没到500步并且也没有检测到chair为什么提前STOP？.mp4",
+  "note": "还没到500步并且也没有检测到chair为什么提前STOP？",
+  "label": "false_negative",
+  "canonical": "false_negative/wcojb4TFT35_ep15_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/77",
+  "frames": 303,
+  "bytes": 8618168,
+  "sha256": "a42d618cb1c911ba1bc62d717bd86463580e4c645ac5381ec8b22b9ec97f5ba7"
+ },
+ "wcojb4TFT35:19": {
+  "filename": "wcojb4TFT35_ep19_maps_4plus3还没到500步并且也没有检测到chair为什么提前STOP？.mp4",
+  "note": "还没到500步并且也没有检测到chair为什么提前STOP？",
+  "label": "false_negative",
+  "canonical": "false_negative/wcojb4TFT35_ep19_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/81",
+  "frames": 298,
+  "bytes": 8391593,
+  "sha256": "7d4271cb4a054ba25c856e2564f7e4badeb74b05fe31babf6b922122037d1c4f"
+ },
+ "wcojb4TFT35:23": {
+  "filename": "wcojb4TFT35_ep23_maps_4plus3还没到500步并且也没有检测到chair为什么提前STOP？.mp4",
+  "note": "还没到500步并且也没有检测到chair为什么提前STOP？",
+  "label": "false_negative",
+  "canonical": "false_negative/wcojb4TFT35_ep23_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/85",
+  "frames": 379,
+  "bytes": 10767847,
+  "sha256": "17415fa319a828dc61390b2ce6ef85aadeb1b33c4dd6d05193f350d1578bcf12"
+ },
+ "wcojb4TFT35:38": {
+  "filename": "wcojb4TFT35_ep38_maps_4plus3还没到500步并且也没有检测到chair为什么提前STOP？.mp4",
+  "note": "还没到500步并且也没有检测到chair为什么提前STOP？",
+  "label": "false_negative",
+  "canonical": "false_negative/wcojb4TFT35_ep38_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/100",
+  "frames": 241,
+  "bytes": 6036496,
+  "sha256": "a0f4977e361762de80055de39a30b5cb82b64f6a12746d1f12ae69ea12273c1f"
+ },
+ "wcojb4TFT35:47": {
+  "filename": "wcojb4TFT35_ep47_maps_4plus3还没到500步并且也没有检测到chair为什么提前STOP？.mp4",
+  "note": "还没到500步并且也没有检测到chair为什么提前STOP？",
+  "label": "false_negative",
+  "canonical": "false_negative/wcojb4TFT35_ep47_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/109",
+  "frames": 287,
+  "bytes": 8101757,
+  "sha256": "996d5ca9dad6901733a0aabde082155ce2a87f800bf7e30921eb8144c243203c"
+ },
+ "wcojb4TFT35:48": {
+  "filename": "wcojb4TFT35_ep48_maps_4plus3还没到500步并且也没有检测到chair为什么提前STOP？.mp4",
+  "note": "还没到500步并且也没有检测到chair为什么提前STOP？",
+  "label": "false_negative",
+  "canonical": "false_negative/wcojb4TFT35_ep48_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/110",
+  "frames": 317,
+  "bytes": 8459807,
+  "sha256": "a10584577e653374aadd8a163223eb9d31938755099f6a880533a641ee7e53a6"
+ },
+ "wcojb4TFT35:67": {
+  "filename": "wcojb4TFT35_ep67_maps_4plus3还没到500步并且也没有检测到chair为什么提前STOP？.mp4",
+  "note": "还没到500步并且也没有检测到chair为什么提前STOP？",
+  "label": "false_negative",
+  "canonical": "false_negative/wcojb4TFT35_ep67_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/129",
+  "frames": 341,
+  "bytes": 8932926,
+  "sha256": "bbeb538284e9464be91c734aba0ceafdd27cec62a0d489133803b30027a02fbd"
+ },
+ "wcojb4TFT35:7": {
+  "filename": "wcojb4TFT35_ep7_maps_4plus3为什么检测不出来chair？.mp4",
+  "note": "为什么检测不出来chair？",
+  "label": "false_negative",
+  "canonical": "false_negative/wcojb4TFT35_ep7_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/69",
+  "frames": 298,
+  "bytes": 7844522,
+  "sha256": "828ce84b796120135f9561d77e9063201a7914e6169cbab3a4df8cf8ab3f3f96"
+ },
+ "wcojb4TFT35:81": {
+  "filename": "wcojb4TFT35_ep81_maps_4plus3机器人相机为什么突然抬起了？然后不能将相机恢复水平导致看不到目标toilet.mp4",
+  "note": "机器人相机为什么突然抬起了？然后不能将相机恢复水平导致看不到目标toilet",
+  "label": "false_negative",
+  "canonical": "false_negative/wcojb4TFT35_ep81_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/143",
+  "frames": 500,
+  "bytes": 13335469,
+  "sha256": "1a02081883e95ac81f8ab740d98a0bdfcc5b7613b046c136da79e2e4a0469af6"
+ },
+ "wcojb4TFT35:88": {
+  "filename": "wcojb4TFT35_ep88_maps_4plus3还没到500步并且也没有检测到chair为什么提前STOP？.mp4",
+  "note": "还没到500步并且也没有检测到chair为什么提前STOP？",
+  "label": "false_negative",
+  "canonical": "false_negative/wcojb4TFT35_ep88_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/150",
+  "frames": 254,
+  "bytes": 7031062,
+  "sha256": "6f44d7bdcec5574cf60d14e17dc00681be3f43e134cf07e7296398aff912ed28"
+ },
+ "XB4GS9ShBRE:23": {
+  "filename": "XB4GS9ShBRE_ep23_maps_4plus3目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？.mp4",
+  "note": "目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？",
+  "label": "false_negative",
+  "canonical": "false_negative/XB4GS9ShBRE_ep23_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/1050_1450/attempt_001/merge_images/83",
+  "frames": 500,
+  "bytes": 12162813,
+  "sha256": "3f459f5b7826612b6b70a8a240b7861f696296cea9faf9eed6d0715ec184b5d2"
+ },
+ "XB4GS9ShBRE:33": {
+  "filename": "XB4GS9ShBRE_ep33_maps_4plus3目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？.mp4",
+  "note": "目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？",
+  "label": "false_negative",
+  "canonical": "false_negative/XB4GS9ShBRE_ep33_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/1050_1450/attempt_001/merge_images/93",
+  "frames": 500,
+  "bytes": 12130332,
+  "sha256": "610d4df860e672eeaba255887afe7ce8d116d159d21205dc43064b4ac7a34804"
+ },
+ "XB4GS9ShBRE:41": {
+  "filename": "XB4GS9ShBRE_ep41_maps_4plus3目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？.mp4",
+  "note": "目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？",
+  "label": "false_negative",
+  "canonical": "false_negative/XB4GS9ShBRE_ep41_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/1050_1450/attempt_001/merge_images/101",
+  "frames": 500,
+  "bytes": 12293134,
+  "sha256": "bf763d256524467a9a917ef0b7de6d3488839f4bc7803f14597636c6ade08ee5"
+ },
+ "XB4GS9ShBRE:57": {
+  "filename": "XB4GS9ShBRE_ep57_maps_4plus3目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？.mp4",
+  "note": "目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？",
+  "label": "false_negative",
+  "canonical": "false_negative/XB4GS9ShBRE_ep57_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/1050_1450/attempt_001/merge_images/117",
+  "frames": 500,
+  "bytes": 12861715,
+  "sha256": "762c60f6b0c222f45670d45f8fa3e6c3ce2b2673e3b2df42241bb671ab19ff90"
+ },
+ "XB4GS9ShBRE:74": {
+  "filename": "XB4GS9ShBRE_ep74_maps_4plus3目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？.mp4",
+  "note": "目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？",
+  "label": "false_negative",
+  "canonical": "false_negative/XB4GS9ShBRE_ep74_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/1050_1450/attempt_001/merge_images/134",
+  "frames": 500,
+  "bytes": 12425824,
+  "sha256": "f6a9b02696a7d2ca6d22dc05151d2799939e67a4093a3966af4696ed8666407d"
+ },
+ "XB4GS9ShBRE:85": {
+  "filename": "XB4GS9ShBRE_ep85_maps_4plus3目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？.mp4",
+  "note": "目标为chair，实际上在机器人行进过程中与一个chair擦肩而过了，由于在探索过程中与这个chair离得太近导致没有检测到chair这个怎样解决？",
+  "label": "false_negative",
+  "canonical": "false_negative/XB4GS9ShBRE_ep85_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu0_v2b_idx34/shards/1050_1450/attempt_001/merge_images/145",
+  "frames": 500,
+  "bytes": 12442027,
+  "sha256": "7df0ddd481b22ed8e393cfc35f7285f5f179024d121ff23026d0d1cf3e3d2049"
+ },
+ "ziup5kvtCCR:45": {
+  "filename": "ziup5kvtCCR_ep45_maps_4plus3看到了目标toilet为什么不靠近？.mp4",
+  "note": "看到了目标toilet为什么不靠近？",
+  "label": "false_negative",
+  "canonical": "false_negative/ziup5kvtCCR_ep45_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/1450_1750/attempt_001/merge_images/299",
+  "frames": 500,
+  "bytes": 12009248,
+  "sha256": "13d03b561675ac8add8728c9ca6f4d0ed982f4ba590c7477a1f11cad5ef8a7fd"
+ },
+ "zt1RVoi7PcG:48": {
+  "filename": "zt1RVoi7PcG_ep48_maps_4plus3在机器人可以观察到的门框处看一下门内房间的情况没准能看到目标toilet.mp4",
+  "note": "在机器人可以观察到的门框处看一下门内房间的情况没准能看到目标toilet",
+  "label": "false_negative",
+  "canonical": "false_negative/zt1RVoi7PcG_ep48_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0218_0400/attempt_001/merge_images/29",
+  "frames": 500,
+  "bytes": 14878095,
+  "sha256": "dee572888e036a7134967e5ed3d5cf28d69076de94facd6ad935b85094654b9f"
+ },
+ "zt1RVoi7PcG:84": {
+  "filename": "zt1RVoi7PcG_ep84_maps_4plus3在机器人可以观察到的门框处看一下门内房间的情况没准能看到目标toilet.mp4",
+  "note": "在机器人可以观察到的门框处看一下门内房间的情况没准能看到目标toilet",
+  "label": "false_negative",
+  "canonical": "false_negative/zt1RVoi7PcG_ep84_maps_4plus3.mp4",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0218_0400/attempt_001/merge_images/65",
+  "frames": 500,
+  "bytes": 14215524,
+  "sha256": "622334b4bc4f7bceb198a4596f5bc7a07817aba98da7aa2d5091e2d2a5039c48"
+ }
+}
