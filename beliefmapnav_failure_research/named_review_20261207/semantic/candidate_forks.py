@@ -51,13 +51,16 @@ def main():
               ("XB4GS9ShBRE:23",350,"chair .",None),("bxsVRursffK:19",40,"chair .",318)]
     if a.qwen_port:
         from openai import OpenAI
+        import httpx
         assert a.qwen_port==18460
         spec=importlib.util.spec_from_file_location("frozen_qwen",deployed/"vlm/openai_api.py")
         api=importlib.util.module_from_spec(spec)
         spec.loader.exec_module(api)
         q=api.OpenAI_API.__new__(api.OpenAI_API)
-        q.gpt_client=OpenAI(api_key="local",base_url=f"http://127.0.0.1:{a.qwen_port}/v1",timeout=45,max_retries=0)
-        q.request_kwargs={"extra_body":{"chat_template_kwargs":{"enable_thinking":False}}}
+        timeout=httpx.Timeout(150.,connect=3.)
+        q.gpt_client=OpenAI(api_key="local",base_url=f"http://127.0.0.1:{a.qwen_port}/v1",
+                            timeout=timeout,max_retries=0,http_client=httpx.Client(trust_env=False,timeout=timeout))
+        q.request_kwargs={"extra_body":{"chat_template_kwargs":{"enable_thinking":False}},"max_tokens":256}
         q.model="Qwen/Qwen3.5-9B"
     sam_model=sam.MobileSAM(str(wp))
     a.out.mkdir(exist_ok=False,parents=True)
@@ -93,7 +96,11 @@ def main():
         if a.qwen_port:
             # Explicit alias-to-category mapping for the two beanbag probes; no relabeling of historical data.
             answer=q.detection_refinement(annotated,"chair")
-            rec.update(vqa_raw=answer,vqa_decision=parse(answer),probe_vqa_category="chair")
+            try:
+                dec=parse(answer)
+            except ValueError:
+                dec="no (deployment fallback for unparsable response)"
+            rec.update(vqa_raw=answer,vqa_decision=dec,probe_vqa_category="chair",completion_cap=256)
         with (a.out/"records.jsonl").open("a") as f:
             print(json.dumps(rec),file=f)
     (a.out/"meta.json").write_text(json.dumps({"sam_weights":sha(wp),"sam_module":sha(Path(sam.__file__)),
