@@ -100,7 +100,7 @@ def main():
             results.append(dict(prompt=prompt,raw=data,hits=sorted(hit)))
         assert len(captured)==len(prompts) and len({h for _,h in captured})==1
         with (a.out/"pairs.jsonl").open("a") as f:
-            print(json.dumps(dict(uid=x["uid"],t=x["t"],control=x["control"],base=base,prompts=prompts,transport_image_sha256=captured[0][1],
+            print(json.dumps(dict(uid=x["uid"],t=x["t"],control=x["control"],branch=x["branch"],stem=x["stem"],base=base,prompts=prompts,transport_image_sha256=captured[0][1],
                 original_yolo_kept=x["primary"]["kept"],baseline_accepted=x["final_boxes"],baseline_hits=x["legal_instance_hits"],
                 results=results)),file=f)
     print("done",len(items),flush=True)
