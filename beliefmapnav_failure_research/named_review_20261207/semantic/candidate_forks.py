@@ -78,7 +78,7 @@ def main():
             if tag!=prompt.removesuffix(" .") or logit<.4:
                 continue
             box=(np.asarray(rect)*np.array([w,h,w,h])).tolist()
-            binary=sam_model.segment_bbox(str_to_image(image_to_str(rgb)),box).astype(np.uint8)
+            binary=sam_model.segment_bbox(str_to_image(image_to_str(rgb,quality=90)),box).astype(np.uint8)
             intersect=int((binary.astype(bool)&expected).sum())
             union=int((binary.astype(bool)|expected).sum())
             variants.append((intersect/union if union else 0.,binary,tag,logit,box))
