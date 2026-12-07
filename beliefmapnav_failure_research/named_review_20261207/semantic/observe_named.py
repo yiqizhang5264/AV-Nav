@@ -19,6 +19,52 @@ def load_lines(path):
         return {r["episode_uid"]: r for r in map(json.loads, f)}
 
 
+def observe(hs, engine, ep, actions, times, views, tilt, *, retain_labels=None, retain_depth=None):
+    """Historical actions incl. camera pitch. Compare quaternion directions after unit normalization."""
+    import magnum as mn
+    import probe_action_geometry as geo
+    import probe_semantic_windows as sem
+    distance=geo.distance_query(hs,engine.pathfinder,views)
+    agent=engine.get_agent(0)
+    initial=agent.get_state()
+    initial.position,initial.rotation,initial.sensor_states=ep["start_position"],ep["start_rotation"],{}
+    agent.set_state(initial,True)
+    poses,images,hist,frames=[],{},{},{}
+    for t,a in enumerate(actions):
+        state=agent.get_state()
+        poses.append(state.position.copy())
+        if t in times:
+            obs=engine.get_sensor_observations()
+            cam=state.sensor_states["rgb"]
+            q=np.asarray(sem.q_wxyz(cam.rotation))
+            for uuid in ("semantic","depth"):
+                paired=state.sensor_states[uuid]
+                s=np.asarray(sem.q_wxyz(paired.rotation))
+                if (not np.allclose(cam.position,paired.position,atol=1e-6,rtol=0) or
+                        min(np.linalg.norm(q/np.linalg.norm(q)-s/np.linalg.norm(s)),
+                            np.linalg.norm(q/np.linalg.norm(q)+s/np.linalg.norm(s)))>1e-6):
+                    raise ValueError(f"Distinct RGB/{uuid} poses at {t}: {cam.position}, {paired.position}, {q}, {s}")
+            image=np.ascontiguousarray(obs["rgb"][:,:,:3])
+            images[t]=image
+            hist[t]=sem.label_histogram(obs["semantic"],image.shape[:2])
+            if retain_labels is not None:
+                retain_labels[t]=obs["semantic"].copy()
+            if retain_depth is not None:
+                retain_depth[t]=obs["depth"].copy()
+            frames[t]=dict(pre_xyz=state.position.tolist(),pre_distance_m=distance(state.position),
+                           sensor_position=cam.position.tolist(),sensor_rotation_wxyz=q.tolist())
+        if a in (1,2,3):
+            agent.act(a)
+        elif a in tilt:
+            rotation=mn.Quaternion.rotation(mn.Deg(tilt[a]),mn.Vector3.x_axis())
+            for sensor in agent._sensors.values():
+                sensor.node.rotation=sensor.node.rotation*rotation
+        elif a!=0 or t!=len(actions)-1:
+            raise ValueError(f"Unexpected action {a}")
+    poses.append(agent.get_state().position.copy())
+    return images,hist,frames,np.asarray(poses),distance
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
@@ -92,7 +138,7 @@ def main():
             chosen.add(first_candidate)
         views=np.concatenate([g[2] for g in groups])
         # Geometry of each view is pixel-independent; this screen samples fixed-time and diagnostic anchors.
-        rgb,hist,frames,poses,distance=sem.observe(hs,engine,ep,actions,chosen,views,tilt)
+        rgb,hist,frames,poses,distance=observe(hs,engine,ep,actions,chosen,views,tilt)
         metrics=json.loads(row["metrics_json"])
         pilot=dict(terminal_env_distance_m=metrics["distance_to_goal"],last_pre_env_distance_m=metrics["distance_to_goal"]+metrics["distance_to_goal_reward"])
         end=sem.endpoint(poses,distance,row,pilot)
@@ -113,7 +159,7 @@ def main():
         # Add same-trajectory decoys; neighboring frames get an explicit chance to reject identity.
         checks=sorted({s for t in ana for s in (max(0,t-1),t,min(endstep,t+1))})
         labels,depths={},{}
-        rgb,hist,frames,_,_=sem.observe(hs,engine,ep,actions,checks,views,tilt,retain_labels=labels,retain_depth=depths)
+        rgb,hist,frames,_,_=observe(hs,engine,ep,actions,checks,views,tilt,retain_labels=labels,retain_depth=depths)
         original={t:sem.archived_panel(cv2,Path(row["image_dir"])/f"{t}.jpg",camera) for t in checks}
         results=[]
         for t in ana:
