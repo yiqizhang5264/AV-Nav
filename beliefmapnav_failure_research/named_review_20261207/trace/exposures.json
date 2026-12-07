@@ -1,0 +1,1288 @@
+{
+ "exposures": {
+  "success": {
+   "n": 1290,
+   "tilted_at_least_100": 8,
+   "stairs_at_least_100_and_height_span_lt_025": 3,
+   "immediate_turn_reversals_at_least_40": 9
+  },
+  "failure": {
+   "n": 710,
+   "tilted_at_least_100": 30,
+   "stairs_at_least_100_and_height_span_lt_025": 32,
+   "immediate_turn_reversals_at_least_40": 35
+  },
+  "selected": {
+   "n": 92,
+   "tilted_at_least_100": 11,
+   "stairs_at_least_100_and_height_span_lt_025": 10,
+   "immediate_turn_reversals_at_least_40": 12
+  },
+  "matched_failure": {
+   "n": 91,
+   "tilted_at_least_100": 11,
+   "stairs_at_least_100_and_height_span_lt_025": 10,
+   "immediate_turn_reversals_at_least_40": 12
+  },
+  "matched_success": {
+   "n": 91,
+   "tilted_at_least_100": 2,
+   "stairs_at_least_100_and_height_span_lt_025": 0,
+   "immediate_turn_reversals_at_least_40": 3
+  }
+ },
+ "detail": {
+  "TEEsavR23oF:79": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 131
+  },
+  "qyAac8rV8Zk:39": {
+   "tilted_ranges": [
+    [
+     29,
+     34
+    ]
+   ],
+   "longest": [
+    29,
+    34
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 280
+  },
+  "qyAac8rV8Zk:57": {
+   "tilted_ranges": [
+    [
+     38,
+     40
+    ]
+   ],
+   "longest": [
+    38,
+    40
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 270
+  },
+  "qyAac8rV8Zk:82": {
+   "tilted_ranges": [
+    [
+     35,
+     39
+    ],
+    [
+     122,
+     499
+    ]
+   ],
+   "longest": [
+    122,
+    499
+   ],
+   "relative_final_tilt_commands": -2,
+   "stair_steps": 382
+  },
+  "qyAac8rV8Zk:90": {
+   "tilted_ranges": [
+    [
+     22,
+     22
+    ],
+    [
+     170,
+     203
+    ],
+    [
+     239,
+     239
+    ]
+   ],
+   "longest": [
+    170,
+    203
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 89
+  },
+  "XB4GS9ShBRE:23": {
+   "tilted_ranges": [
+    [
+     21,
+     22
+    ],
+    [
+     224,
+     275
+    ]
+   ],
+   "longest": [
+    224,
+    275
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 174
+  },
+  "XB4GS9ShBRE:33": {
+   "tilted_ranges": [
+    [
+     131,
+     198
+    ],
+    [
+     419,
+     499
+    ]
+   ],
+   "longest": [
+    419,
+    499
+   ],
+   "relative_final_tilt_commands": -2,
+   "stair_steps": 250
+  },
+  "XB4GS9ShBRE:41": {
+   "tilted_ranges": [
+    [
+     22,
+     27
+    ],
+    [
+     287,
+     407
+    ],
+    [
+     434,
+     436
+    ]
+   ],
+   "longest": [
+    287,
+    407
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 216
+  },
+  "XB4GS9ShBRE:57": {
+   "tilted_ranges": [
+    [
+     31,
+     31
+    ]
+   ],
+   "longest": [
+    31,
+    31
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 132
+  },
+  "XB4GS9ShBRE:74": {
+   "tilted_ranges": [
+    [
+     19,
+     20
+    ],
+    [
+     268,
+     305
+    ]
+   ],
+   "longest": [
+    268,
+    305
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 130
+  },
+  "XB4GS9ShBRE:85": {
+   "tilted_ranges": [
+    [
+     18,
+     19
+    ],
+    [
+     215,
+     285
+    ]
+   ],
+   "longest": [
+    215,
+    285
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 211
+  },
+  "XB4GS9ShBRE:93": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "zt1RVoi7PcG:48": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 166
+  },
+  "zt1RVoi7PcG:60": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 80
+  },
+  "zt1RVoi7PcG:84": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 53
+  },
+  "p53SfW6mjZe:42": {
+   "tilted_ranges": [
+    [
+     25,
+     25
+    ]
+   ],
+   "longest": [
+    25,
+    25
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 85
+  },
+  "p53SfW6mjZe:49": {
+   "tilted_ranges": [
+    [
+     20,
+     21
+    ]
+   ],
+   "longest": [
+    20,
+    21
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 2
+  },
+  "p53SfW6mjZe:50": {
+   "tilted_ranges": [
+    [
+     54,
+     80
+    ],
+    [
+     320,
+     325
+    ]
+   ],
+   "longest": [
+    54,
+    80
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 34
+  },
+  "p53SfW6mjZe:61": {
+   "tilted_ranges": [
+    [
+     13,
+     14
+    ],
+    [
+     125,
+     160
+    ],
+    [
+     162,
+     167
+    ],
+    [
+     170,
+     499
+    ]
+   ],
+   "longest": [
+    170,
+    499
+   ],
+   "relative_final_tilt_commands": -2,
+   "stair_steps": 372
+  },
+  "p53SfW6mjZe:85": {
+   "tilted_ranges": [
+    [
+     272,
+     272
+    ]
+   ],
+   "longest": [
+    272,
+    272
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 1
+  },
+  "p53SfW6mjZe:91": {
+   "tilted_ranges": [
+    [
+     38,
+     40
+    ]
+   ],
+   "longest": [
+    38,
+    40
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 3
+  },
+  "p53SfW6mjZe:96": {
+   "tilted_ranges": [
+    [
+     196,
+     196
+    ]
+   ],
+   "longest": [
+    196,
+    196
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 1
+  },
+  "p53SfW6mjZe:98": {
+   "tilted_ranges": [
+    [
+     20,
+     20
+    ]
+   ],
+   "longest": [
+    20,
+    20
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 1
+  },
+  "bxsVRursffK:4": {
+   "tilted_ranges": [
+    [
+     27,
+     31
+    ],
+    [
+     59,
+     94
+    ],
+    [
+     158,
+     164
+    ]
+   ],
+   "longest": [
+    59,
+    94
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 149
+  },
+  "bxsVRursffK:8": {
+   "tilted_ranges": [
+    [
+     80,
+     88
+    ]
+   ],
+   "longest": [
+    80,
+    88
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 20
+  },
+  "bxsVRursffK:14": {
+   "tilted_ranges": [
+    [
+     19,
+     28
+    ],
+    [
+     311,
+     400
+    ]
+   ],
+   "longest": [
+    311,
+    400
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 97
+  },
+  "bxsVRursffK:15": {
+   "tilted_ranges": [
+    [
+     46,
+     50
+    ],
+    [
+     160,
+     169
+    ],
+    [
+     251,
+     256
+    ]
+   ],
+   "longest": [
+    160,
+    169
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 119
+  },
+  "bxsVRursffK:16": {
+   "tilted_ranges": [
+    [
+     117,
+     144
+    ]
+   ],
+   "longest": [
+    117,
+    144
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 53
+  },
+  "bxsVRursffK:17": {
+   "tilted_ranges": [
+    [
+     45,
+     56
+    ],
+    [
+     409,
+     453
+    ],
+    [
+     489,
+     496
+    ]
+   ],
+   "longest": [
+    409,
+    453
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 109
+  },
+  "bxsVRursffK:44": {
+   "tilted_ranges": [
+    [
+     26,
+     28
+    ],
+    [
+     302,
+     310
+    ],
+    [
+     347,
+     347
+    ],
+    [
+     362,
+     499
+    ]
+   ],
+   "longest": [
+    362,
+    499
+   ],
+   "relative_final_tilt_commands": -2,
+   "stair_steps": 148
+  },
+  "bxsVRursffK:50": {
+   "tilted_ranges": [
+    [
+     376,
+     444
+    ],
+    [
+     497,
+     499
+    ]
+   ],
+   "longest": [
+    376,
+    444
+   ],
+   "relative_final_tilt_commands": -1,
+   "stair_steps": 118
+  },
+  "bxsVRursffK:51": {
+   "tilted_ranges": [
+    [
+     13,
+     15
+    ],
+    [
+     345,
+     379
+    ]
+   ],
+   "longest": [
+    345,
+    379
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 37
+  },
+  "bxsVRursffK:57": {
+   "tilted_ranges": [
+    [
+     13,
+     13
+    ],
+    [
+     253,
+     299
+    ]
+   ],
+   "longest": [
+    253,
+    299
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 62
+  },
+  "bxsVRursffK:63": {
+   "tilted_ranges": [
+    [
+     13,
+     15
+    ],
+    [
+     380,
+     499
+    ]
+   ],
+   "longest": [
+    380,
+    499
+   ],
+   "relative_final_tilt_commands": -1,
+   "stair_steps": 179
+  },
+  "bxsVRursffK:65": {
+   "tilted_ranges": [
+    [
+     46,
+     46
+    ],
+    [
+     126,
+     138
+    ],
+    [
+     152,
+     154
+    ]
+   ],
+   "longest": [
+    126,
+    138
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 31
+  },
+  "bxsVRursffK:73": {
+   "tilted_ranges": [
+    [
+     13,
+     13
+    ]
+   ],
+   "longest": [
+    13,
+    13
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 71
+  },
+  "bxsVRursffK:78": {
+   "tilted_ranges": [
+    [
+     22,
+     25
+    ]
+   ],
+   "longest": [
+    22,
+    25
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 4
+  },
+  "bxsVRursffK:81": {
+   "tilted_ranges": [
+    [
+     30,
+     35
+    ],
+    [
+     108,
+     112
+    ],
+    [
+     351,
+     363
+    ],
+    [
+     400,
+     400
+    ],
+    [
+     426,
+     444
+    ]
+   ],
+   "longest": [
+    426,
+    444
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 84
+  },
+  "bxsVRursffK:82": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 68
+  },
+  "bxsVRursffK:83": {
+   "tilted_ranges": [
+    [
+     83,
+     93
+    ]
+   ],
+   "longest": [
+    83,
+    93
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 83
+  },
+  "bxsVRursffK:88": {
+   "tilted_ranges": [
+    [
+     43,
+     55
+    ],
+    [
+     395,
+     476
+    ]
+   ],
+   "longest": [
+    395,
+    476
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 102
+  },
+  "bxsVRursffK:89": {
+   "tilted_ranges": [
+    [
+     69,
+     76
+    ],
+    [
+     170,
+     170
+    ],
+    [
+     332,
+     341
+    ],
+    [
+     367,
+     367
+    ],
+    [
+     390,
+     499
+    ]
+   ],
+   "longest": [
+    390,
+    499
+   ],
+   "relative_final_tilt_commands": -2,
+   "stair_steps": 146
+  },
+  "bxsVRursffK:90": {
+   "tilted_ranges": [
+    [
+     38,
+     62
+    ]
+   ],
+   "longest": [
+    38,
+    62
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 98
+  },
+  "bxsVRursffK:95": {
+   "tilted_ranges": [
+    [
+     38,
+     39
+    ],
+    [
+     342,
+     499
+    ]
+   ],
+   "longest": [
+    342,
+    499
+   ],
+   "relative_final_tilt_commands": -2,
+   "stair_steps": 196
+  },
+  "cvZr5TUy5C5:35": {
+   "tilted_ranges": [
+    [
+     60,
+     61
+    ]
+   ],
+   "longest": [
+    60,
+    61
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 2
+  },
+  "mv2HUxq3B53:8": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "mv2HUxq3B53:11": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "mv2HUxq3B53:22": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "mv2HUxq3B53:34": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "mv2HUxq3B53:47": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "mv2HUxq3B53:78": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "mv2HUxq3B53:83": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "mv2HUxq3B53:96": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "ziup5kvtCCR:45": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "6s7QHgap2fW:6": {
+   "tilted_ranges": [
+    [
+     13,
+     14
+    ]
+   ],
+   "longest": [
+    13,
+    14
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 2
+  },
+  "6s7QHgap2fW:57": {
+   "tilted_ranges": [
+    [
+     64,
+     64
+    ]
+   ],
+   "longest": [
+    64,
+    64
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 1
+  },
+  "6s7QHgap2fW:96": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "DYehNKdT76V:2": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 62
+  },
+  "DYehNKdT76V:23": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 40
+  },
+  "DYehNKdT76V:25": {
+   "tilted_ranges": [
+    [
+     468,
+     499
+    ]
+   ],
+   "longest": [
+    468,
+    499
+   ],
+   "relative_final_tilt_commands": 1,
+   "stair_steps": 73
+  },
+  "DYehNKdT76V:26": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 63
+  },
+  "DYehNKdT76V:35": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 147
+  },
+  "DYehNKdT76V:36": {
+   "tilted_ranges": [
+    [
+     292,
+     499
+    ]
+   ],
+   "longest": [
+    292,
+    499
+   ],
+   "relative_final_tilt_commands": 1,
+   "stair_steps": 253
+  },
+  "DYehNKdT76V:47": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 38
+  },
+  "DYehNKdT76V:54": {
+   "tilted_ranges": [
+    [
+     154,
+     297
+    ],
+    [
+     351,
+     351
+    ]
+   ],
+   "longest": [
+    154,
+    297
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 194
+  },
+  "DYehNKdT76V:65": {
+   "tilted_ranges": [
+    [
+     99,
+     99
+    ]
+   ],
+   "longest": [
+    99,
+    99
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 1
+  },
+  "DYehNKdT76V:68": {
+   "tilted_ranges": [
+    [
+     380,
+     449
+    ]
+   ],
+   "longest": [
+    380,
+    449
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 77
+  },
+  "DYehNKdT76V:71": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 44
+  },
+  "DYehNKdT76V:73": {
+   "tilted_ranges": [
+    [
+     346,
+     499
+    ]
+   ],
+   "longest": [
+    346,
+    499
+   ],
+   "relative_final_tilt_commands": 1,
+   "stair_steps": 175
+  },
+  "DYehNKdT76V:75": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 76
+  },
+  "p53SfW6mjZe:7": {
+   "tilted_ranges": [
+    [
+     30,
+     40
+    ],
+    [
+     339,
+     339
+    ]
+   ],
+   "longest": [
+    30,
+    40
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 13
+  },
+  "p53SfW6mjZe:11": {
+   "tilted_ranges": [
+    [
+     147,
+     148
+    ]
+   ],
+   "longest": [
+    147,
+    148
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 2
+  },
+  "p53SfW6mjZe:18": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "p53SfW6mjZe:21": {
+   "tilted_ranges": [
+    [
+     143,
+     143
+    ]
+   ],
+   "longest": [
+    143,
+    143
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 1
+  },
+  "cvZr5TUy5C5:39": {
+   "tilted_ranges": [
+    [
+     75,
+     77
+    ]
+   ],
+   "longest": [
+    75,
+    77
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 10
+  },
+  "cvZr5TUy5C5:61": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "cvZr5TUy5C5:68": {
+   "tilted_ranges": [
+    [
+     13,
+     15
+    ]
+   ],
+   "longest": [
+    13,
+    15
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 23
+  },
+  "wcojb4TFT35:7": {
+   "tilted_ranges": [
+    [
+     105,
+     108
+    ]
+   ],
+   "longest": [
+    105,
+    108
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 14
+  },
+  "wcojb4TFT35:15": {
+   "tilted_ranges": [
+    [
+     88,
+     89
+    ]
+   ],
+   "longest": [
+    88,
+    89
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 22
+  },
+  "wcojb4TFT35:16": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 0
+  },
+  "wcojb4TFT35:19": {
+   "tilted_ranges": [
+    [
+     74,
+     74
+    ]
+   ],
+   "longest": [
+    74,
+    74
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 14
+  },
+  "wcojb4TFT35:22": {
+   "tilted_ranges": [
+    [
+     179,
+     181
+    ],
+    [
+     183,
+     184
+    ]
+   ],
+   "longest": [
+    179,
+    181
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 6
+  },
+  "wcojb4TFT35:23": {
+   "tilted_ranges": [
+    [
+     238,
+     238
+    ]
+   ],
+   "longest": [
+    238,
+    238
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 16
+  },
+  "wcojb4TFT35:30": {
+   "tilted_ranges": [
+    [
+     146,
+     147
+    ]
+   ],
+   "longest": [
+    146,
+    147
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 2
+  },
+  "wcojb4TFT35:38": {
+   "tilted_ranges": [
+    [
+     77,
+     77
+    ]
+   ],
+   "longest": [
+    77,
+    77
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 11
+  },
+  "wcojb4TFT35:47": {
+   "tilted_ranges": [
+    [
+     71,
+     73
+    ]
+   ],
+   "longest": [
+    71,
+    73
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 35
+  },
+  "wcojb4TFT35:48": {
+   "tilted_ranges": [
+    [
+     54,
+     54
+    ]
+   ],
+   "longest": [
+    54,
+    54
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 28
+  },
+  "wcojb4TFT35:67": {
+   "tilted_ranges": [
+    [
+     86,
+     86
+    ]
+   ],
+   "longest": [
+    86,
+    86
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 38
+  },
+  "wcojb4TFT35:69": {
+   "tilted_ranges": [
+    [
+     183,
+     189
+    ]
+   ],
+   "longest": [
+    183,
+    189
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 7
+  },
+  "wcojb4TFT35:81": {
+   "tilted_ranges": [
+    [
+     29,
+     36
+    ],
+    [
+     246,
+     499
+    ]
+   ],
+   "longest": [
+    246,
+    499
+   ],
+   "relative_final_tilt_commands": 1,
+   "stair_steps": 263
+  },
+  "wcojb4TFT35:88": {
+   "tilted_ranges": [
+    [
+     62,
+     62
+    ],
+    [
+     66,
+     66
+    ]
+   ],
+   "longest": [
+    62,
+    62
+   ],
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 29
+  },
+  "Dd4bFSTQ8gi:55": {
+   "tilted_ranges": [],
+   "longest": null,
+   "relative_final_tilt_commands": 0,
+   "stair_steps": 11
+  }
+ },
+ "bxs_chair_full": {
+  "n": 34,
+  "success": 12
+ }
+}
