@@ -1,0 +1,146 @@
+{
+  "groups": {
+    "named": {
+      "immediate_stop": {
+        "0": {
+          "n": 15,
+          "success": 7,
+          "total_delta_steps": -4574,
+          "total_delta_path_m": -520.9350364098146,
+          "total_delta_spl": 3.291190667776967
+        },
+        "1": {
+          "n": 0,
+          "success": 0,
+          "total_delta_steps": 0,
+          "total_delta_path_m": 0,
+          "total_delta_spl": 0
+        }
+      },
+      "former_aim_servo": {
+        "0": {
+          "n": 15,
+          "success": 9,
+          "total_delta_steps": -4498,
+          "total_delta_path_m": -516.2538021357551,
+          "total_delta_spl": 3.582727332322827
+        },
+        "1": {
+          "n": 0,
+          "success": 0,
+          "total_delta_steps": 0,
+          "total_delta_path_m": 0,
+          "total_delta_spl": 0
+        }
+      },
+      "bounded_oracle": {
+        "0": {
+          "n": 15,
+          "success": 9,
+          "total_delta_steps": -4568,
+          "total_delta_path_m": -520.0980431550935,
+          "total_delta_spl": 3.694359350913999
+        },
+        "1": {
+          "n": 0,
+          "success": 0,
+          "total_delta_steps": 0,
+          "total_delta_path_m": 0,
+          "total_delta_spl": 0
+        }
+      },
+      "bounded_oracle_or_continue": {
+        "0": {
+          "n": 15,
+          "success": 9,
+          "total_delta_steps": -2485,
+          "total_delta_path_m": -255.319756129316,
+          "total_delta_spl": 3.694359350913999
+        },
+        "1": {
+          "n": 0,
+          "success": 0,
+          "total_delta_steps": 0,
+          "total_delta_path_m": 0,
+          "total_delta_spl": 0
+        }
+      }
+    },
+    "all_registered": {
+      "immediate_stop": {
+        "0": {
+          "n": 57,
+          "success": 14,
+          "total_delta_steps": -15301,
+          "total_delta_path_m": -1804.5733910446656,
+          "total_delta_spl": 6.769542977805597
+        },
+        "1": {
+          "n": 32,
+          "success": 8,
+          "total_delta_steps": -3613,
+          "total_delta_path_m": -492.3861183323439,
+          "total_delta_spl": -4.382718859081153
+        }
+      },
+      "former_aim_servo": {
+        "0": {
+          "n": 57,
+          "success": 16,
+          "total_delta_steps": -14972,
+          "total_delta_path_m": -1793.1654775814754,
+          "total_delta_spl": 7.015653286327332
+        },
+        "1": {
+          "n": 32,
+          "success": 12,
+          "total_delta_steps": -3456,
+          "total_delta_path_m": -484.100435849699,
+          "total_delta_spl": -3.2710155207323295
+        }
+      },
+      "bounded_oracle": {
+        "0": {
+          "n": 57,
+          "success": 19,
+          "total_delta_steps": -15283,
+          "total_delta_path_m": -1801.710546942581,
+          "total_delta_spl": 8.418711865062969
+        },
+        "1": {
+          "n": 32,
+          "success": 15,
+          "total_delta_steps": -3596,
+          "total_delta_path_m": -489.13611877937876,
+          "total_delta_spl": -1.80960641029638
+        }
+      },
+      "bounded_oracle_or_continue": {
+        "0": {
+          "n": 57,
+          "success": 19,
+          "total_delta_steps": -5537,
+          "total_delta_path_m": -613.1438997674829,
+          "total_delta_spl": 8.418711865062969
+        },
+        "1": {
+          "n": 32,
+          "success": 32,
+          "total_delta_steps": -2204,
+          "total_delta_path_m": -294.06658743649825,
+          "total_delta_spl": 3.539085208628012
+        }
+      }
+    }
+  },
+  "elapsed_s": 107.28086846880615,
+  "python": "/home/zyq/miniconda3/envs/vlfm/bin/python",
+  "habitat": "0.2.5",
+  "hashes": {
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/named_review_20261207/geometry/source_d1a024c/beliefmapnav_failure_research/named_review_20261207/geometry/revocation_branches.py": "8ac71cb6238dfcd1bb4408f1a556fdf91e4c3e5833c08b488ab64c4dbb40a090",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/named_review_20261207/geometry/source_d1a024c/beliefmapnav_failure_research/named_review_20261207/geometry/terminal_branches.py": "7ff5e61c0b90b5785afacd69e02540ff29e74667653d472041966fdb60b1c0f4",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/named_review_20261207/geometry/revocations_01/revocations.jsonl": "699cbf4d0c9eba86b982f3f89b58df7ddd1d6dc5292771f3835349ea3156a696",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/named_review_20261207/geometry/revocations_01/extended_terminal.json": "1d3f5045bd7eccda053db5729be893df87f31e70e311fb3ec3550ef3d2b317de",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/diagnostics/module_events_02/timeline.jsonl.gz": "02ae2945d9319f579d0a0cb4860d1d1fc2d1a4df7483f6962cb0b62c68c74d71"
+  }
+}

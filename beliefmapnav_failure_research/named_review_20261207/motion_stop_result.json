@@ -1,0 +1,119 @@
+﻿{
+  "all_89": {
+    "signal": {
+      "n": 89,
+      "forward": 845,
+      "near_zero_forward": 198,
+      "any_near_zero": 49,
+      "any_over_20cm": 89,
+      "walk_m_min_median_max": [
+        0.21003499627113342,
+        1.5000004768371582,
+        3.2500007152557373
+      ],
+      "window_entirely_navigate": 89,
+      "previous_21_vs_revoke": {
+        "0_to_0": 65,
+        "1_to_1": 19,
+        "0_to_1": 3,
+        "1_to_0": 2
+      }
+    },
+    "contrasts": {
+      "baseline": {
+        "applied": 0,
+        "recovered": 0,
+        "regressed": 0,
+        "net_recovered": 0,
+        "sum_delta_spl": 0,
+        "sum_delta_steps": 0,
+        "sum_delta_path_m": 0
+      },
+      "always_stop": {
+        "applied": 89,
+        "recovered": 14,
+        "regressed": 24,
+        "net_recovered": -10,
+        "sum_delta_spl": 2.3868241187244417,
+        "sum_delta_steps": -18914,
+        "sum_delta_path_m": -2296.9595093770095
+      },
+      "any_forward_under_1cm": {
+        "applied": 49,
+        "recovered": 10,
+        "regressed": 14,
+        "net_recovered": -4,
+        "sum_delta_spl": 1.8089639228597663,
+        "sum_delta_steps": -9462,
+        "sum_delta_path_m": -1204.0996358443713
+      },
+      "oracle_if_pose_legal": {
+        "applied": 22,
+        "recovered": 14,
+        "regressed": 0,
+        "net_recovered": 14,
+        "sum_delta_spl": 8.534363047778973,
+        "sum_delta_steps": -5309,
+        "sum_delta_path_m": -618.1042915632875
+      }
+    }
+  },
+  "in_named_92": {
+    "signal": {
+      "n": 15,
+      "forward": 129,
+      "near_zero_forward": 18,
+      "any_near_zero": 6,
+      "any_over_20cm": 15,
+      "walk_m_min_median_max": [
+        0.23194529116153717,
+        1.499999761581421,
+        3.249999523162842
+      ],
+      "window_entirely_navigate": 15,
+      "previous_21_vs_revoke": {
+        "0_to_0": 8,
+        "1_to_1": 6,
+        "0_to_1": 1
+      }
+    },
+    "contrasts": {
+      "baseline": {
+        "applied": 0,
+        "recovered": 0,
+        "regressed": 0,
+        "net_recovered": 0,
+        "sum_delta_spl": 0,
+        "sum_delta_steps": 0,
+        "sum_delta_path_m": 0
+      },
+      "always_stop": {
+        "applied": 15,
+        "recovered": 7,
+        "regressed": 0,
+        "net_recovered": 7,
+        "sum_delta_spl": 3.291190667776967,
+        "sum_delta_steps": -4574,
+        "sum_delta_path_m": -520.9350364098146
+      },
+      "any_forward_under_1cm": {
+        "applied": 6,
+        "recovered": 5,
+        "regressed": 0,
+        "net_recovered": 5,
+        "sum_delta_spl": 1.8930232175110944,
+        "sum_delta_steps": -1620,
+        "sum_delta_path_m": -210.32009574354342
+      },
+      "oracle_if_pose_legal": {
+        "applied": 7,
+        "recovered": 7,
+        "regressed": 0,
+        "net_recovered": 7,
+        "sum_delta_spl": 3.291190667776967,
+        "sum_delta_steps": -2102,
+        "sum_delta_path_m": -244.90674106918922
+      }
+    }
+  }
+}

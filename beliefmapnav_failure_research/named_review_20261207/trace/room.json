@@ -1,0 +1,2809 @@
+{
+ "TEEsavR23oF:79": [
+  {
+   "t": 12,
+   "lf": 96383,
+   "panel": {
+    "selected": null,
+    "other": [
+     4,
+     4,
+     null,
+     0,
+     7
+    ],
+    "xy": [
+     428,
+     505
+    ]
+   }
+  },
+  {
+   "t": 55,
+   "lf": 96539,
+   "panel": {
+    "selected": null,
+    "other": [
+     4,
+     4,
+     9,
+     null,
+     null
+    ],
+    "xy": [
+     517,
+     545
+    ]
+   }
+  },
+  {
+   "t": 98,
+   "lf": 97523,
+   "panel": {
+    "selected": 0,
+    "other": [
+     4,
+     4,
+     null,
+     null,
+     0
+    ],
+    "xy": [
+     461,
+     638
+    ]
+   }
+  },
+  {
+   "t": 141,
+   "lf": 97662,
+   "panel": {
+    "selected": 4,
+    "other": [
+     4,
+     null,
+     7
+    ],
+    "xy": [
+     510,
+     441
+    ]
+   }
+  },
+  {
+   "t": 184,
+   "lf": 98209,
+   "panel": {
+    "selected": null,
+    "other": [
+     7
+    ],
+    "xy": [
+     551,
+     541
+    ]
+   }
+  },
+  {
+   "t": 227,
+   "lf": 98504,
+   "panel": {
+    "selected": null,
+    "other": [
+     7
+    ],
+    "xy": [
+     557,
+     543
+    ]
+   }
+  },
+  {
+   "t": 412,
+   "lf": 100530,
+   "panel": {
+    "selected": null,
+    "other": [],
+    "xy": null
+   }
+  },
+  {
+   "t": 455,
+   "lf": 100576,
+   "panel": {
+    "selected": null,
+    "other": [],
+    "xy": null
+   }
+  },
+  {
+   "t": 499,
+   "lf": 100767,
+   "panel": {
+    "selected": 7,
+    "other": [],
+    "xy": [
+     479,
+     661
+    ]
+   }
+  }
+ ],
+ "zt1RVoi7PcG:48": [
+  {
+   "t": 12,
+   "lf": 37066,
+   "panel": {
+    "selected": 6,
+    "other": [
+     null,
+     6,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0
+    ],
+    "xy": [
+     461,
+     477
+    ]
+   }
+  },
+  {
+   "t": 47,
+   "lf": 37171,
+   "panel": {
+    "selected": 6,
+    "other": [
+     6,
+     null,
+     null,
+     null,
+     6,
+     6,
+     null,
+     0
+    ],
+    "xy": [
+     486,
+     405
+    ]
+   }
+  },
+  {
+   "t": 83,
+   "lf": 37280,
+   "panel": {
+    "selected": 2,
+    "other": [
+     null,
+     2,
+     5,
+     6,
+     6,
+     null,
+     0
+    ],
+    "xy": [
+     552,
+     353
+    ]
+   }
+  },
+  {
+   "t": 119,
+   "lf": 37388,
+   "panel": {
+    "selected": null,
+    "other": [
+     4,
+     6,
+     6,
+     null,
+     0
+    ],
+    "xy": [
+     669,
+     370
+    ]
+   }
+  },
+  {
+   "t": 155,
+   "lf": 37496,
+   "panel": {
+    "selected": 4,
+    "other": [
+     6,
+     6,
+     null,
+     0
+    ],
+    "xy": [
+     620,
+     454
+    ]
+   }
+  },
+  {
+   "t": 190,
+   "lf": 37608,
+   "panel": {
+    "selected": null,
+    "other": [
+     0
+    ],
+    "xy": [
+     577,
+     552
+    ]
+   }
+  },
+  {
+   "t": 226,
+   "lf": 37687,
+   "panel": {
+    "selected": 5,
+    "other": [],
+    "xy": [
+     623,
+     560
+    ]
+   }
+  },
+  {
+   "t": 411,
+   "lf": 38538,
+   "panel": {
+    "selected": null,
+    "other": [],
+    "xy": null
+   }
+  },
+  {
+   "t": 499,
+   "lf": 39578,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     5,
+     null,
+     5,
+     null
+    ],
+    "xy": [
+     478,
+     452
+    ]
+   }
+  }
+ ],
+ "zt1RVoi7PcG:84": [
+  {
+   "t": 12,
+   "lf": 107315,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null
+    ],
+    "xy": [
+     520,
+     463
+    ]
+   }
+  },
+  {
+   "t": 61,
+   "lf": 107765,
+   "panel": {
+    "selected": null,
+    "other": [],
+    "xy": [
+     394,
+     546
+    ]
+   }
+  },
+  {
+   "t": 111,
+   "lf": 107879,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     9,
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     319,
+     539
+    ]
+   }
+  },
+  {
+   "t": 161,
+   "lf": 108027,
+   "panel": {
+    "selected": null,
+    "other": [
+     2,
+     null,
+     9,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     346,
+     437
+    ]
+   }
+  },
+  {
+   "t": 211,
+   "lf": 108178,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     376,
+     429
+    ]
+   }
+  },
+  {
+   "t": 261,
+   "lf": 108318,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     357,
+     340
+    ]
+   }
+  },
+  {
+   "t": 399,
+   "lf": 108958,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     9,
+     null
+    ],
+    "xy": null
+   }
+  },
+  {
+   "t": 449,
+   "lf": 109134,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null
+    ],
+    "xy": [
+     412,
+     354
+    ]
+   }
+  },
+  {
+   "t": 499,
+   "lf": 109194,
+   "panel": {
+    "selected": 7,
+    "other": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     521,
+     372
+    ]
+   }
+  }
+ ],
+ "p53SfW6mjZe:49": [
+  {
+   "t": 12,
+   "lf": 30510,
+   "panel": {
+    "selected": 2,
+    "other": [
+     null,
+     2,
+     5,
+     null,
+     4
+    ],
+    "xy": [
+     534,
+     484
+    ]
+   }
+  },
+  {
+   "t": 75,
+   "lf": 30703,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     2,
+     null,
+     null,
+     2,
+     null,
+     null,
+     6
+    ],
+    "xy": [
+     540,
+     627
+    ]
+   }
+  },
+  {
+   "t": 136,
+   "lf": 30904,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     2,
+     null,
+     null,
+     2,
+     null,
+     null,
+     9
+    ],
+    "xy": [
+     525,
+     763
+    ]
+   }
+  },
+  {
+   "t": 196,
+   "lf": 31107,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     2,
+     null,
+     null,
+     2,
+     3,
+     9
+    ],
+    "xy": [
+     620,
+     603
+    ]
+   }
+  },
+  {
+   "t": 257,
+   "lf": 31311,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     3,
+     9
+    ],
+    "xy": [
+     539,
+     404
+    ]
+   }
+  },
+  {
+   "t": 317,
+   "lf": 31520,
+   "panel": {
+    "selected": null,
+    "other": [
+     0,
+     null,
+     3,
+     9
+    ],
+    "xy": [
+     542,
+     404
+    ]
+   }
+  },
+  {
+   "t": 378,
+   "lf": 31627,
+   "panel": {
+    "selected": 0,
+    "other": [
+     0,
+     0,
+     0,
+     null,
+     3,
+     9
+    ],
+    "xy": [
+     584,
+     427
+    ]
+   }
+  },
+  {
+   "t": 438,
+   "lf": 31709,
+   "panel": {
+    "selected": null,
+    "other": [
+     3,
+     9
+    ],
+    "xy": [
+     652,
+     617
+    ]
+   }
+  },
+  {
+   "t": 499,
+   "lf": 31770,
+   "panel": {
+    "selected": 9,
+    "other": [
+     6,
+     3
+    ],
+    "xy": [
+     662,
+     721
+    ]
+   }
+  }
+ ],
+ "p53SfW6mjZe:50": [
+  {
+   "t": 12,
+   "lf": 32047,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     6,
+     null
+    ],
+    "xy": [
+     455,
+     520
+    ]
+   }
+  },
+  {
+   "t": 96,
+   "lf": 32264,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     2,
+     6,
+     null
+    ],
+    "xy": [
+     455,
+     520
+    ]
+   }
+  },
+  {
+   "t": 153,
+   "lf": 32765,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     2,
+     null,
+     2,
+     6,
+     null
+    ],
+    "xy": [
+     361,
+     497
+    ]
+   }
+  },
+  {
+   "t": 209,
+   "lf": 34129,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null,
+     2,
+     null,
+     null,
+     2,
+     null
+    ],
+    "xy": [
+     330,
+     559
+    ]
+   }
+  },
+  {
+   "t": 266,
+   "lf": 34290,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     2,
+     null,
+     null,
+     2,
+     7
+    ],
+    "xy": [
+     258,
+     492
+    ]
+   }
+  },
+  {
+   "t": 329,
+   "lf": 34430,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     2,
+     7
+    ],
+    "xy": [
+     566,
+     434
+    ]
+   }
+  },
+  {
+   "t": 386,
+   "lf": 34637,
+   "panel": {
+    "selected": 0,
+    "other": [
+     0,
+     4,
+     2,
+     7
+    ],
+    "xy": [
+     522,
+     359
+    ]
+   }
+  },
+  {
+   "t": 442,
+   "lf": 34735,
+   "panel": {
+    "selected": 0,
+    "other": [
+     0,
+     0,
+     null,
+     4,
+     7
+    ],
+    "xy": [
+     564,
+     368
+    ]
+   }
+  },
+  {
+   "t": 499,
+   "lf": 34810,
+   "panel": {
+    "selected": 0,
+    "other": [
+     0,
+     4,
+     7
+    ],
+    "xy": [
+     596,
+     397
+    ]
+   }
+  }
+ ],
+ "p53SfW6mjZe:91": [
+  {
+   "t": 12,
+   "lf": 127096,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     6,
+     6,
+     null
+    ],
+    "xy": [
+     469,
+     452
+    ]
+   }
+  },
+  {
+   "t": 76,
+   "lf": 127498,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null,
+     null,
+     6,
+     null,
+     9,
+     null,
+     null
+    ],
+    "xy": [
+     389,
+     567
+    ]
+   }
+  },
+  {
+   "t": 136,
+   "lf": 127670,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     6,
+     null,
+     9,
+     7
+    ],
+    "xy": [
+     300,
+     536
+    ]
+   }
+  },
+  {
+   "t": 197,
+   "lf": 127835,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     7
+    ],
+    "xy": [
+     406,
+     456
+    ]
+   }
+  },
+  {
+   "t": 257,
+   "lf": 128026,
+   "panel": {
+    "selected": 4,
+    "other": [
+     9,
+     0,
+     0,
+     null,
+     null,
+     null,
+     null,
+     7
+    ],
+    "xy": [
+     443,
+     365
+    ]
+   }
+  },
+  {
+   "t": 317,
+   "lf": 128160,
+   "panel": {
+    "selected": 0,
+    "other": [
+     9,
+     0,
+     4,
+     null,
+     7
+    ],
+    "xy": [
+     576,
+     353
+    ]
+   }
+  },
+  {
+   "t": 378,
+   "lf": 128377,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     7
+    ],
+    "xy": [
+     529,
+     296
+    ]
+   }
+  },
+  {
+   "t": 438,
+   "lf": 128545,
+   "panel": {
+    "selected": 0,
+    "other": [
+     null,
+     null,
+     null,
+     7
+    ],
+    "xy": [
+     520,
+     246
+    ]
+   }
+  },
+  {
+   "t": 499,
+   "lf": 128698,
+   "panel": {
+    "selected": 4,
+    "other": [
+     null,
+     7
+    ],
+    "xy": [
+     440,
+     376
+    ]
+   }
+  }
+ ],
+ "p53SfW6mjZe:98": [
+  {
+   "t": 12,
+   "lf": 137195,
+   "panel": {
+    "selected": 4,
+    "other": [
+     4,
+     2,
+     null,
+     null,
+     2
+    ],
+    "xy": [
+     438,
+     508
+    ]
+   }
+  },
+  {
+   "t": 74,
+   "lf": 137581,
+   "panel": {
+    "selected": 0,
+    "other": [
+     null,
+     null,
+     null,
+     0,
+     2,
+     2,
+     null
+    ],
+    "xy": [
+     543,
+     578
+    ]
+   }
+  },
+  {
+   "t": 135,
+   "lf": 137894,
+   "panel": {
+    "selected": 0,
+    "other": [
+     null,
+     0,
+     null,
+     0,
+     2,
+     2,
+     2
+    ],
+    "xy": [
+     567,
+     571
+    ]
+   }
+  },
+  {
+   "t": 195,
+   "lf": 138064,
+   "panel": {
+    "selected": null,
+    "other": [
+     0,
+     6,
+     0,
+     0,
+     null,
+     null,
+     2,
+     null,
+     0,
+     null
+    ],
+    "xy": [
+     383,
+     522
+    ]
+   }
+  },
+  {
+   "t": 256,
+   "lf": 138477,
+   "panel": {
+    "selected": null,
+    "other": [
+     9,
+     null,
+     0,
+     0,
+     0,
+     6,
+     null,
+     5
+    ],
+    "xy": [
+     457,
+     630
+    ]
+   }
+  },
+  {
+   "t": 317,
+   "lf": 138720,
+   "panel": {
+    "selected": null,
+    "other": [
+     9,
+     null,
+     0,
+     0,
+     0,
+     6
+    ],
+    "xy": [
+     567,
+     598
+    ]
+   }
+  },
+  {
+   "t": 377,
+   "lf": 138941,
+   "panel": {
+    "selected": 0,
+    "other": [
+     9,
+     null,
+     0,
+     0,
+     6,
+     null
+    ],
+    "xy": [
+     540,
+     577
+    ]
+   }
+  },
+  {
+   "t": 438,
+   "lf": 139147,
+   "panel": {
+    "selected": 0,
+    "other": [
+     9,
+     null,
+     0,
+     0,
+     6,
+     null
+    ],
+    "xy": [
+     540,
+     577
+    ]
+   }
+  },
+  {
+   "t": 499,
+   "lf": 139864,
+   "panel": {
+    "selected": null,
+    "other": [
+     9,
+     9,
+     0,
+     0,
+     0,
+     6,
+     null
+    ],
+    "xy": [
+     325,
+     495
+    ]
+   }
+  }
+ ],
+ "mv2HUxq3B53:11": [
+  {
+   "t": 12,
+   "lf": 192754,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     3,
+     null
+    ],
+    "xy": [
+     555,
+     534
+    ]
+   }
+  },
+  {
+   "t": 72,
+   "lf": 192997,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     3,
+     9,
+     9,
+     9,
+     null,
+     0
+    ],
+    "xy": [
+     590,
+     547
+    ]
+   }
+  },
+  {
+   "t": 133,
+   "lf": 193191,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null,
+     null,
+     3,
+     0,
+     null,
+     null,
+     null,
+     3
+    ],
+    "xy": [
+     554,
+     536
+    ]
+   }
+  },
+  {
+   "t": 194,
+   "lf": 193694,
+   "panel": {
+    "selected": 2,
+    "other": [
+     null,
+     null,
+     3,
+     3,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     549,
+     572
+    ]
+   }
+  },
+  {
+   "t": 255,
+   "lf": 195727,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     3,
+     3,
+     2,
+     null,
+     0,
+     null,
+     null
+    ],
+    "xy": [
+     562,
+     611
+    ]
+   }
+  },
+  {
+   "t": 316,
+   "lf": 195921,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     3,
+     3,
+     null,
+     0,
+     null,
+     null
+    ],
+    "xy": [
+     484,
+     614
+    ]
+   }
+  },
+  {
+   "t": 377,
+   "lf": 196104,
+   "panel": {
+    "selected": 7,
+    "other": [
+     null,
+     null,
+     3,
+     3,
+     null,
+     null
+    ],
+    "xy": [
+     676,
+     676
+    ]
+   }
+  },
+  {
+   "t": 438,
+   "lf": 196287,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null,
+     null,
+     3,
+     3,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     585,
+     792
+    ]
+   }
+  },
+  {
+   "t": 499,
+   "lf": 196479,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null,
+     null,
+     3,
+     3,
+     null,
+     9,
+     null,
+     3,
+     null,
+     3,
+     3
+    ],
+    "xy": [
+     647,
+     828
+    ]
+   }
+  }
+ ],
+ "mv2HUxq3B53:34": [
+  {
+   "t": 12,
+   "lf": 235809,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     448,
+     470
+    ]
+   }
+  },
+  {
+   "t": 72,
+   "lf": 235991,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     451,
+     417
+    ]
+   }
+  },
+  {
+   "t": 133,
+   "lf": 236176,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     3,
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     431,
+     395
+    ]
+   }
+  },
+  {
+   "t": 194,
+   "lf": 236359,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     2,
+     null,
+     null
+    ],
+    "xy": [
+     571,
+     522
+    ]
+   }
+  },
+  {
+   "t": 255,
+   "lf": 236566,
+   "panel": {
+    "selected": 2,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     452,
+     419
+    ]
+   }
+  },
+  {
+   "t": 316,
+   "lf": 236749,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     541,
+     349
+    ]
+   }
+  },
+  {
+   "t": 377,
+   "lf": 236932,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     449,
+     349
+    ]
+   }
+  },
+  {
+   "t": 438,
+   "lf": 237115,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     449,
+     349
+    ]
+   }
+  },
+  {
+   "t": 499,
+   "lf": 237298,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     311,
+     452
+    ]
+   }
+  }
+ ],
+ "mv2HUxq3B53:47": [
+  {
+   "t": 12,
+   "lf": 253092,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     455,
+     484
+    ]
+   }
+  },
+  {
+   "t": 72,
+   "lf": 253338,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     0,
+     null,
+     null
+    ],
+    "xy": [
+     400,
+     551
+    ]
+   }
+  },
+  {
+   "t": 133,
+   "lf": 253521,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     9,
+     9,
+     3,
+     null,
+     null,
+     0,
+     null,
+     9,
+     null
+    ],
+    "xy": [
+     368,
+     622
+    ]
+   }
+  },
+  {
+   "t": 194,
+   "lf": 253711,
+   "panel": {
+    "selected": 2,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     9,
+     9,
+     3,
+     null,
+     null,
+     2,
+     5,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     471,
+     564
+    ]
+   }
+  },
+  {
+   "t": 255,
+   "lf": 253894,
+   "panel": {
+    "selected": 0,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     9,
+     9,
+     3,
+     null,
+     0,
+     5,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     518,
+     539
+    ]
+   }
+  },
+  {
+   "t": 316,
+   "lf": 254077,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     9,
+     9,
+     3,
+     0,
+     null,
+     0,
+     5,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     545,
+     527
+    ]
+   }
+  },
+  {
+   "t": 377,
+   "lf": 254313,
+   "panel": {
+    "selected": 0,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     9,
+     9,
+     3,
+     0,
+     null,
+     5,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     539,
+     564
+    ]
+   }
+  },
+  {
+   "t": 438,
+   "lf": 254494,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     9,
+     9,
+     3,
+     null,
+     5,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     437,
+     379
+    ]
+   }
+  },
+  {
+   "t": 499,
+   "lf": 254555,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     9,
+     9,
+     3,
+     null,
+     5,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     554,
+     426
+    ]
+   }
+  }
+ ],
+ "mv2HUxq3B53:78": [
+  {
+   "t": 12,
+   "lf": 294748,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     9,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     487,
+     571
+    ]
+   }
+  },
+  {
+   "t": 72,
+   "lf": 297466,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null,
+     9,
+     null,
+     null,
+     null,
+     null,
+     null,
+     3
+    ],
+    "xy": [
+     580,
+     549
+    ]
+   }
+  },
+  {
+   "t": 133,
+   "lf": 299429,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null,
+     9,
+     null,
+     null,
+     null,
+     9,
+     null,
+     3
+    ],
+    "xy": [
+     545,
+     512
+    ]
+   }
+  },
+  {
+   "t": 194,
+   "lf": 300809,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     9,
+     2,
+     null,
+     9,
+     null,
+     9,
+     null,
+     3
+    ],
+    "xy": [
+     531,
+     484
+    ]
+   }
+  },
+  {
+   "t": 255,
+   "lf": 300989,
+   "panel": {
+    "selected": null,
+    "other": [
+     9,
+     null,
+     6,
+     null,
+     2,
+     null,
+     null,
+     3
+    ],
+    "xy": [
+     673,
+     419
+    ]
+   }
+  },
+  {
+   "t": 316,
+   "lf": 301169,
+   "panel": {
+    "selected": 9,
+    "other": [
+     9,
+     0,
+     null,
+     9,
+     null,
+     9,
+     null,
+     2,
+     null,
+     null,
+     3
+    ],
+    "xy": [
+     777,
+     521
+    ]
+   }
+  },
+  {
+   "t": 377,
+   "lf": 301338,
+   "panel": {
+    "selected": null,
+    "other": [
+     9,
+     0,
+     null,
+     9,
+     null,
+     9,
+     null,
+     2,
+     null,
+     null,
+     null,
+     7,
+     null,
+     7,
+     3
+    ],
+    "xy": [
+     807,
+     480
+    ]
+   }
+  },
+  {
+   "t": 438,
+   "lf": 301523,
+   "panel": {
+    "selected": 9,
+    "other": [
+     9,
+     0,
+     null,
+     9,
+     null,
+     9,
+     7,
+     2,
+     null,
+     null,
+     null,
+     3,
+     null
+    ],
+    "xy": [
+     835,
+     430
+    ]
+   }
+  },
+  {
+   "t": 499,
+   "lf": 302246,
+   "panel": {
+    "selected": 5,
+    "other": [
+     9,
+     0,
+     null,
+     9,
+     null,
+     9,
+     null,
+     9,
+     7,
+     2,
+     null,
+     null,
+     null,
+     3,
+     null
+    ],
+    "xy": [
+     792,
+     438
+    ]
+   }
+  }
+ ],
+ "DYehNKdT76V:2": [
+  {
+   "t": 12,
+   "lf": 140357,
+   "panel": {
+    "selected": 3,
+    "other": [
+     9,
+     null,
+     null
+    ],
+    "xy": [
+     477,
+     475
+    ]
+   }
+  },
+  {
+   "t": 63,
+   "lf": 141348,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     9,
+     9,
+     9,
+     null
+    ],
+    "xy": [
+     429,
+     416
+    ]
+   }
+  },
+  {
+   "t": 115,
+   "lf": 141659,
+   "panel": {
+    "selected": 0,
+    "other": [
+     null,
+     null,
+     9,
+     null,
+     null,
+     9,
+     null
+    ],
+    "xy": [
+     413,
+     428
+    ]
+   }
+  },
+  {
+   "t": 166,
+   "lf": 141883,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     9,
+     null,
+     0,
+     9,
+     null
+    ],
+    "xy": [
+     429,
+     416
+    ]
+   }
+  },
+  {
+   "t": 218,
+   "lf": 142108,
+   "panel": {
+    "selected": null,
+    "other": [
+     9,
+     3,
+     5,
+     null,
+     null,
+     null,
+     null,
+     0,
+     9,
+     null
+    ],
+    "xy": [
+     292,
+     291
+    ]
+   }
+  },
+  {
+   "t": 270,
+   "lf": 142867,
+   "panel": {
+    "selected": null,
+    "other": [
+     8,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     429,
+     416
+    ]
+   }
+  },
+  {
+   "t": 321,
+   "lf": 143031,
+   "panel": {
+    "selected": null,
+    "other": [
+     8
+    ],
+    "xy": null
+   }
+  },
+  {
+   "t": 447,
+   "lf": 147149,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     0,
+     0
+    ],
+    "xy": null
+   }
+  },
+  {
+   "t": 499,
+   "lf": 147210,
+   "panel": {
+    "selected": null,
+    "other": [
+     0,
+     0
+    ],
+    "xy": [
+     431,
+     331
+    ]
+   }
+  }
+ ],
+ "DYehNKdT76V:23": [
+  {
+   "t": 12,
+   "lf": 188182,
+   "panel": {
+    "selected": null,
+    "other": [
+     3
+    ],
+    "xy": [
+     532,
+     502
+    ]
+   }
+  },
+  {
+   "t": 63,
+   "lf": 188591,
+   "panel": {
+    "selected": null,
+    "other": [
+     6,
+     null,
+     2,
+     null
+    ],
+    "xy": null
+   }
+  },
+  {
+   "t": 115,
+   "lf": 189043,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     530,
+     436
+    ]
+   }
+  },
+  {
+   "t": 167,
+   "lf": 189184,
+   "panel": {
+    "selected": 0,
+    "other": [
+     0,
+     0,
+     null
+    ],
+    "xy": [
+     553,
+     358
+    ]
+   }
+  },
+  {
+   "t": 270,
+   "lf": 189691,
+   "panel": {
+    "selected": 3,
+    "other": [
+     null,
+     null,
+     9,
+     9,
+     0,
+     9
+    ],
+    "xy": [
+     548,
+     279
+    ]
+   }
+  },
+  {
+   "t": 343,
+   "lf": 190023,
+   "panel": {
+    "selected": null,
+    "other": [
+     9
+    ],
+    "xy": null
+   }
+  },
+  {
+   "t": 395,
+   "lf": 190082,
+   "panel": {
+    "selected": 0,
+    "other": [
+     9
+    ],
+    "xy": [
+     502,
+     448
+    ]
+   }
+  },
+  {
+   "t": 447,
+   "lf": 190929,
+   "panel": {
+    "selected": null,
+    "other": [
+     9,
+     null
+    ],
+    "xy": [
+     502,
+     512
+    ]
+   }
+  },
+  {
+   "t": 499,
+   "lf": 191400,
+   "panel": {
+    "selected": null,
+    "other": [
+     9,
+     null
+    ],
+    "xy": null
+   }
+  }
+ ],
+ "DYehNKdT76V:68": [
+  {
+   "t": 12,
+   "lf": 353076,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null,
+     0,
+     null,
+     9
+    ],
+    "xy": [
+     516,
+     525
+    ]
+   }
+  },
+  {
+   "t": 56,
+   "lf": 353523,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null,
+     null,
+     null,
+     0,
+     9,
+     9,
+     9,
+     null
+    ],
+    "xy": [
+     613,
+     564
+    ]
+   }
+  },
+  {
+   "t": 101,
+   "lf": 354261,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     0,
+     9,
+     null
+    ],
+    "xy": [
+     630,
+     486
+    ]
+   }
+  },
+  {
+   "t": 146,
+   "lf": 354341,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     0,
+     9
+    ],
+    "xy": [
+     562,
+     449
+    ]
+   }
+  },
+  {
+   "t": 191,
+   "lf": 354928,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null,
+     null,
+     null,
+     0
+    ],
+    "xy": [
+     509,
+     523
+    ]
+   }
+  },
+  {
+   "t": 236,
+   "lf": 355020,
+   "panel": {
+    "selected": 7,
+    "other": [
+     null,
+     0
+    ],
+    "xy": [
+     505,
+     462
+    ]
+   }
+  },
+  {
+   "t": 281,
+   "lf": 355539,
+   "panel": {
+    "selected": 5,
+    "other": [
+     5
+    ],
+    "xy": [
+     478,
+     394
+    ]
+   }
+  },
+  {
+   "t": 326,
+   "lf": 355672,
+   "panel": {
+    "selected": 7,
+    "other": [
+     5,
+     9,
+     5
+    ],
+    "xy": [
+     411,
+     347
+    ]
+   }
+  },
+  {
+   "t": 450,
+   "lf": 356053,
+   "panel": {
+    "selected": null,
+    "other": [
+     null
+    ],
+    "xy": null
+   }
+  }
+ ],
+ "p53SfW6mjZe:21": [
+  {
+   "t": 12,
+   "lf": 516387,
+   "panel": {
+    "selected": null,
+    "other": [
+     0,
+     0,
+     null
+    ],
+    "xy": [
+     475,
+     527
+    ]
+   }
+  },
+  {
+   "t": 72,
+   "lf": 516567,
+   "panel": {
+    "selected": 0,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     0
+    ],
+    "xy": [
+     493,
+     452
+    ]
+   }
+  },
+  {
+   "t": 133,
+   "lf": 516766,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     0,
+     null,
+     0,
+     null,
+     null,
+     0,
+     0
+    ],
+    "xy": [
+     590,
+     536
+    ]
+   }
+  },
+  {
+   "t": 195,
+   "lf": 516951,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     2,
+     null,
+     null,
+     0,
+     null,
+     null,
+     0,
+     null,
+     0
+    ],
+    "xy": [
+     703,
+     500
+    ]
+   }
+  },
+  {
+   "t": 256,
+   "lf": 517352,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     2,
+     9,
+     null,
+     null,
+     0,
+     null,
+     null,
+     0,
+     null,
+     0
+    ],
+    "xy": [
+     832,
+     510
+    ]
+   }
+  },
+  {
+   "t": 317,
+   "lf": 517716,
+   "panel": {
+    "selected": null,
+    "other": [
+     9,
+     null,
+     2,
+     null,
+     0,
+     9,
+     null,
+     0,
+     null,
+     0
+    ],
+    "xy": [
+     677,
+     419
+    ]
+   }
+  },
+  {
+   "t": 377,
+   "lf": 517896,
+   "panel": {
+    "selected": 9,
+    "other": [
+     9,
+     0,
+     null,
+     0,
+     null,
+     0
+    ],
+    "xy": [
+     751,
+     470
+    ]
+   }
+  },
+  {
+   "t": 438,
+   "lf": 518579,
+   "panel": {
+    "selected": null,
+    "other": [
+     9,
+     0,
+     null
+    ],
+    "xy": [
+     576,
+     540
+    ]
+   }
+  },
+  {
+   "t": 499,
+   "lf": 518784,
+   "panel": {
+    "selected": 9,
+    "other": [
+     0
+    ],
+    "xy": [
+     794,
+     368
+    ]
+   }
+  }
+ ],
+ "wcojb4TFT35:69": [
+  {
+   "t": 12,
+   "lf": 252231,
+   "panel": {
+    "selected": 3,
+    "other": [
+     null,
+     0,
+     null
+    ],
+    "xy": [
+     534,
+     480
+    ]
+   }
+  },
+  {
+   "t": 43,
+   "lf": 252322,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     9,
+     9,
+     null,
+     7
+    ],
+    "xy": [
+     561,
+     503
+    ]
+   }
+  },
+  {
+   "t": 75,
+   "lf": 252402,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     2,
+     2
+    ],
+    "xy": null
+   }
+  },
+  {
+   "t": 106,
+   "lf": 252506,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     9,
+     null
+    ],
+    "xy": [
+     494,
+     616
+    ]
+   }
+  },
+  {
+   "t": 138,
+   "lf": 252556,
+   "panel": {
+    "selected": 0,
+    "other": [
+     null,
+     9,
+     null,
+     0
+    ],
+    "xy": [
+     491,
+     713
+    ]
+   }
+  },
+  {
+   "t": 170,
+   "lf": 252614,
+   "panel": {
+    "selected": 0,
+    "other": [
+     null,
+     9
+    ],
+    "xy": [
+     441,
+     699
+    ]
+   }
+  },
+  {
+   "t": 209,
+   "lf": 252654,
+   "panel": {
+    "selected": 9,
+    "other": [
+     null
+    ],
+    "xy": [
+     573,
+     451
+    ]
+   }
+  },
+  {
+   "t": 241,
+   "lf": 252715,
+   "panel": {
+    "selected": null,
+    "other": [
+     null
+    ],
+    "xy": [
+     573,
+     451
+    ]
+   }
+  },
+  {
+   "t": 273,
+   "lf": 252753,
+   "panel": {
+    "selected": null,
+    "other": [
+     null
+    ],
+    "xy": null
+   }
+  }
+ ],
+ "Dd4bFSTQ8gi:55": [
+  {
+   "t": 12,
+   "lf": 439217,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     0,
+     0,
+     null,
+     null
+    ],
+    "xy": [
+     512,
+     524
+    ]
+   }
+  },
+  {
+   "t": 71,
+   "lf": 439395,
+   "panel": {
+    "selected": 2,
+    "other": [
+     null,
+     null,
+     null
+    ],
+    "xy": [
+     618,
+     529
+    ]
+   }
+  },
+  {
+   "t": 131,
+   "lf": 439573,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     9,
+     null,
+     null,
+     0,
+     null,
+     null,
+     9,
+     null,
+     9
+    ],
+    "xy": [
+     593,
+     685
+    ]
+   }
+  },
+  {
+   "t": 190,
+   "lf": 439858,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     7,
+     0,
+     null,
+     7,
+     null,
+     null,
+     9
+    ],
+    "xy": [
+     577,
+     632
+    ]
+   }
+  },
+  {
+   "t": 250,
+   "lf": 440038,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     0,
+     7,
+     null,
+     9
+    ],
+    "xy": [
+     551,
+     678
+    ]
+   }
+  },
+  {
+   "t": 309,
+   "lf": 440215,
+   "panel": {
+    "selected": null,
+    "other": [
+     null,
+     null,
+     null,
+     null,
+     9
+    ],
+    "xy": [
+     662,
+     612
+    ]
+   }
+  },
+  {
+   "t": 369,
+   "lf": 440395,
+   "panel": {
+    "selected": null,
+    "other": [
+     9
+    ],
+    "xy": [
+     417,
+     483
+    ]
+   }
+  },
+  {
+   "t": 428,
+   "lf": 440562,
+   "panel": {
+    "selected": 9,
+    "other": [],
+    "xy": [
+     616,
+     742
+    ]
+   }
+  },
+  {
+   "t": 488,
+   "lf": 440740,
+   "panel": {
+    "selected": null,
+    "other": [
+     9
+    ],
+    "xy": null
+   }
+  }
+ ]
+}

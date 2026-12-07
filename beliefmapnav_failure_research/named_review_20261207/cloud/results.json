@@ -1,0 +1,210 @@
+{
+  "deployed_map": "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/vlfm/mapping/object_point_cloud_map.py",
+  "map_sha256": "28640b5c2193419cba994608d833a1f5e11d120c42642dd45d89edcf92e81066",
+  "depth_filter_sha256": "f0582b5636060d885963bbfb144a8456049fe63bcae755e71ed227b8b1674bbc",
+  "script_sha256": "cd2d233f61a3ab3519823e5484be65df87d83f583fe304dba909fab8ebff06f1",
+  "sam_summary_sha256": "de61009d6ac72a4af2a7fb12107d7b0543418396e385656f03257e5b91444cae",
+  "frame": "camera-centred rigid coordinates; no world goal/stop inferred",
+  "conditioned_on": "single provided SAM mask; passed application class/verification gate; no VQA implied",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "results": [
+    {
+      "uid": "bxsVRursffK:51",
+      "t": 200,
+      "source_payload_sha256": "94c70a18eeb43b42fea823a72fe42692c698808f56d15e31c0a1a756619cff47",
+      "mask_pixels": 24585,
+      "original_class_gate": false,
+      "too_offset": false,
+      "mask_iou": 0.7177740129640542,
+      "params": {
+        "min_depth": 0.5,
+        "max_depth": 5.0,
+        "hfov": 79,
+        "focal": 388.1910413097385,
+        "erosion": 5
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "written": 5000,
+          "cluster_size": 5000,
+          "nearest_3d_m": 1.9785977489057618
+        },
+        {
+          "seed": 1,
+          "written": 5000,
+          "cluster_size": 5000,
+          "nearest_3d_m": 1.9785712326336382
+        },
+        {
+          "seed": 2,
+          "written": 5000,
+          "cluster_size": 5000,
+          "nearest_3d_m": 1.978657168126419
+        },
+        {
+          "seed": 3,
+          "written": 5000,
+          "cluster_size": 5000,
+          "nearest_3d_m": 1.97879496996603
+        },
+        {
+          "seed": 4,
+          "written": 5000,
+          "cluster_size": 5000,
+          "nearest_3d_m": 1.9784985225159228
+        }
+      ]
+    },
+    {
+      "uid": "bxsVRursffK:95",
+      "t": 70,
+      "source_payload_sha256": "d51db3b8b6fda0639547652c6811ee0b634b768fdba1b0c6f578042736c08e46",
+      "mask_pixels": 18693,
+      "original_class_gate": false,
+      "too_offset": false,
+      "mask_iou": 0.8138297872340425,
+      "params": {
+        "min_depth": 0.5,
+        "max_depth": 5.0,
+        "hfov": 79,
+        "focal": 388.1910413097385,
+        "erosion": 5
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "written": 5000,
+          "cluster_size": 5000,
+          "nearest_3d_m": 1.793284776719261
+        },
+        {
+          "seed": 1,
+          "written": 5000,
+          "cluster_size": 5000,
+          "nearest_3d_m": 1.793284776719261
+        },
+        {
+          "seed": 2,
+          "written": 5000,
+          "cluster_size": 5000,
+          "nearest_3d_m": 1.7929953267364631
+        },
+        {
+          "seed": 3,
+          "written": 5000,
+          "cluster_size": 5000,
+          "nearest_3d_m": 1.7929953267364631
+        },
+        {
+          "seed": 4,
+          "written": 5000,
+          "cluster_size": 5000,
+          "nearest_3d_m": 1.79385506127294
+        }
+      ]
+    },
+    {
+      "uid": "XB4GS9ShBRE:23",
+      "t": 350,
+      "source_payload_sha256": "0d01e5f22589effd10aef74983773a4a6ce53ae0d0e036bace9d0e0324e89cb1",
+      "mask_pixels": 46633,
+      "original_class_gate": true,
+      "too_offset": false,
+      "mask_iou": 0.9825195644777135,
+      "params": {
+        "min_depth": 0.5,
+        "max_depth": 5.0,
+        "hfov": 79,
+        "focal": 388.1910413097385,
+        "erosion": 5
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "written": 0,
+          "cluster_size": 5000,
+          "nearest_3d_m": 0.8586865688837202
+        },
+        {
+          "seed": 1,
+          "written": 0,
+          "cluster_size": 5000,
+          "nearest_3d_m": 0.8587284185760762
+        },
+        {
+          "seed": 2,
+          "written": 0,
+          "cluster_size": 5000,
+          "nearest_3d_m": 0.8586865688837202
+        },
+        {
+          "seed": 3,
+          "written": 0,
+          "cluster_size": 5000,
+          "nearest_3d_m": 0.8587245948767057
+        },
+        {
+          "seed": 4,
+          "written": 0,
+          "cluster_size": 5000,
+          "nearest_3d_m": 0.8587284185760762
+        }
+      ]
+    },
+    {
+      "uid": "bxsVRursffK:19",
+      "t": 40,
+      "source_payload_sha256": "2bc94547678791c0b4688ad889fe702feaf55e870aef1471d7aeec5211e67985",
+      "mask_pixels": 41417,
+      "original_class_gate": true,
+      "too_offset": false,
+      "mask_iou": 0.9752585107889891,
+      "params": {
+        "min_depth": 0.5,
+        "max_depth": 5.0,
+        "hfov": 79,
+        "focal": 388.1910413097385,
+        "erosion": 5
+      },
+      "trials": [
+        {
+          "seed": 0,
+          "written": 0,
+          "cluster_size": 5000,
+          "nearest_3d_m": 0.568122446167065
+        },
+        {
+          "seed": 1,
+          "written": 0,
+          "cluster_size": 5000,
+          "nearest_3d_m": 0.5683066754455127
+        },
+        {
+          "seed": 2,
+          "written": 0,
+          "cluster_size": 5000,
+          "nearest_3d_m": 0.568122446167065
+        },
+        {
+          "seed": 3,
+          "written": 0,
+          "cluster_size": 5000,
+          "nearest_3d_m": 0.5687753361439934
+        },
+        {
+          "seed": 4,
+          "written": 0,
+          "cluster_size": 5000,
+          "nearest_3d_m": 0.568437366549163
+        }
+      ]
+    }
+  ]
+}

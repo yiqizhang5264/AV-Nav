@@ -1,0 +1,122 @@
+[
+  {
+    "uid": "bxsVRursffK:51",
+    "t": 200,
+    "npz": "bxsVRursffK_51_200.npz",
+    "sha256": "94c70a18eeb43b42fea823a72fe42692c698808f56d15e31c0a1a756619cff47",
+    "depth_sensor": {
+      "type": "HabitatSimDepthSensor",
+      "height": 480,
+      "width": 640,
+      "position": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "orientation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hfov": 79,
+      "sensor_subtype": "PINHOLE",
+      "noise_model": "None",
+      "noise_model_kwargs": {},
+      "min_depth": 0.5,
+      "max_depth": 5.0,
+      "normalize_depth": true
+    },
+    "source_frame": "e84ea6fae3e5a87c91b3ee62b25cda3c39a345844fd870cc1a92f79c0c0240d2",
+    "annotation_sha256": "6d9bccf1bafcc236f7c73d99f18f9ed617c9708b9bb13def7937bca669bc6aea"
+  },
+  {
+    "uid": "bxsVRursffK:95",
+    "t": 70,
+    "npz": "bxsVRursffK_95_70.npz",
+    "sha256": "d51db3b8b6fda0639547652c6811ee0b634b768fdba1b0c6f578042736c08e46",
+    "depth_sensor": {
+      "type": "HabitatSimDepthSensor",
+      "height": 480,
+      "width": 640,
+      "position": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "orientation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hfov": 79,
+      "sensor_subtype": "PINHOLE",
+      "noise_model": "None",
+      "noise_model_kwargs": {},
+      "min_depth": 0.5,
+      "max_depth": 5.0,
+      "normalize_depth": true
+    },
+    "source_frame": "1b1e142f2121fe97c4b9b9f0ceba2f01abc245eb0afdbb87af0e8160e359b430",
+    "annotation_sha256": "cebf8e54298a9c2c9c4bf15a911de60aba99e7e39e3893da3fbae25d5b25cfa6"
+  },
+  {
+    "uid": "XB4GS9ShBRE:23",
+    "t": 350,
+    "npz": "XB4GS9ShBRE_23_350.npz",
+    "sha256": "0d01e5f22589effd10aef74983773a4a6ce53ae0d0e036bace9d0e0324e89cb1",
+    "depth_sensor": {
+      "type": "HabitatSimDepthSensor",
+      "height": 480,
+      "width": 640,
+      "position": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "orientation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hfov": 79,
+      "sensor_subtype": "PINHOLE",
+      "noise_model": "None",
+      "noise_model_kwargs": {},
+      "min_depth": 0.5,
+      "max_depth": 5.0,
+      "normalize_depth": true
+    },
+    "source_frame": "f9b5ee539e271aaf1d6c6cd37265150d73294d34af902983ae6da2993706afa1",
+    "annotation_sha256": "b3706a668e9736d249a9d047fd3bdf3212d46b6976616ebfb7aab875ca3cec7b"
+  },
+  {
+    "uid": "bxsVRursffK:19",
+    "t": 40,
+    "npz": "bxsVRursffK_19_40.npz",
+    "sha256": "2bc94547678791c0b4688ad889fe702feaf55e870aef1471d7aeec5211e67985",
+    "depth_sensor": {
+      "type": "HabitatSimDepthSensor",
+      "height": 480,
+      "width": 640,
+      "position": [
+        0.0,
+        0.88,
+        0.0
+      ],
+      "orientation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "hfov": 79,
+      "sensor_subtype": "PINHOLE",
+      "noise_model": "None",
+      "noise_model_kwargs": {},
+      "min_depth": 0.5,
+      "max_depth": 5.0,
+      "normalize_depth": true
+    },
+    "source_frame": "2ccacc87fde259bcaf442c541ca8b7b1b227e595d3218218c8a812fafea27ea7",
+    "annotation_sha256": "105fae46b5f04ff54d861d4c1c406780437f66f034cae7f286b49cb058592477"
+  }
+]

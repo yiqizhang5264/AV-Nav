@@ -1,5 +1,7 @@
 # 证据索引
 
+2026-12-07 的 [92 集完整报告](named_review_20261207/研究分析报告.md) 可按 UID 定位每一条原文件、stdout 行、关键帧与动作分支。[文件身份](named_review_20261207/media_index.json) · [原动作与个体时段](named_review_20261207/trace/episodes.json.gz) · [真实视角与模型](named_review_20261207/semantic/observations.jsonl.gz) · [客户端输入干预](named_review_20261207/semantic/dino_pairs.jsonl.gz) · [撤销决策反事实](named_review_20261207/geometry/revocations.jsonl.gz)
+
 服务器根目录为 `/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/`。下列路径均相对该目录。索引中的 `stdout_path`、`image_dir`、`video_path` 和数据集文件为绝对路径，可以直接回查原件。
 
 | 结论或问题 | 首选证据 | 复核方式 |

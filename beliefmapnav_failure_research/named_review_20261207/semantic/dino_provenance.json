@@ -1,0 +1,49 @@
+{
+  "client": "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/vlfm/vlm/grounding_dino.py",
+  "wire": "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/vlfm/vlm/server_wrapper.py",
+  "service": "/home/zyq/AV-Nav/av_nav/dino_service.py",
+  "service_pid": 1021965,
+  "cmd": [
+    "/home/zyq/venvs/beliefmapnav-c9800d0/bin/python",
+    "-u",
+    "-m",
+    "av_nav.dino_service",
+    "--port",
+    "14181",
+    "--config",
+    "/home/zyq/BeliefMapNav-repro/GroundingDINO-torch26/groundingdino/config/GroundingDINO_SwinT_OGC.py",
+    "--weights",
+    "/home/zyq/vlfm/data/groundingdino_swint_ogc.pth",
+    "--device",
+    "cuda"
+  ],
+  "service_cwd": "/home/zyq/BeliefMapNav-repro/GroundingDINO-torch26",
+  "process_start": "Sun Nov  8 20:52:28 2026",
+  "history_month_http": {
+    "08/Nov/2026 200": 2705,
+    "09/Nov/2026 200": 37128,
+    "10/Nov/2026 200": 48887,
+    "11/Nov/2026 200": 131407,
+    "12/Nov/2026 200": 152147,
+    "13/Nov/2026 200": 152789,
+    "14/Nov/2026 200": 150572,
+    "15/Nov/2026 200": 115289,
+    "16/Nov/2026 200": 53939,
+    "17/Nov/2026 200": 6492
+  },
+  "service_log": "/home/zyq/AV-Nav/runs/gdino_gpu0_14181_20261108/stdout.log",
+  "service_file_mtime": 1788791443.803305,
+  "service_commit": "542abd95e3940814e162d8a0deebae3514e254ef",
+  "file_sha": {
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/named_review_20261207/semantic/code_8829591/beliefmapnav_failure_research/named_review_20261207/semantic/dino_contract.py": "8b58ce766062e6986abf8d8243e820b1e06f96dfb19a2e0536cbcca93b92801e",
+    "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/vlfm/vlm/grounding_dino.py": "69b704c70f7d6f5c4e2938f32c25dcba342a10c577c5a002d40c82dd780bd7d4",
+    "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/vlfm/vlm/server_wrapper.py": "cbc78100fa58fa0bafeb281d7423d4f53d8da7be406e9d9249fe51d0cf2ed528",
+    "/home/zyq/AV-Nav/av_nav/dino_service.py": "5afc603b7897c85c00d2b4d699006c9b6c586de7236207909feab9ec50132772",
+    "/home/zyq/vlfm/data/groundingdino_swint_ogc.pth": "3b3ca2563c77c69f651d7bd133e97139c186df06231157a64c507099c52bc799",
+    "/home/zyq/BeliefMapNav-repro/GroundingDINO-torch26/groundingdino/util/inference.py": "0c06c5dd2fa46ae89a9fa376c0eaa383d12e7fc21aa65d662bcf3e758d26b598",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/named_review_20261207/semantic/detect02/detections.jsonl": "14cc66942a9d370f4fff2f0832063070a44284d8d4a6d35660c3cc7c6d9965d4"
+  },
+  "box_threshold": 0.4,
+  "text_threshold": 0.75,
+  "client_min_confidence": 0.4
+}
