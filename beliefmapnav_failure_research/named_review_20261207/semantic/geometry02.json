@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "uid": "bxsVRursffK:14",
+      "reference_trace_max_error_m": 0.0,
+      "native_endpoint_max_error_m": 0.0,
+      "observed_vs_reference_pose_error_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_anchor_geometry_verified": true,
+      "photo_registered_steps": [
+        180,
+        201,
+        320,
+        350,
+        499
+      ]
+    },
+    {
+      "uid": "DYehNKdT76V:25",
+      "reference_trace_max_error_m": 0.0,
+      "native_endpoint_max_error_m": 0.0,
+      "observed_vs_reference_pose_error_m": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_anchor_geometry_verified": true,
+      "photo_registered_steps": [
+        112,
+        170,
+        174,
+        499
+      ]
+    }
+  ],
+  "inputs_sha256": {
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/named_review_20261207/semantic/run02/observations.jsonl": "b1c8aeb9f037593d5abd50d8579b639a7cef3cd95db5871c7e879b207670f1be",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/named_review_20261207/semantic/summary_repo/beliefmapnav_failure_research/named_review_20261207/semantic/geometry_crosscheck.py": "af738b50aa238de6420f2fa8927769d2627808a4677c6c4ce432b200e9e527b4"
+  }
+}
