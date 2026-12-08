@@ -1,0 +1,95 @@
+{
+  "episodes": {
+    "p53SfW6mjZe:91": {
+      "intervals": [
+        {
+          "first": 104,
+          "last": 104,
+          "terminal_observation": 105,
+          "actions": [
+            3
+          ],
+          "path_m": 0.0,
+          "geodesic_to_gate_candidate_start_m": 1.809293508529663,
+          "geodesic_to_gate_candidate_end_m": 1.809293508529663,
+          "min_within_m": 1.809293508529663,
+          "distance_to_legal_goal_start_m": 5.088542938232422,
+          "distance_to_legal_goal_end_m": 5.088542938232422
+        }
+      ],
+      "marker_first": 104,
+      "t_gate": 317,
+      "gate_candidate_xy": [
+        -6.625,
+        4.225
+      ],
+      "gate_candidate_world_xyz": [
+        -14.70346736907959,
+        0.004813194274902344,
+        5.705434322357178
+      ],
+      "closest_step_to_candidate_since_first": 104,
+      "closest_m": 1.809293508529663,
+      "gate_distance_to_candidate_m": 17.996679306030273,
+      "distance_at_termination_m": 16.536529541015625,
+      "end_legal_distance_m": 9.893059730529785
+    },
+    "p53SfW6mjZe:50": {
+      "intervals": [
+        {
+          "first": 226,
+          "last": 247,
+          "terminal_observation": 248,
+          "actions": [
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            3,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            1,
+            3,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "path_m": 3.2868130207061768,
+          "geodesic_to_gate_candidate_start_m": 2.8503520488739014,
+          "geodesic_to_gate_candidate_end_m": 3.053082227706909,
+          "min_within_m": 1.380551815032959,
+          "distance_to_legal_goal_start_m": 4.941336631774902,
+          "distance_to_legal_goal_end_m": 4.746251106262207
+        }
+      ],
+      "marker_first": 221,
+      "t_gate": 386,
+      "gate_candidate_xy": [
+        -5.775,
+        7.725
+      ],
+      "gate_candidate_world_xyz": [
+        -13.626572608947754,
+        0.004813194274902344,
+        5.962917804718018
+      ],
+      "closest_step_to_candidate_since_first": 233,
+      "closest_m": 1.380551815032959,
+      "gate_distance_to_candidate_m": 15.724044799804688,
+      "distance_at_termination_m": 21.83903694152832,
+      "end_legal_distance_m": 16.20383071899414
+    }
+  },
+  "markers_sha256": "014c55c7a8cac706a75c066988a2688baf5ee66cea16c689ce9ad32d2b2f208c",
+  "program_sha256": "1a7b8ae103fffebc2a1e3d697b6adb80c443b02546e57cb04a3b2d99ec57cf86"
+}

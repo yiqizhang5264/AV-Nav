@@ -1,0 +1,326 @@
+{
+  "code_sha256": "0af2e387c5caadce2e81617fc89a17fad16347fa991f453b9c2a770411a5dfba",
+  "nearby_room_code_sha256": "655f5c5d5ef8450846d7f72d4524d004362f1f9ce7857495c193382789e2f903",
+  "tolerance_px": 10,
+  "scope": "Markers near a map coordinate, not persistent doorway, navigability, room identity, or counterfactual success",
+  "cases": {
+    "p53SfW6mjZe:91": {
+      "gate": 317,
+      "center_px": [
+        415,
+        632
+      ],
+      "files_examined": 500,
+      "two_panel_frames": 488,
+      "missing_full_panel_steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "gate_original_sha256": "96aca535917bea17df27196aa9b7f589a20d2d7a261e08513c5bf88cfc370409",
+      "historical_image_directory": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/56",
+      "summary": {
+        "any_any_marker": {
+          "n": 396,
+          "n_before_gate": 213,
+          "first": 104,
+          "last": 499,
+          "intervals": [
+            [
+              104,
+              499
+            ]
+          ]
+        },
+        "any_any_bedroom": {
+          "n": 396,
+          "n_before_gate": 213,
+          "first": 104,
+          "last": 499,
+          "intervals": [
+            [
+              104,
+              499
+            ]
+          ]
+        },
+        "any_bedroom_other": {
+          "n": 395,
+          "n_before_gate": 212,
+          "first": 105,
+          "last": 499,
+          "intervals": [
+            [
+              105,
+              499
+            ]
+          ]
+        },
+        "any_bedroom_chosen": {
+          "n": 1,
+          "n_before_gate": 1,
+          "first": 104,
+          "last": 104,
+          "intervals": [
+            [
+              104,
+              104
+            ]
+          ]
+        },
+        "any_chosen_any_room": {
+          "n": 1,
+          "n_before_gate": 1,
+          "first": 104,
+          "last": 104,
+          "intervals": [
+            [
+              104,
+              104
+            ]
+          ]
+        },
+        "single_unambiguous_any_marker": {
+          "n": 396,
+          "n_before_gate": 213,
+          "first": 104,
+          "last": 499,
+          "intervals": [
+            [
+              104,
+              499
+            ]
+          ]
+        },
+        "single_unambiguous_any_bedroom": {
+          "n": 396,
+          "n_before_gate": 213,
+          "first": 104,
+          "last": 499,
+          "intervals": [
+            [
+              104,
+              499
+            ]
+          ]
+        },
+        "single_unambiguous_bedroom_other": {
+          "n": 395,
+          "n_before_gate": 212,
+          "first": 105,
+          "last": 499,
+          "intervals": [
+            [
+              105,
+              499
+            ]
+          ]
+        },
+        "single_unambiguous_bedroom_chosen": {
+          "n": 1,
+          "n_before_gate": 1,
+          "first": 104,
+          "last": 104,
+          "intervals": [
+            [
+              104,
+              104
+            ]
+          ]
+        },
+        "single_unambiguous_chosen_any_room": {
+          "n": 1,
+          "n_before_gate": 1,
+          "first": 104,
+          "last": 104,
+          "intervals": [
+            [
+              104,
+              104
+            ]
+          ]
+        }
+      }
+    },
+    "p53SfW6mjZe:50": {
+      "gate": 386,
+      "center_px": [
+        345,
+        615
+      ],
+      "files_examined": 500,
+      "two_panel_frames": 488,
+      "missing_full_panel_steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "gate_original_sha256": "82446e0056d8739a1ad510b2b222a3590ec91250b21b4426299df8e58a59b361",
+      "historical_image_directory": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/15",
+      "summary": {
+        "any_any_marker": {
+          "n": 279,
+          "n_before_gate": 165,
+          "first": 221,
+          "last": 499,
+          "intervals": [
+            [
+              221,
+              499
+            ]
+          ]
+        },
+        "any_any_bedroom": {
+          "n": 276,
+          "n_before_gate": 162,
+          "first": 221,
+          "last": 499,
+          "intervals": [
+            [
+              221,
+              229
+            ],
+            [
+              233,
+              499
+            ]
+          ]
+        },
+        "any_bedroom_other": {
+          "n": 257,
+          "n_before_gate": 143,
+          "first": 221,
+          "last": 499,
+          "intervals": [
+            [
+              221,
+              225
+            ],
+            [
+              248,
+              499
+            ]
+          ]
+        },
+        "any_bedroom_chosen": {
+          "n": 19,
+          "n_before_gate": 19,
+          "first": 226,
+          "last": 247,
+          "intervals": [
+            [
+              226,
+              229
+            ],
+            [
+              233,
+              247
+            ]
+          ]
+        },
+        "any_chosen_any_room": {
+          "n": 22,
+          "n_before_gate": 22,
+          "first": 226,
+          "last": 247,
+          "intervals": [
+            [
+              226,
+              247
+            ]
+          ]
+        },
+        "single_unambiguous_any_marker": {
+          "n": 279,
+          "n_before_gate": 165,
+          "first": 221,
+          "last": 499,
+          "intervals": [
+            [
+              221,
+              499
+            ]
+          ]
+        },
+        "single_unambiguous_any_bedroom": {
+          "n": 276,
+          "n_before_gate": 162,
+          "first": 221,
+          "last": 499,
+          "intervals": [
+            [
+              221,
+              229
+            ],
+            [
+              233,
+              499
+            ]
+          ]
+        },
+        "single_unambiguous_bedroom_other": {
+          "n": 257,
+          "n_before_gate": 143,
+          "first": 221,
+          "last": 499,
+          "intervals": [
+            [
+              221,
+              225
+            ],
+            [
+              248,
+              499
+            ]
+          ]
+        },
+        "single_unambiguous_bedroom_chosen": {
+          "n": 19,
+          "n_before_gate": 19,
+          "first": 226,
+          "last": 247,
+          "intervals": [
+            [
+              226,
+              229
+            ],
+            [
+              233,
+              247
+            ]
+          ]
+        },
+        "single_unambiguous_chosen_any_room": {
+          "n": 22,
+          "n_before_gate": 22,
+          "first": 226,
+          "last": 247,
+          "intervals": [
+            [
+              226,
+              247
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
