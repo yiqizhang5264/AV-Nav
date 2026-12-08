@@ -1,0 +1,208 @@
+{
+  "step": 317,
+  "xy": [
+    [
+      5.100374698638916,
+      -2.227707624435425
+    ],
+    [
+      7.317677669529661,
+      -3.817677669529661
+    ],
+    [
+      9.85,
+      -0.7
+    ],
+    [
+      10.575,
+      0.6
+    ],
+    [
+      6.75,
+      2.85
+    ],
+    [
+      -6.617677669529664,
+      4.2176776695296665
+    ],
+    [
+      -4.5,
+      12.0
+    ]
+  ],
+  "route_gain": [
+    13.870260238647461,
+    14.80209732055664,
+    16.088043212890625,
+    15.22940444946289,
+    22.062641143798828,
+    18.54816246032715
+  ],
+  "nearest_indices_0": [
+    0,
+    4
+  ],
+  "native_index0": 0,
+  "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/aa_wave1_20261203_01/runtime/vlfm/planner/SA_inte.py",
+  "angle_for_equal_zeros": 3.141592653589793,
+  "deployed": {
+    "retained_order_cost": 174.4723173419285,
+    "exact_min": 174.4723173419285,
+    "routes_count": 720,
+    "brute_checked": true,
+    "best_by_first": [
+      {
+        "first_index0": 0,
+        "minimum_cost": 174.4723173419285,
+        "path_index0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "first_index0": 1,
+        "minimum_cost": 187.35926664345763,
+        "path_index0": [
+          1,
+          2,
+          3,
+          0,
+          4,
+          5
+        ]
+      },
+      {
+        "first_index0": 2,
+        "minimum_cost": 187.88187645653346,
+        "path_index0": [
+          2,
+          1,
+          0,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "first_index0": 3,
+        "minimum_cost": 185.47488323387324,
+        "path_index0": [
+          3,
+          2,
+          1,
+          0,
+          4,
+          5
+        ]
+      },
+      {
+        "first_index0": 4,
+        "minimum_cost": 221.25204174932577,
+        "path_index0": [
+          4,
+          5,
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "first_index0": 5,
+        "minimum_cost": 236.2541159153057,
+        "path_index0": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  "zero_equal_angle": {
+    "retained_order_cost": 49.354724643562086,
+    "exact_min": 49.35472464356208,
+    "routes_count": 720,
+    "brute_checked": true,
+    "best_by_first": [
+      {
+        "first_index0": 0,
+        "minimum_cost": 49.35472464356208,
+        "path_index0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "first_index0": 1,
+        "minimum_cost": 63.39831033951906,
+        "path_index0": [
+          1,
+          2,
+          3,
+          0,
+          4,
+          5
+        ]
+      },
+      {
+        "first_index0": 2,
+        "minimum_cost": 63.96552282875106,
+        "path_index0": [
+          2,
+          1,
+          0,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "first_index0": 3,
+        "minimum_cost": 61.745373389909616,
+        "path_index0": [
+          3,
+          2,
+          1,
+          0,
+          4,
+          5
+        ]
+      },
+      {
+        "first_index0": 4,
+        "minimum_cost": 107.60400670656364,
+        "path_index0": [
+          4,
+          5,
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "first_index0": 5,
+        "minimum_cost": 121.61048421534682,
+        "path_index0": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      }
+    ]
+  }
+}

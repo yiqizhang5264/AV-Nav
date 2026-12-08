@@ -1,0 +1,358 @@
+{
+  "p53SfW6mjZe:50": {
+    "anchor": 386,
+    "source_frame_sha": "82446e0056d8739a1ad510b2b222a3590ec91250b21b4426299df8e58a59b361",
+    "dataset_sha": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "intervals": [
+      {
+        "begin": 226,
+        "stop_exclusive": 248,
+        "approach_m": -0.2027301788330078,
+        "start_geodesic_to_frozen_frontier_m": 2.8503520488739014,
+        "end_geodesic_m": 3.053082227706909,
+        "minimum_m": 1.380551815032959,
+        "most_advanced_step": 233,
+        "actual_travel_m": 3.286813363432884,
+        "actions": {
+          "3": 8,
+          "1": 13,
+          "2": 1
+        },
+        "ineffective_forward": 0,
+        "last5_action_steps": [
+          243,
+          244,
+          245,
+          246,
+          247
+        ],
+        "last5_approach_m": -1.2485337257385254,
+        "stdout_line_first": 34178,
+        "stdout_line_last": 34239
+      },
+      {
+        "begin": 248,
+        "stop_exclusive": 386,
+        "approach_m": -12.670962572097778,
+        "start_geodesic_to_frozen_frontier_m": 3.053082227706909,
+        "end_geodesic_m": 15.724044799804688,
+        "minimum_m": 3.053082227706909,
+        "most_advanced_step": 248,
+        "actual_travel_m": 24.350663110613823,
+        "actions": {
+          "1": 97,
+          "3": 16,
+          "2": 23,
+          "5": 1,
+          "4": 1
+        },
+        "ineffective_forward": 0,
+        "last5_action_steps": [
+          381,
+          382,
+          383,
+          384,
+          385
+        ],
+        "last5_approach_m": 0.7066993713378906,
+        "stdout_line_first": 34242,
+        "stdout_line_last": 34633
+      },
+      {
+        "begin": 386,
+        "stop_exclusive": 500,
+        "approach_m": -6.114992141723633,
+        "start_geodesic_to_frozen_frontier_m": 15.724044799804688,
+        "end_geodesic_m": 21.83903694152832,
+        "minimum_m": 15.712199211120605,
+        "most_advanced_step": 387,
+        "actual_travel_m": 8.515194060280919,
+        "actions": {
+          "1": 50,
+          "2": 31,
+          "3": 33
+        },
+        "ineffective_forward": 16,
+        "last5_action_steps": [
+          495,
+          496,
+          497,
+          498,
+          499
+        ],
+        "last5_approach_m": -0.7258224487304688,
+        "stdout_line_first": 34637,
+        "stdout_line_last": 34810
+      }
+    ],
+    "changes": [
+      {
+        "t": 225,
+        "historical_action": 2,
+        "frontier_distance_m": 2.8503520488739014,
+        "stdout_action_line": 34175
+      },
+      {
+        "t": 226,
+        "historical_action": 3,
+        "frontier_distance_m": 2.8503520488739014,
+        "stdout_action_line": 34178
+      },
+      {
+        "t": 227,
+        "historical_action": 1,
+        "frontier_distance_m": 2.8503520488739014,
+        "stdout_action_line": 34181
+      },
+      {
+        "t": 228,
+        "historical_action": 1,
+        "frontier_distance_m": 2.5974838733673096,
+        "stdout_action_line": 34182
+      },
+      {
+        "t": 229,
+        "historical_action": 1,
+        "frontier_distance_m": 2.3490278720855713,
+        "stdout_action_line": 34185
+      },
+      {
+        "t": 230,
+        "historical_action": 1,
+        "frontier_distance_m": 2.102048397064209,
+        "stdout_action_line": 34188
+      },
+      {
+        "t": 231,
+        "historical_action": 1,
+        "frontier_distance_m": 1.856651782989502,
+        "stdout_action_line": 34191
+      },
+      {
+        "t": 232,
+        "historical_action": 1,
+        "frontier_distance_m": 1.6144886016845703,
+        "stdout_action_line": 34194
+      },
+      {
+        "t": 233,
+        "historical_action": 3,
+        "frontier_distance_m": 1.380551815032959,
+        "stdout_action_line": 34197
+      },
+      {
+        "t": 234,
+        "historical_action": 2,
+        "frontier_distance_m": 1.380551815032959,
+        "stdout_action_line": 34200
+      },
+      {
+        "t": 235,
+        "historical_action": 3,
+        "frontier_distance_m": 1.380551815032959,
+        "stdout_action_line": 34203
+      },
+      {
+        "t": 236,
+        "historical_action": 3,
+        "frontier_distance_m": 1.380551815032959,
+        "stdout_action_line": 34206
+      },
+      {
+        "t": 237,
+        "historical_action": 3,
+        "frontier_distance_m": 1.380551815032959,
+        "stdout_action_line": 34209
+      },
+      {
+        "t": 238,
+        "historical_action": 3,
+        "frontier_distance_m": 1.380551815032959,
+        "stdout_action_line": 34212
+      },
+      {
+        "t": 239,
+        "historical_action": 3,
+        "frontier_distance_m": 1.380551815032959,
+        "stdout_action_line": 34215
+      },
+      {
+        "t": 240,
+        "historical_action": 1,
+        "frontier_distance_m": 1.380551815032959,
+        "stdout_action_line": 34218
+      },
+      {
+        "t": 241,
+        "historical_action": 3,
+        "frontier_distance_m": 1.5558712482452393,
+        "stdout_action_line": 34221
+      },
+      {
+        "t": 242,
+        "historical_action": 1,
+        "frontier_distance_m": 1.5558712482452393,
+        "stdout_action_line": 34224
+      },
+      {
+        "t": 243,
+        "historical_action": 1,
+        "frontier_distance_m": 1.8045485019683838,
+        "stdout_action_line": 34227
+      },
+      {
+        "t": 244,
+        "historical_action": 1,
+        "frontier_distance_m": 2.0538012981414795,
+        "stdout_action_line": 34230
+      },
+      {
+        "t": 245,
+        "historical_action": 1,
+        "frontier_distance_m": 2.303321361541748,
+        "stdout_action_line": 34233
+      },
+      {
+        "t": 246,
+        "historical_action": 1,
+        "frontier_distance_m": 2.552987575531006,
+        "stdout_action_line": 34236
+      },
+      {
+        "t": 247,
+        "historical_action": 1,
+        "frontier_distance_m": 2.804534912109375,
+        "stdout_action_line": 34239
+      },
+      {
+        "t": 248,
+        "historical_action": 1,
+        "frontier_distance_m": 3.053082227706909,
+        "stdout_action_line": 34242
+      },
+      {
+        "t": 249,
+        "historical_action": 1,
+        "frontier_distance_m": 3.302403211593628,
+        "stdout_action_line": 34245
+      },
+      {
+        "t": 250,
+        "historical_action": 1,
+        "frontier_distance_m": 3.5523293018341064,
+        "stdout_action_line": 34246
+      }
+    ]
+  },
+  "p53SfW6mjZe:91": {
+    "anchor": 317,
+    "source_frame_sha": "96aca535917bea17df27196aa9b7f589a20d2d7a261e08513c5bf88cfc370409",
+    "dataset_sha": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "intervals": [
+      {
+        "begin": 104,
+        "stop_exclusive": 105,
+        "approach_m": 0.0,
+        "start_geodesic_to_frozen_frontier_m": 1.809293508529663,
+        "end_geodesic_m": 1.809293508529663,
+        "minimum_m": 1.809293508529663,
+        "most_advanced_step": 104,
+        "actual_travel_m": 0.0,
+        "actions": {
+          "3": 1
+        },
+        "ineffective_forward": 0,
+        "last5_action_steps": [
+          104
+        ],
+        "last5_approach_m": 0.0,
+        "stdout_line_first": 127574,
+        "stdout_line_last": 127574
+      },
+      {
+        "begin": 105,
+        "stop_exclusive": 317,
+        "approach_m": -16.18738579750061,
+        "start_geodesic_to_frozen_frontier_m": 1.809293508529663,
+        "end_geodesic_m": 17.996679306030273,
+        "minimum_m": 1.809293508529663,
+        "most_advanced_step": 105,
+        "actual_travel_m": 33.61010015197098,
+        "actions": {
+          "3": 35,
+          "1": 138,
+          "2": 39
+        },
+        "ineffective_forward": 3,
+        "last5_action_steps": [
+          312,
+          313,
+          314,
+          315,
+          316
+        ],
+        "last5_approach_m": -0.3795738220214844,
+        "stdout_line_first": 127577,
+        "stdout_line_last": 128157
+      },
+      {
+        "begin": 317,
+        "stop_exclusive": 500,
+        "approach_m": 1.4601497650146484,
+        "start_geodesic_to_frozen_frontier_m": 17.996679306030273,
+        "end_geodesic_m": 16.536529541015625,
+        "minimum_m": 16.536529541015625,
+        "most_advanced_step": 500,
+        "actual_travel_m": 19.97860762476921,
+        "actions": {
+          "1": 101,
+          "2": 38,
+          "3": 44
+        },
+        "ineffective_forward": 18,
+        "last5_action_steps": [
+          495,
+          496,
+          497,
+          498,
+          499
+        ],
+        "last5_approach_m": 0.8550472259521484,
+        "stdout_line_first": 128160,
+        "stdout_line_last": 128698
+      }
+    ],
+    "changes": [
+      {
+        "t": 103,
+        "historical_action": 1,
+        "frontier_distance_m": 2.0260210037231445,
+        "stdout_action_line": 127571
+      },
+      {
+        "t": 104,
+        "historical_action": 3,
+        "frontier_distance_m": 1.809293508529663,
+        "stdout_action_line": 127574
+      },
+      {
+        "t": 105,
+        "historical_action": 3,
+        "frontier_distance_m": 1.809293508529663,
+        "stdout_action_line": 127577
+      },
+      {
+        "t": 106,
+        "historical_action": 3,
+        "frontier_distance_m": 1.809293508529663,
+        "stdout_action_line": 127580
+      },
+      {
+        "t": 107,
+        "historical_action": 3,
+        "frontier_distance_m": 1.809293508529663,
+        "stdout_action_line": 127583
+      }
+    ]
+  }
+}
