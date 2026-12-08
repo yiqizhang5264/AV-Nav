@@ -9,7 +9,7 @@ import habitat_sim as hs
 import numpy as np
 
 
-def collect(root, refs, source, arm_dir=None):
+def collect(root, refs, source, arm_dir=None, recorded_step=None):
     sys.path[:0] = [str(root / 'scripts'), str(source)]
     import probe_action_geometry as geo
     import probe_habitat_motion as motion
@@ -25,8 +25,15 @@ def collect(root, refs, source, arm_dir=None):
         events = [json.loads(line) for line in (arm_dir / 'fork.jsonl').read_text().splitlines()]
         if events[-1].get('status') != 'natural_terminal':
             raise ValueError('The selected arm has not finished')
-        released, = [r['t'] for r in events if r['event'] == 'release']
         tape = [r for r in events if r['event'] == 'action']
+        if recorded_step is None:
+            released, = [r['t'] for r in events if r['event'] == 'release']
+        else:
+            released = recorded_step
+        if not events[0]['gate'] <= released < len(tape):
+            raise ValueError('Requested state must belong to the observed live suffix')
+    elif recorded_step is not None:
+        raise ValueError('A recorded post-fork step requires its action tape')
     for file in sorted(refs.glob('p*.json')):
         ref = json.loads(file.read_text())
         uid, t = ref['uid'], ref['t']
@@ -101,8 +108,9 @@ if __name__ == '__main__':
     for name in ('root', 'references', 'oracle_code', 'output'):
         p.add_argument(name, type=Path)
     p.add_argument('--arm', type=Path, help='Start at the actual frontier release of a completed arm')
+    p.add_argument('--step', type=int, help='Use a specific pre-action state on the selected arm')
     args = p.parse_args()
-    rows = collect(args.root.resolve(), args.references.resolve(), args.oracle_code.resolve(), args.arm)
+    rows = collect(args.root.resolve(), args.references.resolve(), args.oracle_code.resolve(), args.arm, args.step)
     with args.output.open('x') as stream:
         json.dump(rows, stream, indent=2, allow_nan=False)
     for item in rows:
