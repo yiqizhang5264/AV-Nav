@@ -10,6 +10,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ["root","scan","out"]:p.add_argument(k,type=Path)
     p.add_argument("--verify",action="store_true")
+    p.add_argument("--diagnostic-suffix",action="store_true",help="Use the corrected DINO caption for the registered views containing at least 100 target pixels.")
     a=p.parse_args()
     r=a.root;deploy=Path("/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b")
     hist=json.loads((r/"experiments/aa_wave1_20261203_01/arms/ep83_A0/historical_runtime.json").read_text())["paths"]
@@ -61,6 +62,8 @@ def main():
     for n in [91,50]:
         dataset=json.loads((a.scan/f"p53SfW6mjZe_{n}.json").read_text())
         for o in dataset["rows"]:
+            if a.diagnostic_suffix and o["pixels"]<100:
+                continue
             stem=o["stem"];f=a.scan/"frames"
             rgb=cv2.cvtColor(cv2.imread(str(f/(stem+".png"))),cv2.COLOR_BGR2RGB)
             gt=cv2.imread(str(f/(stem+"_mask.png")),cv2.IMREAD_UNCHANGED)
@@ -73,8 +76,10 @@ def main():
             kept=boxes(raw,.8)
             fallback=not kept
             if fallback:
-                raw=post("14181/gdino",dict(image=wire,caption="toilet"));kept=boxes(raw,.4)
-            item=dict(stem=stem,t=o["t"],episode=n,gt_pixels=o["pixels"],raw_yolo=yr,used_bare_dino=fallback,retained=[])
+                caption="toilet ." if a.diagnostic_suffix else "toilet"
+                raw=post("14181/gdino",dict(image=wire,caption=caption));kept=boxes(raw,.4)
+            item=dict(stem=stem,t=o["t"],episode=n,gt_pixels=o["pixels"],raw_yolo=yr,used_bare_dino=fallback and not a.diagnostic_suffix,
+                      dino_caption=caption if fallback else None,retained=[])
             for i,(score,bb) in enumerate(kept):
                 rawmask=post("16683/mobile_sam",dict(image=wire,bbox=bb))
                 mask=str_to_bool_arr(rawmask["cropped_mask"],gt.shape).astype(np.uint8)
@@ -97,7 +102,8 @@ def main():
                                              contour_sha=hashlib.sha256(contour).hexdigest(),mask_pixels=int(mask.sum())))
             rec.append(item)
     with (a.out/"detections.json").open("x") as f:
-        json.dump(dict(yolo_port=16684,dino_port=14181,sam_port=16683,thresholds=[.80,.40],rows=rec,script_sha=checksum(Path(__file__))),f,indent=2)
+        json.dump(dict(yolo_port=16684,dino_port=14181,sam_port=16683,thresholds=[.80,.40],diagnostic_suffix=a.diagnostic_suffix,
+                       rows=rec,script_sha=checksum(Path(__file__))),f,indent=2)
     print([(v["stem"],v["retained"]) for v in rec if v["retained"]],flush=True)
 
 
