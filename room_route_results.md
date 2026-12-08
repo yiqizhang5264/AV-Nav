@@ -26,6 +26,8 @@
 
 另做了提前环视反事实。沿各条备选路线，在抵达前第一次达到最小合法视点距离时，连续执行 11 个 30° 左转，连同原朝向共检查 12 帧。第 50 集 t445 的姿态距合法视点 1.360 m，12 个方向的合法实例均为 0 像素。第 91 集 t375 的姿态距合法视点 1.479 m，12 向最高仅 1 像素。真值挑出的最近途经点也未提供优质视线。这个取样没有遍历沿路的所有位姿。[提前环视脚本](route_early_views.py)
 
+又从原始历史轨迹的两个早期位置独立检查。第 91 集真实 t104 已在后来卧室备选前沿的 1.809 m 内，此处距最近合法停车视点仍有 5.089 m。原朝向 0 像素，从该姿态开始的 12 个水平朝向只有左转第 8、9 次各见 #202 一像素，其余为 0。第 50 集真实 t233 距后来卧室备选前沿 1.381 m，距最近合法视点 5.649 m，12 个朝向均为 0。两个历史根帧均通过绝对误差与错帧对照，MAE 分别为 0.445 和 0.466，与历史距离轨迹误差均为 0。预设达到 100 个合法实例像素时继续检查检测链，实际触发数为零。这排除了原地水平转动在这两个特定早期姿态带来清晰目标的可能，尚未检验从这里移动到另一观察点的收益。
+
 ## 目标出现后的实际检测、复核和点云
 
 对备选路线出现合法目标的全部五帧运行历史 YOLOv7 阈值 0.80 及 GroundingDINO 回退阈值 0.40。其余各帧以及两个对照臂通过了语义相机逐步筛查，均无合法实例像素。
@@ -78,5 +80,7 @@ CUDA_VISIBLE_DEVICES=0 TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 "$P" "$CODE/route_loca
 |`room_route_local_01.json`|真实部署 PointNav 与近距停车每一步的距离、动作、计数和末端指标|
 
 补充实验实际使用 `CUDA_VISIBLE_DEVICES=0 "$P" "$R/experiments/room_route_early_code_33ce49c/route_early_views.py" "$R" room_route_oracle_01 room_route_early_01`。`room_route_early_01/views.json` 保存全部 24 个方向和图像哈希，两个 `*_sweep.jpg` 供独立核对。
+
+早期历史姿态审查另用 `CUDA_VISIBLE_DEVICES=0 "$P" "$R/experiments/room_route_histcode_67748b7/route_early_views.py" "$R" room_route_oracle_01 room_route_histview_01 --original-roots`。`room_route_histview_01/views.json` 保存配准、历史位置、可通行距离、逐方向像素与哈希，目录中的两幅 `*_sweep.jpg` 是从真实 t104/t233 起始的观测。
 
 探针源码入口为 [三臂路线实验](room_route_oracle.py)、[二级检测](route_detection.py)、[合法视点 Oracle](route_goal_oracle.py)、[候选复核和点云](route_candidate.py)、[原版局部控制](route_local_control.py)。采集的图像、权重和高维数组保留在服务器，不提交到代码仓库。
