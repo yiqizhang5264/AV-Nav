@@ -23,13 +23,15 @@ def status(out, **fields):
     tmp.replace(out/"status.json")
 
 
-def supervise(root, batch, deadline):
+def supervise(root, batch, deadline, child, ordered, condition):
     harness = Path(__file__).resolve().parents[2]
     if root not in batch.parents or batch not in harness.parents:
         raise RuntimeError("run and fixed worktree must be inside the research area")
     if not (batch/"services/ready.json").is_file():
         raise RuntimeError("selected vision services are not ready")
-    out = batch/"policy_forks"
+    if not child.startswith("policy_forks") or Path(child).name!=child:
+        raise ValueError("invalid new output name")
+    out = batch/child
     out.mkdir()
     policy = root/"experiments/aa_wave1_20261203_01/runtime"
     prior = policy.parent
@@ -44,6 +46,11 @@ def supervise(root, batch, deadline):
     scripts = Path(__file__).parent
     order=[("p53SfW6mjZe:91","original"),("p53SfW6mjZe:91","bedroom"),
            ("p53SfW6mjZe:50","original"),("p53SfW6mjZe:50","bedroom")]
+    if ordered:
+        if len(ordered)!=len(set(ordered)):
+            raise ValueError("duplicate planned conditions")
+        order=[next((uid,arm) for uid,arm in order if f"{uid.split(':')[1]}_{arm}"==name)
+               for name in ordered]
     env=dict(os.environ, **{})
     env.update(json.loads((prior/"plan.json").read_text())["env"])
     env.update(CUDA_VISIBLE_DEVICES="3", CUPY_SEED="100", PYTHONHASHSEED="100",
@@ -51,12 +58,13 @@ def supervise(root, batch, deadline):
                SAM_PORT="16683", YOLOV7_PORT="16684", GROUNDING_DINO_PORT="14181",
                PYTHONDONTWRITEBYTECODE="1", BELIEFMAPNAV_DISABLE_THINKING="1",
                OMP_NUM_THREADS="2", OPENBLAS_NUM_THREADS="2", MKL_NUM_THREADS="2")
+    env["BMN_ROOM_FORK_CONDITION"]=condition
     commit=subprocess.check_output(["git","-C",str(harness),"rev-parse","HEAD"], text=True).strip()
     write_json(out/"plan.json",dict(order=order, deadline_epoch=deadline,
                deadline_local=datetime.datetime.fromtimestamp(deadline).isoformat(),
                combined_bytes_limit=4*1024**3, gpu=3, commit=commit, policy_root=str(policy),
                service_ports={"qwen":16660,"dino":14181,"sam":16683,"yolo":16684},
-               hashes=HASHES, approved_batch=str(batch), start_epoch=time.time(),
+               hashes=HASHES, approved_batch=str(batch), start_epoch=time.time(), condition=condition,
                protocol="commit until 0.5m arrival, non-exploration takeover, or native exploration PointNav STOP; common remaining 500-step episode budget"))
     completed=[]
     def within():
@@ -115,5 +123,8 @@ if __name__=="__main__":
     p.add_argument("root",type=Path)
     p.add_argument("batch",type=Path)
     p.add_argument("--deadline",type=float,required=True)
+    p.add_argument("--output",default="policy_forks")
+    p.add_argument("--arms",nargs="+",choices=["91_original","91_bedroom","50_original","50_bedroom"])
+    p.add_argument("--condition",choices=["strict","historical_xy_when_missing"],default="strict")
     a=p.parse_args()
-    supervise(a.root.resolve(),a.batch.resolve(),a.deadline)
+    supervise(a.root.resolve(),a.batch.resolve(),a.deadline,a.output,a.arms,a.condition)

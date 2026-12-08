@@ -51,6 +51,8 @@ class Recorder:
         self.aim = None
         self.chosen = False
         self.released = False
+        self.coordinates_on_missing = os.environ.get("BMN_ROOM_FORK_CONDITION") == "historical_xy_when_missing"
+        self.override_gate_goal = False
         self.committed = []
         self.calls = 0
 
@@ -95,11 +97,25 @@ class Recorder:
                  historical_xy=self.expected.tolist(), nearest_idx=nearest.tolist(), errors_m=errors.tolist(),
                  previous_frontier=policy._last_frontier.tolist(), native_matches_historical=(idx==nearest[0]).item())
         if nearest[0] == nearest[1] or np.any(errors > .10):
-            raise Unaligned("historical frontier pair is missing from the live route")
+            if not self.coordinates_on_missing:
+                raise Unaligned("historical frontier pair is missing from the live route")
+            self.choose_fixed(t=self.step, reason="one_or_both_missing_in_recomputed_route")
+            return idx
         k = nearest[0 if self.arm == "original" else 1]
         self.aim = points[k, :2].copy()
         self.chosen = True
         return int(k)
+
+    def choose_fixed(self, t, reason):
+        self.aim = self.expected[0 if self.arm == "original" else 1].copy()
+        self.chosen = True
+        self.override_gate_goal = True
+        self.log("historical_coordinate_intervention",t=t,reason=reason,aim=self.aim.tolist())
+
+    def offered(self, policy, point):
+        if policy._num_steps==self.step and self.override_gate_goal:
+            return self.aim
+        return point
 
     def release(self, t, reason):
         self.log("release", t=t, reason=reason, policy_calls=len(self.committed))
@@ -127,6 +143,19 @@ class Recorder:
             policy.infeasible_frontiers.append(self.aim.copy())
             self.release(t, "native_pointnav_stop")
         self.log("follow", t=t, rho_m=distance, native_pointnav_action=native)
+        return action
+
+    def retarget_empty(self, policy):
+        if policy._num_steps!=self.step or not self.coordinates_on_missing or self.chosen:
+            return None
+        self.aligned_camera(policy)
+        self.choose_fixed(self.step, "empty_after_original_frontier_filters")
+        policy._last_frontier=self.aim.copy()
+        action=policy._pointnav(self.aim, stop=False)
+        if int(action.item())==0:
+            self.release(self.step,"native_pointnav_stop")
+            action=action.clone()
+            action[0]=1
         return action
 
     def action(self, policy, action, v):
@@ -171,6 +200,16 @@ class Instrument(ast.NodeTransformer):
             ).body
         return node
 
+    def visit_If(self,node):
+        node=self.generic_visit(node)
+        if self.module==ITM and node.lineno==206:
+            self.found.add("empty")
+            node.body[:0]=ast.parse(
+                "_specified_action = _room_fork.retarget_empty(self)\n"
+                "if _specified_action is not None:\n    return _specified_action"
+            ).body
+        return node
+
     def visit_Assign(self, node):
         if self.module == ITM and node.lineno == 514:
             if ast.unparse(node) != "best_frontier = sorted_pts[best_frontier_idx]":
@@ -178,6 +217,10 @@ class Instrument(ast.NodeTransformer):
             self.found.add("select")
             assign = ast.parse("best_frontier_idx = _room_fork.select(self, best_frontier_idx, sorted_pts, sorted_values, top_two_values)").body[0]
             return [assign, node]
+        if self.module == ITM and node.lineno==515:
+            update=ast.parse("best_frontier = _room_fork.offered(self, best_frontier)").body[0]
+            self.found.add("retarget")
+            return [node, update]
         if self.module == BASE and node.lineno == 507:
             if not ast.unparse(node).startswith("action_numpy = pointnav_action.detach()"):
                 raise RuntimeError("unrecognized action site")
@@ -194,7 +237,7 @@ def instrument(path, module):
         raise RuntimeError("instrumentation requires a Python interpreter with ast.unparse")
     visitor = Instrument(module)
     tree = visitor.visit(ast.parse(path.read_bytes(), filename=str(path)))
-    if visitor.found != ({"follow", "select"} if module == ITM else {"action"}):
+    if visitor.found != ({"follow", "select", "retarget", "empty"} if module == ITM else {"action"}):
         raise ValueError("missing deployment instrumentation sites")
     return compile(ast.fix_missing_locations(tree), str(path), "exec", dont_inherit=True)
 
@@ -250,6 +293,7 @@ def run(args):
         return write(path, raster, *options)
     cv2.imwrite = selected_write
     rec.log("header", uid=args.uid, arm=args.arm, gate=rec.step, horizon=EPISODE_BUDGET-rec.step,
+            condition=os.environ.get("BMN_ROOM_FORK_CONDITION","strict_historical_candidates"),
             source_sha256=HASHES, tape_sha256=hashlib.sha256(bytes(a for _,a in rec.history)).hexdigest())
     sys.argv = ["vlfm.run", *args.overrides]
     try:
