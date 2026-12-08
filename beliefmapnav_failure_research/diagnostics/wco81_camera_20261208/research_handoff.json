@@ -1,0 +1,6 @@
+{
+  "marker": "<!-- camera-audit-wco81-20261208 -->",
+  "RESEARCH_PROGRESS.md": "2026-12-08　完成 wcojb4TFT35:81 的原生相机复原、楼梯触发和退出审查。t245 抬头后 254 帧保持 +30°。同位置同航向回平使合法马桶 #554 在 55 帧可见，三组定向 YOLO 对照均从无框变为通过 0.80 门槛。[相机俯仰归因](diagnostics/wco81_camera_20261208/为什么相机没有回平.md)",
+  "DECISION_LOG.md": "2026-12-08　将楼梯分割引起的姿态切换、楼梯接近迟迟不退出以及回平后的可见性分别归因。楼梯距离计算的行列互换有源码证据，修正后 t245 仍在触发范围。回平有可见性和检测因果证据，闭环任务成功仍未测量。[证据及边界](diagnostics/wco81_camera_20261208/为什么相机没有回平.md)",
+  "EVIDENCE_INDEX.md": "2026-12-08　wcojb4TFT35:81 的[原始动作与成功对照](diagnostics/wco81_camera_20261208/comparison.json)、[楼梯分割复算](diagnostics/wco81_camera_20261208/rednet_stairs.json)、[近距退出门槛](diagnostics/wco81_pitch_map_20261208/fitted_range.json)、[原轨迹与同位姿回平](diagnostics/wco81_pitch_visibility_20261208/同位姿水平相机验证.md)、[三组真实检测器结果](diagnostics/wco81_camera_20261208/paired_yolo.json)。"
+}
