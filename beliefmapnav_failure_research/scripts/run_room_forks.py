@@ -57,7 +57,7 @@ def supervise(root, batch, deadline):
                combined_bytes_limit=4*1024**3, gpu=3, commit=commit, policy_root=str(policy),
                service_ports={"qwen":16660,"dino":14181,"sam":16683,"yolo":16684},
                hashes=HASHES, approved_batch=str(batch), start_epoch=time.time(),
-               protocol="same 96-step maximum or 0.5m arrival, non-exploration takeover, or native exploration PointNav STOP; common remaining 500-step budget"))
+               protocol="commit until 0.5m arrival, non-exploration takeover, or native exploration PointNav STOP; common remaining 500-step episode budget"))
     completed=[]
     def within():
         if time.time()>=deadline: raise TimeoutError("approved wall time")

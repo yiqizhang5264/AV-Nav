@@ -26,7 +26,7 @@ HASHES = {
     BASE: "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
     ITM: "4f12ea61bd85ddc61bbf083a7a930c7d3f911f6177667a2074e1489cc52ac605",
 }
-HORIZON = 96
+EPISODE_BUDGET = 500
 
 
 def encode_array(a):
@@ -114,9 +114,6 @@ class Recorder:
         distance = float(np.linalg.norm(pos - self.aim))
         if distance <= .50:
             self.release(t, "arrival_within_0.50m")
-            return None
-        if t - self.step >= HORIZON:
-            self.release(t, "96_decision_commitment")
             return None
         # A retired frontier is still a valid spatial destination. Persist using the
         # original PointNav, while normal target detections can supersede it every step.
@@ -252,7 +249,7 @@ def run(args):
                 return True
         return write(path, raster, *options)
     cv2.imwrite = selected_write
-    rec.log("header", uid=args.uid, arm=args.arm, gate=rec.step, horizon=HORIZON,
+    rec.log("header", uid=args.uid, arm=args.arm, gate=rec.step, horizon=EPISODE_BUDGET-rec.step,
             source_sha256=HASHES, tape_sha256=hashlib.sha256(bytes(a for _,a in rec.history)).hexdigest())
     sys.argv = ["vlfm.run", *args.overrides]
     try:
