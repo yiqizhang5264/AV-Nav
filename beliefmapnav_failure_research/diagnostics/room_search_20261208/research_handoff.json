@@ -1,0 +1,6 @@
+{
+  "marker": "<!-- room-forks-20261208-p53 -->",
+  "RESEARCH_PROGRESS.md": "2026-12-08　完成 p53SfW6mjZe:91 t317 和 :50 t386 的两组完整配对。四臂各 500 步，分叉后 594 帧 RGB 与独立重放完全一致。两条卧室方向分支都确认合法马桶 #202，四臂均未成功。:49 对完整历史 500 步完成相机匹配，t160 的真床经定向换视角与服务传参修正后可形成可停车的感知点。实验命令、运行环境和出处见[三集研究报告](diagnostics/room_search_20261208/三集分支实验.md)。",
+  "DECISION_LOG.md": "2026-12-08　将房间优先级、发现后的可用步数、局部接管分别检验。两次决策点的部署前沿顺序在原代价下都已全局最优。在 :91 交叉交换感知点和交接位置，在 :50 分别测试分叉时、到达前沿时、获得可靠检测时的预算。后续应在独立场景匹配成功对照，检验能产生可行动视觉线索的前沿及接管条件。目前不据这三集设定固定房间排序或宣布全量性能改进。[研究报告](diagnostics/room_search_20261208/三集分支实验.md)",
+  "EVIDENCE_INDEX.md": "2026-12-08　[四臂自然终局、动作和相机证据](diagnostics/room_search_20261208/paired_policy_metrics.json) · [两处分叉的预算内合法动作串](diagnostics/room_search_20261208/gate_budget.json) · [:91 接管位置与目标点交叉检验](diagnostics/room_search_20261208/room_91_crossover/目标点与交接位置的交叉实验.md) · [:50 到达后逐步预算检验](diagnostics/room_search_20261208/ep50_early_visibility_budget.json) · [:49 检测、复核、点云及条件停车](diagnostics/room_search_20261208/p53_bed_results/ep49_研究记录.md) · [同场景 42 集对照](diagnostics/room_search_20261208/room_91_crossover/同场景分母与其他场景对照.md)。"
+}
