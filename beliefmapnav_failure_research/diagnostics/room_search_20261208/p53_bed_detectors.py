@@ -47,12 +47,10 @@ def main():
         assert sha(f) == digest, f
     a.out.mkdir(parents=True, exist_ok=False)
     os.chdir(a.out)
-    Path("yolov7").symlink_to((Path(ym["cwd"]) / "yolov7").resolve(), target_is_directory=True)
-    yolo = yolov7.YOLOv7(ym["weight"])
-    segmenter = sam.MobileSAM(sm["weight"])
+    yolo = yolov7.YOLOv7Client(port=16684)
+    segmenter = sam.MobileSAMClient(port=16683)
     session = requests.Session()
     session.trust_env = False
-    assert yolo.half_precision
     vis = json.loads((a.trajectory / "summary.json").read_text())
     stems = ["t160_original", "t160_left30", "t160_right30"]
     for ln in (a.trajectory / "trajectory.jsonl").read_text().splitlines():
@@ -71,8 +69,7 @@ def main():
                 yy, xx = np.where(labels == sid)
                 gts[int(sid)] = (int(xx.min()), int(yy.min()), int(xx.max()+1), int(yy.max()+1))
         wire = server_wrapper.image_to_str(rgb, quality=90)
-        image = server_wrapper.str_to_image(wire)
-        raw = {"yolov7": yolo.predict(image).to_json()}
+        raw = {"yolov7": yolo.predict(rgb).to_json()}
         for cap in ["bed", "bed ."]:
             resp = session.post("http://127.0.0.1:14181/gdino", json={"image": wire, "caption": cap}, timeout=(2,30))
             resp.raise_for_status()
@@ -85,7 +82,7 @@ def main():
                     continue
                 xyxy = (np.array(rect) * [w,h,w,h])
                 x,y,r,b = np.rint(xyxy).astype(int)
-                mask = segmenter.segment_bbox(image, xyxy.tolist()).astype(np.uint8)
+                mask = segmenter.segment_bbox(rgb, xyxy.tolist()).astype(np.uint8)
                 by_id = {}
                 for sid, (gx,gy,gr,gb) in gts.items():
                     inter = max(0, min(gr,r)-max(gx,x)) * max(0,min(gb,b)-max(gy,y))
@@ -107,7 +104,8 @@ def main():
                             detections=detections))
     session.close()
     out = dict(script_sha=sha(Path(__file__)), checks={str(f):v for f,v in checks.items()},
-               action_sha=vis["action_sha256"], dino_endpoint="127.0.0.1:14181/gdino", results=results)
+               action_sha=vis["action_sha256"], dino_endpoint="127.0.0.1:14181/gdino", yolo_port=16684,
+               sam_port=16683, results=results)
     with (a.out / "result.json").open("x") as f:
         json.dump(out,f,indent=2)
     print(json.dumps(out))
