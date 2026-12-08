@@ -46,6 +46,8 @@ def summarize(batch):
             raise ValueError(f"Insufficient camera or terminal agreement for {key}")
         arms[key]=dict(directory=str(d),uid=key[0],arm=key[1],gate=t,metrics=m,actions=len(a),
             failure_reason=reason,forced_prefix_steps=sum(r["forced"] for r in a[:t]),
+            native_stop_steps=[r['t'] for r in a if r['native']==0],
+            applied_stop_steps=[r['t'] for r in a if r['applied']==0],
             prefix_mode_disagreements=sum(r["mode"]!=r["historic_mode"] for r in a[:t]),
             gate_mae=g["mean_absolute_error_0_255"],choice=c,
             release=[r for r in rows if r["event"]=="release"],commit_steps=len(end["committed_actions"]),
@@ -66,6 +68,7 @@ def summarize(batch):
         x,y=traces[k],traces[h]
         pairs[uid]=dict(gate=gate,action_horizon=len(x)-gate,
             prefix_agreement={field:sum(r[field]==s[field] for r,s in zip(x[:gate],y[:gate])) for field in fields},
+            prefix_native_action_differences=[r['t'] for r,s in zip(x[:gate],y[:gate]) if r['native']!=s['native']],
             gate_same_rgb=x[gate]["rgb_sha256"]==y[gate]["rgb_sha256"],
             gate_same_depth=x[gate]["depth_sha256"]==y[gate]["depth_sha256"],
             gate_same_xy=x[gate]["robot_xy"]==y[gate]["robot_xy"],
@@ -81,7 +84,16 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("batch",type=Path)
     p.add_argument("out",type=Path)
+    p.add_argument('--complete', action='store_true', help='Require both verified arms at each recorded fork')
     a=p.parse_args()
     result=summarize(a.batch.resolve())
+    if a.complete:
+        expected={('p53SfW6mjZe:'+uid, arm) for uid in ('50', '91') for arm in ('original','bedroom')}
+        if {(arm['uid'], arm['arm']) for arm in result['arms']} != expected:
+            raise ValueError('Four paired natural terminals are required')
+        for uid, pair in result['pairs'].items():
+            fields=('rgb_sha256','depth_sha256','robot_xy','applied')
+            if any(pair['prefix_agreement'][f] != pair['gate'] for f in fields):
+                raise ValueError(f'{uid} paired prefixes diverged in observations, pose, or executed actions')
     with a.out.open("x") as stream:
         json.dump(result,stream,indent=2,ensure_ascii=False)
