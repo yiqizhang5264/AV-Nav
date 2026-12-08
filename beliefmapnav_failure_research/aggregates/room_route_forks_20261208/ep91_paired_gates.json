@@ -1,0 +1,488 @@
+{
+  "p53SfW6mjZe:91": {
+    "t": 317,
+    "historical_outcome": {
+      "distance_to_goal": 9.893059730529785,
+      "distance_to_goal_reward": 0.2040548324584961,
+      "reward": -3.111629009246826,
+      "soft_spl": 0.0,
+      "spl": 0.0,
+      "start_yaw": -1.1331791877746582,
+      "stop_called": 0.0,
+      "success": 0.0,
+      "target_detected": 0.0,
+      "traveled_stairs": 0.0,
+      "yaw": 120.00004432043924
+    },
+    "arms": {
+      "original": {
+        "termination": {
+          "event": "end",
+          "status": "natural_terminal",
+          "steps": 500,
+          "activated": true,
+          "committed_actions": [
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329
+          ]
+        },
+        "matched_historical_prefix_actions": 317,
+        "divergent_original_action_proposals": {
+          "n": 30,
+          "first": [
+            41,
+            42,
+            43,
+            45,
+            47,
+            57,
+            58,
+            59,
+            84,
+            86
+          ],
+          "last": 298
+        },
+        "prefix_mode_differences": {
+          "n": 0,
+          "first": [],
+          "last": null
+        },
+        "prefix_applied_actions_sha256": "cbba60c3fa31b0aaa086cdfbce231fe771f0f6d3f00c0514b7986a6a836cb75b",
+        "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+        "episode_sha256": "1dc191df0226f841149e06097e11f260160c9d6f0e6dec2f33ea0d0d3fa25e94",
+        "config_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a",
+        "action_log_sha256": "48857dd1b52e63c7a6d5fc3534fcf332334e91cb55e54bb62ec37acf06b57d22",
+        "camera_gate": {
+          "event": "camera_gate",
+          "t": 317,
+          "mean_absolute_error_0_255": 0.1823611111111111,
+          "original_jpg": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/56/317.jpg",
+          "original_jpg_sha256": "96aca535917bea17df27196aa9b7f589a20d2d7a261e08513c5bf88cfc370409",
+          "rgb_sha256": "fb7da380a0bfcaab6687fc70840aac9f261ecdfe444ca498d99c4b95641c41fc",
+          "depth_sha256": "5ad762e5ed0a516aa4aeeb86e4bb733e733a7279528f46caaddf71c827c563c1"
+        },
+        "candidates": {
+          "event": "candidates",
+          "t": 317,
+          "robot_xy": [
+            5.100374698638916,
+            -2.227707624435425
+          ],
+          "heading": -1.0471965074539185,
+          "previous_goal": [
+            7.407322330470339,
+            -3.442677669529661
+          ],
+          "route_xy": [
+            [
+              7.317677669529661,
+              -3.817677669529661
+            ],
+            [
+              9.85,
+              -0.7
+            ],
+            [
+              10.575,
+              0.6
+            ],
+            [
+              6.75,
+              2.85
+            ],
+            [
+              -6.617677669529664,
+              4.2176776695296665
+            ],
+            [
+              -4.5,
+              12.0
+            ]
+          ],
+          "route_scores": [
+            13.870260238647461,
+            14.80209732055664,
+            16.088043212890625,
+            15.22940444946289,
+            22.062641143798828,
+            18.54816246032715
+          ],
+          "pre_solver_top2": [
+            22.062641143798828,
+            18.54816246032715
+          ],
+          "native_idx": 0,
+          "historical_xy": [
+            [
+              7.3177,
+              -3.8177
+            ],
+            [
+              -6.625,
+              4.225
+            ]
+          ],
+          "nearest_idx": [
+            0,
+            4
+          ],
+          "errors_m": [
+            3.158005400798326e-05,
+            0.010355339059324788
+          ],
+          "previous_frontier": [
+            7.407322330470339,
+            -3.442677669529661
+          ],
+          "native_matches_historical": true
+        },
+        "release_events": [
+          {
+            "event": "release",
+            "t": 330,
+            "reason": "arrival_within_0.50m",
+            "policy_calls": 13
+          }
+        ],
+        "habitat_result": {
+          "success": 0,
+          "failure_reason": "false_negative",
+          "metrics": {
+            "reward": -5.454493999481201,
+            "distance_to_goal": 12.235921859741211,
+            "success": 0.0,
+            "spl": 0.0,
+            "soft_spl": 0.0,
+            "distance_to_goal_reward": -0.0,
+            "traveled_stairs": 0.0,
+            "yaw": 150.00005198545446,
+            "target_detected": 0.0,
+            "stop_called": 0.0,
+            "start_yaw": -1.1331791877746582
+          },
+          "result_start_line": 1,
+          "run_ordinal": 1
+        },
+        "suffix_decisions": 183,
+        "suffix_moving_transitions_before_last_action": 75,
+        "suffix_m_before_last_action": 17.91549514531698,
+        "suffix_modes": {
+          "explore": 183
+        },
+        "run_path": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_original",
+        "fixed_coordinate_fallback": false
+      },
+      "bedroom": {
+        "termination": {
+          "event": "end",
+          "status": "natural_terminal",
+          "steps": 500,
+          "activated": true,
+          "committed_actions": [
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329,
+            330,
+            331,
+            332,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            348,
+            349,
+            350,
+            351,
+            352,
+            353,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            365,
+            366,
+            367,
+            368,
+            369,
+            370,
+            371,
+            372,
+            373,
+            374,
+            375,
+            376,
+            377,
+            378,
+            379,
+            380,
+            381,
+            382,
+            383,
+            384,
+            385,
+            386,
+            387,
+            388,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            399,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406,
+            407,
+            408,
+            409
+          ]
+        },
+        "matched_historical_prefix_actions": 317,
+        "divergent_original_action_proposals": {
+          "n": 29,
+          "first": [
+            41,
+            42,
+            43,
+            45,
+            47,
+            57,
+            58,
+            59,
+            84,
+            86
+          ],
+          "last": 298
+        },
+        "prefix_mode_differences": {
+          "n": 0,
+          "first": [],
+          "last": null
+        },
+        "prefix_applied_actions_sha256": "cbba60c3fa31b0aaa086cdfbce231fe771f0f6d3f00c0514b7986a6a836cb75b",
+        "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+        "episode_sha256": "1dc191df0226f841149e06097e11f260160c9d6f0e6dec2f33ea0d0d3fa25e94",
+        "config_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a",
+        "action_log_sha256": "88c232ae9beefc3e377ceaf66799eb348ef05d23b1ee749f92bc3a0b25ded31e",
+        "camera_gate": {
+          "event": "camera_gate",
+          "t": 317,
+          "mean_absolute_error_0_255": 0.1823611111111111,
+          "original_jpg": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/56/317.jpg",
+          "original_jpg_sha256": "96aca535917bea17df27196aa9b7f589a20d2d7a261e08513c5bf88cfc370409",
+          "rgb_sha256": "fb7da380a0bfcaab6687fc70840aac9f261ecdfe444ca498d99c4b95641c41fc",
+          "depth_sha256": "5ad762e5ed0a516aa4aeeb86e4bb733e733a7279528f46caaddf71c827c563c1"
+        },
+        "candidates": {
+          "event": "candidates",
+          "t": 317,
+          "robot_xy": [
+            5.100374698638916,
+            -2.227707624435425
+          ],
+          "heading": -1.0471965074539185,
+          "previous_goal": [
+            7.407322330470339,
+            -3.442677669529661
+          ],
+          "route_xy": [
+            [
+              7.317677669529661,
+              -3.817677669529661
+            ],
+            [
+              9.85,
+              -0.7
+            ],
+            [
+              10.575,
+              0.6
+            ],
+            [
+              6.75,
+              2.85
+            ],
+            [
+              -6.617677669529664,
+              4.2176776695296665
+            ],
+            [
+              -4.5,
+              12.0
+            ]
+          ],
+          "route_scores": [
+            13.870260238647461,
+            14.80209732055664,
+            16.088043212890625,
+            15.229405403137207,
+            22.062637329101562,
+            18.54816246032715
+          ],
+          "pre_solver_top2": [
+            22.062637329101562,
+            18.54816246032715
+          ],
+          "native_idx": 0,
+          "historical_xy": [
+            [
+              7.3177,
+              -3.8177
+            ],
+            [
+              -6.625,
+              4.225
+            ]
+          ],
+          "nearest_idx": [
+            0,
+            4
+          ],
+          "errors_m": [
+            3.158005400798326e-05,
+            0.010355339059324788
+          ],
+          "previous_frontier": [
+            7.407322330470339,
+            -3.442677669529661
+          ],
+          "native_matches_historical": true
+        },
+        "release_events": [
+          {
+            "event": "release",
+            "t": 410,
+            "reason": "arrival_within_0.50m",
+            "policy_calls": 93
+          }
+        ],
+        "habitat_result": {
+          "success": 0,
+          "failure_reason": "timeout_true_positive",
+          "metrics": {
+            "reward": -2.6883785724639893,
+            "distance_to_goal": 9.469813346862793,
+            "success": 0.0,
+            "spl": 0.0,
+            "soft_spl": 0.0,
+            "distance_to_goal_reward": -0.0,
+            "traveled_stairs": 0.0,
+            "yaw": 150.00005198545446,
+            "target_detected": 1.0,
+            "stop_called": 0.0,
+            "start_yaw": -1.1331791877746582
+          },
+          "result_start_line": 1,
+          "run_ordinal": 1
+        },
+        "suffix_decisions": 183,
+        "suffix_moving_transitions_before_last_action": 129,
+        "suffix_m_before_last_action": 31.963561330320914,
+        "suffix_modes": {
+          "explore": 98,
+          "navigate": 85
+        },
+        "run_path": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_bedroom",
+        "fixed_coordinate_fallback": false
+      }
+    },
+    "comparison": {
+      "common_predecision_steps_compared": 318,
+      "rgb_differences": {
+        "n": 0,
+        "first": [],
+        "last": null
+      },
+      "depth_differences": {
+        "n": 0,
+        "first": [],
+        "last": null
+      },
+      "robot_xy_differences": {
+        "n": 0,
+        "first": [],
+        "last": null
+      },
+      "prefix_natural_action_differences": {
+        "n": 1,
+        "first": [
+          243
+        ],
+        "last": 243
+      },
+      "prefix_natural_goal_differences_over_10cm": {
+        "n": 1,
+        "first": [
+          243
+        ],
+        "last": 243
+      },
+      "first_different_action_post_gate": 317,
+      "route_coordinates_equal": true,
+      "ordered_route_equal": true,
+      "original_predicted_frontier_equals_historical": [
+        true,
+        true
+      ],
+      "selected_aim_before_gate": [
+        [
+          7.407322330470339,
+          -3.442677669529661
+        ],
+        [
+          7.407322330470339,
+          -3.442677669529661
+        ]
+      ]
+    }
+  }
+}

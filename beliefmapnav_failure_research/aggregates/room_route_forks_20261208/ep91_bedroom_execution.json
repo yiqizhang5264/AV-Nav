@@ -1,0 +1,58 @@
+{
+  "uid": "p53SfW6mjZe:91",
+  "arm": "bedroom",
+  "gate": 317,
+  "last_committed": 409,
+  "committed_decisions": 93,
+  "release": [
+    {
+      "event": "release",
+      "t": 410,
+      "reason": "arrival_within_0.50m",
+      "policy_calls": 93
+    }
+  ],
+  "euclidean_at_gate": 13.37369593234431,
+  "goal_xy": [
+    -6.617677669529664,
+    4.2176776695296665
+  ],
+  "snapped_xyz": [
+    -14.693732261657715,
+    0.004813194274902344,
+    5.708963871002197
+  ],
+  "xyz_snap_m": 4.4849461282208726e-07,
+  "geodesic_at_gate_m": 17.987051010131836,
+  "min_geodesic_before_release_m": 0.27377188205718994,
+  "min_geodesic_at_t": 410,
+  "geodesic_after_last_action_m": 0.27377188205718994,
+  "committed_path_length_m": 18.58417510986328,
+  "forward_calls": 74,
+  "forward_under_1cm": [],
+  "native_pointnav_stop_at": [],
+  "turns": 19,
+  "source_config": {
+    "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+    "first_line": 8,
+    "last_line": 394,
+    "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+  },
+  "max_native_vs_recorded_xy_m": 7.798208430659496e-07,
+  "min_legal_m_since_gate": 1.4791157245635986,
+  "end_legal_m": 9.469813346862793,
+  "fork_log_sha256": "88c232ae9beefc3e377ceaf66799eb348ef05d23b1ee749f92bc3a0b25ded31e",
+  "uid_result": {
+    "reward": -2.6883785724639893,
+    "distance_to_goal": 9.469813346862793,
+    "success": 0.0,
+    "spl": 0.0,
+    "soft_spl": 0.0,
+    "distance_to_goal_reward": -0.0,
+    "traveled_stairs": 0.0,
+    "yaw": 150.00005198545446,
+    "target_detected": 1.0,
+    "stop_called": 0.0,
+    "start_yaw": -1.1331791877746582
+  }
+}
