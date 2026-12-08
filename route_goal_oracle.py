@@ -8,8 +8,56 @@ import sys
 import cv2
 import habitat_sim as hs
 import numpy as np
+import heapq
+import itertools
+import math
 
 from room_route_oracle import digest, geodesic
+
+
+def plan(ag,pf,views,radius,budget):
+    """Bounded search over legal native actions; ground truth is used only in this oracle."""
+    start=ag.get_state()
+    tie=itertools.count()
+    queue=[]
+    best={}
+    distances={}
+    visited=0
+    def push(st,path):
+        q=st.rotation
+        heading=int(round(12*(2*math.atan2(q.y,q.w))/(2*math.pi)))%12
+        key=(heading,*np.rint(st.position/.025).astype(int))
+        if len(path)>=best.get(key,10**7):
+            return
+        best[key]=len(path)
+        place=tuple(st.position)
+        if place not in distances:
+            distances[place]=geodesic(pf,st.position,views)
+        d=distances[place]
+        if d is None or max(0,d-radius)>.25*(budget-len(path))+.001:
+            return
+        heapq.heappush(queue,(len(path)+1.4*max(0,d-radius)/.25,next(tie),st,path,d))
+    push(start,[])
+    try:
+        while queue and visited<18000:
+            _,_,state,actions,d=heapq.heappop(queue)
+            visited+=1
+            if d<radius:
+                return actions,visited
+            if len(actions)>=budget:
+                continue
+            for action in (1,2,3):
+                if actions and {actions[-1],action}=={2,3}:
+                    continue
+                ag.set_state(state,reset_sensors=False)
+                ag.act(action)
+                new=ag.get_state()
+                if action==1 and np.linalg.norm(new.position-state.position)<.001:
+                    continue
+                push(new,actions+[action])
+        return None,visited
+    finally:
+        ag.set_state(start,reset_sensors=False)
 
 
 def main():
@@ -74,7 +122,6 @@ def main():
                 assert np.array_equal(rgb,expected) and np.sum(obs["semantic"]==target)==step["pixels"]
                 distances=[geodesic(eng.pathfinder,pos,[vp]) for vp in own]
                 vp=own[np.argmin([d if d is not None else np.inf for d in distances])]
-                follower=hs.GreedyGeodesicFollower(eng.pathfinder,ag,radial*.8,stop_key=0)
                 start_distance=geodesic(eng.pathfinder,pos,views)
                 cmds=[]
                 trace=[pos.tolist()]
@@ -88,12 +135,8 @@ def main():
                 # Always reserve the last action for a STOP. When no feasible stopping pose
                 # can be reached, this still yields a defined outcome under the same budget.
                 remaining=len(orig)-len(prefix)
-                for j in range(remaining):
-                    current=geodesic(eng.pathfinder,pos,views)
-                    if current<radial or j==remaining-1:
-                        cmd=0
-                    else:
-                        cmd=follower.next_action_along(vp)
+                proposed,explored=plan(ag,eng.pathfinder,own,radial,remaining-1)
+                for cmd in (proposed if proposed is not None else [])+[0]:
                     cmds.append(cmd)
                     if cmd==0:
                         break
@@ -106,7 +149,8 @@ def main():
                 success=int(cmds[-1]==0 and distance<radial)
                 report.append(dict(uid=uid,role=role,t=t+k,remaining=remaining,lawful_instance=target,
                     own_viewpoints=len(own),nearest_own_viewpoint=vp.tolist(),first_distance_m=start_distance,
-                    threshold_m=radial,source_png_sha=geo.checksum(a.routes/"positive_frames"/step["image"]),
+                    threshold_m=radial,planner_states=explored,plan_found=proposed is not None,
+                    source_png_sha=geo.checksum(a.routes/"positive_frames"/step["image"]),
                     rgb_equal=True,steps=len(prefix)+len(cmds),oracle_actions=cmds,success=success,
                     episode_path_length_m=length,final_distance_m=distance,spl=path_efficiency(initial,distance,length,success)["spl"],
                     prefix_actions_sha=digest(np.asarray(prefix,np.uint8)),oracle_xyz=trace))
