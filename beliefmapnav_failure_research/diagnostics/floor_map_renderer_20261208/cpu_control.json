@@ -1,0 +1,79 @@
+{
+  "test_type": "constructed CPU example using deployed classes; not historical pose telemetry",
+  "policy_root": "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b",
+  "source_sha256": {
+    "mapping/base_map.py": "228b33b5690d5715f630c3124881e1c5398bd7b790483d15a3d0ed3fc1ffa6d0",
+    "mapping/traj_visualizer.py": "849fd9e46a7929b9182c17015e340f2fe84784bf2db8a21f0702a3ce97f1ef17",
+    "mapping/map_utils.py": "57da0dcb36db00e0a8915de4e0bac4445212f9369865d5d5a1a91cf72b0f3ed1",
+    "mapping/obstacle_map.py": "a9c9426b002b8b8482a95067bfe6509bdfb1b2cdcdc8edf63fcd4a9284ee4b7d",
+    "policy/base_objectnav_policy.py": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
+    "policy/itm_policy.py": "4f12ea61bd85ddc61bbf083a7a930c7d3f911f6177667a2074e1489cc52ac605"
+  },
+  "source_sha256_lf": {
+    "mapping/base_map.py": "4511ed12bebf6c28ac4e337b8d80435bbb1f9ca51cfdc5c527b62cb9d67c3600",
+    "mapping/traj_visualizer.py": "43d7d6e4d6b030288a9f6fe974b82743928bd003f4d760aec7548092c0960e8e",
+    "mapping/map_utils.py": "d437145fbce8990952933a935447f3aa7083c75898624088234dedd84e06d899",
+    "mapping/obstacle_map.py": "5300e9cb8dd94e2dc565fa318d998efe02336144cf186adeba69bf2c6c75923a",
+    "policy/base_objectnav_policy.py": "f18e4bb85c06cc33595a9522024860de558f2dde9611bf5306242c8a907f7591",
+    "policy/itm_policy.py": "4f12ea61bd85ddc61bbf083a7a930c7d3f911f6177667a2074e1489cc52ac605"
+  },
+  "per_episode_first_map_positions": 2,
+  "inherited_positions_before_any_new_write": 4,
+  "new_floor_poses": [
+    [
+      5,
+      -3
+    ],
+    [
+      5,
+      -2
+    ]
+  ],
+  "old_floor_poses": [
+    [
+      -4,
+      1
+    ],
+    [
+      -4,
+      3
+    ],
+    [
+      -2,
+      3
+    ],
+    [
+      -1,
+      4
+    ]
+  ],
+  "independent_painters": true,
+  "fresh_floor_has_empty_painter_cache": true,
+  "shared_positions_before_write": true,
+  "old_green_pixels": 475,
+  "inherited_green_before_any_new_write": 475,
+  "actual_green_after_two_updates": 1531,
+  "private_green_after_two_updates": 68,
+  "spurious_green_pixels": 1463,
+  "inherited_input_not_painter_cache": true,
+  "bridge_midpoint_xy_m": [
+    2.0,
+    0.5
+  ],
+  "bridge_midpoint_row_col": [
+    460,
+    490
+  ],
+  "bridge_pixel": {
+    "as_deployed": 1,
+    "private": 0
+  },
+  "geometry_hashes_before_and_after_visualize": {
+    "_map": "d29751f2649b32ff572b5e0a9f541ea660a50f94ff0beedfb0b692b924cc8025",
+    "_navigable_map": "d29751f2649b32ff572b5e0a9f541ea660a50f94ff0beedfb0b692b924cc8025",
+    "explored_area": "d29751f2649b32ff572b5e0a9f541ea660a50f94ff0beedfb0b692b924cc8025",
+    "_up_stair_map": "d29751f2649b32ff572b5e0a9f541ea660a50f94ff0beedfb0b692b924cc8025",
+    "_down_stair_map": "d29751f2649b32ff572b5e0a9f541ea660a50f94ff0beedfb0b692b924cc8025",
+    "frontiers": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
