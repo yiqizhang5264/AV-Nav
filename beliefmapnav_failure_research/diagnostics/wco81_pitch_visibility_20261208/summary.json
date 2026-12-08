@@ -1,0 +1,1129 @@
+{
+  "uid": "wcojb4TFT35:81",
+  "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/stdout.log",
+  "image_dir": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/merge_images/143",
+  "dataset_sha256": "6d187a786eb1f3b74106c02990a46d06816d2c49155038ced6af192cd628d485",
+  "command_changes": {
+    "4": 30,
+    "5": -30
+  },
+  "goals": [
+    {
+      "semantic_id": 228,
+      "dataset_object_name": "toilet_228",
+      "dataset_object_category": "toilet",
+      "raw_category": "toilet",
+      "runtime_object_id": "toilet_228",
+      "runtime_category": "toilet",
+      "viewpoints": 70,
+      "reasons": []
+    },
+    {
+      "semantic_id": 270,
+      "dataset_object_name": "toilet_270",
+      "dataset_object_category": "toilet",
+      "raw_category": "toilet",
+      "runtime_object_id": "toilet_270",
+      "runtime_category": "toilet",
+      "viewpoints": 134,
+      "reasons": []
+    },
+    {
+      "semantic_id": 554,
+      "dataset_object_name": "toilet_554",
+      "dataset_object_category": "toilet",
+      "raw_category": "toilet",
+      "runtime_object_id": "toilet_554",
+      "runtime_category": "toilet",
+      "viewpoints": 2,
+      "reasons": []
+    }
+  ],
+  "config": {
+    "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/stderr.log",
+    "first_line": 8,
+    "last_line": 394,
+    "extracted_block_sha256": "87fb6b8e40b8cd2e0cc71577878b2a054f9a14d98256d49224148f7872dcc792"
+  },
+  "photo_matches": 500,
+  "max_mae": 0.5380376571396358,
+  "max_p95": 1.3333333333333333,
+  "max_distance_error": 4.76837158203125e-07,
+  "terminal_error": 0.0,
+  "counterfactual_sensor_restore_checks": 263,
+  "method": "Level camera rotates RGB and semantic about the unchanged camera origin; body position and yaw unchanged. Each changed state restores original RGB and labels exactly.",
+  "slices": {
+    "all": {
+      "original": {
+        "frames": 500,
+        "nonzero": 1,
+        "one_percent": 0,
+        "max_pixels": 6,
+        "max_t": 241,
+        "positive_ts": [
+          241
+        ]
+      },
+      "horizontal": {
+        "frames": 500,
+        "nonzero": 56,
+        "one_percent": 35,
+        "max_pixels": 6393,
+        "max_t": 273,
+        "positive_ts": [
+          241,
+          253,
+          254,
+          255,
+          268,
+          269,
+          270,
+          271,
+          273,
+          274,
+          275,
+          279,
+          280,
+          281,
+          282,
+          283,
+          287,
+          288,
+          289,
+          290,
+          291,
+          295,
+          296,
+          297,
+          298,
+          299,
+          303,
+          304,
+          305,
+          307,
+          308,
+          309,
+          313,
+          314,
+          315,
+          317,
+          318,
+          319,
+          323,
+          324,
+          325,
+          327,
+          328,
+          329,
+          333,
+          334,
+          335,
+          337,
+          338,
+          339,
+          343,
+          344,
+          345,
+          349,
+          350,
+          351
+        ]
+      }
+    },
+    "down": {
+      "original": {
+        "frames": 8,
+        "nonzero": 0,
+        "one_percent": 0,
+        "max_pixels": 0,
+        "max_t": 29,
+        "positive_ts": []
+      },
+      "horizontal": {
+        "frames": 8,
+        "nonzero": 0,
+        "one_percent": 0,
+        "max_pixels": 0,
+        "max_t": 29,
+        "positive_ts": []
+      }
+    },
+    "up": {
+      "original": {
+        "frames": 254,
+        "nonzero": 0,
+        "one_percent": 0,
+        "max_pixels": 0,
+        "max_t": 246,
+        "positive_ts": []
+      },
+      "horizontal": {
+        "frames": 254,
+        "nonzero": 55,
+        "one_percent": 35,
+        "max_pixels": 6393,
+        "max_t": 273,
+        "positive_ts": [
+          253,
+          254,
+          255,
+          268,
+          269,
+          270,
+          271,
+          273,
+          274,
+          275,
+          279,
+          280,
+          281,
+          282,
+          283,
+          287,
+          288,
+          289,
+          290,
+          291,
+          295,
+          296,
+          297,
+          298,
+          299,
+          303,
+          304,
+          305,
+          307,
+          308,
+          309,
+          313,
+          314,
+          315,
+          317,
+          318,
+          319,
+          323,
+          324,
+          325,
+          327,
+          328,
+          329,
+          333,
+          334,
+          335,
+          337,
+          338,
+          339,
+          343,
+          344,
+          345,
+          349,
+          350,
+          351
+        ]
+      }
+    }
+  },
+  "sweeps": {
+    "243": [
+      {
+        "right_deg": 0,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "71d7af15b90df7048132e41580fc9a876d5a79a98cdc15d31b8f32a25207eb73"
+      },
+      {
+        "right_deg": 30,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 180
+        },
+        "rgb_sha": "3188b52c28e94dae87200d7f2bdcee11f69a5312d626a3069ec814128266e13c"
+      },
+      {
+        "right_deg": 60,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 5705
+        },
+        "rgb_sha": "f17cedde0e31330ec1df77a04b6d2649ab7d36794e6c7638de65c106b6df601c"
+      },
+      {
+        "right_deg": 90,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 5695
+        },
+        "rgb_sha": "5c9f370d6ee7416edb0053a3d6525f0f600b04d110fd7d3ccec2b3fcbd7b7c37"
+      },
+      {
+        "right_deg": 120,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "b270894e4765f304b565d26f9cffd239bdfbbc1b923a87842aeea7dc5474b877"
+      },
+      {
+        "right_deg": 150,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "1701fe3061b9d2aee138e78cbf8acb1285b77c0f11c4e736742f6446e9855661"
+      },
+      {
+        "right_deg": 180,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "70fd47933f6695aea5e4ff96da90fadf17270f893b9167707ba8d7813b88b4d7"
+      },
+      {
+        "right_deg": 210,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "db7e543762011d6782d28c8195a405ea90735f29f98724ffe7bc2d92b15ffed9"
+      },
+      {
+        "right_deg": 240,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "1a576f879667d8c8f64075402b6f2c98ec0ab8e376046ad0fb5a3e0475cb9f62"
+      },
+      {
+        "right_deg": 270,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "dbef7776dd77c0ca056e5c37466b2a519d810aaffaad1150b639518d73deac75"
+      },
+      {
+        "right_deg": 300,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "04426ee454f2575f99e40167122c30b224aa4b7dea736fdae95124d9202da702"
+      },
+      {
+        "right_deg": 330,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "61b3c11c8b8f1ed00181801ca0624fe5d2522a2d0e5a111071f2443a534e5e76"
+      }
+    ],
+    "246": [
+      {
+        "right_deg": 0,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "b40fb222209261be8822b17e8b38cd8df039e393e5f4bed5cbbefe3174261235"
+      },
+      {
+        "right_deg": 30,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "12b2aa383c6243d1451ed4ee650cbe1f93c49f8b6ab6e5bd66adfe6e46e49948"
+      },
+      {
+        "right_deg": 60,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "71d7af15b90df7048132e41580fc9a876d5a79a98cdc15d31b8f32a25207eb73"
+      },
+      {
+        "right_deg": 90,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 180
+        },
+        "rgb_sha": "3188b52c28e94dae87200d7f2bdcee11f69a5312d626a3069ec814128266e13c"
+      },
+      {
+        "right_deg": 120,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 5705
+        },
+        "rgb_sha": "f17cedde0e31330ec1df77a04b6d2649ab7d36794e6c7638de65c106b6df601c"
+      },
+      {
+        "right_deg": 150,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 5695
+        },
+        "rgb_sha": "5c9f370d6ee7416edb0053a3d6525f0f600b04d110fd7d3ccec2b3fcbd7b7c37"
+      },
+      {
+        "right_deg": 180,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "b270894e4765f304b565d26f9cffd239bdfbbc1b923a87842aeea7dc5474b877"
+      },
+      {
+        "right_deg": 210,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "1701fe3061b9d2aee138e78cbf8acb1285b77c0f11c4e736742f6446e9855661"
+      },
+      {
+        "right_deg": 240,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "70fd47933f6695aea5e4ff96da90fadf17270f893b9167707ba8d7813b88b4d7"
+      },
+      {
+        "right_deg": 270,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "db7e543762011d6782d28c8195a405ea90735f29f98724ffe7bc2d92b15ffed9"
+      },
+      {
+        "right_deg": 300,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "1a576f879667d8c8f64075402b6f2c98ec0ab8e376046ad0fb5a3e0475cb9f62"
+      },
+      {
+        "right_deg": 330,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "dbef7776dd77c0ca056e5c37466b2a519d810aaffaad1150b639518d73deac75"
+      }
+    ],
+    "499": [
+      {
+        "right_deg": 0,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "c88bbc044118dbe283fbcbeb11c06837de59c72b37f91325031e4717fe88ce6a"
+      },
+      {
+        "right_deg": 30,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "b6336233921577fb2260a086666e2f9b692b98b21596e90667059940e1fac7f7"
+      },
+      {
+        "right_deg": 60,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "dc26dd9d68bd55d0a6da919d48eea515e477243207c0e99d15a385c2433ff284"
+      },
+      {
+        "right_deg": 90,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "cbbc9e776056623ce692e33c92379e1c349c5329d38f90c38734fc18af58847e"
+      },
+      {
+        "right_deg": 120,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "45dbb46a8628b60d21230090d78fe738cc63bd919d47bc2b5491ce16df7c25ff"
+      },
+      {
+        "right_deg": 150,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "cad6ecc81f6dec1c1dabdbcaf5007a5ec96495fd9f82b8c87b5cb47594cdab4f"
+      },
+      {
+        "right_deg": 180,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "bc0f79a7c2ec935a511e777abd3db0b6679e4d5a968b41d5db672db6e67322f1"
+      },
+      {
+        "right_deg": 210,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "214e75e7b2ae0320df0b2acb7060e70e2e50f92c75b9065bacaa0b2d63d988e4"
+      },
+      {
+        "right_deg": 240,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "43512c0e8f820902adac339c95b1eabcd6218a5dfaa9d4b0afb1564a48c6ee9e"
+      },
+      {
+        "right_deg": 270,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "6e3e59951e82b411f933a845e2a3df0abe25fd3b85761e7daeb0b703fc19d995"
+      },
+      {
+        "right_deg": 300,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "3831bac3ca3afc169c2b3eae7fdba7e6c7c7a8ddf2a3520a9482db23148502c8"
+      },
+      {
+        "right_deg": 330,
+        "by_instance": {
+          "228": 0,
+          "270": 0,
+          "554": 0
+        },
+        "rgb_sha": "0ae8eab6ed835989fcd8bfc2d01956c97c3c50e0e4bbed38c516d7f5e0a12628"
+      }
+    ]
+  },
+  "upper_half": {
+    "28": [
+      {
+        "instance": 0,
+        "pixels": 49,
+        "annotation": null
+      },
+      {
+        "instance": 335,
+        "pixels": 5135,
+        "annotation": {
+          "category": "ceiling",
+          "colour": "9B0882",
+          "region": 6
+        }
+      },
+      {
+        "instance": 337,
+        "pixels": 3,
+        "annotation": {
+          "category": "floor lamp",
+          "colour": "57FEC5",
+          "region": 6
+        }
+      },
+      {
+        "instance": 340,
+        "pixels": 34,
+        "annotation": {
+          "category": "sofa",
+          "colour": "60A725",
+          "region": 6
+        }
+      },
+      {
+        "instance": 351,
+        "pixels": 300,
+        "annotation": {
+          "category": "printer",
+          "colour": "65A36A",
+          "region": 6
+        }
+      },
+      {
+        "instance": 352,
+        "pixels": 197,
+        "annotation": {
+          "category": "computer tower",
+          "colour": "1E158A",
+          "region": 6
+        }
+      },
+      {
+        "instance": 354,
+        "pixels": 523,
+        "annotation": {
+          "category": "lamp",
+          "colour": "33A683",
+          "region": 6
+        }
+      },
+      {
+        "instance": 355,
+        "pixels": 65,
+        "annotation": {
+          "category": "unknown",
+          "colour": "D78CD3",
+          "region": 6
+        }
+      },
+      {
+        "instance": 358,
+        "pixels": 5398,
+        "annotation": {
+          "category": "window",
+          "colour": "1794BD",
+          "region": 6
+        }
+      },
+      {
+        "instance": 370,
+        "pixels": 16620,
+        "annotation": {
+          "category": "wall",
+          "colour": "3A5B40",
+          "region": 6
+        }
+      },
+      {
+        "instance": 371,
+        "pixels": 8974,
+        "annotation": {
+          "category": "door frame",
+          "colour": "129F36",
+          "region": 6
+        }
+      },
+      {
+        "instance": 375,
+        "pixels": 580,
+        "annotation": {
+          "category": "window shutters",
+          "colour": "212685",
+          "region": 6
+        }
+      },
+      {
+        "instance": 399,
+        "pixels": 9378,
+        "annotation": {
+          "category": "ceiling",
+          "colour": "9ECE61",
+          "region": 5
+        }
+      },
+      {
+        "instance": 409,
+        "pixels": 29,
+        "annotation": {
+          "category": "wall",
+          "colour": "053923",
+          "region": 5
+        }
+      },
+      {
+        "instance": 410,
+        "pixels": 2399,
+        "annotation": {
+          "category": "wall",
+          "colour": "886B67",
+          "region": 5
+        }
+      },
+      {
+        "instance": 411,
+        "pixels": 13922,
+        "annotation": {
+          "category": "ceiling",
+          "colour": "B17B8E",
+          "region": 5
+        }
+      },
+      {
+        "instance": 415,
+        "pixels": 753,
+        "annotation": {
+          "category": "chair",
+          "colour": "A2E453",
+          "region": 5
+        }
+      },
+      {
+        "instance": 416,
+        "pixels": 79,
+        "annotation": {
+          "category": "chair",
+          "colour": "20FC9E",
+          "region": 5
+        }
+      },
+      {
+        "instance": 418,
+        "pixels": 2831,
+        "annotation": {
+          "category": "ceiling",
+          "colour": "12417E",
+          "region": 4
+        }
+      },
+      {
+        "instance": 422,
+        "pixels": 59,
+        "annotation": {
+          "category": "unknown",
+          "colour": "D5A185",
+          "region": 4
+        }
+      },
+      {
+        "instance": 424,
+        "pixels": 7155,
+        "annotation": {
+          "category": "piano",
+          "colour": "A31865",
+          "region": 4
+        }
+      },
+      {
+        "instance": 440,
+        "pixels": 61597,
+        "annotation": {
+          "category": "wall",
+          "colour": "12048C",
+          "region": 4
+        }
+      },
+      {
+        "instance": 441,
+        "pixels": 5365,
+        "annotation": {
+          "category": "picture",
+          "colour": "CB0F69",
+          "region": 4
+        }
+      },
+      {
+        "instance": 442,
+        "pixels": 5663,
+        "annotation": {
+          "category": "picture",
+          "colour": "099607",
+          "region": 4
+        }
+      },
+      {
+        "instance": 443,
+        "pixels": 6492,
+        "annotation": {
+          "category": "picture",
+          "colour": "5884B2",
+          "region": 4
+        }
+      }
+    ],
+    "36": [
+      {
+        "instance": 0,
+        "pixels": 214,
+        "annotation": null
+      },
+      {
+        "instance": 401,
+        "pixels": 20005,
+        "annotation": {
+          "category": "floor",
+          "colour": "AE78FC",
+          "region": 5
+        }
+      },
+      {
+        "instance": 402,
+        "pixels": 1458,
+        "annotation": {
+          "category": "window",
+          "colour": "6FC3D7",
+          "region": 5
+        }
+      },
+      {
+        "instance": 404,
+        "pixels": 15011,
+        "annotation": {
+          "category": "wall",
+          "colour": "487734",
+          "region": 5
+        }
+      },
+      {
+        "instance": 405,
+        "pixels": 514,
+        "annotation": {
+          "category": "wall",
+          "colour": "0C420E",
+          "region": 5
+        }
+      },
+      {
+        "instance": 406,
+        "pixels": 357,
+        "annotation": {
+          "category": "wall",
+          "colour": "BB99CD",
+          "region": 5
+        }
+      },
+      {
+        "instance": 407,
+        "pixels": 91,
+        "annotation": {
+          "category": "wall",
+          "colour": "3C7FFD",
+          "region": 5
+        }
+      },
+      {
+        "instance": 408,
+        "pixels": 4843,
+        "annotation": {
+          "category": "wall",
+          "colour": "AFAFEE",
+          "region": 5
+        }
+      },
+      {
+        "instance": 410,
+        "pixels": 74462,
+        "annotation": {
+          "category": "wall",
+          "colour": "886B67",
+          "region": 5
+        }
+      },
+      {
+        "instance": 413,
+        "pixels": 13614,
+        "annotation": {
+          "category": "chair",
+          "colour": "E1D4B5",
+          "region": 5
+        }
+      },
+      {
+        "instance": 414,
+        "pixels": 5431,
+        "annotation": {
+          "category": "chair",
+          "colour": "404A2C",
+          "region": 5
+        }
+      },
+      {
+        "instance": 417,
+        "pixels": 4085,
+        "annotation": {
+          "category": "table",
+          "colour": "5953E2",
+          "region": 5
+        }
+      },
+      {
+        "instance": 438,
+        "pixels": 13515,
+        "annotation": {
+          "category": "cabinet",
+          "colour": "8A6951",
+          "region": 4
+        }
+      }
+    ],
+    "243": [
+      {
+        "instance": 0,
+        "pixels": 1,
+        "annotation": null
+      },
+      {
+        "instance": 526,
+        "pixels": 101638,
+        "annotation": {
+          "category": "door",
+          "colour": "7170EA",
+          "region": 3
+        }
+      },
+      {
+        "instance": 545,
+        "pixels": 12665,
+        "annotation": {
+          "category": "door",
+          "colour": "D19284",
+          "region": 2
+        }
+      },
+      {
+        "instance": 556,
+        "pixels": 39296,
+        "annotation": {
+          "category": "door frame",
+          "colour": "C9C100",
+          "region": 2
+        }
+      }
+    ],
+    "244": [
+      {
+        "instance": 0,
+        "pixels": 41,
+        "annotation": null
+      },
+      {
+        "instance": 525,
+        "pixels": 5201,
+        "annotation": {
+          "category": "wall",
+          "colour": "3510EA",
+          "region": 3
+        }
+      },
+      {
+        "instance": 526,
+        "pixels": 148358,
+        "annotation": {
+          "category": "door",
+          "colour": "7170EA",
+          "region": 3
+        }
+      }
+    ],
+    "245": [
+      {
+        "instance": 0,
+        "pixels": 323,
+        "annotation": null
+      },
+      {
+        "instance": 525,
+        "pixels": 17312,
+        "annotation": {
+          "category": "wall",
+          "colour": "3510EA",
+          "region": 3
+        }
+      },
+      {
+        "instance": 526,
+        "pixels": 89101,
+        "annotation": {
+          "category": "door",
+          "colour": "7170EA",
+          "region": 3
+        }
+      },
+      {
+        "instance": 785,
+        "pixels": 27793,
+        "annotation": {
+          "category": "ceiling",
+          "colour": "E0AEFA",
+          "region": 1
+        }
+      },
+      {
+        "instance": 787,
+        "pixels": 1247,
+        "annotation": {
+          "category": "wall",
+          "colour": "DDAC44",
+          "region": 1
+        }
+      },
+      {
+        "instance": 1056,
+        "pixels": 17824,
+        "annotation": {
+          "category": "door frame",
+          "colour": "1A6F09",
+          "region": 4
+        }
+      }
+    ],
+    "246": [
+      {
+        "instance": 0,
+        "pixels": 468,
+        "annotation": null
+      },
+      {
+        "instance": 521,
+        "pixels": 6283,
+        "annotation": {
+          "category": "ceiling",
+          "colour": "A35518",
+          "region": 3
+        }
+      },
+      {
+        "instance": 525,
+        "pixels": 10309,
+        "annotation": {
+          "category": "wall",
+          "colour": "3510EA",
+          "region": 3
+        }
+      },
+      {
+        "instance": 526,
+        "pixels": 81245,
+        "annotation": {
+          "category": "door",
+          "colour": "7170EA",
+          "region": 3
+        }
+      },
+      {
+        "instance": 785,
+        "pixels": 38040,
+        "annotation": {
+          "category": "ceiling",
+          "colour": "E0AEFA",
+          "region": 1
+        }
+      },
+      {
+        "instance": 820,
+        "pixels": 749,
+        "annotation": {
+          "category": "ceiling",
+          "colour": "57D79F",
+          "region": 7
+        }
+      },
+      {
+        "instance": 1056,
+        "pixels": 16506,
+        "annotation": {
+          "category": "door frame",
+          "colour": "1A6F09",
+          "region": 4
+        }
+      }
+    ]
+  },
+  "stair_like_scene_annotations": {
+    "319": {
+      "category": "stairs",
+      "colour": "C7104F",
+      "region": 9
+    },
+    "320": {
+      "category": "stair",
+      "colour": "EC7E60",
+      "region": 9
+    },
+    "334": {
+      "category": "staircase handrail",
+      "colour": "A1B552",
+      "region": 9
+    },
+    "769": {
+      "category": "staircase wall",
+      "colour": "453104",
+      "region": 1
+    },
+    "784": {
+      "category": "stairs",
+      "colour": "A6FFE7",
+      "region": 1
+    },
+    "822": {
+      "category": "garage door opener railing",
+      "colour": "5259F8",
+      "region": 7
+    },
+    "823": {
+      "category": "garage door opener railing",
+      "colour": "344437",
+      "region": 7
+    },
+    "825": {
+      "category": "garage door railing",
+      "colour": "BF7735",
+      "region": 7
+    },
+    "826": {
+      "category": "garage door railing",
+      "colour": "CC97D5",
+      "region": 7
+    },
+    "854": {
+      "category": "stairs",
+      "colour": "A3884D",
+      "region": 7
+    },
+    "897": {
+      "category": "ladder",
+      "colour": "36169B",
+      "region": 8
+    }
+  },
+  "script_sha": "fbf15a96f29988324a307fd3035a9bc44cfecab2c6ed05fd612787b454f4ae33",
+  "action_sha": "0447a67b36ee878ccb9cb4ce7c4f10fa5637ac775acd840c35b01cea0b810bd7"
+}
