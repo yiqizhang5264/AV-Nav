@@ -82,6 +82,28 @@ def inspect(root, uid, result):
                 consistent_L1_px=int(np.abs(rc - pixel[::-1]).sum(axis=1).min())))
         map_results.append(dict(t=t, filename=str(image), sha256=digest(image), robot_xy=xy.tolist(),
                                 map_pixel_xy=pixel.tolist(), distances_to_visible_purple=per_tolerance))
+    # The orange 5-pixel-radius ring is drawn at the integer truncation of the upstairs centroid.
+    # A narrow colour interval separates this ring from the path/agent drawn on top of the map.
+    # Retain the bounding rectangle for each observation, and suppress ambiguous rings.
+    stair_frontiers = []
+    for t in range(243, len(actions)):
+        path = Path(row["image_dir"]) / f"{t}.jpg"
+        jpg = cv2.imread(str(path))
+        panel = cv2.flip(jpg[:, 1333:2333], 0)
+        mask = cv2.inRange(panel, np.array([0, 93, 220]), np.array([35, 163, 255]))
+        rc = np.argwhere(mask)
+        info = dict(t=t, surviving_pixels=len(rc))
+        if len(rc):
+            low, high = rc.min(axis=0), rc.max(axis=0)
+            spans = high - low
+            info["spans_rc"] = spans.tolist()
+            if len(rc) >= 10 and np.all(spans >= 9) and np.all(spans <= 12):
+                xy = policy_xy(ep, poses[t])
+                px = xy[::-1] * 20 + 500
+                px[0] = 1000 - px[0]
+                centre_xy = (low + high)[::-1] / 2
+                info.update(centre_xy=centre_xy.tolist(), distance_m=float(np.linalg.norm(centre_xy-px)/20))
+        stair_frontiers.append(info)
     modes = []
     for mode, portion in groupby(actions, lambda a: a["mode"]):
         p = list(portion)
@@ -92,7 +114,8 @@ def inspect(root, uid, result):
         result_file=row["final_result_path"], result_line=row["result_start_line"],
         modes=modes, actions=actions, staircase_cues=printed_stair, nonprogress=changes,
         centroid=Counter(line.strip() for _,line in lines if "Reach_stair_centroid:" in line),
-        replay_end_error_m=terminal_error, map=map_results, metrics=json.loads(row["metrics_json"]))
+        replay_end_error_m=terminal_error, map=map_results, stair_frontiers=stair_frontiers,
+        metrics=json.loads(row["metrics_json"]))
     with result.open("x") as stream:
         json.dump(summary, stream, indent=1, allow_nan=False)
     for r in map_results:
