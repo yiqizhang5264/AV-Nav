@@ -25,15 +25,17 @@ def stop(proc):
             proc.wait()
 
 
-def run(launch_file, output, deadline):
+def run(launch_file, output, deadline, physical_gpu):
     original = json.loads(launch_file.read_text())
     cmd = original["cmd"]
     if (original["port"] != 16662 or original["order"] != "PCI_BUS_ID" or
         cmd[cmd.index("--served-model-name")+1] != "Qwen/Qwen3.5-9B" or
         Path(cmd[0]).parent.parent.name != "strive-qwen"):
         raise ValueError("Unexpected model manifest")
-    gpu = original["visible_devices"]
+    gpu = str(physical_gpu) if physical_gpu is not None else original["visible_devices"]
     output.mkdir(exist_ok=False)
+    (output/"launch.json").write_text(json.dumps({"reference":str(launch_file),"physical_gpu":gpu,
+                                  "deadline":deadline,"port":16662,"cmd":cmd},indent=2))
     env = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=gpu,
                HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", VLLM_CACHE_ROOT=str(output/"cache"),
                LD_LIBRARY_PATH=str(Path(cmd[0]).parent.parent/"lib")+":"+os.environ.get("LD_LIBRARY_PATH",""))
@@ -72,5 +74,6 @@ if __name__ == "__main__":
     p.add_argument("manifest",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("--deadline",type=float,required=True)
+    p.add_argument("--gpu",type=int)
     a=p.parse_args()
-    run(a.manifest,a.output,a.deadline)
+    run(a.manifest,a.output,a.deadline,a.gpu)
