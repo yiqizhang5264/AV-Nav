@@ -37,7 +37,7 @@ def summarize(root,arm):
     # Policy X points forward and policy Y left in the initial agent frame.
     xyz=start+quaternion_rotate_vector(quat,np.array([-aim[1],0.,-aim[0]],dtype=np.float32))
     xyz[1]=poses[t,1]
-    dest=sim.pathfinder.snap_point(xyz)
+    dest=np.asarray(sim.pathfinder.snap_point(xyz),dtype=np.float32)
     to_goal=geo.distance_query(hs,sim.pathfinder,np.concatenate([v[2] for v in groups]))
     to_frontier=geo.distance_query(hs,sim.pathfinder,np.asarray([dest],dtype=np.float32))
     _finish=results(arm/"final_result.txt")[0]["metrics"]
