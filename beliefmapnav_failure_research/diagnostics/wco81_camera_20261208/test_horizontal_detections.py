@@ -39,9 +39,10 @@ def run(args):
         try:
             os.chdir(work)
             Path('yolov7').symlink_to((root / 'yolov7').resolve(), target_is_directory=True)
+            Path('data').symlink_to(weight.parent, target_is_directory=True)
             from vlfm.vlm.yolov7 import YOLOv7
             from vlfm.vlm.server_wrapper import image_to_str, str_to_image
-            model = YOLOv7(str(weight))
+            model = YOLOv7(str(Path('data') / weight.name))
             for t in (253, 254, 273):
                 for pose in ('original', 'level'):
                     base = f'{pose}_{t}'
