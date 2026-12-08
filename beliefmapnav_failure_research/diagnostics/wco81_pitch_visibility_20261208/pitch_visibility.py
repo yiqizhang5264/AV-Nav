@@ -43,6 +43,8 @@ def main(root, out):
     table = sem.semantic_table(mesh.with_name(mesh.name.replace('.basis.navmesh', '.semantic.txt')))
     cv2.setNumThreads(1)
     out.mkdir(parents=True, exist_ok=False)
+    frames=out/'frames'
+    frames.mkdir()
     sim = hs.Simulator(hs.Configuration(cfg.sim_cfg, cfg.agents))
     try:
         assert hs.__version__.split('+')[0] == '0.2.5' and max(check_start(sim, ep)) < 1e-5
@@ -97,6 +99,13 @@ def main(root, out):
                 rgb_level, seg_level, counts_level = observe()
             else:
                 rgb_level, seg_level, counts_level = rgb, seg, counts
+            if t in (241,243,244,245,246,253,254,255,268,269,273,351,499):
+                for name, image, labels in [('original',rgb,seg),('level',rgb_level,seg_level)]:
+                    file=frames/f'{name}_{t}.png'
+                    assert cv2.imwrite(str(file),cv2.cvtColor(image,cv2.COLOR_RGB2BGR))
+                    assert digest(cv2.cvtColor(cv2.imread(str(file)),cv2.COLOR_BGR2RGB))==digest(image)
+                    mask=np.where(np.isin(labels,ids),labels,0).astype(np.uint16)
+                    assert cv2.imwrite(str(frames/f'{name}_{t}_mask.png'),mask)
             assert np.array_equal(pose(), initial)
             if t in (243,246,499):
                 sweep = []
