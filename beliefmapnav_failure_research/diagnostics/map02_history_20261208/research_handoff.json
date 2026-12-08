@@ -1,0 +1,6 @@
+{
+  "marker": "<!-- map02-history-20261208 -->",
+  "RESEARCH_PROGRESS.md": "2026-12-08　完成 qyAac8rV8Zk:90 和 DYehNKdT76V:26 的原动作、分层地图和跨集图像比较。图 02 分别在 t202、t266 切层，亮绿轨迹与早先 episode 的交并比分别为 99.72%、99.34%。在 DY:26 的爬梯阶段，机身高度变化为 0。[两集图 02 核验](diagnostics/map02_history_20261208/两集图02为什么突变.md)",
+  "DECISION_LOG.md": "2026-12-08　区分停滞后切换活动楼层、同层无前沿时重置和共享位置列表产生的绘图假象。持久位置列表的实例隔离控制可去掉假绿线，未改变规划输入。后续若评估楼层推断，应单独改动楼层接受判据并闭环验证。[控制及归因](diagnostics/map02_history_20261208/两集图02为什么突变.md)",
+  "EVIDENCE_INDEX.md": "2026-12-08　图 02 两例的[同 worker 历史轨迹匹配](diagnostics/map02_history_20261208/past_episode_matches.json)、[部署类 CPU 对照](diagnostics/floor_map_renderer_20261208/图02与绿色线条.md)、[qy:90 上下行位姿及重复访问](diagnostics/qy90_floor_20261208/分层地图切换及异常轨迹.md)、[DY:26 全程原生位姿与同层重置](diagnostics/dye26_floor_20261208/楼层切换与同层重置.md)。"
+}
