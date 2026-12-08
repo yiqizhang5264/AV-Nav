@@ -94,7 +94,7 @@ def main():
                 colored = cv2.drawContours(rgb.copy(), contours, -1, (255,0,0), 2)
                 annotation = f"{stem}_{name.replace(' .','_suffix')}_{i}.png"
                 assert cv2.imwrite(annotation, cv2.cvtColor(colored, cv2.COLOR_RGB2BGR))
-                boxes.append(dict(phrase=tag, score=float(prob), box=[int(k) for k in [x,y,r,b]],
+                boxes.append(dict(phrase=tag, score=float(prob), box=[int(k) for k in [x,y,r,b]], bbox_denorm=xyxy.tolist(),
                                   accepted_score=prob>=(.8 if name=="yolov7" else .4), gt_overlap=by_id,
                                   mask_pixels=int(mask.sum()), mask_rect=cv2.boundingRect(mask),
                                   too_offset=bool(offset(None, mask)), annotation=annotation))
