@@ -1,0 +1,33 @@
+{
+  "cmd": [
+    "/home/zyq/miniconda3/envs/strive-qwen/bin/python",
+    "-m",
+    "vllm.entrypoints.openai.api_server",
+    "--model",
+    "/home/zyq/AV-Nav/runs/qwen_hf_cache/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "--served-model-name",
+    "Qwen/Qwen3.5-9B",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "16662",
+    "--dtype",
+    "bfloat16",
+    "--gpu-memory-utilization",
+    "0.50",
+    "--max-model-len",
+    "8192",
+    "--max-num-seqs",
+    "1",
+    "--enforce-eager",
+    "--limit-mm-per-prompt",
+    "{\"image\":1,\"video\":0}"
+  ],
+  "gpu": "GPU-fdc2f593-ece2-3881-45bc-3422572dcf46",
+  "available_mib": 37673,
+  "pid": 1470695,
+  "port": 16662,
+  "max_seconds": 3600,
+  "visible_devices": "0",
+  "order": "PCI_BUS_ID"
+}

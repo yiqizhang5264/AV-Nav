@@ -1,0 +1,83 @@
+{
+  "yolo_port": 16684,
+  "dino_port": 14181,
+  "sam_port": 16683,
+  "thresholds": [
+    0.8,
+    0.4
+  ],
+  "diagnostic_suffix": true,
+  "rows": [
+    {
+      "stem": "91_09",
+      "t": 419,
+      "episode": 91,
+      "gt_pixels": 1732,
+      "raw_yolo": [],
+      "used_bare_dino": false,
+      "dino_caption": "toilet .",
+      "retained": [
+        {
+          "score": 0.49372023344039917,
+          "bbox": [
+            63.068060874938965,
+            279.5240592956543,
+            111.61788940429688,
+            326.95255279541016
+          ],
+          "too_offset": false,
+          "overlaps": {
+            "202": {
+              "box_iou": 0.9791666666666666,
+              "mask_iou": 0.9782110091743119,
+              "mask_precision": 0.9930151338766007
+            }
+          },
+          "contour_sha": "0927143c4307d4bb0356dda273d05217c06f7101547a7b9f85f923ecc122cba3",
+          "mask_pixels": 1718
+        }
+      ]
+    },
+    {
+      "stem": "91_10",
+      "t": 420,
+      "episode": 91,
+      "gt_pixels": 1091,
+      "raw_yolo": [],
+      "used_bare_dino": false,
+      "dino_caption": "toilet .",
+      "retained": [
+        {
+          "score": 0.42056816816329956,
+          "bbox": [
+            296.1405944824219,
+            273.38833808898926,
+            332.6380920410156,
+            311.9271183013916
+          ],
+          "too_offset": false,
+          "overlaps": {
+            "202": {
+              "box_iou": 0.9512195121951219,
+              "mask_iou": 0.9616438356164384,
+              "mask_precision": 0.9962157048249763
+            }
+          },
+          "contour_sha": "f10bbed3be88f73c490905b7a10de085c23bb8aa6c09e84922d0cfcf5e1bfb07",
+          "mask_pixels": 1057
+        }
+      ]
+    },
+    {
+      "stem": "91_11",
+      "t": 421,
+      "episode": 91,
+      "gt_pixels": 1622,
+      "raw_yolo": [],
+      "used_bare_dino": false,
+      "dino_caption": "toilet .",
+      "retained": []
+    }
+  ],
+  "script_sha": "c3cffbab489ce298e334d88a1acf48e7ea340585ee02e90b95b85f08335e8aa7"
+}

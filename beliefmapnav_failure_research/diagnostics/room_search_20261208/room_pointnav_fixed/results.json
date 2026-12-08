@@ -1,0 +1,175 @@
+{
+  "50": {
+    "uid": "p53SfW6mjZe:50",
+    "t": 386,
+    "prior_selected_xy": [
+      7.025,
+      -1.125
+    ],
+    "target_xy": [
+      -5.775,
+      7.725
+    ],
+    "reset_delta_m": 15.561571257427703,
+    "panel_scores": [
+      0.9475,
+      0.9341
+    ],
+    "image_sha": "82446e0056d8739a1ad510b2b222a3590ec91250b21b4426299df8e58a59b361",
+    "replay_rgb_sha": "60df413f5a042dd9f3718b7a6c4279ab801903be22fbb0022a0043a4527f3400",
+    "photo_gate": true,
+    "unique_frame": true,
+    "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/15/386.jpg",
+    "dataset_sha": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "pointnav_weight_sha": "ecb6f217fad7abed04dea5db36f1a88cf1d49e58943be4d283ba3de64c2ac2c2",
+    "controller": {
+      "vlfm/policy/base_objectnav_policy.py": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
+      "vlfm/policy/habitat_policies.py": "b54171942fdcaf6e92cf9b40f54a89362bba38d13bfaf0db3eb7456978a859e5",
+      "vlfm/policy/utils/pointnav_policy.py": "9d4a5d9db11032137cc16df9ebe2d2a2c9279414cd38d8c272c8ae999605056f",
+      "vlfm/obs_transformers/utils.py": "bad47885b433ebeb5d6faf2cf519bc81ec46a7d072cc737d616a8f3615428903",
+      "vlfm/utils/geometry_utils.py": "3e7e65ed108bcb58b42aa88c17caeb8e5723f27c1443617e568cd706a38c13ea"
+    },
+    "oracle_reference_sha": "2e61b2967ee181f5149d3e6c6501b1d3e0ae7b5bd1bc81800593fbf8fedb8555",
+    "script_sha": "6d8d39884487fadfdf1396fa283dbba0826158b3228149c3f85c12b22866ac9a",
+    "end": "frontier_within_0.5m",
+    "end_step": 476,
+    "remaining_actions": 24,
+    "nav_calls": 90,
+    "path_m": 17.828469693660736,
+    "initial_frontier_m": 14.10099769642403,
+    "final_frontier_m": 0.3395904738918768,
+    "minimum_frontier_m": 0.3395904738918768,
+    "final_legal_m": 4.687392234802246,
+    "minimum_legal_m": 1.4189352989196777,
+    "registered_original_action": 1,
+    "first_branch_action": 3,
+    "first_legal_pixel_step": null,
+    "positive_steps": 0,
+    "peak_pixels": 0,
+    "peak_step": null,
+    "action_counts": {
+      "3": 11,
+      "1": 71,
+      "2": 8
+    },
+    "forward_collisions": 0,
+    "forward_less_than_1cm": 0,
+    "full_trace": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_route_fixed_pointnav_01/p53SfW6mjZe_50.json",
+    "terminal": {
+      "step": 476,
+      "xy": [
+        -5.479264259338379,
+        7.558080673217773
+      ],
+      "heading": 2.6179938316345215,
+      "frontier_m": 0.3395904738918768,
+      "legal_m": 4.687392234802246,
+      "legal_pixels": 0,
+      "legal_instance_pixels": {},
+      "path_m": 17.828469693660736
+    },
+    "positive": []
+  },
+  "91": {
+    "uid": "p53SfW6mjZe:91",
+    "t": 317,
+    "prior_selected_xy": [
+      7.425,
+      -3.425
+    ],
+    "target_xy": [
+      -6.625,
+      4.225
+    ],
+    "reset_delta_m": 15.997656078313472,
+    "panel_scores": [
+      0.9507,
+      0.9674
+    ],
+    "image_sha": "96aca535917bea17df27196aa9b7f589a20d2d7a261e08513c5bf88cfc370409",
+    "replay_rgb_sha": "5f737ab4caa33e201bbdd35088966820f4a3390c87f6a651404609af195b3005",
+    "photo_gate": true,
+    "unique_frame": true,
+    "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/merge_images/56/317.jpg",
+    "dataset_sha": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "pointnav_weight_sha": "ecb6f217fad7abed04dea5db36f1a88cf1d49e58943be4d283ba3de64c2ac2c2",
+    "controller": {
+      "vlfm/policy/base_objectnav_policy.py": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
+      "vlfm/policy/habitat_policies.py": "b54171942fdcaf6e92cf9b40f54a89362bba38d13bfaf0db3eb7456978a859e5",
+      "vlfm/policy/utils/pointnav_policy.py": "9d4a5d9db11032137cc16df9ebe2d2a2c9279414cd38d8c272c8ae999605056f",
+      "vlfm/obs_transformers/utils.py": "bad47885b433ebeb5d6faf2cf519bc81ec46a7d072cc737d616a8f3615428903",
+      "vlfm/utils/geometry_utils.py": "3e7e65ed108bcb58b42aa88c17caeb8e5723f27c1443617e568cd706a38c13ea"
+    },
+    "oracle_reference_sha": "5ecf4579a9597b4fef7aff2eb7b76c45727e3f9877f083c446110425d6746d6c",
+    "script_sha": "6d8d39884487fadfdf1396fa283dbba0826158b3228149c3f85c12b22866ac9a",
+    "end": "frontier_within_0.5m",
+    "end_step": 410,
+    "remaining_actions": 90,
+    "nav_calls": 93,
+    "path_m": 18.58417621254921,
+    "initial_frontier_m": 13.383641040835215,
+    "final_frontier_m": 0.2841263155416558,
+    "minimum_frontier_m": 0.2841263155416558,
+    "final_legal_m": 3.567030906677246,
+    "minimum_legal_m": 1.4791157245635986,
+    "registered_original_action": 1,
+    "first_branch_action": 2,
+    "first_legal_pixel_step": 380,
+    "positive_steps": 1,
+    "peak_pixels": 1,
+    "peak_step": 380,
+    "action_counts": {
+      "2": 7,
+      "3": 12,
+      "1": 74
+    },
+    "forward_collisions": 0,
+    "forward_less_than_1cm": 0,
+    "full_trace": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_route_fixed_pointnav_01/p53SfW6mjZe_91.json",
+    "terminal": {
+      "step": 410,
+      "xy": [
+        -6.425919532775879,
+        4.022281646728516
+      ],
+      "heading": 2.617994785308838,
+      "frontier_m": 0.2841263155416558,
+      "legal_m": 3.567030906677246,
+      "legal_pixels": 0,
+      "legal_instance_pixels": {},
+      "path_m": 18.58417621254921
+    },
+    "positive": [
+      {
+        "step": 380,
+        "xy": [
+          -1.794345736503601,
+          5.629334449768066
+        ],
+        "heading": 2.617994785308838,
+        "frontier_m": 5.030643682496438,
+        "legal_m": 2.877462387084961,
+        "legal_pixels": 1,
+        "legal_instance_pixels": {
+          "202": 1
+        },
+        "path_m": 12.52424755692482,
+        "action": 1,
+        "collided": false,
+        "translated_m": 0.25068676471710205
+      }
+    ]
+  }
+}

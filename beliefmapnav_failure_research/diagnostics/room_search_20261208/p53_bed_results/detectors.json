@@ -1,0 +1,290 @@
+{
+  "script_sha": "239bbe3b17563c7fd50b04353cbd792298a3c62d78fd3161ce341dd201f1f155",
+  "checks": {
+    "/home/zyq/AV-Nav-worktrees/vlfm-ocs-continue-4875db7/external/vlfm/data/yolov7-e6e.pt": "b370120a414bf32b5d65fc808e5a32c8d9b3c63902d1bc41894fc9d86eccf9cb",
+    "/home/zyq/AV-Nav-worktrees/vlfm-ocs-continue-4875db7/external/vlfm/data/mobile_sam.pt": "6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f",
+    "/home/zyq/AV-Nav-worktrees/vlfm-ocs-continue-4875db7/external/vlfm/vlfm/vlm/sam.py": "50ddf28f2ad0f37a1dee7319d2df115f32eeec24fec1f35cce9a8025d2031d6c",
+    "/home/zyq/AV-Nav-worktrees/vlfm-ocs-continue-4875db7/external/vlfm/vlfm/vlm/yolov7.py": "ee4dacce1f16080afd33688d00fc40bd60c7fb948f2a7ce8f5be7a04743a8080",
+    "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/vlfm/policy/base_objectnav_policy.py": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d"
+  },
+  "action_sha": "a9a8670eaad9b9d3523f9714bfce52e11c9c888a3845b3a123d00f93f1b6698e",
+  "dino_endpoint": "127.0.0.1:14181/gdino",
+  "yolo_port": 16684,
+  "sam_port": 16683,
+  "results": [
+    {
+      "view": "t160_original",
+      "gt_pixels": 4453,
+      "bounds": {
+        "194": [
+          581,
+          257,
+          640,
+          374
+        ]
+      },
+      "frame_sha256": "a0badecbc4cf04b1ab0b42333e7740ab6e7d520731d6c0594ae017edb4f31a87",
+      "wire_sha256": "f9d49e27098562b420281aef1e05bd8f01d1db0d81ef4de8fffbbc015b5059a6",
+      "detections": {
+        "yolov7": [
+          {
+            "phrase": "bed",
+            "score": 0.71533203125,
+            "box": [
+              601,
+              257,
+              640,
+              364
+            ],
+            "bbox_denorm": [
+              601.0000228881836,
+              257.00002670288086,
+              640.0,
+              364.0000247955322
+            ],
+            "accepted_score": false,
+            "gt_overlap": {
+              "194": {
+                "box_iou": 0.6045197740112994,
+                "mask_iou": 0.7123107307439105
+              }
+            },
+            "mask_pixels": 3350,
+            "mask_rect": [
+              593,
+              270,
+              47,
+              94
+            ],
+            "too_offset": true,
+            "annotation": "t160_original_yolov7_0.png"
+          }
+        ],
+        "bed": [],
+        "bed .": [
+          {
+            "phrase": "bed",
+            "score": 0.6681358814239502,
+            "box": [
+              582,
+              256,
+              640,
+              367
+            ],
+            "bbox_denorm": [
+              582.3369979858398,
+              256.0433006286621,
+              639.817008972168,
+              366.9536018371582
+            ],
+            "accepted_score": true,
+            "gt_overlap": {
+              "194": {
+                "box_iou": 0.9165349806062347,
+                "mask_iou": 0.8234817813765182
+              }
+            },
+            "mask_pixels": 4555,
+            "mask_rect": [
+              584,
+              257,
+              56,
+              110
+            ],
+            "too_offset": true,
+            "annotation": "t160_original_bed_suffix_0.png"
+          },
+          {
+            "phrase": "bed",
+            "score": 0.4013989567756653,
+            "box": [
+              489,
+              283,
+              525,
+              337
+            ],
+            "bbox_denorm": [
+              489.4728469848633,
+              283.3763122558594,
+              524.5575332641602,
+              336.5072822570801
+            ],
+            "accepted_score": true,
+            "gt_overlap": {
+              "194": {
+                "box_iou": 0.0,
+                "mask_iou": 0.0
+              }
+            },
+            "mask_pixels": 1012,
+            "mask_rect": [
+              490,
+              279,
+              34,
+              57
+            ],
+            "too_offset": false,
+            "annotation": "t160_original_bed_suffix_1.png"
+          }
+        ]
+      }
+    },
+    {
+      "view": "t160_left30",
+      "gt_pixels": 0,
+      "bounds": {},
+      "frame_sha256": "2881817136b830d6a0da45bb1868890ce6d0ce7e527596fe1a00ad6278b3d1ac",
+      "wire_sha256": "f883dd4cacd52371b43f498bf99f9ded975752f23e6dc6e051e485c391475af9",
+      "detections": {
+        "yolov7": [
+          {
+            "phrase": "bed",
+            "score": 0.50244140625,
+            "box": [
+              490,
+              186,
+              595,
+              295
+            ],
+            "bbox_denorm": [
+              490.0,
+              186.00000858306885,
+              595.0,
+              295.0000190734863
+            ],
+            "accepted_score": false,
+            "gt_overlap": {},
+            "mask_pixels": 7935,
+            "mask_rect": [
+              479,
+              189,
+              109,
+              108
+            ],
+            "too_offset": false,
+            "annotation": "t160_left30_yolov7_0.png"
+          }
+        ],
+        "bed": [],
+        "bed .": []
+      }
+    },
+    {
+      "view": "t160_right30",
+      "gt_pixels": 2968,
+      "bounds": {
+        "194": [
+          346,
+          253,
+          399,
+          348
+        ]
+      },
+      "frame_sha256": "318e08ba34a04bdb71c912895c6405169193dd2ba8acae86b5726bda8bd5d0bf",
+      "wire_sha256": "d45a8aeb08b75073f1637b3cd0b6d050c0a34515b88351a1d99c6e0b7404b9b2",
+      "detections": {
+        "yolov7": [
+          {
+            "phrase": "bed",
+            "score": 0.74072265625,
+            "box": [
+              348,
+              253,
+              405,
+              338
+            ],
+            "bbox_denorm": [
+              347.99999237060547,
+              253.00000190734863,
+              405.0,
+              338.00002098083496
+            ],
+            "accepted_score": false,
+            "gt_overlap": {
+              "194": {
+                "box_iou": 0.781785392245266,
+                "mask_iou": 0.7119708994708994
+              }
+            },
+            "mask_pixels": 2209,
+            "mask_rect": [
+              349,
+              266,
+              51,
+              63
+            ],
+            "too_offset": false,
+            "annotation": "t160_right30_yolov7_0.png"
+          },
+          {
+            "phrase": "bed",
+            "score": 0.381591796875,
+            "box": [
+              0,
+              193,
+              112,
+              299
+            ],
+            "bbox_denorm": [
+              0.0,
+              193.00001621246338,
+              111.99999809265137,
+              299.00001525878906
+            ],
+            "accepted_score": false,
+            "gt_overlap": {
+              "194": {
+                "box_iou": 0.0,
+                "mask_iou": 0.0
+              }
+            },
+            "mask_pixels": 6052,
+            "mask_rect": [
+              8,
+              206,
+              112,
+              92
+            ],
+            "too_offset": true,
+            "annotation": "t160_right30_yolov7_2.png"
+          }
+        ],
+        "bed": [],
+        "bed .": [
+          {
+            "phrase": "bed",
+            "score": 0.4456356465816498,
+            "box": [
+              347,
+              261,
+              400,
+              339
+            ],
+            "bbox_denorm": [
+              346.7399597167969,
+              260.5634021759033,
+              399.5606994628906,
+              338.63797187805176
+            ],
+            "accepted_score": true,
+            "gt_overlap": {
+              "194": {
+                "box_iou": 0.7932720516330921,
+                "mask_iou": 0.7152406417112299
+              }
+            },
+            "mask_pixels": 2164,
+            "mask_rect": [
+              349,
+              266,
+              51,
+              63
+            ],
+            "too_offset": false,
+            "annotation": "t160_right30_bed_suffix_0.png"
+          }
+        ]
+      }
+    }
+  ]
+}
