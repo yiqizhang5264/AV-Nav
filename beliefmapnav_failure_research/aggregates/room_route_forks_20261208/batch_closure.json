@@ -1,0 +1,39 @@
+{
+  "cases": {
+    "91": {
+      "source": "ep91_paired_gates.json",
+      "steps": 318,
+      "differ": [],
+      "routes_identical": true,
+      "native_choices": [
+        true,
+        true
+      ],
+      "outcomes": {
+        "original": 0.0,
+        "bedroom": 0.0
+      }
+    },
+    "50": {
+      "source": "ep50_paired_gates.json",
+      "steps": 387,
+      "differ": [],
+      "routes_identical": true,
+      "native_choices": [
+        true,
+        true
+      ],
+      "outcomes": {
+        "original": 0.0,
+        "bedroom": 0.0
+      }
+    }
+  },
+  "original_scheduler_status": "stopped at worker failure after 240 completed steps due to GPU memory scarcity",
+  "historical_attempt": "policy_forks/ep91_original",
+  "completed_evaluations": "policy_forks_continued",
+  "fully_observed_conditions": 4,
+  "status": "completed",
+  "gpu": 3,
+  "device_boundary": "keep_gpu3"
+}

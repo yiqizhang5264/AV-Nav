@@ -1,0 +1,104 @@
+[
+  {
+    "uid": "p53SfW6mjZe:50",
+    "arm": "original",
+    "outcome": {
+      "success": 0,
+      "failure_reason": "false_negative",
+      "metrics": {
+        "reward": -3.644782543182373,
+        "distance_to_goal": 11.94091796875,
+        "success": 0.0,
+        "spl": 0.0,
+        "soft_spl": 0.0,
+        "distance_to_goal_reward": -0.22816944122314453,
+        "traveled_stairs": 0.0,
+        "yaw": -59.99997434889543,
+        "target_detected": 0.0,
+        "stop_called": 1.0,
+        "start_yaw": -0.7141611576080322
+      },
+      "result_start_line": 1,
+      "run_ordinal": 1
+    },
+    "actual_stop_steps": [],
+    "proposed_stop_steps": [],
+    "stair_stop_replacements": [
+      {
+        "t": 80,
+        "stdout_line": 1144,
+        "mode": "look_for_downstair",
+        "actual": 4,
+        "natural": 4,
+        "robot_xy": [
+          2.107050657272339,
+          -0.7165067791938782
+        ],
+        "aim": [
+          1.65,
+          -1.2
+        ],
+        "distance_m": 0.6653277371931478
+      }
+    ],
+    "last_action": 1,
+    "first_target_navigation": null,
+    "action_tape_sha256": "d5f669f9e49a09e8585096fef3f1256b0e66521a9e2dd2f3c85cd61778ec4309",
+    "log_sha256": "28928c9e9104902e1353ef9c2ed930fd02e66760d4d4b5cb1fb852335b068ab0",
+    "sources": {
+      "vlfm/policy/base_objectnav_policy.py": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
+      "vlfm/utils/episode_stats_logger.py": "4c8885de4421a066eba2f3edd1222b7a2b5e3a95a0b9960daef72378e45e65ae"
+    }
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "arm": "bedroom",
+    "outcome": {
+      "success": 0,
+      "failure_reason": "bad_stop_true_positive",
+      "metrics": {
+        "reward": 5.5222039222717285,
+        "distance_to_goal": 2.773927688598633,
+        "success": 0.0,
+        "spl": 0.0,
+        "soft_spl": 0.08829235729692145,
+        "distance_to_goal_reward": -0.0,
+        "traveled_stairs": 0.0,
+        "yaw": 59.99998800927377,
+        "target_detected": 1.0,
+        "stop_called": 1.0,
+        "start_yaw": -0.7141611576080322
+      },
+      "result_start_line": 1,
+      "run_ordinal": 1
+    },
+    "actual_stop_steps": [],
+    "proposed_stop_steps": [],
+    "stair_stop_replacements": [
+      {
+        "t": 80,
+        "stdout_line": 1144,
+        "mode": "look_for_downstair",
+        "actual": 4,
+        "natural": 4,
+        "robot_xy": [
+          2.107050657272339,
+          -0.7165067791938782
+        ],
+        "aim": [
+          1.65,
+          -1.2
+        ],
+        "distance_m": 0.6653277371931478
+      }
+    ],
+    "last_action": 2,
+    "first_target_navigation": 489,
+    "action_tape_sha256": "8081e927fc8964d634e038dfd86fa3fb554fc91391ff6803f5aea78f7f4ae21d",
+    "log_sha256": "93fd44832b89fc31faf5f95ef3bda96adf6ae4b505eaa3c3a678f3c713a75c6b",
+    "sources": {
+      "vlfm/policy/base_objectnav_policy.py": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
+      "vlfm/utils/episode_stats_logger.py": "4c8885de4421a066eba2f3edd1222b7a2b5e3a95a0b9960daef72378e45e65ae"
+    }
+  }
+]
