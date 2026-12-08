@@ -30,6 +30,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--gpu", required=True, type=int)
     parser.add_argument("--seconds", required=True, type=int)
+    parser.add_argument("--qwen-upstream", type=int, help="Already managed loopback Qwen9B service")
     args = parser.parse_args()
     root, output = args.root.resolve(), args.output.resolve()
     sys.path.insert(0, str(root / "scripts"))
@@ -75,10 +76,26 @@ def main():
                     return
                 try:
                     data = self.rfile.read(int(self.headers["Content-Length"]))
-                    if "qwen" not in procs:
-                        start("qwen")
-                    ready("qwen", "/v1/models", "GET", 300)
-                    reply = request(PORTS["qwen"], self.path, "POST", data, timeout=240)
+                    if args.qwen_upstream is None:
+                        if "qwen" not in procs:
+                            start("qwen")
+                        ready("qwen", "/v1/models", "GET", 300)
+                        qport = PORTS["qwen"]
+                    else:
+                        qport = args.qwen_upstream
+                        latest = min(end, time.monotonic() + 300)
+                        while time.monotonic() < latest:
+                            try:
+                                models = json.loads(request(qport, "/v1/models"))["data"]
+                            except OSError:
+                                stop.wait(1)
+                                continue
+                            if any(m["id"] == "Qwen/Qwen3.5-9B" for m in models):
+                                break
+                            raise ValueError("Upstream does not serve the frozen model")
+                        else:
+                            raise TimeoutError("Upstream unavailable")
+                    reply = request(qport, self.path, "POST", data, timeout=240)
                 except HTTPError as exc:
                     self.send_error(exc.code, "Local engine rejected request")
                     return
@@ -100,7 +117,8 @@ def main():
             start(name)
         ready("sam", "/mobile_sam", "OPTIONS", 120)
         ready("yolov7", "/yolov7", "OPTIONS", 120)
-        (output / "ready.json").write_text(json.dumps(dict(plan, proxy=QWEN_PROXY, unix=time.time())))
+        (output / "ready.json").write_text(json.dumps(dict(plan, proxy=QWEN_PROXY,
+                qwen_upstream=args.qwen_upstream, unix=time.time())))
         while (time.monotonic() < end and not stop.is_set() and not (output / "STOP").exists()):
             if any(p.poll() is not None for p in procs.values()):
                 raise RuntimeError("An owned service exited early")
