@@ -1,0 +1,301 @@
+{
+  "uid": "p53SfW6mjZe:91",
+  "source_lineage": "99013b4512d64f3888196c1f13a9d9c39a8d17af5529eb83ebb689de671a9c8d",
+  "source_fork": "88c232ae9beefc3e377ceaf66799eb348ef05d23b1ee749f92bc3a0b25ded31e",
+  "source_candidate": "d5106890a6e6506b5c52ed8fd3993c3a9e19e5b0f73b060e58aca50b66316aca",
+  "source_prior_B": "7dbda8fa32272ba60ea34b5dcc10d720ff6ef4e330a9ff028f0752d6343e3a10",
+  "script_sha": "5478dcd077ef65270e73d049a24edadb4ec57de007f88a71c266efb98c30cd7d",
+  "policy_hashes": {
+    "vlfm/policy/base_objectnav_policy.py": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
+    "vlfm/policy/habitat_policies.py": "b54171942fdcaf6e92cf9b40f54a89362bba38d13bfaf0db3eb7456978a859e5",
+    "vlfm/policy/utils/pointnav_policy.py": "9d4a5d9db11032137cc16df9ebe2d2a2c9279414cd38d8c272c8ae999605056f",
+    "vlfm/obs_transformers/utils.py": "bad47885b433ebeb5d6faf2cf519bc81ec46a7d072cc737d616a8f3615428903",
+    "vlfm/utils/geometry_utils.py": "3e7e65ed108bcb58b42aa88c17caeb8e5723f27c1443617e568cd706a38c13ea"
+  },
+  "weight_sha": "ecb6f217fad7abed04dea5db36f1a88cf1d49e58943be4d283ba3de64c2ac2c2",
+  "config": {
+    "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+    "first_line": 8,
+    "last_line": 394,
+    "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+  },
+  "dataset_sha": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+  "gpu": "0",
+  "targets_separation_m": 0.05262789477785555,
+  "start_planar_separation_m": 0.594548912137042,
+  "signed_yaw_change_A_to_B_deg": 1.3660378340025505e-05,
+  "A_a_action_matches": 85,
+  "A_a_rgb_matches": 85,
+  "A_a_depth_matches": 85,
+  "A_a_max_legal_error_m": 0.0,
+  "B_b_action_matches": 28,
+  "B_b_expected_steps": 28,
+  "same_pose_first_changed_action_after_switching_target": {
+    "A": null,
+    "B": null
+  },
+  "cells": {
+    "Aa": {
+      "pose": "A",
+      "target": "a",
+      "prior": [
+        -6.95,
+        4.55
+      ],
+      "goal_xy": [
+        -6.524020322353533,
+        8.436526116259493
+      ],
+      "reset_delta_m": 3.9098010100432083,
+      "onset_rgb": "5ce29ad21e9dff9217be88a38d87113635b5a9f9c6f6b64a97e8fa428f048e7e",
+      "onset_depth": "bb33dd8cea147a344889425481f5cf7c0f87ae846e14f276666f0659a2507362",
+      "prefix_path_m": 66.13124277442694,
+      "pose_sha": "0eb2799265ffef319881ba55e8308c644c4297b37d98b8afd372789df6d94074",
+      "measure": {
+        "80": {
+          "executed": 80,
+          "status": "horizon",
+          "end_t": 494,
+          "success": false,
+          "final_legal_m": 8.47118854522705,
+          "final_target_m": 3.720915595910804,
+          "local_path_m": 11.909997098147869,
+          "minimum_legal_m": 2.949248790740967,
+          "minimum_target_m": 3.720915595910804,
+          "hypothetical_full_spl": 0.0
+        },
+        "85": {
+          "executed": 85,
+          "status": "horizon",
+          "end_t": 499,
+          "success": false,
+          "final_legal_m": 9.469813346862793,
+          "final_target_m": 3.4126727099952494,
+          "local_path_m": 12.909998528659344,
+          "minimum_legal_m": 2.949248790740967,
+          "minimum_target_m": 3.4126727099952494,
+          "hypothetical_full_spl": 0.0
+        }
+      },
+      "start": {
+        "t": 415,
+        "xy": [
+          -6.912143230438232,
+          4.364443778991699
+        ],
+        "heading": 1.570797085762024,
+        "rho_m": 4.090537122832216,
+        "distance_to_legal_m": 3.0263142585754395
+      },
+      "collisions_to_common_horizon": 5,
+      "first_eight_actions": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        3,
+        3
+      ],
+      "first_eight_post_action_collisions": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    "Ab": {
+      "pose": "A",
+      "target": "b",
+      "prior": [
+        -6.95,
+        4.55
+      ],
+      "goal_xy": [
+        -6.471399877337997,
+        8.435640636098263
+      ],
+      "reset_delta_m": 3.915004627112234,
+      "onset_rgb": "5ce29ad21e9dff9217be88a38d87113635b5a9f9c6f6b64a97e8fa428f048e7e",
+      "onset_depth": "bb33dd8cea147a344889425481f5cf7c0f87ae846e14f276666f0659a2507362",
+      "prefix_path_m": 66.13124277442694,
+      "pose_sha": "0eb2799265ffef319881ba55e8308c644c4297b37d98b8afd372789df6d94074",
+      "measure": {
+        "80": {
+          "executed": 80,
+          "status": "horizon",
+          "end_t": 494,
+          "success": false,
+          "final_legal_m": 8.47118854522705,
+          "final_target_m": 3.6782006334777573,
+          "local_path_m": 11.909997098147869,
+          "minimum_legal_m": 2.949248790740967,
+          "minimum_target_m": 3.6782006334777573,
+          "hypothetical_full_spl": 0.0
+        }
+      },
+      "start": {
+        "t": 415,
+        "xy": [
+          -6.912143230438232,
+          4.364443778991699
+        ],
+        "heading": 1.570797085762024,
+        "rho_m": 4.094984560729919,
+        "distance_to_legal_m": 3.0263142585754395
+      },
+      "collisions_to_common_horizon": 5,
+      "first_eight_actions": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        3,
+        3
+      ],
+      "first_eight_post_action_collisions": [
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        false
+      ]
+    },
+    "Ba": {
+      "pose": "B",
+      "target": "a",
+      "prior": [
+        -6.625,
+        4.225
+      ],
+      "goal_xy": [
+        -6.524020322353533,
+        8.436526116259493
+      ],
+      "reset_delta_m": 4.212736536176142,
+      "onset_rgb": "3e1fe5fc03ee3937bf7ffc7c52606cf1729b73e2fb5bfe2c12242add3c5ad648",
+      "onset_depth": "a04d80cefab3270f002a5096be7286316fd7f3e5604915bcfcda624b66bf3986",
+      "prefix_path_m": 65.52482201904058,
+      "pose_sha": "5c618529db5c1a3b8e275a63f130716022851f225763dd5af092b4adf917050e",
+      "measure": {
+        "80": {
+          "executed": 28,
+          "status": "near_stop",
+          "end_t": 447,
+          "success": true,
+          "final_legal_m": 0.07646024972200394,
+          "final_target_m": 0.57652842483017,
+          "local_path_m": 4.340068027377129,
+          "minimum_legal_m": 0.03670312091708183,
+          "minimum_target_m": 0.57652842483017,
+          "hypothetical_full_spl": 0.10422141710724754
+        }
+      },
+      "start": {
+        "t": 420,
+        "xy": [
+          -6.425919532775879,
+          4.022281646728516
+        ],
+        "heading": 1.570797324180603,
+        "rho_m": 4.415334415613452,
+        "distance_to_legal_m": 3.567030906677246
+      },
+      "collisions_to_common_horizon": 3,
+      "first_eight_actions": [
+        2,
+        2,
+        1,
+        1,
+        3,
+        1,
+        3,
+        1
+      ],
+      "first_eight_post_action_collisions": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ]
+    },
+    "Bb": {
+      "pose": "B",
+      "target": "b",
+      "prior": [
+        -6.625,
+        4.225
+      ],
+      "goal_xy": [
+        -6.471399877337997,
+        8.435640636098263
+      ],
+      "reset_delta_m": 4.21344129709241,
+      "onset_rgb": "3e1fe5fc03ee3937bf7ffc7c52606cf1729b73e2fb5bfe2c12242add3c5ad648",
+      "onset_depth": "a04d80cefab3270f002a5096be7286316fd7f3e5604915bcfcda624b66bf3986",
+      "prefix_path_m": 65.52482201904058,
+      "pose_sha": "5c618529db5c1a3b8e275a63f130716022851f225763dd5af092b4adf917050e",
+      "measure": {
+        "80": {
+          "executed": 28,
+          "status": "near_stop",
+          "end_t": 447,
+          "success": true,
+          "final_legal_m": 0.07646024972200394,
+          "final_target_m": 0.5677843556959287,
+          "local_path_m": 4.340068027377129,
+          "minimum_legal_m": 0.03670312091708183,
+          "minimum_target_m": 0.5677843556959287,
+          "hypothetical_full_spl": 0.10422141710724754
+        }
+      },
+      "start": {
+        "t": 420,
+        "xy": [
+          -6.425919532775879,
+          4.022281646728516
+        ],
+        "heading": 1.570797324180603,
+        "rho_m": 4.413593324128566,
+        "distance_to_legal_m": 3.567030906677246
+      },
+      "collisions_to_common_horizon": 3,
+      "first_eight_actions": [
+        2,
+        2,
+        1,
+        1,
+        3,
+        1,
+        3,
+        1
+      ],
+      "first_eight_post_action_collisions": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ]
+    }
+  },
+  "full_trace_path": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_91_crossover_01/result.json",
+  "full_trace_sha256": "9b821c3b4aab47e0ad006aeb68262b0f2a415527325c3136e3dd4ecee2dca979"
+}
