@@ -14,6 +14,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for key in ["root", "frames", "detectors", "out"]:
         p.add_argument(key, type=Path)
+    p.add_argument("--qwen-port", type=int, default=16660)
     a = p.parse_args()
     wave = a.root / "experiments/aa_wave1_20261203_01"
     service = Path(json.loads((wave/"services/sam.json").read_text())["weight"]).parents[1]
@@ -30,7 +31,8 @@ def main():
     spec.loader.exec_module(api)
     q = api.OpenAI_API.__new__(api.OpenAI_API)
     timeout = httpx.Timeout(600., connect=5.)
-    q.gpt_client = OpenAI(api_key="local", base_url="http://127.0.0.1:16660/v1", timeout=timeout, max_retries=0,
+    url = f"http://127.0.0.1:{a.qwen_port}/v1"
+    q.gpt_client = OpenAI(api_key="local", base_url=url, timeout=timeout, max_retries=0,
                           http_client=httpx.Client(trust_env=False, timeout=timeout))
     q.request_kwargs = {"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}}
     q.model = "Qwen/Qwen3.5-9B"
@@ -81,7 +83,7 @@ def main():
             with (a.out/"records.jsonl").open("a") as f:
                 print(json.dumps(out),file=f)
             print(name,branch,selection,decision,box["too_offset"],flush=True)
-    (a.out/"models.json").write_text(json.dumps(dict(qwen_model=q.model, url="http://127.0.0.1:16660/v1",
+    (a.out/"models.json").write_text(json.dumps(dict(qwen_model=q.model, url=url,
           settings=q.request_kwargs, sam_port=16683, detector_input_sha256=hashlib.sha256((a.detectors/"result.json").read_bytes()).hexdigest(),
           vqa_source_sha256=hashlib.sha256((deployed/"vlm/openai_api.py").read_bytes()).hexdigest()),indent=2))
 
