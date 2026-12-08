@@ -30,8 +30,10 @@ def rings(panel, around, selected):
 
 
 def observations(image, around, nearby):
-    if image is None or image.shape[:2]!=(1000,7733):
-        raise ValueError("missing or unrecognized historical frame")
+    if image is None:
+        raise ValueError("missing historical frame")
+    if image.shape[:2]!=(1000,7733):
+        return None
     a,b,room=image[:,2333:3333],image[:,3383:4383],image[:,-1200:-200]
     out=[]
     for s in (False,True):
@@ -69,10 +71,12 @@ def main():
     for uid,(gate,center) in CASES.items():
         row=lookup[uid]
         frames={}
+        unavailable=[]
         steps=int(row["action_print_count"])
         for t in range(steps):
             path=Path(row["image_dir"])/f"{t}.jpg"
             found=observations(cv2.imread(str(path)),center,nearby_room)
+            if found is None: unavailable.append(t)
             if found: frames[t]=found
         if not any(m["status"]=="red_other" and m["nearby_room"]==7 and
                 (m["x"]-center[0])**2+(m["y"]-center[1])**2<=2.25 for m in frames.get(gate,[])):
@@ -86,7 +90,8 @@ def main():
                 ts=[t for t,v in frames.items() if t in filtered and any(cond(m) for m in v)]
                 s[f"{subset}_{name}"]={"n":len(ts),"n_before_gate":sum(t<gate for t in ts),
                     "first":ts[0] if ts else None, "last":ts[-1] if ts else None, "intervals":intervals(ts)}
-        result[uid]={"gate":gate,"center_px":center,"frames_examined":steps,
+        result[uid]={"gate":gate,"center_px":center,"files_examined":steps,"two_panel_frames":steps-len(unavailable),
+                     "missing_full_panel_steps":unavailable,
                      "gate_original_sha256":checksum(Path(row["image_dir"])/f"{gate}.jpg"),
                      "historical_image_directory":row["image_dir"],"summary":s,"markers":frames}
     with a.out.open("x") as f:
