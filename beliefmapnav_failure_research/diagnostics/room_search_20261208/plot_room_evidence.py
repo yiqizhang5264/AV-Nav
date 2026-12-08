@@ -2,6 +2,7 @@
 import argparse
 import json
 from pathlib import Path
+import subprocess
 
 import matplotlib
 matplotlib.use("Agg")
@@ -13,8 +14,9 @@ from PIL import Image
 
 
 def main(root, out):
-    plt.rcParams["font.family"] = font_manager.FontProperties(
-        fname=font_manager.findfont("Noto Sans CJK SC")).get_name()
+    font_path = subprocess.check_output(["fc-match","-f","%{file}","Noto Sans CJK SC"],text=True)
+    font_manager.fontManager.addfont(font_path)
+    plt.rcParams["font.family"] = font_manager.FontProperties(fname=font_path).get_name()
     plt.rcParams["axes.unicode_minus"] = False
     routes = root/"experiments/room_route_oracle_01"
     beds = root/"experiments/p53_bed_20261208_02/frames"
