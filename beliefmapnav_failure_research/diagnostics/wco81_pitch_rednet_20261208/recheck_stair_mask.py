@@ -66,11 +66,12 @@ def run(root, captures, output):
         if not match:
             raise ValueError(f'Stair print not aligned with step {t}')
         expected = int(match.group(1))
-        snapshot = captures/f'{t}.npz'
+        snapshot = captures/f't{t}.npz'
         with np.load(snapshot,allow_pickle=False) as cap:
             rgb=cap['rgb'].copy()
             metric=cap['depth_m'].copy()
             labels=cap['semantic'].copy()
+            reference_depth=cap['depth_normalized'].copy()
         original = root/'experiments/wco81_pitch_visibility_02/frames'/f'original_{t}.png'
         ref=cv2.cvtColor(cv2.imread(str(original)),cv2.COLOR_BGR2RGB)
         if not np.array_equal(ref,rgb) or rgb.shape!=(480,640,3) or labels.shape!=rgb.shape[:2]:
@@ -78,6 +79,8 @@ def run(root, captures, output):
         if metric.shape!=labels.shape or metric.dtype!=np.float32 or not np.isfinite(metric).all():
             raise ValueError(f'Missing calibrated metric depth at {t}')
         depth=HabitatSimDepthSensor.get_observation(sensor,{'depth':metric})
+        if not np.array_equal(depth,reference_depth):
+            raise ValueError(f'Historical observation normalization differs at {t}')
         with torch.inference_mode():
             prediction=model(torch.from_numpy(rgb).unsqueeze(0).float().cuda(),
                              torch.from_numpy(depth).unsqueeze(0).float().cuda())
