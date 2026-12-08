@@ -1,0 +1,101 @@
+{
+  "uid": "wcojb4TFT35:81",
+  "source_policy": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d",
+  "rednet_code_sha": "246ef8e430762f8c00857ddfae6f34674f41380d2efccac538f6ebc020c4bd42",
+  "weights_sha": "f94d1c62a73bc05690ae29200d3dbd033ff243e7ce91755d1cd928bde844f995",
+  "annotations": "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/data/scene_datasets/hm3d/val/00802-wcojb4TFT35/wcojb4TFT35.semantic.txt",
+  "annotations_sha": "ab4447ab24af7189ff915bf0022b29e828f55e8d29e6e4fa2359672de7e8dc02",
+  "dataset_sha": "e089ee65f1f23d033dca1194eb6ec1d314aff1544cbfb834b346d8f18cecd0b0",
+  "config": {
+    "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0850_1050/attempt_001/stderr.log",
+    "first_line": 8,
+    "last_line": 394,
+    "extracted_block_sha256": "87fb6b8e40b8cd2e0cc71577878b2a054f9a14d98256d49224148f7872dcc792"
+  },
+  "depth_normalization": {
+    "uuid": "depth",
+    "min_depth_value": 0.5,
+    "max_depth_value": 5.0,
+    "normalize_depth": true
+  },
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "torch": "2.6.0+cu124",
+  "physical_gpu": "3",
+  "cudnn_allow_tf32": true,
+  "matmul_allow_tf32": true,
+  "cudnn_benchmark": false,
+  "frames": [
+    {
+      "t": 244,
+      "source_log_line": 272633,
+      "logged_upper_pixels": 0,
+      "replay_upper_pixels": 0,
+      "exact_count": true,
+      "all_predicted_stair_pixels": 0,
+      "capture": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/wco81_pitch_visibility_01/stair_inputs/t244.npz",
+      "capture_sha": "6a2c9a9cd734ff06779901a640a5288553b92c089288013f4f3d76721df73229",
+      "rgb_sha": "bdab257785a3949899f144b2f4f4f4479728f7f88471ffec8a09fb63ec277282",
+      "depth_tensor_sha": "2b44418123164fd2d051695498f4476a93afb1ca01b7f0bd0beba48471e885d3",
+      "predicted_upper_truth": {
+        "categories": [],
+        "instances": []
+      },
+      "predicted_all_truth": {
+        "categories": [],
+        "instances": []
+      }
+    },
+    {
+      "t": 245,
+      "source_log_line": 272637,
+      "logged_upper_pixels": 25210,
+      "replay_upper_pixels": 25209,
+      "exact_count": false,
+      "all_predicted_stair_pixels": 31761,
+      "capture": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/wco81_pitch_visibility_01/stair_inputs/t245.npz",
+      "capture_sha": "cc8eb398b78c8d4a9dd46187b8787e2f03af19c8c14ab586254d0405b2b138b7",
+      "rgb_sha": "f3d2740144b802409968995463e4fcb1b18da0858cb0f1263830b03da4625f34",
+      "depth_tensor_sha": "38a26bcd8719762e0aa874c9e947fbdb698118e43ab9060998d1a298ba9d7212",
+      "predicted_upper_truth": {
+        "categories": [
+          [
+            "ceiling",
+            25209
+          ]
+        ],
+        "instances": [
+          {
+            "instance": 785,
+            "category": "ceiling",
+            "pixels": 25209
+          }
+        ]
+      },
+      "predicted_all_truth": {
+        "categories": [
+          [
+            "ceiling",
+            31760
+          ],
+          [
+            "wall",
+            1
+          ]
+        ],
+        "instances": [
+          {
+            "instance": 785,
+            "category": "ceiling",
+            "pixels": 31760
+          },
+          {
+            "instance": 787,
+            "category": "wall",
+            "pixels": 1
+          }
+        ]
+      }
+    }
+  ],
+  "both_counts_matched": false
+}
