@@ -94,8 +94,16 @@ def main():
         d={}
         actions={}
         for armname in ("original","bedroom"):
-            work=a.batch/"policy_forks"/f"ep{uid.split(':')[1]}_{armname}"
+            matches=[]
+            for path in sorted(a.batch.glob(f"policy_forks*/ep{uid.split(':')[1]}_{armname}/fork.jsonl")):
+                observed=logrows(path)
+                if observed and observed[-1].get("status")=="natural_terminal": matches.append(path.parent)
+            if len(matches)!=1: raise ValueError(f"required one completed {uid} {armname}, found {matches}")
+            work=matches[0]
             d[armname],actions[armname]=arm(work,uid,gate,tape)
+            d[armname]["run_path"]=str(work)
+            d[armname]["fixed_coordinate_fallback"]=any(
+                    event["event"]=="historical_coordinate_intervention" for event in logrows(work/"fork.jsonl"))
         matches=paired(actions["original"],actions["bedroom"],gate)
         phase=d["original"]["candidates"],d["bedroom"]["candidates"]
         if all(phase):
