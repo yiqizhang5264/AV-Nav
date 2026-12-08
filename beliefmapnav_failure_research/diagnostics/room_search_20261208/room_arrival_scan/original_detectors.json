@@ -1,0 +1,228 @@
+{
+  "yolo_port": 16684,
+  "dino_port": 14181,
+  "sam_port": 16683,
+  "thresholds": [
+    0.8,
+    0.4
+  ],
+  "rows": [
+    {
+      "stem": "91_00",
+      "t": 410,
+      "episode": 91,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "91_01",
+      "t": 411,
+      "episode": 91,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "91_02",
+      "t": 412,
+      "episode": 91,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "91_03",
+      "t": 413,
+      "episode": 91,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "91_04",
+      "t": 414,
+      "episode": 91,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "91_05",
+      "t": 415,
+      "episode": 91,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "91_06",
+      "t": 416,
+      "episode": 91,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "91_07",
+      "t": 417,
+      "episode": 91,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "91_08",
+      "t": 418,
+      "episode": 91,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "91_09",
+      "t": 419,
+      "episode": 91,
+      "gt_pixels": 1732,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "91_10",
+      "t": 420,
+      "episode": 91,
+      "gt_pixels": 1091,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "91_11",
+      "t": 421,
+      "episode": 91,
+      "gt_pixels": 1622,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_00",
+      "t": 476,
+      "episode": 50,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_01",
+      "t": 477,
+      "episode": 50,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_02",
+      "t": 478,
+      "episode": 50,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_03",
+      "t": 479,
+      "episode": 50,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_04",
+      "t": 480,
+      "episode": 50,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_05",
+      "t": 481,
+      "episode": 50,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_06",
+      "t": 482,
+      "episode": 50,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_07",
+      "t": 483,
+      "episode": 50,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_08",
+      "t": 484,
+      "episode": 50,
+      "gt_pixels": 0,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_09",
+      "t": 485,
+      "episode": 50,
+      "gt_pixels": 33,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_10",
+      "t": 486,
+      "episode": 50,
+      "gt_pixels": 30,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    },
+    {
+      "stem": "50_11",
+      "t": 487,
+      "episode": 50,
+      "gt_pixels": 48,
+      "raw_yolo": [],
+      "used_bare_dino": true,
+      "retained": []
+    }
+  ],
+  "script_sha": "91577fa5dac0381774910dc615bba5923ab75835a1f49ebbc5ba39e92a4dfa23"
+}

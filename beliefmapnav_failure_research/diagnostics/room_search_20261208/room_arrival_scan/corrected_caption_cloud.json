@@ -1,0 +1,93 @@
+{
+  "uid": "p53SfW6mjZe:91",
+  "t": 420,
+  "stem": "91_10",
+  "detector_score": 0.42056816816329956,
+  "too_offset": false,
+  "detector_caption": "toilet .",
+  "verification_raw": "Reasoning: The image shows a bedroom with a bed, nightstand, and a doorway leading to a bathroom. The red contour highlights an object visible through the doorway. However, based on the context of the room it is located in (a bathroom) and its position next to a wall and possibly under a mirror or cabinet, it appears to be a toilet. Despite some visual distortion or occlusion, the overall shape and context suggest it is indeed a toilet. Thus, reasoning: yes, there is a toilet.\n\nAnswer: yes",
+  "mask_metrics": {
+    "202": {
+      "box_iou": 0.9512195121951219,
+      "mask_iou": 0.9616438356164384,
+      "mask_precision": 0.9962157048249763
+    }
+  },
+  "trials": [
+    {
+      "seed": 0,
+      "points": 435,
+      "aim_xy": [
+        -6.471399877337997,
+        8.435640636098263
+      ],
+      "selected_point_pixels": [
+        {
+          "u": 316,
+          "v": 285,
+          "observed_instance_id": 202
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "points": 435,
+      "aim_xy": [
+        -6.471399877337997,
+        8.435640636098263
+      ],
+      "selected_point_pixels": [
+        {
+          "u": 316,
+          "v": 285,
+          "observed_instance_id": 202
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "points": 435,
+      "aim_xy": [
+        -6.471399877337997,
+        8.435640636098263
+      ],
+      "selected_point_pixels": [
+        {
+          "u": 316,
+          "v": 285,
+          "observed_instance_id": 202
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "points": 435,
+      "aim_xy": [
+        -6.471399877337997,
+        8.435640636098263
+      ],
+      "selected_point_pixels": [
+        {
+          "u": 316,
+          "v": 285,
+          "observed_instance_id": 202
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "points": 435,
+      "aim_xy": [
+        -6.471399877337997,
+        8.435640636098263
+      ],
+      "selected_point_pixels": [
+        {
+          "u": 316,
+          "v": 285,
+          "observed_instance_id": 202
+        }
+      ]
+    }
+  ]
+}
