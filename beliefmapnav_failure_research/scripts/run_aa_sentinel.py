@@ -16,6 +16,7 @@ from build_episode_index import checksum, jdump
 CONDA = Path("/home/zyq/miniconda3/envs/vlfm/bin/python")
 SENTINELS = {"bxsVRursffK:83", "bxsVRursffK:56"}
 HANDOFF_CASES = {"bxsVRursffK:81", "bxsVRursffK:52"}
+ROOM_CASES = {"p53SfW6mjZe:91", "p53SfW6mjZe:50"}
 PORTS = {"GROUNDING_DINO_PORT":"14181", "BLIP2ITM_PORT":"14182", "SAM_PORT":"14183", "YOLOV7_PORT":"14184"}
 OBSERVER_ENTRY = """import importlib.util, runpy, sys
 from pathlib import Path
@@ -58,7 +59,7 @@ def write_json(path, data):
 
 
 def indexed(root, uid, cohort="first_wave"):
-    allowed = {"first_wave": SENTINELS, "matched_handoff": HANDOFF_CASES}[cohort]
+    allowed = {"first_wave": SENTINELS, "matched_handoff": HANDOFF_CASES, "room_forks": ROOM_CASES}[cohort]
     with (root/"data/episode_master_index.csv").open(encoding="utf-8-sig",newline="") as f:
         rows=[r for r in csv.DictReader(f) if r["episode_uid"]==uid]
     if len(rows)!=1 or uid not in allowed:
@@ -135,8 +136,8 @@ def probe(row,dest):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
-    p.add_argument("uid",choices=sorted(SENTINELS | HANDOFF_CASES))
-    p.add_argument("--cohort",choices=["first_wave","matched_handoff"],default="first_wave")
+    p.add_argument("uid",choices=sorted(SENTINELS | HANDOFF_CASES | ROOM_CASES))
+    p.add_argument("--cohort",choices=["first_wave","matched_handoff","room_forks"],default="first_wave")
     p.add_argument("out",type=Path)
     p.add_argument("--arm",choices=["A0","A1","L","control","treatment"],default="A0")
     p.add_argument("--gpu",type=int,default=3)
