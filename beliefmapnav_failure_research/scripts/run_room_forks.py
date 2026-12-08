@@ -23,7 +23,7 @@ def status(out, **fields):
     tmp.replace(out/"status.json")
 
 
-def supervise(root, batch, deadline, child, ordered, condition):
+def supervise(root, batch, deadline, child, ordered, condition, gpu):
     harness = Path(__file__).resolve().parents[2]
     if root not in batch.parents or batch not in harness.parents:
         raise RuntimeError("run and fixed worktree must be inside the research area")
@@ -53,7 +53,11 @@ def supervise(root, batch, deadline, child, ordered, condition):
                for name in ordered]
     env=dict(os.environ, **{})
     env.update(json.loads((prior/"plan.json").read_text())["env"])
-    env.update(CUDA_VISIBLE_DEVICES="3", CUPY_SEED="100", PYTHONHASHSEED="100",
+    device_before = subprocess.check_output(["nvidia-smi","-i",str(gpu),"--query-gpu=name,memory.free,utilization.gpu",
+                                               "--format=csv,noheader,nounits"],text=True).strip()
+    if int(device_before.split(",")[1]) < 20480:
+        raise RuntimeError("chosen evaluation GPU has less than 20 GiB of headroom")
+    env.update(CUDA_VISIBLE_DEVICES=str(gpu), CUPY_SEED="100", PYTHONHASHSEED="100",
                OPENAI_BASE_URL="http://127.0.0.1:16660/v1", OPENAI_API_KEY="local-dummy",
                SAM_PORT="16683", YOLOV7_PORT="16684", GROUNDING_DINO_PORT="14181",
                PYTHONDONTWRITEBYTECODE="1", BELIEFMAPNAV_DISABLE_THINKING="1",
@@ -62,7 +66,7 @@ def supervise(root, batch, deadline, child, ordered, condition):
     commit=subprocess.check_output(["git","-C",str(harness),"rev-parse","HEAD"], text=True).strip()
     write_json(out/"plan.json",dict(order=order, deadline_epoch=deadline,
                deadline_local=datetime.datetime.fromtimestamp(deadline).isoformat(),
-               combined_bytes_limit=4*1024**3, gpu=3, commit=commit, policy_root=str(policy),
+               combined_bytes_limit=4*1024**3, gpu=gpu, device_before=device_before, commit=commit, policy_root=str(policy),
                service_ports={"qwen":16660,"dino":14181,"sam":16683,"yolo":16684},
                hashes=HASHES, approved_batch=str(batch), start_epoch=time.time(), condition=condition,
                protocol="commit until 0.5m arrival, non-exploration takeover, or native exploration PointNav STOP; common remaining 500-step episode budget"))
@@ -81,7 +85,7 @@ def supervise(root, batch, deadline, child, ordered, condition):
             status(out,state="preflight",active=name,completed=completed)
             with (out/(name+"_prepare.log")).open("xb") as log:
                 subprocess.run([str(CONDA),str(scripts/"run_aa_sentinel.py"),str(root),uid,str(d),
-                     "--cohort","room_forks","--arm","A0","--gpu","3","--policy-root",str(policy)],
+                     "--cohort","room_forks","--arm","A0","--gpu",str(gpu),"--policy-root",str(policy)],
                      env=env,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=150)
             launch=json.loads((d/"launch.json").read_text())
             hist=json.loads((d/"historical_runtime.json").read_text())
@@ -92,7 +96,7 @@ def supervise(root, batch, deadline, child, ordered, condition):
                       BMN_AA_POLICY_ROOT=str(policy),BELIEFMAPNAV_SAM2_WEIGHTS=str(Path(row["source_root"])/"data"/"sam2.1_b.pt"),
                       result_path=str(d), start_split=row["global_index"], end_split=str(int(row["global_index"])+1),
                       gpu_id="0",gpu_num="1",HYDRA_FULL_ERROR="1")
-            write_json(d/"fork_launch.json",dict(cmd=worker,commit=commit,cwd=str(work),gpu=3))
+            write_json(d/"fork_launch.json",dict(cmd=worker,commit=commit,cwd=str(work),gpu=gpu))
             with (d/"worker.log").open("xb") as log:
                 proc=subprocess.Popen(worker,cwd=work,env=wenv,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
                 status(out,state="running",active=name,worker_pid=proc.pid,completed=completed)
@@ -126,5 +130,6 @@ if __name__=="__main__":
     p.add_argument("--output",default="policy_forks")
     p.add_argument("--arms",nargs="+",choices=["91_original","91_bedroom","50_original","50_bedroom"])
     p.add_argument("--condition",choices=["strict","historical_xy_when_missing"],default="strict")
+    p.add_argument("--gpu",type=int,choices=[0,3],default=3)
     a=p.parse_args()
-    supervise(a.root.resolve(),a.batch.resolve(),a.deadline,a.output,a.arms,a.condition)
+    supervise(a.root.resolve(),a.batch.resolve(),a.deadline,a.output,a.arms,a.condition,a.gpu)
