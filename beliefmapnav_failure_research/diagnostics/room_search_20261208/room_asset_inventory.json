@@ -1,0 +1,1064 @@
+{
+  "definitions": {
+    "episodes": "Archive ordinal within each scene; all index row SHA256 digests verified against canonical sorted-key episode JSON.",
+    "goal_records": "All goal entries summed across each scene's goals_by_category buckets once, without multiplying by number of episodes.",
+    "start_room": "Presence of episode.start_room, counting absent keys, explicit JSON null values and other values separately.",
+    "room_id": "Presence of goal.room_id across goal_records.",
+    "room_name": "Presence of goal.room_name across goal_records.",
+    "region_groups": "Unique (scene, last-column integer in HM3D semantic.txt); each file row represents an annotated object instance.",
+    "toilet_groups": "Region groups containing at least one exact raw class 'toilet' after stripping and lowercasing.",
+    "bed_groups": "Same definition for raw class 'bed'.",
+    "bed_and_toilet_groups": "Groups containing both raw classes, without using ObjectNav object IDs.",
+    "toilet_instances": "Semantic table rows labelled exactly 'toilet'; bed_instances uses 'bed'.",
+    "excluding_id_zero": "Sensitivity check omitting region ID zero separately within each scene.",
+    "scope": "Group membership is not a room type, a portal, adjacency, or a route. Raw instances are not joined to ObjectNav goal IDs."
+  },
+  "master_index": {
+    "path": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/data/episode_master_index.csv",
+    "resolved_path": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/validation_02/episode_master_index.csv",
+    "sha256": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19"
+  },
+  "scene_assets_root": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets",
+  "resolved_scene_assets_root": "/home/zyq/vlfm/data/scene_datasets",
+  "totals": {
+    "scenes": 20,
+    "episodes": 2000,
+    "goal_records": 432,
+    "start_room": {
+      "absent": 0,
+      "null": 2000,
+      "populated": 0
+    },
+    "room_id": {
+      "absent": 0,
+      "null": 432,
+      "populated": 0
+    },
+    "room_name": {
+      "absent": 0,
+      "null": 432,
+      "populated": 0
+    },
+    "all_region_ids": {
+      "region_groups": 270,
+      "toilet_groups": 44,
+      "bed_groups": 59,
+      "bed_and_toilet_groups": 1,
+      "toilet_instances": 44,
+      "bed_instances": 66
+    },
+    "excluding_id_zero": {
+      "region_groups": 261,
+      "toilet_groups": 44,
+      "bed_groups": 57,
+      "bed_and_toilet_groups": 1,
+      "toilet_instances": 44,
+      "bed_instances": 64
+    }
+  },
+  "per_scene": [
+    {
+      "scene": "4ok3usBNeis",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/4ok3usBNeis.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/4ok3usBNeis.json.gz",
+          "sha256": "21ab186e2d7d103b92bbdeb333eac3c3af520a24b41baa2df45012f13d4c6b74"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00877-4ok3usBNeis/4ok3usBNeis.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00877-4ok3usBNeis/4ok3usBNeis.semantic.txt",
+          "sha256": "5930c207b4b019a85e7eafedf632ac07503b496880f071c0b72ccf1cdaa15dc8"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 15,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 15,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 15,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 13,
+        "toilet_groups": 2,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 2
+      },
+      "excluding_id_zero": {
+        "region_groups": 12,
+        "toilet_groups": 2,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 2
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "5cdEh9F2hJL",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/5cdEh9F2hJL.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/5cdEh9F2hJL.json.gz",
+          "sha256": "d0591c97aafd3d3c14f090625c3b75098757c345d3c97a70dbffac2842bdc157"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00853-5cdEh9F2hJL/5cdEh9F2hJL.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00853-5cdEh9F2hJL/5cdEh9F2hJL.semantic.txt",
+          "sha256": "0e2e82f4726dc86df4291ab0911226e01e84bc5d9f511434abfb234f6b9566d8"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 19,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 19,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 19,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 12,
+        "toilet_groups": 2,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 2
+      },
+      "excluding_id_zero": {
+        "region_groups": 12,
+        "toilet_groups": 2,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 2
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "6s7QHgap2fW",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/6s7QHgap2fW.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/6s7QHgap2fW.json.gz",
+          "sha256": "90c85659b5e50b81777b6c7344b24084f9f94e16f1cf2d25aecc82effb7b110e"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00890-6s7QHgap2fW/6s7QHgap2fW.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00890-6s7QHgap2fW/6s7QHgap2fW.semantic.txt",
+          "sha256": "f3be09840047f61f704773e046ba414f1b43f47527c71262151dace899feb426"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 25,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 25,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 25,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 11,
+        "toilet_groups": 1,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 1,
+        "bed_instances": 2
+      },
+      "excluding_id_zero": {
+        "region_groups": 10,
+        "toilet_groups": 1,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 1,
+        "bed_instances": 2
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "DYehNKdT76V",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/DYehNKdT76V.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/DYehNKdT76V.json.gz",
+          "sha256": "5104f7651a5840a3cda1fad26c6902ec8cc69c6dc1f757de833edb5c8aa68a15"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00843-DYehNKdT76V/DYehNKdT76V.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00843-DYehNKdT76V/DYehNKdT76V.semantic.txt",
+          "sha256": "d6ef75ae1f63f55358442438ad91d692052ca1ee1434105e6fe288cfb5634e50"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 16,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 16,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 16,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 13,
+        "toilet_groups": 3,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 3,
+        "bed_instances": 3
+      },
+      "excluding_id_zero": {
+        "region_groups": 13,
+        "toilet_groups": 3,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 3,
+        "bed_instances": 3
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "Dd4bFSTQ8gi",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/Dd4bFSTQ8gi.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/Dd4bFSTQ8gi.json.gz",
+          "sha256": "aa0755eada7551a555b96801600f6148c17f3584244d8abebbdc91c765b95659"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00824-Dd4bFSTQ8gi/Dd4bFSTQ8gi.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00824-Dd4bFSTQ8gi/Dd4bFSTQ8gi.semantic.txt",
+          "sha256": "9cd76faf5d8621967a2eb59a7921e3b5e0f84ef97270ae4ba5910624ca613e3f"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 19,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 19,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 19,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 10,
+        "toilet_groups": 2,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 3
+      },
+      "excluding_id_zero": {
+        "region_groups": 9,
+        "toilet_groups": 2,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 3
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "Nfvxx8J5NCo",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/Nfvxx8J5NCo.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/Nfvxx8J5NCo.json.gz",
+          "sha256": "51f55b8f505938f32126df46f29c6d7728daae79f5a2d3893089eb4c53b2b904"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00880-Nfvxx8J5NCo/Nfvxx8J5NCo.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00880-Nfvxx8J5NCo/Nfvxx8J5NCo.semantic.txt",
+          "sha256": "a4e189c15a1f3e08121a2a2d7fa3ff7e260cbc03af449824ccff810eba31e6ee"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 16,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 16,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 16,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 12,
+        "toilet_groups": 2,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 2
+      },
+      "excluding_id_zero": {
+        "region_groups": 12,
+        "toilet_groups": 2,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 2
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "QaLdnwvtxbs",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/QaLdnwvtxbs.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/QaLdnwvtxbs.json.gz",
+          "sha256": "82ebe0cd0b243e600c0888b630bb5e9508dbde3935cc4b347f0b1db4b916633b"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00829-QaLdnwvtxbs/QaLdnwvtxbs.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00829-QaLdnwvtxbs/QaLdnwvtxbs.semantic.txt",
+          "sha256": "dfb30256661106c9632c0adf72869bbdef3877b8c172aeef4970572f37b633e5"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 15,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 15,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 15,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 7,
+        "toilet_groups": 1,
+        "bed_groups": 1,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 1,
+        "bed_instances": 1
+      },
+      "excluding_id_zero": {
+        "region_groups": 6,
+        "toilet_groups": 1,
+        "bed_groups": 0,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 1,
+        "bed_instances": 0
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "TEEsavR23oF",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/TEEsavR23oF.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/TEEsavR23oF.json.gz",
+          "sha256": "73c74356c2133973adbc0eea10b7064ae70f2032015884f08f773c02582589a6"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00800-TEEsavR23oF/TEEsavR23oF.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00800-TEEsavR23oF/TEEsavR23oF.semantic.txt",
+          "sha256": "76ae5b1c4f070566199a7ead682f0bb5fd49f196f37aaf8beaf294943595fced"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 21,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 21,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 21,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 13,
+        "toilet_groups": 1,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 1,
+        "bed_instances": 3
+      },
+      "excluding_id_zero": {
+        "region_groups": 13,
+        "toilet_groups": 1,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 1,
+        "bed_instances": 3
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "XB4GS9ShBRE",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/XB4GS9ShBRE.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/XB4GS9ShBRE.json.gz",
+          "sha256": "28c87de95eccf588efb0495f00646b27f9a7c224237cfdd598e5622cd519d449"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00878-XB4GS9ShBRE/XB4GS9ShBRE.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00878-XB4GS9ShBRE/XB4GS9ShBRE.semantic.txt",
+          "sha256": "3ae548fab9fb6913fff7c31a0b5a6dcf77e59707a2e72377560dbaa9ae51dbcf"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 17,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 17,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 17,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 13,
+        "toilet_groups": 2,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 3
+      },
+      "excluding_id_zero": {
+        "region_groups": 13,
+        "toilet_groups": 2,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 3
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "bxsVRursffK",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/bxsVRursffK.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/bxsVRursffK.json.gz",
+          "sha256": "074cbf3fdbcb84b9fddd17ef242b77e26616733f6b3e091210fc4d4d6f720dd5"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00873-bxsVRursffK/bxsVRursffK.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00873-bxsVRursffK/bxsVRursffK.semantic.txt",
+          "sha256": "be1dfe5cfadd8bd7e851781262fb29d3148a1d3c204ce065509d7ca4d164b4b4"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 11,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 11,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 11,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 11,
+        "toilet_groups": 3,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 3,
+        "bed_instances": 3
+      },
+      "excluding_id_zero": {
+        "region_groups": 11,
+        "toilet_groups": 3,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 3,
+        "bed_instances": 3
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "cvZr5TUy5C5",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/cvZr5TUy5C5.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/cvZr5TUy5C5.json.gz",
+          "sha256": "790068a596231b593d0b4376ccecb83ea1cd3ceedb392fb690605759b88ac408"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00891-cvZr5TUy5C5/cvZr5TUy5C5.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00891-cvZr5TUy5C5/cvZr5TUy5C5.semantic.txt",
+          "sha256": "3810d3e247887bd1d556a45e6ea49925f396d555ef309fe693aa81fffee30acc"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 39,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 39,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 39,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 15,
+        "toilet_groups": 5,
+        "bed_groups": 4,
+        "bed_and_toilet_groups": 1,
+        "toilet_instances": 5,
+        "bed_instances": 4
+      },
+      "excluding_id_zero": {
+        "region_groups": 15,
+        "toilet_groups": 5,
+        "bed_groups": 4,
+        "bed_and_toilet_groups": 1,
+        "toilet_instances": 5,
+        "bed_instances": 4
+      },
+      "shared_groups": [
+        {
+          "region_id": 8,
+          "raw_category_counts": {
+            "art frame": 4,
+            "bath": 1,
+            "bath mat": 1,
+            "bed": 1,
+            "cabinet": 1,
+            "ceiling": 3,
+            "curtain": 1,
+            "door": 2,
+            "door frame": 2,
+            "floor": 3,
+            "mirror": 1,
+            "pillow": 2,
+            "sink cabinet": 1,
+            "sofa chair": 2,
+            "toilet": 1,
+            "wall": 9,
+            "window": 2
+          }
+        }
+      ]
+    },
+    {
+      "scene": "mL8ThkuaVTM",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/mL8ThkuaVTM.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/mL8ThkuaVTM.json.gz",
+          "sha256": "8a1dc2ad7ebe17cb9b8986de84874a7a037c172af84ce7739e1827ddb3da01c5"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00820-mL8ThkuaVTM/mL8ThkuaVTM.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00820-mL8ThkuaVTM/mL8ThkuaVTM.semantic.txt",
+          "sha256": "c460cc98fed0c56ef960f90b1e9fd683bfc4ca8316fd870f584efc2fc1012c1d"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 8,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 8,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 8,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 12,
+        "toilet_groups": 2,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 3
+      },
+      "excluding_id_zero": {
+        "region_groups": 12,
+        "toilet_groups": 2,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 3
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "mv2HUxq3B53",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/mv2HUxq3B53.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/mv2HUxq3B53.json.gz",
+          "sha256": "d0c060f9673c10df027e5bda1f26dfa4b8ee8df99e847187b26eec82a2dabeab"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00876-mv2HUxq3B53/mv2HUxq3B53.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00876-mv2HUxq3B53/mv2HUxq3B53.semantic.txt",
+          "sha256": "d23a2cfe6aaa64abd22d940b69fa736d60fa92646831f842d36ce14fd6869866"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 34,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 34,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 34,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 16,
+        "toilet_groups": 1,
+        "bed_groups": 4,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 1,
+        "bed_instances": 5
+      },
+      "excluding_id_zero": {
+        "region_groups": 16,
+        "toilet_groups": 1,
+        "bed_groups": 4,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 1,
+        "bed_instances": 5
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "p53SfW6mjZe",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/p53SfW6mjZe.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/p53SfW6mjZe.json.gz",
+          "sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00814-p53SfW6mjZe/p53SfW6mjZe.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00814-p53SfW6mjZe/p53SfW6mjZe.semantic.txt",
+          "sha256": "04d4f2f96bdfd6d5fc07d93c89a23b370da54d8db75519ebeb5b6e287ac6a62f"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 35,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 35,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 35,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 25,
+        "toilet_groups": 3,
+        "bed_groups": 5,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 3,
+        "bed_instances": 9
+      },
+      "excluding_id_zero": {
+        "region_groups": 24,
+        "toilet_groups": 3,
+        "bed_groups": 5,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 3,
+        "bed_instances": 9
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "q3zU7Yy5E5s",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/q3zU7Yy5E5s.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/q3zU7Yy5E5s.json.gz",
+          "sha256": "c923fc5acde640147df74a308d7342dd7d30ff9fa5296448ecad5965d7d37c1e"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00835-q3zU7Yy5E5s/q3zU7Yy5E5s.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00835-q3zU7Yy5E5s/q3zU7Yy5E5s.semantic.txt",
+          "sha256": "c807fd9ab42ec0e0c0a5d90464aeb8bf045a9d8ff142465f56f1fe12088cc192"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 20,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 20,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 20,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 17,
+        "toilet_groups": 2,
+        "bed_groups": 4,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 5
+      },
+      "excluding_id_zero": {
+        "region_groups": 16,
+        "toilet_groups": 2,
+        "bed_groups": 4,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 5
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "qyAac8rV8Zk",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/qyAac8rV8Zk.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/qyAac8rV8Zk.json.gz",
+          "sha256": "0c495f41b97cf2e4628d8ff4db4bce90fc933f2a07eb4968ab432c2f4df9513c"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00832-qyAac8rV8Zk/qyAac8rV8Zk.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00832-qyAac8rV8Zk/qyAac8rV8Zk.semantic.txt",
+          "sha256": "c31ba4ec50aef327950307707aa9df52e8d6d93e5d70b9db9d083bf790e5369b"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 17,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 17,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 17,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 15,
+        "toilet_groups": 3,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 3,
+        "bed_instances": 3
+      },
+      "excluding_id_zero": {
+        "region_groups": 14,
+        "toilet_groups": 3,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 3,
+        "bed_instances": 2
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "svBbv1Pavdk",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/svBbv1Pavdk.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/svBbv1Pavdk.json.gz",
+          "sha256": "6c7f1a78aae151cb78657c4ef34917271279215b0aedd3d006012ebfaca89b14"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00813-svBbv1Pavdk/svBbv1Pavdk.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00813-svBbv1Pavdk/svBbv1Pavdk.semantic.txt",
+          "sha256": "9ab4dd8fdabc8f92b00f195d2f6ca00a57472d18e7458613e263ba0e212e58f5"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 32,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 32,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 32,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 10,
+        "toilet_groups": 2,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 2
+      },
+      "excluding_id_zero": {
+        "region_groups": 10,
+        "toilet_groups": 2,
+        "bed_groups": 2,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 2
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "wcojb4TFT35",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/wcojb4TFT35.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/wcojb4TFT35.json.gz",
+          "sha256": "6d187a786eb1f3b74106c02990a46d06816d2c49155038ced6af192cd628d485"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00802-wcojb4TFT35/wcojb4TFT35.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00802-wcojb4TFT35/wcojb4TFT35.semantic.txt",
+          "sha256": "ab4447ab24af7189ff915bf0022b29e828f55e8d29e6e4fa2359672de7e8dc02"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 19,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 19,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 19,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 17,
+        "toilet_groups": 3,
+        "bed_groups": 4,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 3,
+        "bed_instances": 4
+      },
+      "excluding_id_zero": {
+        "region_groups": 16,
+        "toilet_groups": 3,
+        "bed_groups": 4,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 3,
+        "bed_instances": 4
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "ziup5kvtCCR",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/ziup5kvtCCR.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/ziup5kvtCCR.json.gz",
+          "sha256": "8216bf2a5f018f627f7ddb9820dd694d0582a9c35581b96c5d57d494f2350340"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00848-ziup5kvtCCR/ziup5kvtCCR.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00848-ziup5kvtCCR/ziup5kvtCCR.semantic.txt",
+          "sha256": "da58b1977d920a57bf7ffbb294d36d2a37663db6d913f84a9c82eee6a7d5d795"
+        }
+      },
+      "episodes": 99,
+      "goal_records": 21,
+      "start_room": {
+        "absent": 0,
+        "null": 99,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 21,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 21,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 10,
+        "toilet_groups": 2,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 3
+      },
+      "excluding_id_zero": {
+        "region_groups": 9,
+        "toilet_groups": 2,
+        "bed_groups": 3,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 3
+      },
+      "shared_groups": []
+    },
+    {
+      "scene": "zt1RVoi7PcG",
+      "inputs": {
+        "objectnav_content": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/datasets/objectnav/hm3d/v1/val/content/zt1RVoi7PcG.json.gz",
+          "resolved_path": "/home/zyq/vlfm/data/datasets/objectnav/hm3d/v1/val/content/zt1RVoi7PcG.json.gz",
+          "sha256": "fd2ee5d99f226042700ede6d9497bf42dbf57edd1994538196dce9dfe5f3b0a1"
+        },
+        "semantic_table": {
+          "path": "/home/zyq/BeliefMapNav-repro/c9800d0/data/scene_datasets/hm3d/val/00839-zt1RVoi7PcG/zt1RVoi7PcG.semantic.txt",
+          "resolved_path": "/home/zyq/vlfm/data/versioned_data/hm3d-0.2/hm3d/val/00839-zt1RVoi7PcG/zt1RVoi7PcG.semantic.txt",
+          "sha256": "db662c7fe01bd12d1c06a1ee69e832b34f48c73bda75a038fa8b86657aefeeaa"
+        }
+      },
+      "episodes": 119,
+      "goal_records": 33,
+      "start_room": {
+        "absent": 0,
+        "null": 119,
+        "populated": 0
+      },
+      "room_id": {
+        "absent": 0,
+        "null": 33,
+        "populated": 0
+      },
+      "room_name": {
+        "absent": 0,
+        "null": 33,
+        "populated": 0
+      },
+      "all_region_ids": {
+        "region_groups": 18,
+        "toilet_groups": 2,
+        "bed_groups": 4,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 4
+      },
+      "excluding_id_zero": {
+        "region_groups": 18,
+        "toilet_groups": 2,
+        "bed_groups": 4,
+        "bed_and_toilet_groups": 0,
+        "toilet_instances": 2,
+        "bed_instances": 4
+      },
+      "shared_groups": []
+    }
+  ]
+}
