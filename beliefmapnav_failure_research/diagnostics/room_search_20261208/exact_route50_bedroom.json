@@ -1,0 +1,169 @@
+{
+  "step": 386,
+  "xy": [
+    [
+      6.366405010223389,
+      0.5539177656173706
+    ],
+    [
+      7.05,
+      -1.1
+    ],
+    [
+      6.75,
+      -2.475
+    ],
+    [
+      3.2,
+      -4.3042893218813445
+    ],
+    [
+      5.05,
+      2.4396446609406723
+    ],
+    [
+      -5.775,
+      7.75
+    ]
+  ],
+  "route_gain": [
+    17.615354537963867,
+    16.337947845458984,
+    16.13713836669922,
+    8.605674743652344,
+    13.777749061584473
+  ],
+  "nearest_indices_0": [
+    0,
+    4
+  ],
+  "native_index0": 0,
+  "source": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/aa_wave1_20261203_01/runtime/vlfm/planner/SA_inte.py",
+  "angle_for_equal_zeros": 3.141592653589793,
+  "deployed": {
+    "retained_order_cost": 106.21441975486741,
+    "exact_min": 106.21441975486741,
+    "routes_count": 120,
+    "brute_checked": true,
+    "best_by_first": [
+      {
+        "first_index0": 0,
+        "minimum_cost": 106.21441975486741,
+        "path_index0": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "first_index0": 1,
+        "minimum_cost": 111.6577806213889,
+        "path_index0": [
+          1,
+          0,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "first_index0": 2,
+        "minimum_cost": 115.93799961481659,
+        "path_index0": [
+          2,
+          1,
+          0,
+          3,
+          4
+        ]
+      },
+      {
+        "first_index0": 3,
+        "minimum_cost": 115.18199530704298,
+        "path_index0": [
+          3,
+          0,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "first_index0": 4,
+        "minimum_cost": 162.05087231251537,
+        "path_index0": [
+          4,
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "zero_equal_angle": {
+    "retained_order_cost": 28.244386536750817,
+    "exact_min": 28.244386536750817,
+    "routes_count": 120,
+    "brute_checked": true,
+    "best_by_first": [
+      {
+        "first_index0": 0,
+        "minimum_cost": 28.244386536750817,
+        "path_index0": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "first_index0": 1,
+        "minimum_cost": 33.131666158860355,
+        "path_index0": [
+          1,
+          0,
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "first_index0": 2,
+        "minimum_cost": 37.00607529047197,
+        "path_index0": [
+          2,
+          1,
+          0,
+          3,
+          4
+        ]
+      },
+      {
+        "first_index0": 3,
+        "minimum_cost": 29.62313253370595,
+        "path_index0": [
+          3,
+          0,
+          1,
+          2,
+          4
+        ]
+      },
+      {
+        "first_index0": 4,
+        "minimum_cost": 82.63655936517995,
+        "path_index0": [
+          4,
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  }
+}

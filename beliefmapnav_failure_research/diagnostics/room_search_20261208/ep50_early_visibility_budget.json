@@ -1,0 +1,644 @@
+[
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 477,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.54300308227539,
+      0.004813194274902344,
+      5.930505275726318
+    ],
+    "prefix_sha": "5499001709b09ab84ed15dc6e620c033a60ac3808c6a73e17bf008b7a88d4740",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 23,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.46637487411499,
+    "states_expanded": 80,
+    "witness_found": true,
+    "actions_with_stop": [
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      0
+    ],
+    "stop_t": 499,
+    "unused_actions": 0,
+    "final_distance_m": 0.08070764690637589,
+    "final_xyz": [
+      -15.845617294311523,
+      0.14969037473201752,
+      2.8653206825256348
+    ]
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 477,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.54300308227539,
+      0.004813194274902344,
+      5.930505275726318
+    ],
+    "prefix_sha": "5499001709b09ab84ed15dc6e620c033a60ac3808c6a73e17bf008b7a88d4740",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 23,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.46637487411499,
+    "states_expanded": 80,
+    "witness_found": true,
+    "actions_with_stop": [
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      0
+    ],
+    "stop_t": 499,
+    "unused_actions": 0,
+    "final_distance_m": 0.08070764690637589,
+    "final_xyz": [
+      -15.845617294311523,
+      0.14969037473201752,
+      2.8653206825256348
+    ]
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 478,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.779266357421875,
+      0.004813194274902344,
+      6.012233734130859
+    ],
+    "prefix_sha": "2f27f03b0211eddd7ed2d6861df9c2ae78c541375fc7b352461ac2f666d60231",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 22,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.260127067565918,
+    "states_expanded": 69,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 478,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.779266357421875,
+      0.004813194274902344,
+      6.012233734130859
+    ],
+    "prefix_sha": "2f27f03b0211eddd7ed2d6861df9c2ae78c541375fc7b352461ac2f666d60231",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 22,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.260127067565918,
+    "states_expanded": 69,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 479,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.779266357421875,
+      0.004813194274902344,
+      6.012233734130859
+    ],
+    "prefix_sha": "c74d6b2f114216e60e2613cea51bba712f4a104c4a0dc720d4a670634f51537c",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 21,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.260127067565918,
+    "states_expanded": 59,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 479,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.779266357421875,
+      0.004813194274902344,
+      6.012233734130859
+    ],
+    "prefix_sha": "c74d6b2f114216e60e2613cea51bba712f4a104c4a0dc720d4a670634f51537c",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 21,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.260127067565918,
+    "states_expanded": 59,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 480,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.799849510192871,
+      0.004813194274902344,
+      6.008263111114502
+    ],
+    "prefix_sha": "00d51f313ad7ffda5eb4864de7874b7cb9583e6c05a75b8eac43b97b6522b8ab",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 20,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.240839004516602,
+    "states_expanded": 16,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 480,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.799849510192871,
+      0.004813194274902344,
+      6.008263111114502
+    ],
+    "prefix_sha": "00d51f313ad7ffda5eb4864de7874b7cb9583e6c05a75b8eac43b97b6522b8ab",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 20,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.240839004516602,
+    "states_expanded": 16,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 481,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.799849510192871,
+      0.004813194274902344,
+      6.008263111114502
+    ],
+    "prefix_sha": "8d2143cd64a46ac04aa388d75fa995b4279d30fe1e2f3c239ba0bdb09eb234ae",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 19,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.240839004516602,
+    "states_expanded": 14,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 481,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.799849510192871,
+      0.004813194274902344,
+      6.008263111114502
+    ],
+    "prefix_sha": "8d2143cd64a46ac04aa388d75fa995b4279d30fe1e2f3c239ba0bdb09eb234ae",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 19,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.240839004516602,
+    "states_expanded": 14,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 482,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.988759994506836,
+      0.004813194274902344,
+      5.844517230987549
+    ],
+    "prefix_sha": "0588e113cc40bd239f1c7cb93947f22fa4d815a9fd87c244c141db402234e546",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 18,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.0124030113220215,
+    "states_expanded": 11,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 482,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.988759994506836,
+      0.004813194274902344,
+      5.844517230987549
+    ],
+    "prefix_sha": "0588e113cc40bd239f1c7cb93947f22fa4d815a9fd87c244c141db402234e546",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 18,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.0124030113220215,
+    "states_expanded": 11,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 483,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.988759994506836,
+      0.004813194274902344,
+      5.844517230987549
+    ],
+    "prefix_sha": "5e1c912df06af049c672f5f35a269cd18ada138a745cab1f4a68f95bc6d024f8",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 17,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.0124030113220215,
+    "states_expanded": 5,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 483,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.988759994506836,
+      0.004813194274902344,
+      5.844517230987549
+    ],
+    "prefix_sha": "5e1c912df06af049c672f5f35a269cd18ada138a745cab1f4a68f95bc6d024f8",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 17,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.0124030113220215,
+    "states_expanded": 5,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 484,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -14.234234809875488,
+      0.004813194274902344,
+      5.797164440155029
+    ],
+    "prefix_sha": "9c7718153bcd68f2d5454a071eec306b02802aaad283ed9f87389428b836218f",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 16,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 3.762406349182129,
+    "states_expanded": 4,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 484,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -14.234234809875488,
+      0.004813194274902344,
+      5.797164440155029
+    ],
+    "prefix_sha": "9c7718153bcd68f2d5454a071eec306b02802aaad283ed9f87389428b836218f",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 16,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 3.762406349182129,
+    "states_expanded": 4,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 485,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -14.47970962524414,
+      0.004813194274902344,
+      5.74981164932251
+    ],
+    "prefix_sha": "78afed1475c5f4381873be9389a62105c9e8ad253b261c65d992bdcdb47448f9",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 15,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 3.512413501739502,
+    "states_expanded": 3,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 485,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -14.47970962524414,
+      0.004813194274902344,
+      5.74981164932251
+    ],
+    "prefix_sha": "78afed1475c5f4381873be9389a62105c9e8ad253b261c65d992bdcdb47448f9",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 15,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 3.512413501739502,
+    "states_expanded": 3,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 486,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -14.725184440612793,
+      0.004813194274902344,
+      5.70245885848999
+    ],
+    "prefix_sha": "63005ef4cfc0cf9c466227721f1858128e27997ea690b47ded66a7baceca216f",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 14,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 3.2624404430389404,
+    "states_expanded": 2,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 486,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -14.725184440612793,
+      0.004813194274902344,
+      5.70245885848999
+    ],
+    "prefix_sha": "63005ef4cfc0cf9c466227721f1858128e27997ea690b47ded66a7baceca216f",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 14,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 3.2624404430389404,
+    "states_expanded": 2,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 487,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -14.970659255981445,
+      0.004813194274902344,
+      5.655106067657471
+    ],
+    "prefix_sha": "1f1de1c1ee97e2edbfd2dbb9dd8e22e99c20a071757fcad6e4385e15f99f94ea",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 13,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 3.0215418338775635,
+    "states_expanded": 1,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 487,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -14.970659255981445,
+      0.004813194274902344,
+      5.655106067657471
+    ],
+    "prefix_sha": "1f1de1c1ee97e2edbfd2dbb9dd8e22e99c20a071757fcad6e4385e15f99f94ea",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 13,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 3.0215418338775635,
+    "states_expanded": 1,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 488,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -15.091706275939941,
+      0.004813194274902344,
+      5.631755828857422
+    ],
+    "prefix_sha": "1e6946d7b021c62e43920e05dd368fa5899bf31158dcf2b7af9d857e24178ae5",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 12,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 2.933624505996704,
+    "states_expanded": 0,
+    "witness_found": false
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 488,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -15.091706275939941,
+      0.004813194274902344,
+      5.631755828857422
+    ],
+    "prefix_sha": "1e6946d7b021c62e43920e05dd368fa5899bf31158dcf2b7af9d857e24178ae5",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 12,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 2.933624505996704,
+    "states_expanded": 0,
+    "witness_found": false
+  }
+]

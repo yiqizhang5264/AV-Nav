@@ -1,0 +1,843 @@
+{
+  "attempts": [
+    {
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks/ep91_original",
+      "uid": "p53SfW6mjZe:91",
+      "arm": "original",
+      "actions": 240,
+      "exit_status": "error",
+      "reason": "OutOfMemoryError('CUDA out of memory. Tried to allocate 84.00 MiB. GPU 0 has a total capacity of 47.38 GiB of which 53.69 MiB is free. Process 1277611 has 470.00 MiB memory in use. Including non-PyTorch memory, this process has 8.76 GiB memory in use. Process 1467987 has 3.11 GiB memory in use. Process 1468117 has 3.96 GiB memory in use. Process 1489353 has 1.89 GiB memory in use. Process 1492930 has 28.47 GiB memory in use. Of the allocated memory 1.41 GiB is allocated by PyTorch, and 159.22 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)')",
+      "trace_sha": "8e435e73ed6cb5028680ef58d3b2f1ff661ed37218a6d1d8d9f404619170609f"
+    },
+    {
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_bedroom",
+      "uid": "p53SfW6mjZe:50",
+      "arm": "bedroom",
+      "actions": 500,
+      "exit_status": "natural_terminal",
+      "reason": null,
+      "trace_sha": "8081e927fc8964d634e038dfd86fa3fb554fc91391ff6803f5aea78f7f4ae21d"
+    },
+    {
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_original",
+      "uid": "p53SfW6mjZe:50",
+      "arm": "original",
+      "actions": 500,
+      "exit_status": "natural_terminal",
+      "reason": null,
+      "trace_sha": "d5f669f9e49a09e8585096fef3f1256b0e66521a9e2dd2f3c85cd61778ec4309"
+    },
+    {
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_bedroom",
+      "uid": "p53SfW6mjZe:91",
+      "arm": "bedroom",
+      "actions": 500,
+      "exit_status": "natural_terminal",
+      "reason": null,
+      "trace_sha": "88c232ae9beefc3e377ceaf66799eb348ef05d23b1ee749f92bc3a0b25ded31e"
+    },
+    {
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_original",
+      "uid": "p53SfW6mjZe:91",
+      "arm": "original",
+      "actions": 500,
+      "exit_status": "natural_terminal",
+      "reason": null,
+      "trace_sha": "48857dd1b52e63c7a6d5fc3534fcf332334e91cb55e54bb62ec37acf06b57d22"
+    }
+  ],
+  "arms": [
+    {
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_bedroom",
+      "uid": "p53SfW6mjZe:50",
+      "arm": "bedroom",
+      "gate": 386,
+      "metrics": {
+        "reward": 5.5222039222717285,
+        "distance_to_goal": 2.773927688598633,
+        "success": 0.0,
+        "spl": 0.0,
+        "soft_spl": 0.08829235729692145,
+        "distance_to_goal_reward": -0.0,
+        "traveled_stairs": 0.0,
+        "yaw": 59.99998800927377,
+        "target_detected": 1.0,
+        "stop_called": 1.0,
+        "start_yaw": -0.7141611576080322
+      },
+      "actions": 500,
+      "failure_reason": "bad_stop_true_positive",
+      "forced_prefix_steps": 22,
+      "native_stop_steps": [],
+      "applied_stop_steps": [],
+      "prefix_mode_disagreements": 0,
+      "gate_mae": 0.17756944444444445,
+      "choice": {
+        "event": "candidates",
+        "t": 386,
+        "robot_xy": [
+          6.366405010223389,
+          0.5539177656173706
+        ],
+        "heading": -2.0943949222564697,
+        "previous_goal": [
+          7.05,
+          -1.1
+        ],
+        "route_xy": [
+          [
+            7.05,
+            -1.1
+          ],
+          [
+            6.75,
+            -2.475
+          ],
+          [
+            3.2,
+            -4.3042893218813445
+          ],
+          [
+            5.05,
+            2.4396446609406723
+          ],
+          [
+            -5.775,
+            7.75
+          ]
+        ],
+        "route_scores": [
+          17.615354537963867,
+          16.337947845458984,
+          16.13713836669922,
+          8.605674743652344,
+          13.777749061584473
+        ],
+        "pre_solver_top2": [
+          17.615354537963867,
+          16.337947845458984
+        ],
+        "native_idx": 0,
+        "historical_xy": [
+          [
+            7.05,
+            -1.1
+          ],
+          [
+            -5.775,
+            7.725
+          ]
+        ],
+        "nearest_idx": [
+          0,
+          4
+        ],
+        "errors_m": [
+          0.0,
+          0.025000000000000355
+        ],
+        "previous_frontier": [
+          7.05,
+          -1.1
+        ],
+        "native_matches_historical": true
+      },
+      "release": [
+        {
+          "event": "release",
+          "t": 476,
+          "reason": "arrival_within_0.50m",
+          "policy_calls": 90
+        }
+      ],
+      "commit_steps": 90,
+      "mode_counts_after_gate": {
+        "explore": 103,
+        "navigate": 11
+      },
+      "first_live_goal_mode_step": 489,
+      "camera": {
+        "uid": "p53SfW6mjZe:50",
+        "arm": "bedroom",
+        "gate": 386,
+        "calibration_prefix": null,
+        "action_sha": "6381b9405f2d8891b5518d625ce29b459b083a6c6086ff864e07052bca85e08a",
+        "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+        "legal_ids": [
+          202,
+          260,
+          714
+        ],
+        "t_count": 500,
+        "steps_rendered": 115,
+        "exact_rgb_count": 115,
+        "max_xy_error_m": 9.271961483265296e-07,
+        "suffix_frames": 114,
+        "exact_suffix_rgb_count": 114,
+        "first_visible_t": 481,
+        "visible_count": 8,
+        "max_visible_pixels": 2238,
+        "min_suffix_pre_legal_m": 1.4189352989196777,
+        "total_travel_m": 68.2073682125317,
+        "suffix_travel_m": 19.884488991194917,
+        "final_post_legal_m": 2.773927688598633
+      },
+      "visible_frames": [
+        {
+          "t": 481,
+          "matched_pixels": {
+            "202": 45,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 4.240839004516602
+        },
+        {
+          "t": 482,
+          "matched_pixels": {
+            "202": 109,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 4.0124030113220215
+        },
+        {
+          "t": 489,
+          "matched_pixels": {
+            "202": 2238,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 2.933624505996704
+        },
+        {
+          "t": 490,
+          "matched_pixels": {
+            "202": 2238,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 2.933623790740967
+        },
+        {
+          "t": 496,
+          "matched_pixels": {
+            "202": 2238,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 2.933623790740967
+        },
+        {
+          "t": 497,
+          "matched_pixels": {
+            "202": 1434,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 2.933623790740967
+        },
+        {
+          "t": 498,
+          "matched_pixels": {
+            "202": 1560,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 2.773927688598633
+        },
+        {
+          "t": 499,
+          "matched_pixels": {
+            "202": 1560,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 2.773927688598633
+        }
+      ],
+      "files_sha256": {
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_bedroom/final_result.txt": "4ce2461cd7a47fe0030544078ee0351a8610d78d83f1ddde1d8ae9f2bd5ccb66",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/camera_audit/policy_forks_continued_ep50_bedroom.json": "95b64ebd4c544c71667c4327317773ddfd127d28d22e1352b89cb0b2384d8ce2",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_bedroom/selected.json": "7072ddd49178c1b4881edf84fe0871f308fc3259a2ce00ac81a4804aca9a669c",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_bedroom/fork_launch.json": "7eb38a0c22a40b2a713247660deed7f40832f738d0442d3c6e3f84c3b9e42560",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_bedroom/fork.jsonl": "8081e927fc8964d634e038dfd86fa3fb554fc91391ff6803f5aea78f7f4ae21d"
+      }
+    },
+    {
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_original",
+      "uid": "p53SfW6mjZe:50",
+      "arm": "original",
+      "gate": 386,
+      "metrics": {
+        "reward": -3.644782543182373,
+        "distance_to_goal": 11.94091796875,
+        "success": 0.0,
+        "spl": 0.0,
+        "soft_spl": 0.0,
+        "distance_to_goal_reward": -0.22816944122314453,
+        "traveled_stairs": 0.0,
+        "yaw": -59.99997434889543,
+        "target_detected": 0.0,
+        "stop_called": 1.0,
+        "start_yaw": -0.7141611576080322
+      },
+      "actions": 500,
+      "failure_reason": "false_negative",
+      "forced_prefix_steps": 22,
+      "native_stop_steps": [],
+      "applied_stop_steps": [],
+      "prefix_mode_disagreements": 0,
+      "gate_mae": 0.17756944444444445,
+      "choice": {
+        "event": "candidates",
+        "t": 386,
+        "robot_xy": [
+          6.366405010223389,
+          0.5539177656173706
+        ],
+        "heading": -2.0943949222564697,
+        "previous_goal": [
+          7.05,
+          -1.1
+        ],
+        "route_xy": [
+          [
+            7.05,
+            -1.1
+          ],
+          [
+            6.75,
+            -2.475
+          ],
+          [
+            3.2,
+            -4.3042893218813445
+          ],
+          [
+            5.05,
+            2.4396446609406723
+          ],
+          [
+            -5.775,
+            7.75
+          ]
+        ],
+        "route_scores": [
+          17.6153564453125,
+          16.337947845458984,
+          16.13713836669922,
+          8.605674743652344,
+          13.777748107910156
+        ],
+        "pre_solver_top2": [
+          17.6153564453125,
+          16.337947845458984
+        ],
+        "native_idx": 0,
+        "historical_xy": [
+          [
+            7.05,
+            -1.1
+          ],
+          [
+            -5.775,
+            7.725
+          ]
+        ],
+        "nearest_idx": [
+          0,
+          4
+        ],
+        "errors_m": [
+          0.0,
+          0.025000000000000355
+        ],
+        "previous_frontier": [
+          7.05,
+          -1.1
+        ],
+        "native_matches_historical": true
+      },
+      "release": [
+        {
+          "event": "release",
+          "t": 396,
+          "reason": "arrival_within_0.50m",
+          "policy_calls": 10
+        }
+      ],
+      "commit_steps": 10,
+      "mode_counts_after_gate": {
+        "explore": 114
+      },
+      "first_live_goal_mode_step": null,
+      "camera": {
+        "uid": "p53SfW6mjZe:50",
+        "arm": "original",
+        "gate": 386,
+        "calibration_prefix": null,
+        "action_sha": "7cdd2db75da6c8a3bd43669456b7691908cb8a7a489f9272054224c4e20734dc",
+        "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+        "legal_ids": [
+          202,
+          260,
+          714
+        ],
+        "t_count": 500,
+        "steps_rendered": 115,
+        "exact_rgb_count": 115,
+        "max_xy_error_m": 9.271961483265296e-07,
+        "suffix_frames": 114,
+        "exact_suffix_rgb_count": 114,
+        "first_visible_t": null,
+        "visible_count": 0,
+        "max_visible_pixels": 0,
+        "min_suffix_pre_legal_m": 10.057188987731934,
+        "total_travel_m": 58.34916165078528,
+        "suffix_travel_m": 10.026282429448518,
+        "final_post_legal_m": 11.94091796875
+      },
+      "visible_frames": [],
+      "files_sha256": {
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_original/final_result.txt": "e44c765cb8b096c487489155b83e38b17e85cb2252dc07ec22cd5f2ab76647d5",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/camera_audit/policy_forks_continued_ep50_original.json": "a694b0bf61474d7f491fb275b256edfcc8ba0e74104a4500dc5ce2922c48baa6",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_original/selected.json": "7072ddd49178c1b4881edf84fe0871f308fc3259a2ce00ac81a4804aca9a669c",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_original/fork_launch.json": "bdefd01d869920c09d60af248a9ca995ece3c048fe3b8b92653faa5b68fee373",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep50_original/fork.jsonl": "d5f669f9e49a09e8585096fef3f1256b0e66521a9e2dd2f3c85cd61778ec4309"
+      }
+    },
+    {
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_bedroom",
+      "uid": "p53SfW6mjZe:91",
+      "arm": "bedroom",
+      "gate": 317,
+      "metrics": {
+        "reward": -2.6883785724639893,
+        "distance_to_goal": 9.469813346862793,
+        "success": 0.0,
+        "spl": 0.0,
+        "soft_spl": 0.0,
+        "distance_to_goal_reward": -0.0,
+        "traveled_stairs": 0.0,
+        "yaw": 150.00005198545446,
+        "target_detected": 1.0,
+        "stop_called": 0.0,
+        "start_yaw": -1.1331791877746582
+      },
+      "actions": 500,
+      "failure_reason": "timeout_true_positive",
+      "forced_prefix_steps": 29,
+      "native_stop_steps": [],
+      "applied_stop_steps": [],
+      "prefix_mode_disagreements": 0,
+      "gate_mae": 0.1823611111111111,
+      "choice": {
+        "event": "candidates",
+        "t": 317,
+        "robot_xy": [
+          5.100374698638916,
+          -2.227707624435425
+        ],
+        "heading": -1.0471965074539185,
+        "previous_goal": [
+          7.407322330470339,
+          -3.442677669529661
+        ],
+        "route_xy": [
+          [
+            7.317677669529661,
+            -3.817677669529661
+          ],
+          [
+            9.85,
+            -0.7
+          ],
+          [
+            10.575,
+            0.6
+          ],
+          [
+            6.75,
+            2.85
+          ],
+          [
+            -6.617677669529664,
+            4.2176776695296665
+          ],
+          [
+            -4.5,
+            12.0
+          ]
+        ],
+        "route_scores": [
+          13.870260238647461,
+          14.80209732055664,
+          16.088043212890625,
+          15.229405403137207,
+          22.062637329101562,
+          18.54816246032715
+        ],
+        "pre_solver_top2": [
+          22.062637329101562,
+          18.54816246032715
+        ],
+        "native_idx": 0,
+        "historical_xy": [
+          [
+            7.3177,
+            -3.8177
+          ],
+          [
+            -6.625,
+            4.225
+          ]
+        ],
+        "nearest_idx": [
+          0,
+          4
+        ],
+        "errors_m": [
+          3.158005400798326e-05,
+          0.010355339059324788
+        ],
+        "previous_frontier": [
+          7.407322330470339,
+          -3.442677669529661
+        ],
+        "native_matches_historical": true
+      },
+      "release": [
+        {
+          "event": "release",
+          "t": 410,
+          "reason": "arrival_within_0.50m",
+          "policy_calls": 93
+        }
+      ],
+      "commit_steps": 93,
+      "mode_counts_after_gate": {
+        "explore": 98,
+        "navigate": 85
+      },
+      "first_live_goal_mode_step": 415,
+      "camera": {
+        "uid": "p53SfW6mjZe:91",
+        "arm": "bedroom",
+        "gate": 317,
+        "calibration_prefix": null,
+        "action_sha": "a4828fba852c6d089d21216163a8cb2b44feec387f4e344550e0e1562c9384a9",
+        "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+        "legal_ids": [
+          202,
+          260,
+          714
+        ],
+        "t_count": 500,
+        "steps_rendered": 184,
+        "exact_rgb_count": 184,
+        "max_xy_error_m": 7.798208431074723e-07,
+        "suffix_frames": 183,
+        "exact_suffix_rgb_count": 183,
+        "first_visible_t": 380,
+        "visible_count": 10,
+        "max_visible_pixels": 2602,
+        "min_suffix_pre_legal_m": 1.4791157245635986,
+        "total_travel_m": 79.04124220428814,
+        "suffix_travel_m": 32.10059559921148,
+        "final_post_legal_m": 9.469813346862793
+      },
+      "visible_frames": [
+        {
+          "t": 380,
+          "matched_pixels": {
+            "202": 1,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 2.877462387084961
+        },
+        {
+          "t": 413,
+          "matched_pixels": {
+            "202": 2471,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 3.1255147457122803
+        },
+        {
+          "t": 414,
+          "matched_pixels": {
+            "202": 2602,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 3.0263142585754395
+        },
+        {
+          "t": 415,
+          "matched_pixels": {
+            "202": 1410,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 3.0263142585754395
+        },
+        {
+          "t": 416,
+          "matched_pixels": {
+            "202": 2602,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 3.0263142585754395
+        },
+        {
+          "t": 417,
+          "matched_pixels": {
+            "202": 2602,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 3.0263142585754395
+        },
+        {
+          "t": 423,
+          "matched_pixels": {
+            "202": 2602,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 3.0263142585754395
+        },
+        {
+          "t": 424,
+          "matched_pixels": {
+            "202": 1410,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 3.0263142585754395
+        },
+        {
+          "t": 425,
+          "matched_pixels": {
+            "202": 1846,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 3.0263142585754395
+        },
+        {
+          "t": 426,
+          "matched_pixels": {
+            "202": 1999,
+            "260": 0,
+            "714": 0
+          },
+          "legal_m": 2.949248790740967
+        }
+      ],
+      "files_sha256": {
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_bedroom/final_result.txt": "c8ebc5dcf0aea79ca0d129938d854d3492a2d5cc9dc8dc8859c3ac711c5629a6",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/camera_audit/policy_forks_continued_ep91_bedroom.json": "7878b3576de6a8df06a0288f260759cfa62afbd319838e8e0b00b7789c442d6d",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_bedroom/selected.json": "17a4ea0701a9c33c1e2a7ce2947d9e7f528bae8e068bc38fd5c685dd7ef5ef4b",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_bedroom/fork_launch.json": "edea22bbea13f231014374d4840f1121c592a5ecee8d5b72ffda5354ebe5972f",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_bedroom/fork.jsonl": "88c232ae9beefc3e377ceaf66799eb348ef05d23b1ee749f92bc3a0b25ded31e"
+      }
+    },
+    {
+      "directory": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_original",
+      "uid": "p53SfW6mjZe:91",
+      "arm": "original",
+      "gate": 317,
+      "metrics": {
+        "reward": -5.454493999481201,
+        "distance_to_goal": 12.235921859741211,
+        "success": 0.0,
+        "spl": 0.0,
+        "soft_spl": 0.0,
+        "distance_to_goal_reward": -0.0,
+        "traveled_stairs": 0.0,
+        "yaw": 150.00005198545446,
+        "target_detected": 0.0,
+        "stop_called": 0.0,
+        "start_yaw": -1.1331791877746582
+      },
+      "actions": 500,
+      "failure_reason": "false_negative",
+      "forced_prefix_steps": 30,
+      "native_stop_steps": [],
+      "applied_stop_steps": [],
+      "prefix_mode_disagreements": 0,
+      "gate_mae": 0.1823611111111111,
+      "choice": {
+        "event": "candidates",
+        "t": 317,
+        "robot_xy": [
+          5.100374698638916,
+          -2.227707624435425
+        ],
+        "heading": -1.0471965074539185,
+        "previous_goal": [
+          7.407322330470339,
+          -3.442677669529661
+        ],
+        "route_xy": [
+          [
+            7.317677669529661,
+            -3.817677669529661
+          ],
+          [
+            9.85,
+            -0.7
+          ],
+          [
+            10.575,
+            0.6
+          ],
+          [
+            6.75,
+            2.85
+          ],
+          [
+            -6.617677669529664,
+            4.2176776695296665
+          ],
+          [
+            -4.5,
+            12.0
+          ]
+        ],
+        "route_scores": [
+          13.870260238647461,
+          14.80209732055664,
+          16.088043212890625,
+          15.22940444946289,
+          22.062641143798828,
+          18.54816246032715
+        ],
+        "pre_solver_top2": [
+          22.062641143798828,
+          18.54816246032715
+        ],
+        "native_idx": 0,
+        "historical_xy": [
+          [
+            7.3177,
+            -3.8177
+          ],
+          [
+            -6.625,
+            4.225
+          ]
+        ],
+        "nearest_idx": [
+          0,
+          4
+        ],
+        "errors_m": [
+          3.158005400798326e-05,
+          0.010355339059324788
+        ],
+        "previous_frontier": [
+          7.407322330470339,
+          -3.442677669529661
+        ],
+        "native_matches_historical": true
+      },
+      "release": [
+        {
+          "event": "release",
+          "t": 330,
+          "reason": "arrival_within_0.50m",
+          "policy_calls": 13
+        }
+      ],
+      "commit_steps": 13,
+      "mode_counts_after_gate": {
+        "explore": 183
+      },
+      "first_live_goal_mode_step": null,
+      "camera": {
+        "uid": "p53SfW6mjZe:91",
+        "arm": "original",
+        "gate": 317,
+        "calibration_prefix": null,
+        "action_sha": "5626cc6bd371ddf3cb124ece02ddb1d3925f6b935da4754a12c7979ccf6d8fba",
+        "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+        "legal_ids": [
+          202,
+          260,
+          714
+        ],
+        "t_count": 500,
+        "steps_rendered": 184,
+        "exact_rgb_count": 184,
+        "max_xy_error_m": 1.0300165902888127e-06,
+        "suffix_frames": 183,
+        "exact_suffix_rgb_count": 183,
+        "first_visible_t": null,
+        "visible_count": 0,
+        "max_visible_pixels": 0,
+        "min_suffix_pre_legal_m": 10.573382377624512,
+        "total_travel_m": 65.01895652802703,
+        "suffix_travel_m": 18.078309922950243,
+        "final_post_legal_m": 12.235921859741211
+      },
+      "visible_frames": [],
+      "files_sha256": {
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_original/final_result.txt": "bdf8e038ddf7e957151f05bb6eacbdaf12e6cd5972f4db626708b06337e987d8",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/camera_audit/policy_forks_continued_ep91_original.json": "1ee48735cf88de56739527861d44ccaa67616b71334f0716af4131c86378178b",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_original/selected.json": "17a4ea0701a9c33c1e2a7ce2947d9e7f528bae8e068bc38fd5c685dd7ef5ef4b",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_original/fork_launch.json": "fc16cc62dc995768b531c5ac0fbc3ef21ca2fbbfcd891f34439f552b845cd20f",
+        "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/ep91_original/fork.jsonl": "48857dd1b52e63c7a6d5fc3534fcf332334e91cb55e54bb62ec37acf06b57d22"
+      }
+    }
+  ],
+  "pairs": {
+    "p53SfW6mjZe:50": {
+      "gate": 386,
+      "action_horizon": 114,
+      "prefix_agreement": {
+        "rgb_sha256": 386,
+        "depth_sha256": 386,
+        "robot_xy": 386,
+        "native": 386,
+        "applied": 386,
+        "mode": 386,
+        "aim": 386
+      },
+      "prefix_native_action_differences": [],
+      "gate_same_rgb": true,
+      "gate_same_depth": true,
+      "gate_same_xy": true,
+      "gate_same_order": true,
+      "gate_score_max_delta": 1.9073486328125e-06,
+      "first_applied_action_difference": 386
+    },
+    "p53SfW6mjZe:91": {
+      "gate": 317,
+      "action_horizon": 183,
+      "prefix_agreement": {
+        "rgb_sha256": 317,
+        "depth_sha256": 317,
+        "robot_xy": 317,
+        "native": 316,
+        "applied": 317,
+        "mode": 317,
+        "aim": 316
+      },
+      "prefix_native_action_differences": [
+        243
+      ],
+      "gate_same_rgb": true,
+      "gate_same_depth": true,
+      "gate_same_xy": true,
+      "gate_same_order": true,
+      "gate_score_max_delta": 3.814697265625e-06,
+      "first_applied_action_difference": 317
+    }
+  }
+}

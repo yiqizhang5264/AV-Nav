@@ -1,0 +1,118 @@
+[
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 476,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.306739807128906,
+      0.004813194274902344,
+      5.848776817321777
+    ],
+    "prefix_sha": "84c4620f217d5778ed8a87655decc3727075f34168915c8fb284a48771130242",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "any_legal_instance",
+    "remaining": 24,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.687392234802246,
+    "states_expanded": 81,
+    "witness_found": true,
+    "actions_with_stop": [
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      0
+    ],
+    "stop_t": 499,
+    "unused_actions": 0,
+    "final_distance_m": 0.08070764690637589,
+    "final_xyz": [
+      -15.845617294311523,
+      0.14969037473201752,
+      2.8653206825256348
+    ]
+  },
+  {
+    "uid": "p53SfW6mjZe:50",
+    "gate": 476,
+    "phase": "ep50_bedroom",
+    "initial_xyz": [
+      -13.306739807128906,
+      0.004813194274902344,
+      5.848776817321777
+    ],
+    "prefix_sha": "84c4620f217d5778ed8a87655decc3727075f34168915c8fb284a48771130242",
+    "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "target": "instance_202",
+    "remaining": 24,
+    "legal_radius_m": 0.1,
+    "start_distance_m": 4.687392234802246,
+    "states_expanded": 81,
+    "witness_found": true,
+    "actions_with_stop": [
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      3,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      1,
+      0
+    ],
+    "stop_t": 499,
+    "unused_actions": 0,
+    "final_distance_m": 0.08070764690637589,
+    "final_xyz": [
+      -15.845617294311523,
+      0.14969037473201752,
+      2.8653206825256348
+    ]
+  }
+]
