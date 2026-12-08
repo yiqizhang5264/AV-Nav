@@ -15,7 +15,8 @@ STEP = re.compile(r'Step: (\d+) \| Mode: (\w+) \| Action: (\d+)')
 
 def green_mask(path):
     image = cv2.imread(str(path))
-    if image is None or image.shape[:2] != (1000, 7733):
+    # Both archived layouts have RGB followed by the 1000-square obstacle panel.
+    if image is None or image.shape[:2] not in ((1000, 7733), (1000, 2333)):
         raise ValueError(f'Unexpected panel layout at {path}')
     b, g, r = cv2.split(image[:, 1333:2333])
     return (g > 180) & (b < 95) & (r < 95)
