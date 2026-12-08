@@ -1,0 +1,318 @@
+{
+  "condition": "Single mask presented to deployed update_map, independently of whether VQA accepts it",
+  "source_sha": "28640b5c2193419cba994608d833a1f5e11d120c42642dd45d89edcf92e81066",
+  "numeric_frame": "yaw-aligned camera frame",
+  "params": {
+    "low": 0.5,
+    "high": 5.0,
+    "fx": 388.1910413097385,
+    "erode": 5
+  },
+  "results": [
+    {
+      "view": "t160_original",
+      "detector": "yolov7",
+      "index": 0,
+      "score": 0.71533203125,
+      "policy_too_offset": true,
+      "annotation": "t160_original_yolov7_0.png",
+      "depth_sha256": "d6601a8e6ee97bdff73b43fe390d0b472aa24d4860926a600fff3f102648b7c3",
+      "trials": [
+        {
+          "seed": 0,
+          "cloud_points": 2432,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            2.9139037132263184,
+            -2.3945304904074725
+          ],
+          "rho_m": 3.7715528790466637
+        },
+        {
+          "seed": 1,
+          "cloud_points": 2432,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            2.9139037132263184,
+            -2.3945304904074725
+          ],
+          "rho_m": 3.7715528790466637
+        },
+        {
+          "seed": 2,
+          "cloud_points": 2432,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            2.9139037132263184,
+            -2.3945304904074725
+          ],
+          "rho_m": 3.7715528790466637
+        },
+        {
+          "seed": 3,
+          "cloud_points": 2432,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            2.9139037132263184,
+            -2.3945304904074725
+          ],
+          "rho_m": 3.7715528790466637
+        },
+        {
+          "seed": 4,
+          "cloud_points": 2432,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            2.9139037132263184,
+            -2.3945304904074725
+          ],
+          "rho_m": 3.7715528790466637
+        }
+      ]
+    },
+    {
+      "view": "t160_original",
+      "detector": "bed .",
+      "index": 0,
+      "score": 0.6681358814239502,
+      "policy_too_offset": true,
+      "annotation": "t160_original_bed_suffix_0.png",
+      "depth_sha256": "d6601a8e6ee97bdff73b43fe390d0b472aa24d4860926a600fff3f102648b7c3",
+      "trials": [
+        {
+          "seed": 0,
+          "cloud_points": 3042,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            2.9139037132263184,
+            -2.3945304904074725
+          ],
+          "rho_m": 3.7715528790466637
+        },
+        {
+          "seed": 1,
+          "cloud_points": 3042,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            2.9139037132263184,
+            -2.3945304904074725
+          ],
+          "rho_m": 3.7715528790466637
+        },
+        {
+          "seed": 2,
+          "cloud_points": 3042,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            2.9139037132263184,
+            -2.3945304904074725
+          ],
+          "rho_m": 3.7715528790466637
+        },
+        {
+          "seed": 3,
+          "cloud_points": 3042,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            2.9139037132263184,
+            -2.3945304904074725
+          ],
+          "rho_m": 3.7715528790466637
+        },
+        {
+          "seed": 4,
+          "cloud_points": 3042,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            2.9139037132263184,
+            -2.3945304904074725
+          ],
+          "rho_m": 3.7715528790466637
+        }
+      ]
+    },
+    {
+      "view": "t160_original",
+      "detector": "bed .",
+      "index": 1,
+      "score": 0.4013989567756653,
+      "policy_too_offset": false,
+      "annotation": "t160_original_bed_suffix_1.png",
+      "depth_sha256": "d6601a8e6ee97bdff73b43fe390d0b472aa24d4860926a600fff3f102648b7c3",
+      "trials": [
+        {
+          "seed": 0,
+          "cloud_points": 306,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            4.291440010070801,
+            -1.9346196121078536
+          ],
+          "rho_m": 4.707357050786441
+        },
+        {
+          "seed": 1,
+          "cloud_points": 306,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            4.291440010070801,
+            -1.9346196121078536
+          ],
+          "rho_m": 4.707357050786441
+        },
+        {
+          "seed": 2,
+          "cloud_points": 306,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            4.291440010070801,
+            -1.9346196121078536
+          ],
+          "rho_m": 4.707357050786441
+        },
+        {
+          "seed": 3,
+          "cloud_points": 306,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            4.291440010070801,
+            -1.9346196121078536
+          ],
+          "rho_m": 4.707357050786441
+        },
+        {
+          "seed": 4,
+          "cloud_points": 306,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            4.291440010070801,
+            -1.9346196121078536
+          ],
+          "rho_m": 4.707357050786441
+        }
+      ]
+    },
+    {
+      "view": "t160_right30",
+      "detector": "yolov7",
+      "index": 0,
+      "score": 0.74072265625,
+      "policy_too_offset": false,
+      "annotation": "t160_right30_yolov7_0.png",
+      "depth_sha256": "a0eadce3602c5a928b271da22856caada471f0796e3cfc60892d7bc8d0afd4e7",
+      "trials": [
+        {
+          "seed": 0,
+          "cloud_points": 1166,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            3.574523687362671,
+            -0.6721953919829649
+          ],
+          "rho_m": 3.637178334440031
+        },
+        {
+          "seed": 1,
+          "cloud_points": 1166,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            3.574523687362671,
+            -0.6721953919829649
+          ],
+          "rho_m": 3.637178334440031
+        },
+        {
+          "seed": 2,
+          "cloud_points": 1166,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            3.574523687362671,
+            -0.6721953919829649
+          ],
+          "rho_m": 3.637178334440031
+        },
+        {
+          "seed": 3,
+          "cloud_points": 1166,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            3.574523687362671,
+            -0.6721953919829649
+          ],
+          "rho_m": 3.637178334440031
+        },
+        {
+          "seed": 4,
+          "cloud_points": 1166,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            3.574523687362671,
+            -0.6721953919829649
+          ],
+          "rho_m": 3.637178334440031
+        }
+      ]
+    },
+    {
+      "view": "t160_right30",
+      "detector": "bed .",
+      "index": 0,
+      "score": 0.4456356465816498,
+      "policy_too_offset": false,
+      "annotation": "t160_right30_bed_suffix_0.png",
+      "depth_sha256": "a0eadce3602c5a928b271da22856caada471f0796e3cfc60892d7bc8d0afd4e7",
+      "trials": [
+        {
+          "seed": 0,
+          "cloud_points": 1140,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            3.5920495986938477,
+            -0.6754911700690827
+          ],
+          "rho_m": 3.6550114418860487
+        },
+        {
+          "seed": 1,
+          "cloud_points": 1140,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            3.5920495986938477,
+            -0.6754911700690827
+          ],
+          "rho_m": 3.6550114418860487
+        },
+        {
+          "seed": 2,
+          "cloud_points": 1140,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            3.5920495986938477,
+            -0.6754911700690827
+          ],
+          "rho_m": 3.6550114418860487
+        },
+        {
+          "seed": 3,
+          "cloud_points": 1140,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            3.5920495986938477,
+            -0.6754911700690827
+          ],
+          "rho_m": 3.6550114418860487
+        },
+        {
+          "seed": 4,
+          "cloud_points": 1140,
+          "has_object": true,
+          "relative_goal_xy_m": [
+            3.5920495986938477,
+            -0.6754911700690827
+          ],
+          "rho_m": 3.6550114418860487
+        }
+      ]
+    }
+  ]
+}

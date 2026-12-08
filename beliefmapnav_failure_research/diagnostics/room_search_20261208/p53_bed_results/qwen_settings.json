@@ -1,0 +1,14 @@
+{
+  "qwen_model": "Qwen/Qwen3.5-9B",
+  "url": "http://127.0.0.1:16662/v1",
+  "settings": {
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    }
+  },
+  "sam_port": 16683,
+  "detector_input_sha256": "bb3ce67b1ca1a141a0c529f070c42bae515954ed0d8b5b5714e0870fd2cc1605",
+  "vqa_source_sha256": "6932dbfcd7de23c0ff649a3df8b9a0e64ba516e8c0a70b0e8afe022abb10217c"
+}
