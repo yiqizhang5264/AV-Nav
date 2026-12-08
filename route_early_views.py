@@ -16,6 +16,8 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("root","routes","out"):
         p.add_argument(k,type=Path)
+    p.add_argument("--original-roots",action="store_true",
+                   help="Instead inspect original historical actions up to ep91 t104 or ep50 t233")
     a=p.parse_args()
     a.out.mkdir(exist_ok=False)
     sys.path.insert(0,str(a.root/"scripts"))
@@ -26,6 +28,14 @@ def main():
     from restore_native_sensor_snapshot import apply
     with (a.root/"data/episode_master_index.csv").open() as f:
         idx={r["episode_uid"]:r for r in csv.DictReader(f)}
+    if a.original_roots:
+        with (a.root/"diagnostics/full_opportunities_01/episodes.jsonl").open() as f:
+            selected={"p53SfW6mjZe:91":104,"p53SfW6mjZe:50":233}
+            native={}
+            for line in f:
+                obj=json.loads(line)
+                if obj["episode_uid"] in selected:
+                    native[obj["episode_uid"]]=obj["cached_distance_trace_m"]
     results=[]
     for path in sorted(a.routes.glob("p*.json")):
         d=json.loads(path.read_text())
@@ -34,6 +44,11 @@ def main():
         k=anchor["k"]
         row=idx[uid]; original=geo.read_actions(row)
         prefix=original[:t]+[r["action"] for r in alt["steps"][:k]]
+        verification_steps=[]
+        if a.original_roots:
+            t,k=selected[uid],0
+            prefix=original[:t]
+            verification_steps=[t-8,t-2,t]
         run,flat,_=run_config(Path(row["provenance_path"]).with_name("stderr.log"))
         ep,mesh,key,groups,_=geo.episode_geometry(row,run)
         views=np.concatenate([g[2] for g in groups])
@@ -47,12 +62,26 @@ def main():
         try:
             assert max(check_start(e,ep))<1e-5
             ag=e.get_agent(0)
-            for cmd in prefix:
-                apply(ag,cmd,tilt)
-            assert np.linalg.norm(ag.get_state().position-anchor["xyz"])<1e-5
+            rendered={}
+            for n in range(len(prefix)+1):
+                if n in verification_steps:
+                    rendered[n]=e.get_sensor_observations()["rgb"][:,:,:3].copy()
+                if n<len(prefix):
+                    apply(ag,prefix[n],tilt)
+            body=ag.get_state().position.copy()
             dist=geodesic(e.pathfinder,ag.get_state().position,views)
-            assert abs(dist-anchor["legal_m"])<1e-5
             output=dict(uid=uid,t=t+k,distance_to_legal_m=dist,budget=500-t-k,choice="first minimum lawful-view geodesic before arriving at alternative",yaw=[])
+            if a.original_roots:
+                originals={n:sem.archived_panel(cv2,Path(row["image_dir"])/f"{n}.jpg",cam) for n in verification_steps}
+                verified=sem.compare_window(cv2,verification_steps,originals,rendered)[t]
+                assert verified["absolute_match_passed"] and abs(dist-native[uid][t])<.01
+                output.update(choice="original historical visit to previously identified frontier vicinity",
+                              archived_photo=verified,body=body.tolist(),prefix_sha=digest(np.asarray(prefix,np.uint8)),
+                              distance_error_m=abs(dist-native[uid][t]),
+                              distance_to_later_bedroom_frontier_m=geodesic(e.pathfinder,body,[alt["snapped_xyz"]]))
+            else:
+                assert np.linalg.norm(body-anchor["xyz"])<1e-5
+                assert abs(dist-anchor["legal_m"])<1e-5
             montage=[]
             for i in range(12):
                 if i: apply(ag,2,tilt)
@@ -65,8 +94,9 @@ def main():
                     cv2.imwrite(str(a.out/(stem+".png")),cv2.cvtColor(rgb,cv2.COLOR_RGB2BGR))
                     cv2.imwrite(str(a.out/(stem+"_mask.png")),np.where(np.isin(lab,ids),lab,0).astype(np.uint16))
                 montage.append(cv2.resize(cv2.cvtColor(rgb,cv2.COLOR_RGB2BGR),(240,180)))
-            assert output["yaw"][0]["total_pixels"]==anchor["pixels"]
-            gap=max(np.linalg.norm(ag.get_state().position-anchor["xyz"]),0.)
+            if not a.original_roots:
+                assert output["yaw"][0]["total_pixels"]==anchor["pixels"]
+            gap=max(np.linalg.norm(ag.get_state().position-body),0.)
             assert gap<1e-5
             cv2.imwrite(str(a.out/(uid.replace(":","_")+"_sweep.jpg")),np.vstack([np.hstack(montage[i:i+4]) for i in (0,4,8)]))
             results.append(output)
