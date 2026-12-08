@@ -1,0 +1,408 @@
+{
+  "all_unique": 2000,
+  "all_successful": 1290,
+  "scene": "p53SfW6mjZe",
+  "scene_episodes": 99,
+  "inputs": {
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/data/episode_master_index.csv": "e64d62bb73ea504380fa39559595130850f6de70e2420a2172d191627a88dc19",
+    "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/diagnostics/full_opportunity_summary_01/episodes.csv": "ebb8a0456112ab035f41898e9bfe926285319dad39abad6db9316f961c8c1896"
+  },
+  "groups": {
+    "toilet": {
+      "total": 21,
+      "success": 9,
+      "failure": 12,
+      "successes_entered": 9,
+      "failures_entered": 0,
+      "records": [
+        {
+          "uid": "p53SfW6mjZe:1",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 4,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 472
+        },
+        {
+          "uid": "p53SfW6mjZe:4",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 5,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 481
+        },
+        {
+          "uid": "p53SfW6mjZe:7",
+          "success": 0,
+          "failure_reason": "false_negative",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 490
+        },
+        {
+          "uid": "p53SfW6mjZe:11",
+          "success": 0,
+          "failure_reason": "false_negative",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 502
+        },
+        {
+          "uid": "p53SfW6mjZe:14",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 4,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 511
+        },
+        {
+          "uid": "p53SfW6mjZe:21",
+          "success": 0,
+          "failure_reason": "false_negative",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 532
+        },
+        {
+          "uid": "p53SfW6mjZe:23",
+          "success": 0,
+          "failure_reason": "never_saw_target_did_not_travel_stairs_likely_infeasible",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 538
+        },
+        {
+          "uid": "p53SfW6mjZe:28",
+          "success": 0,
+          "failure_reason": "never_saw_target_did_not_travel_stairs_likely_infeasible",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 553
+        },
+        {
+          "uid": "p53SfW6mjZe:30",
+          "success": 0,
+          "failure_reason": "never_saw_target_did_not_travel_stairs_feasible",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 559
+        },
+        {
+          "uid": "p53SfW6mjZe:38",
+          "success": 0,
+          "failure_reason": "never_saw_target_did_not_travel_stairs_likely_infeasible",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 7
+        },
+        {
+          "uid": "p53SfW6mjZe:46",
+          "success": 0,
+          "failure_reason": "never_saw_target_traveled_stairs_likely_infeasible",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 31
+        },
+        {
+          "uid": "p53SfW6mjZe:50",
+          "success": 0,
+          "failure_reason": "false_negative",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 43
+        },
+        {
+          "uid": "p53SfW6mjZe:55",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 3,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 58
+        },
+        {
+          "uid": "p53SfW6mjZe:56",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 2,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 61
+        },
+        {
+          "uid": "p53SfW6mjZe:58",
+          "success": 0,
+          "failure_reason": "never_saw_target_did_not_travel_stairs_likely_infeasible",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 67
+        },
+        {
+          "uid": "p53SfW6mjZe:59",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 4,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 70
+        },
+        {
+          "uid": "p53SfW6mjZe:62",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 5,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 79
+        },
+        {
+          "uid": "p53SfW6mjZe:71",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 4,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 106
+        },
+        {
+          "uid": "p53SfW6mjZe:76",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 4,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 121
+        },
+        {
+          "uid": "p53SfW6mjZe:77",
+          "success": 0,
+          "failure_reason": "never_saw_target_traveled_stairs_likely_infeasible",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 124
+        },
+        {
+          "uid": "p53SfW6mjZe:91",
+          "success": 0,
+          "failure_reason": "false_negative",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 166
+        }
+      ]
+    },
+    "bed": {
+      "total": 21,
+      "success": 12,
+      "failure": 9,
+      "successes_entered": 12,
+      "failures_entered": 0,
+      "records": [
+        {
+          "uid": "p53SfW6mjZe:2",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 3,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 475
+        },
+        {
+          "uid": "p53SfW6mjZe:9",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 10,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 496
+        },
+        {
+          "uid": "p53SfW6mjZe:10",
+          "success": 0,
+          "failure_reason": "never_saw_target_traveled_stairs_likely_infeasible",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 499
+        },
+        {
+          "uid": "p53SfW6mjZe:12",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 4,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 505
+        },
+        {
+          "uid": "p53SfW6mjZe:18",
+          "success": 0,
+          "failure_reason": "false_negative",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 523
+        },
+        {
+          "uid": "p53SfW6mjZe:22",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 6,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 535
+        },
+        {
+          "uid": "p53SfW6mjZe:33",
+          "success": 0,
+          "failure_reason": "false_positive",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 568
+        },
+        {
+          "uid": "p53SfW6mjZe:34",
+          "success": 0,
+          "failure_reason": "never_saw_target_traveled_stairs_likely_infeasible",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu3_v2_idx458/shards/0458_0650/attempt_001/final_result.txt",
+          "source_start_line": 571
+        },
+        {
+          "uid": "p53SfW6mjZe:37",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 13,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 4
+        },
+        {
+          "uid": "p53SfW6mjZe:41",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 5,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 16
+        },
+        {
+          "uid": "p53SfW6mjZe:48",
+          "success": 0,
+          "failure_reason": "false_positive",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 37
+        },
+        {
+          "uid": "p53SfW6mjZe:49",
+          "success": 0,
+          "failure_reason": "false_negative",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 40
+        },
+        {
+          "uid": "p53SfW6mjZe:52",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 4,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 49
+        },
+        {
+          "uid": "p53SfW6mjZe:70",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 3,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 103
+        },
+        {
+          "uid": "p53SfW6mjZe:86",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 7,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 151
+        },
+        {
+          "uid": "p53SfW6mjZe:87",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 7,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 154
+        },
+        {
+          "uid": "p53SfW6mjZe:88",
+          "success": 0,
+          "failure_reason": "false_positive",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 157
+        },
+        {
+          "uid": "p53SfW6mjZe:90",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 3,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 163
+        },
+        {
+          "uid": "p53SfW6mjZe:94",
+          "success": 0,
+          "failure_reason": "never_saw_target_did_not_travel_stairs_likely_infeasible",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 175
+        },
+        {
+          "uid": "p53SfW6mjZe:97",
+          "success": 1,
+          "failure_reason": "did_not_fail",
+          "ever_inside": true,
+          "inside_decisions": 6,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 184
+        },
+        {
+          "uid": "p53SfW6mjZe:98",
+          "success": 0,
+          "failure_reason": "false_negative",
+          "ever_inside": false,
+          "inside_decisions": 0,
+          "source_result": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/final_result.txt",
+          "source_start_line": 187
+        }
+      ]
+    }
+  }
+}
