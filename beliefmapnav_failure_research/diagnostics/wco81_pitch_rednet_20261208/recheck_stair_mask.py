@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import os
 from types import SimpleNamespace
 
 import cv2
@@ -40,6 +41,7 @@ def run(root, captures, output):
     code = Path(row['source_root'])
     sys.path[:0] = [str(root/'scripts'),str(code/'vlfm/RedNet')]
     from RedNet_model import load_rednet
+    from habitat_baselines.run import execute_exp  # baseline imports initialize original Torch backend flags
     from probe_semantic_windows import semantic_table
     from replay_full_opportunities import run_config
     _, config, provenance = run_config(Path(row['stdout_path']).with_name('stderr.log'))
@@ -57,7 +59,10 @@ def run(root, captures, output):
                   rednet_code_sha=digest(code/'vlfm/RedNet/RedNet_model.py'), weights_sha=digest(weights),
                   annotations=str(annotations),annotations_sha=digest(annotations),dataset_sha=row['dataset_row_sha256'],
                   config=provenance, depth_normalization=vars(sensor), gpu=torch.cuda.get_device_name(0),
-                  torch=torch.__version__,frames=[])
+                  torch=torch.__version__,physical_gpu=os.getenv('CUDA_VISIBLE_DEVICES'),
+                  cudnn_allow_tf32=torch.backends.cudnn.allow_tf32,
+                  matmul_allow_tf32=torch.backends.cuda.matmul.allow_tf32,
+                  cudnn_benchmark=torch.backends.cudnn.benchmark,frames=[])
     if result['source_policy'] != row['policy_sha256']:
         raise ValueError('Deployed policy digest differs from historical suite')
     for t in [244,245]:
