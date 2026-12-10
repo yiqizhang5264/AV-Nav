@@ -1,0 +1,493 @@
+{
+  "purpose": "Diagnostic using actual branch poses/depth/labels after forecasts were saved. Shows whether gate-controlling measured points were even in the original camera frustum. In-frame alone would not establish visibility.",
+  "source_hashes": {
+    "deterministic_predictions.json": "f7d226b20c0f7bb794a24211feedb5ae7e1baa49f5f07560f40737a8e16537b4",
+    "measured.json": "a346814f276eeb9f69fd77dc7c42cb469cbdb0711f9fe8b41bc471f75f19a7c2",
+    "measured_poses.json": "3e3d40134ac87637d96cdf2466b0fa1a298bb60bc19bf0d69c6c42a18a9b42ef"
+  },
+  "views": [
+    {
+      "name": "retreat1_same",
+      "proposed_translation_m": 0.25,
+      "actual_translation_m": 0.2500000596046448,
+      "trials": [
+        {
+          "seed": 0,
+          "closest_range_m": 0.9443514634663353,
+          "actual_frame_xy": [
+            0,
+            472
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.41171223313874267,
+          "fork_projection_xy": [
+            -194.31023828026218,
+            612.8751265036514
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 1,
+          "closest_range_m": 0.9430171969192535,
+          "actual_frame_xy": [
+            0,
+            473
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.41027731092041997,
+          "fork_projection_xy": [
+            -194.98982759883881,
+            614.9771735647781
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 2,
+          "closest_range_m": 0.9430171969192535,
+          "actual_frame_xy": [
+            0,
+            473
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.41027731092041997,
+          "fork_projection_xy": [
+            -194.98982759883881,
+            614.9771735647781
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 3,
+          "closest_range_m": 0.946974170269454,
+          "actual_frame_xy": [
+            7,
+            472
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.4183923640972999,
+          "fork_projection_xy": [
+            -180.02516692170326,
+            610.6258878114536
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 4,
+          "closest_range_m": 0.9444890016182169,
+          "actual_frame_xy": [
+            4,
+            473
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.41406155021256474,
+          "fork_projection_xy": [
+            -186.7926535575715,
+            613.6795993309098
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        }
+      ],
+      "arrays_sha256": "a9c72ea4fe97789965cf87ec441efb7b665a1c314f2aede396917907461df928"
+    },
+    {
+      "name": "retreat2_same",
+      "proposed_translation_m": 0.5,
+      "actual_translation_m": 0.5000001192092896,
+      "trials": [
+        {
+          "seed": 0,
+          "closest_range_m": 0.9626249976160599,
+          "actual_frame_xy": [
+            12,
+            473
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.18242348017824223,
+          "fork_projection_xy": [
+            -832.1884935013832,
+            1111.6240732314072
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 1,
+          "closest_range_m": 0.962674315226653,
+          "actual_frame_xy": [
+            7,
+            473
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.17895210566652353,
+          "fork_projection_xy": [
+            -867.5345738471724,
+            1124.0123227137383
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 2,
+          "closest_range_m": 0.9628037544341932,
+          "actual_frame_xy": [
+            2,
+            473
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.17553491177690544,
+          "fork_projection_xy": [
+            -903.8016004667165,
+            1136.6857864066528
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 3,
+          "closest_range_m": 0.9626125823006694,
+          "actual_frame_xy": [
+            11,
+            473
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.18171364846361215,
+          "fork_projection_xy": [
+            -839.2377467442884,
+            1114.118743415725
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 4,
+          "closest_range_m": 0.9627736441905902,
+          "actual_frame_xy": [
+            3,
+            473
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.17621553721559574,
+          "fork_projection_xy": [
+            -896.4655432678928,
+            1134.1223266989377
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        }
+      ],
+      "arrays_sha256": "4f460cda7605065b69fd69761906add4de172e9997b9ebe0a2353626e17fca20"
+    },
+    {
+      "name": "retreat2_left",
+      "proposed_translation_m": 0.5,
+      "actual_translation_m": 0.5000001192092896,
+      "trials": [
+        {
+          "seed": 0,
+          "closest_range_m": 0.8601258262740565,
+          "actual_frame_xy": [
+            138,
+            479
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.07036387257918873,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 1,
+          "closest_range_m": 0.8623156025575678,
+          "actual_frame_xy": [
+            138,
+            478
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.06884306372083716,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 2,
+          "closest_range_m": 0.8601258262740565,
+          "actual_frame_xy": [
+            138,
+            479
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.07036387257918873,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 3,
+          "closest_range_m": 0.8621860538065372,
+          "actual_frame_xy": [
+            141,
+            479
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.06572290048461217,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 4,
+          "closest_range_m": 0.8623156025575678,
+          "actual_frame_xy": [
+            138,
+            478
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.06884306372083716,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        }
+      ],
+      "arrays_sha256": "646a6aa4a38bcc52d65ab4fb4586355174a1f4579b6efa9ca66d9d122aa37367"
+    },
+    {
+      "name": "retreat4_same",
+      "proposed_translation_m": 1.0,
+      "actual_translation_m": 1.000000238418579,
+      "trials": [
+        {
+          "seed": 0,
+          "closest_range_m": 1.1738913317202677,
+          "actual_frame_xy": [
+            60,
+            433
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.09854768151973624,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 1,
+          "closest_range_m": 1.1735952847983009,
+          "actual_frame_xy": [
+            60,
+            431
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.09741769666408462,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 2,
+          "closest_range_m": 1.173750450812573,
+          "actual_frame_xy": [
+            59,
+            433
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.0995732986423866,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 3,
+          "closest_range_m": 1.1737190554659132,
+          "actual_frame_xy": [
+            61,
+            431
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.0964016758892432,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 4,
+          "closest_range_m": 1.1735952847983009,
+          "actual_frame_xy": [
+            60,
+            431
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.09741769666408462,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        }
+      ],
+      "arrays_sha256": "4a1508cb82ec6463bb67352c0225f7652f8e5ccbaa5f36dd0dfe53e763d498c6"
+    },
+    {
+      "name": "retreat4_left",
+      "proposed_translation_m": 1.0,
+      "actual_translation_m": 1.000000238418579,
+      "trials": [
+        {
+          "seed": 0,
+          "closest_range_m": 1.1729930682114653,
+          "actual_frame_xy": [
+            294,
+            399
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.09803782047384851,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 1,
+          "closest_range_m": 1.1729930682114653,
+          "actual_frame_xy": [
+            294,
+            399
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.09803782047384851,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 2,
+          "closest_range_m": 1.173365659277597,
+          "actual_frame_xy": [
+            294,
+            401
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.09938131515243401,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 3,
+          "closest_range_m": 1.1729930682114653,
+          "actual_frame_xy": [
+            294,
+            399
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.09803782047384851,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        },
+        {
+          "seed": 4,
+          "closest_range_m": 1.1731577475954815,
+          "actual_frame_xy": [
+            294,
+            400
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": -0.09872460359978565,
+          "fork_projection_xy": null,
+          "fork_visibility": "behind_fork_camera"
+        }
+      ],
+      "arrays_sha256": "e501f69f91f87409e37f46dbb63f2bcdf25d768bc498b66ae48ec729ed6216c2"
+    },
+    {
+      "name": "side_right2",
+      "proposed_translation_m": 0.5,
+      "actual_translation_m": 0.4999997615814209,
+      "trials": [
+        {
+          "seed": 0,
+          "closest_range_m": 1.1550720878665266,
+          "actual_frame_xy": [
+            0,
+            441
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.3756426225223476,
+          "fork_projection_xy": [
+            -201.56144043002325,
+            682.8704536791142
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 1,
+          "closest_range_m": 1.1556498419192525,
+          "actual_frame_xy": [
+            2,
+            440
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.37904817149079906,
+          "fork_projection_xy": [
+            -196.54916320392704,
+            678.1800500118077
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 2,
+          "closest_range_m": 1.156848040443018,
+          "actual_frame_xy": [
+            0,
+            445
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.3751836041605538,
+          "fork_projection_xy": [
+            -200.9292807808157,
+            691.6837959756795
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 3,
+          "closest_range_m": 1.1557661558640648,
+          "actual_frame_xy": [
+            4,
+            438
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.3825812245310066,
+          "fork_projection_xy": [
+            -191.73171459791564,
+            671.3636887971777
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        },
+        {
+          "seed": 4,
+          "closest_range_m": 1.1547126474190408,
+          "actual_frame_xy": [
+            2,
+            438
+          ],
+          "actual_pixel_legal_id": 561,
+          "actual_pixel_axial_depth_residual_m": 0.0,
+          "fork_axial_depth_m": 0.37925838874569623,
+          "fork_projection_xy": [
+            -196.83299051687766,
+            673.7982495398078
+          ],
+          "fork_visibility": "out_of_fork_frustum"
+        }
+      ],
+      "arrays_sha256": "9450fd0422a1b82e1d7c280ee8affceb6fdcb2b74c7e55ef3521f969a7ae32ca"
+    }
+  ]
+}

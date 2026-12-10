@@ -1,0 +1,246 @@
+{
+  "prediction_file_sha256": "f7d226b20c0f7bb794a24211feedb5ae7e1baa49f5f07560f40737a8e16537b4",
+  "actual_file_sha256": "a346814f276eeb9f69fd77dc7c42cb469cbdb0711f9fe8b41bc471f75f19a7c2",
+  "semantics": "After predictions written, use true-instance mask IoU >=0.50 only for identifying measured candidate. No retained matching detection means no measured inner gate. Outer acceptance assumes VQA yes.",
+  "ranks": [
+    "side_right1",
+    "side_right2",
+    "retreat1_same",
+    "retreat1_left",
+    "retreat2_same",
+    "retreat2_left",
+    "retreat4_same",
+    "retreat4_left"
+  ],
+  "selected_measured": {
+    "name": "side_right1",
+    "predicted_range_gate": true,
+    "predicted_eligible": true,
+    "matched_561_masks": 0,
+    "actual_min_distance_interval_m": null,
+    "actual_inner_gate_if_accepted": null,
+    "seeds_pass": 0,
+    "seeds_tested": 0,
+    "actual_policy_admits_if_vqa_yes": false,
+    "comparable_inner_gate": false,
+    "agreement": null
+  },
+  "geometry_correct": 3,
+  "geometry_comparable": 6,
+  "all_plans": 15,
+  "measured": [
+    {
+      "name": "left30",
+      "predicted_range_gate": false,
+      "predicted_eligible": false,
+      "matched_561_masks": 0,
+      "actual_min_distance_interval_m": null,
+      "actual_inner_gate_if_accepted": null,
+      "seeds_pass": 0,
+      "seeds_tested": 0,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": false,
+      "agreement": null
+    },
+    {
+      "name": "left60",
+      "predicted_range_gate": false,
+      "predicted_eligible": false,
+      "matched_561_masks": 0,
+      "actual_min_distance_interval_m": null,
+      "actual_inner_gate_if_accepted": null,
+      "seeds_pass": 0,
+      "seeds_tested": 0,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": false,
+      "agreement": null
+    },
+    {
+      "name": "right30",
+      "predicted_range_gate": null,
+      "predicted_eligible": false,
+      "matched_561_masks": 0,
+      "actual_min_distance_interval_m": null,
+      "actual_inner_gate_if_accepted": null,
+      "seeds_pass": 0,
+      "seeds_tested": 0,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": false,
+      "agreement": null
+    },
+    {
+      "name": "right60",
+      "predicted_range_gate": null,
+      "predicted_eligible": false,
+      "matched_561_masks": 0,
+      "actual_min_distance_interval_m": null,
+      "actual_inner_gate_if_accepted": null,
+      "seeds_pass": 0,
+      "seeds_tested": 0,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": false,
+      "agreement": null
+    },
+    {
+      "name": "original_forward",
+      "predicted_range_gate": false,
+      "predicted_eligible": false,
+      "matched_561_masks": 0,
+      "actual_min_distance_interval_m": null,
+      "actual_inner_gate_if_accepted": null,
+      "seeds_pass": 0,
+      "seeds_tested": 0,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": false,
+      "agreement": null
+    },
+    {
+      "name": "retreat1_same",
+      "predicted_range_gate": true,
+      "predicted_eligible": true,
+      "matched_561_masks": 1,
+      "actual_min_distance_interval_m": [
+        0.9430171969192535,
+        0.946974170269454
+      ],
+      "actual_inner_gate_if_accepted": false,
+      "seeds_pass": 0,
+      "seeds_tested": 5,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": true,
+      "agreement": false
+    },
+    {
+      "name": "retreat1_left",
+      "predicted_range_gate": true,
+      "predicted_eligible": true,
+      "matched_561_masks": 0,
+      "actual_min_distance_interval_m": null,
+      "actual_inner_gate_if_accepted": null,
+      "seeds_pass": 0,
+      "seeds_tested": 0,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": false,
+      "agreement": null
+    },
+    {
+      "name": "retreat2_same",
+      "predicted_range_gate": true,
+      "predicted_eligible": true,
+      "matched_561_masks": 1,
+      "actual_min_distance_interval_m": [
+        0.9626125823006694,
+        0.9628037544341932
+      ],
+      "actual_inner_gate_if_accepted": false,
+      "seeds_pass": 0,
+      "seeds_tested": 5,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": true,
+      "agreement": false
+    },
+    {
+      "name": "retreat2_left",
+      "predicted_range_gate": true,
+      "predicted_eligible": true,
+      "matched_561_masks": 1,
+      "actual_min_distance_interval_m": [
+        0.8601258262740565,
+        0.8623156025575678
+      ],
+      "actual_inner_gate_if_accepted": false,
+      "seeds_pass": 0,
+      "seeds_tested": 5,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": true,
+      "agreement": false
+    },
+    {
+      "name": "retreat4_same",
+      "predicted_range_gate": true,
+      "predicted_eligible": true,
+      "matched_561_masks": 1,
+      "actual_min_distance_interval_m": [
+        1.1735952847983009,
+        1.1738913317202677
+      ],
+      "actual_inner_gate_if_accepted": true,
+      "seeds_pass": 5,
+      "seeds_tested": 5,
+      "actual_policy_admits_if_vqa_yes": true,
+      "comparable_inner_gate": true,
+      "agreement": true
+    },
+    {
+      "name": "retreat4_left",
+      "predicted_range_gate": true,
+      "predicted_eligible": true,
+      "matched_561_masks": 1,
+      "actual_min_distance_interval_m": [
+        1.1729930682114653,
+        1.173365659277597
+      ],
+      "actual_inner_gate_if_accepted": true,
+      "seeds_pass": 5,
+      "seeds_tested": 5,
+      "actual_policy_admits_if_vqa_yes": true,
+      "comparable_inner_gate": true,
+      "agreement": true
+    },
+    {
+      "name": "side_left1",
+      "predicted_range_gate": false,
+      "predicted_eligible": false,
+      "matched_561_masks": 0,
+      "actual_min_distance_interval_m": null,
+      "actual_inner_gate_if_accepted": null,
+      "seeds_pass": 0,
+      "seeds_tested": 0,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": false,
+      "agreement": null
+    },
+    {
+      "name": "side_left2",
+      "predicted_range_gate": false,
+      "predicted_eligible": false,
+      "matched_561_masks": 0,
+      "actual_min_distance_interval_m": null,
+      "actual_inner_gate_if_accepted": null,
+      "seeds_pass": 0,
+      "seeds_tested": 0,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": false,
+      "agreement": null
+    },
+    {
+      "name": "side_right1",
+      "predicted_range_gate": true,
+      "predicted_eligible": true,
+      "matched_561_masks": 0,
+      "actual_min_distance_interval_m": null,
+      "actual_inner_gate_if_accepted": null,
+      "seeds_pass": 0,
+      "seeds_tested": 0,
+      "actual_policy_admits_if_vqa_yes": false,
+      "comparable_inner_gate": false,
+      "agreement": null
+    },
+    {
+      "name": "side_right2",
+      "predicted_range_gate": true,
+      "predicted_eligible": true,
+      "matched_561_masks": 1,
+      "actual_min_distance_interval_m": [
+        1.1547126474190408,
+        1.156848040443018
+      ],
+      "actual_inner_gate_if_accepted": true,
+      "seeds_pass": 5,
+      "seeds_tested": 5,
+      "actual_policy_admits_if_vqa_yes": true,
+      "comparable_inner_gate": true,
+      "agreement": true
+    }
+  ]
+}

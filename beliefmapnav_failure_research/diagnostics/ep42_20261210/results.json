@@ -1,0 +1,1266 @@
+{
+  "meta": {
+    "uid": "p53SfW6mjZe:42",
+    "ids": [
+      62,
+      114,
+      440,
+      441,
+      561,
+      687
+    ],
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    },
+    "habitat": "0.2.5",
+    "source": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stdout.log",
+    "dataset_hash": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "gpu": "GPU-436704db-c493-32c6-af66-9c731bdccf7d",
+    "action_hash": "89e51b91e6e2524e455d6a2e3668ec92b93642c136d8e5270ed9a86e1424cc5a",
+    "source_sha": "a2950d24441d09841ff7987dd90043c91b0f6f60c040cf0d47f693ef13768f3f",
+    "terminal_threshold": 0.1
+  },
+  "source_run": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/ep42_20261210.OUvSiQ",
+  "scope": "15 fixed native suffixes from step 262, five historical frames; last-step forced recheck on four images; conditional fixed-target continuations",
+  "views": [
+    {
+      "name": "history_260",
+      "t": 260,
+      "actions": [],
+      "translation": 0.0,
+      "path": 0.0,
+      "gt_px": {
+        "561": 2912
+      },
+      "dist_to_legal": 0.014410629868507385,
+      "registered_mae": 0.44612037037037033,
+      "rgb": "b80f647af9d8070111eb3faa0dfd73c6a8de93113792e05c0662ef171b06b5ea",
+      "yolo_scores": [],
+      "source": "gdino",
+      "accepted": [],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "history_262",
+      "t": 262,
+      "actions": [],
+      "translation": 0.0,
+      "path": 0.0,
+      "gt_px": {
+        "561": 30464
+      },
+      "dist_to_legal": 0.029744165018200874,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "4cd952abcb3800bd5fc5a36a13b0686a386ff5c8823ad8607903ff832e2cad76",
+      "yolo_scores": [
+        0.8994140625
+      ],
+      "source": "yolov7",
+      "accepted": [
+        {
+          "score": 0.8994140625,
+          "iou": {
+            "561": 0.857540345019477
+          },
+          "mask_iou": {
+            "561": 0.6328652588701897
+          },
+          "edge": false,
+          "closest_range": [
+            0.9194027203917962,
+            0.9222371202688844
+          ],
+          "point_counts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "extracted": [
+            5000,
+            5000,
+            5000,
+            5000,
+            5000
+          ],
+          "admissible": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "fresh_qwen_single": "yes",
+      "fixed_goal_branch": {
+        "view": "history_262",
+        "seed": 0,
+        "handoff_t": 262,
+        "t_terminal": 264,
+        "stop": true,
+        "conditional_success": true,
+        "terminal_legal_distance": 0.028542689979076385,
+        "goal_navigation_path_m": 0.5000001192092896,
+        "full_path_m": 27.72947082668543,
+        "conditional_spl": 0.2540296380396448
+      }
+    },
+    {
+      "name": "history_274",
+      "t": 274,
+      "actions": [],
+      "translation": 0.0,
+      "path": 0.0,
+      "gt_px": {
+        "561": 32070
+      },
+      "dist_to_legal": 0.03436149284243584,
+      "registered_mae": 0.48232230636375717,
+      "rgb": "abf063876cff75c8fbb75039e65f2940be6a5de821ba66999dacfc56a6afa4f1",
+      "yolo_scores": [
+        0.828125,
+        0.71923828125
+      ],
+      "source": "yolov7",
+      "accepted": [
+        {
+          "score": 0.828125,
+          "iou": {
+            "561": 0.7544661769525286
+          },
+          "mask_iou": {
+            "561": 0.5133928571428571
+          },
+          "edge": false,
+          "closest_range": [
+            0.6644314329944041,
+            0.6649542397356357
+          ],
+          "point_counts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "extracted": [
+            4848,
+            4854,
+            4852,
+            4842,
+            4840
+          ],
+          "admissible": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "history_275",
+      "t": 275,
+      "actions": [],
+      "translation": 0.0,
+      "path": 0.0,
+      "gt_px": {
+        "561": 28666
+      },
+      "dist_to_legal": 0.03436149284243584,
+      "registered_mae": 0.45178713733360876,
+      "rgb": "c8f9f7cd76ea5187a877bad5626c0954874139c4115d0e8ca9c1ee21ff098db9",
+      "yolo_scores": [
+        0.95068359375,
+        0.65234375
+      ],
+      "source": "yolov7",
+      "accepted": [
+        {
+          "score": 0.95068359375,
+          "iou": {
+            "561": 0.877208550244518
+          },
+          "mask_iou": {
+            "561": 0.598206044541216
+          },
+          "edge": false,
+          "closest_range": [
+            0.8151681949122628,
+            0.8172426564716483
+          ],
+          "point_counts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "extracted": [
+            5000,
+            5000,
+            5000,
+            5000,
+            5000
+          ],
+          "admissible": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "history_285",
+      "t": 285,
+      "actions": [],
+      "translation": 0.0,
+      "path": 0.0,
+      "gt_px": {},
+      "dist_to_legal": 0.0535995177924633,
+      "registered_mae": 0.4292291884766004,
+      "rgb": "02c625b5c2b6d9aaa4e6bdd1b3d9778f1a4a657e311c8040ff77621532bf2866",
+      "yolo_scores": [
+        0.853515625
+      ],
+      "source": "yolov7",
+      "accepted": [
+        {
+          "score": 0.853515625,
+          "iou": {},
+          "mask_iou": {},
+          "edge": true,
+          "closest_range": [
+            1.595970230488779,
+            1.5962609263848144
+          ],
+          "point_counts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "extracted": [
+            5000,
+            5000,
+            5000,
+            5000,
+            5000
+          ],
+          "admissible": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "left30",
+      "t": 262,
+      "actions": [
+        2
+      ],
+      "translation": 0.0,
+      "path": 0.0,
+      "gt_px": {
+        "561": 46734
+      },
+      "dist_to_legal": 0.029744165018200874,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "f09610611be06f53babecb0065c1f3905e1876224e20577fa2b80bde15997904",
+      "yolo_scores": [
+        0.72021484375
+      ],
+      "source": "gdino",
+      "accepted": [],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "left60",
+      "t": 262,
+      "actions": [
+        2,
+        2
+      ],
+      "translation": 0.0,
+      "path": 0.0,
+      "gt_px": {
+        "561": 69277
+      },
+      "dist_to_legal": 0.029744165018200874,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "424082db2d27585680b3dd533e8d7bc3bbd4141ce222fd0dc613e044b2fc6d82",
+      "yolo_scores": [],
+      "source": "gdino",
+      "accepted": [],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "right30",
+      "t": 262,
+      "actions": [
+        3
+      ],
+      "translation": 0.0,
+      "path": 0.0,
+      "gt_px": {},
+      "dist_to_legal": 0.029744165018200874,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "2e72261e2b8cdf13cc4edb313258910562ed8448a27953b6536fb791b1c4d40c",
+      "yolo_scores": [],
+      "source": "gdino",
+      "accepted": [],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "right60",
+      "t": 262,
+      "actions": [
+        3,
+        3
+      ],
+      "translation": 0.0,
+      "path": 0.0,
+      "gt_px": {},
+      "dist_to_legal": 0.029744165018200874,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "43b994552249af92ad301ee5f1048befd85c8d34fd5278f1ef36e79126e0ab22",
+      "yolo_scores": [],
+      "source": "gdino",
+      "accepted": [],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "original_forward",
+      "t": 262,
+      "actions": [
+        1
+      ],
+      "translation": 0.2500000596046448,
+      "path": 0.2500000596046448,
+      "gt_px": {
+        "561": 28227
+      },
+      "dist_to_legal": 0.048162639141082764,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "4ba2834586260b6a38407b5d9eb3d1bf5ba13f937606bd1cc7d6ed9a6a039a1f",
+      "yolo_scores": [
+        0.7587890625
+      ],
+      "source": "gdino",
+      "accepted": [],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "retreat1_same",
+      "t": 262,
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "translation": 0.2500000596046448,
+      "path": 0.2500000596046448,
+      "gt_px": {
+        "561": 32015
+      },
+      "dist_to_legal": 0.040398310869932175,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "4a4817473c0bf9dd84aa54d67490bcecd5497ef9a62ec20e14a3c54163a470dc",
+      "yolo_scores": [
+        0.9423828125
+      ],
+      "source": "yolov7",
+      "accepted": [
+        {
+          "score": 0.9423828125,
+          "iou": {
+            "561": 0.8825769596953348
+          },
+          "mask_iou": {
+            "561": 0.6271637816245007
+          },
+          "edge": false,
+          "closest_range": [
+            0.9430171969192535,
+            0.946974170269454
+          ],
+          "point_counts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "extracted": [
+            5000,
+            5000,
+            5000,
+            5000,
+            5000
+          ],
+          "admissible": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "retreat1_left",
+      "t": 262,
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "translation": 0.2500000596046448,
+      "path": 0.2500000596046448,
+      "gt_px": {
+        "561": 48869
+      },
+      "dist_to_legal": 0.040398310869932175,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "59639c4663d036ebf891acd6aca4893f685bbd4dac45a8c710a608c65a01865f",
+      "yolo_scores": [
+        0.64794921875
+      ],
+      "source": "gdino",
+      "accepted": [],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "retreat2_same",
+      "t": 262,
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "translation": 0.5000001192092896,
+      "path": 0.5000001192092896,
+      "gt_px": {
+        "561": 34245
+      },
+      "dist_to_legal": 0.018493980169296265,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "6ffdd11052e35d24844d29e93b71e204922b5611d9bf5132e37a073f7f4c9267",
+      "yolo_scores": [
+        0.87158203125
+      ],
+      "source": "yolov7",
+      "accepted": [
+        {
+          "score": 0.87158203125,
+          "iou": {
+            "561": 0.9098496088481252
+          },
+          "mask_iou": {
+            "561": 0.6621981128153968
+          },
+          "edge": false,
+          "closest_range": [
+            0.9626125823006694,
+            0.9628037544341932
+          ],
+          "point_counts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "extracted": [
+            5000,
+            5000,
+            5000,
+            5000,
+            5000
+          ],
+          "admissible": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "retreat2_left",
+      "t": 262,
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "translation": 0.5000001192092896,
+      "path": 0.5000001192092896,
+      "gt_px": {
+        "561": 59587
+      },
+      "dist_to_legal": 0.018493980169296265,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "b72bf179823999a7e3c8962dd3c64d2cf9f3f6fbda9216665abc4e1d141845ff",
+      "yolo_scores": [
+        0.83203125
+      ],
+      "source": "yolov7",
+      "accepted": [
+        {
+          "score": 0.83203125,
+          "iou": {
+            "561": 0.9108533048389559
+          },
+          "mask_iou": {
+            "561": 0.7777825147794452
+          },
+          "edge": false,
+          "closest_range": [
+            0.8601258262740565,
+            0.8623156025575678
+          ],
+          "point_counts": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "extracted": [
+            5000,
+            5000,
+            5000,
+            5000,
+            5000
+          ],
+          "admissible": [
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "retreat4_same",
+      "t": 262,
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "translation": 1.000000238418579,
+      "path": 1.000000238418579,
+      "gt_px": {
+        "561": 33488
+      },
+      "dist_to_legal": 0.08045393973588943,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "5726db497e4c0edec12e38281a39651aa4f29156d1fe95b16cb4c1267d1cc3f9",
+      "yolo_scores": [
+        0.95361328125
+      ],
+      "source": "yolov7",
+      "accepted": [
+        {
+          "score": 0.95361328125,
+          "iou": {
+            "561": 0.9417513056294256
+          },
+          "mask_iou": {
+            "561": 0.7964146490227797
+          },
+          "edge": false,
+          "closest_range": [
+            1.1735952847983009,
+            1.1738913317202677
+          ],
+          "point_counts": [
+            4996,
+            4996,
+            4982,
+            4993,
+            4993
+          ],
+          "extracted": [
+            4996,
+            4996,
+            4982,
+            4993,
+            4993
+          ],
+          "admissible": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "fresh_qwen_single": "yes",
+      "fixed_goal_branch": {
+        "view": "retreat4_same",
+        "seed": 0,
+        "handoff_t": 278,
+        "t_terminal": 282,
+        "stop": true,
+        "conditional_success": true,
+        "terminal_legal_distance": 0.029744165018200874,
+        "goal_navigation_path_m": 1.000000238418579,
+        "full_path_m": 29.229471184313297,
+        "conditional_spl": 0.24099332460431852
+      }
+    },
+    {
+      "name": "retreat4_left",
+      "t": 262,
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "translation": 1.000000238418579,
+      "path": 1.000000238418579,
+      "gt_px": {
+        "561": 42942
+      },
+      "dist_to_legal": 0.08045393973588943,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "87306245b2ed93eebdb289792f7be2e49766875574316205f3b6bf702eb34852",
+      "yolo_scores": [
+        0.931640625
+      ],
+      "source": "yolov7",
+      "accepted": [
+        {
+          "score": 0.931640625,
+          "iou": {
+            "561": 0.8974977350738175
+          },
+          "mask_iou": {
+            "561": 0.8484603606668935
+          },
+          "edge": false,
+          "closest_range": [
+            1.1729930682114653,
+            1.173365659277597
+          ],
+          "point_counts": [
+            4991,
+            4982,
+            4970,
+            4967,
+            4968
+          ],
+          "extracted": [
+            4991,
+            4982,
+            4970,
+            4967,
+            4968
+          ],
+          "admissible": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "fresh_qwen_single": "yes",
+      "fixed_goal_branch": {
+        "view": "retreat4_left",
+        "seed": 0,
+        "handoff_t": 279,
+        "t_terminal": 281,
+        "stop": true,
+        "conditional_success": true,
+        "terminal_legal_distance": 0.03229760751128197,
+        "goal_navigation_path_m": 0.4999994933605194,
+        "full_path_m": 28.729470439255238,
+        "conditional_spl": 0.2451875140555635
+      }
+    },
+    {
+      "name": "side_left1",
+      "t": 262,
+      "actions": [
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        3,
+        2
+      ],
+      "translation": 0.24999988079071045,
+      "path": 0.24999988079071045,
+      "gt_px": {
+        "561": 40980
+      },
+      "dist_to_legal": 0.041435275226831436,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "87518f3cf26f808d1009330637cc17cdb62b3548289c251f8653b51310f118c5",
+      "yolo_scores": [],
+      "source": "gdino",
+      "accepted": [],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "side_left2",
+      "t": 262,
+      "actions": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        3,
+        3,
+        3,
+        2
+      ],
+      "translation": 0.3091121017932892,
+      "path": 0.3091120719909668,
+      "gt_px": {
+        "561": 39522
+      },
+      "dist_to_legal": 0.028255067765712738,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "6e5a08d7b34b156e8a686d8cada1de5be93d9510e75835b92cf49eeae77eba3a",
+      "yolo_scores": [],
+      "source": "gdino",
+      "accepted": [],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "side_right1",
+      "t": 262,
+      "actions": [
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "translation": 0.24999988079071045,
+      "path": 0.24999988079071045,
+      "gt_px": {
+        "561": 47544
+      },
+      "dist_to_legal": 0.016402650624513626,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "f48a9a3ab4c4c10c69573391bb422074e6993ff4f24f2ef5b94e08dc2b4bca8c",
+      "yolo_scores": [
+        0.681640625
+      ],
+      "source": "gdino",
+      "accepted": [],
+      "fresh_qwen_single": null,
+      "fixed_goal_branch": null
+    },
+    {
+      "name": "side_right2",
+      "t": 262,
+      "actions": [
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "translation": 0.4999997615814209,
+      "path": 0.4999997615814209,
+      "gt_px": {
+        "561": 44138
+      },
+      "dist_to_legal": 0.06798629462718964,
+      "registered_mae": 0.4327206418672501,
+      "rgb": "9952f1d39fefc2a66d8b7e0e84f591823c1f576704e04adc6986edadb4f9227a",
+      "yolo_scores": [
+        0.88916015625
+      ],
+      "source": "yolov7",
+      "accepted": [
+        {
+          "score": 0.88916015625,
+          "iou": {
+            "561": 0.7980769230769231
+          },
+          "mask_iou": {
+            "561": 0.6403910970758814
+          },
+          "edge": false,
+          "closest_range": [
+            1.1547126474190408,
+            1.156848040443018
+          ],
+          "point_counts": [
+            4977,
+            4978,
+            4977,
+            4976,
+            4977
+          ],
+          "extracted": [
+            4977,
+            4978,
+            4977,
+            4976,
+            4977
+          ],
+          "admissible": [
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "fresh_qwen_single": "no",
+      "fixed_goal_branch": {
+        "view": "side_right2",
+        "seed": 0,
+        "handoff_t": 271,
+        "t_terminal": 274,
+        "stop": true,
+        "conditional_success": true,
+        "terminal_legal_distance": 0.055631961673498154,
+        "goal_navigation_path_m": 0.500000536441803,
+        "full_path_m": 28.229471005499363,
+        "conditional_spl": 0.24953026699513892
+      }
+    }
+  ],
+  "one_gate": {
+    "view": "history_262",
+    "original_map_sha256": "28640b5c2193419cba994608d833a1f5e11d120c42642dd45d89edcf92e81066",
+    "mask": "0fcb2dea225bfc015487e8e0caac2c003951b77853b29c789afdcc3f6341ddbd",
+    "change": "Only the return under dist < 1.0 is suppressed in an in-memory copy",
+    "trials": [
+      {
+        "seed": 0,
+        "original_count": 0,
+        "bypass_count": 5000,
+        "goal_xy": [
+          0.6574828624725342,
+          0.5030317276140702
+        ]
+      },
+      {
+        "seed": 1,
+        "original_count": 0,
+        "bypass_count": 5000,
+        "goal_xy": [
+          0.6593198776245117,
+          0.5010403208765435
+        ]
+      },
+      {
+        "seed": 2,
+        "original_count": 0,
+        "bypass_count": 5000,
+        "goal_xy": [
+          0.6556534171104431,
+          0.5050100359209512
+        ]
+      },
+      {
+        "seed": 3,
+        "original_count": 0,
+        "bypass_count": 5000,
+        "goal_xy": [
+          0.6520249843597412,
+          0.5089338733692341
+        ]
+      },
+      {
+        "seed": 4,
+        "original_count": 0,
+        "bypass_count": 5000,
+        "goal_xy": [
+          0.6520249843597412,
+          0.5089338733692341
+        ]
+      }
+    ]
+  },
+  "goal_identity": [
+    {
+      "view": "history_262",
+      "box": 0,
+      "original_return_suppressed": true,
+      "trials": [
+        {
+          "seed": 0,
+          "u": 23,
+          "possible_rows": [
+            479
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 1,
+          "u": 25,
+          "possible_rows": [
+            479
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 2,
+          "u": 21,
+          "possible_rows": [
+            479
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 3,
+          "u": 17,
+          "possible_rows": [
+            479
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 4,
+          "u": 17,
+          "possible_rows": [
+            479
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        }
+      ]
+    },
+    {
+      "view": "retreat4_same",
+      "box": 0,
+      "original_return_suppressed": false,
+      "trials": [
+        {
+          "seed": 0,
+          "u": 73,
+          "possible_rows": [
+            447
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 1,
+          "u": 71,
+          "possible_rows": [
+            450
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 2,
+          "u": 72,
+          "possible_rows": [
+            449
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 3,
+          "u": 72,
+          "possible_rows": [
+            450
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 4,
+          "u": 72,
+          "possible_rows": [
+            452
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        }
+      ]
+    },
+    {
+      "view": "retreat4_left",
+      "box": 0,
+      "original_return_suppressed": false,
+      "trials": [
+        {
+          "seed": 0,
+          "u": 303,
+          "possible_rows": [
+            417
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 1,
+          "u": 302,
+          "possible_rows": [
+            418,
+            419
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 2,
+          "u": 301,
+          "possible_rows": [
+            416,
+            417
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 3,
+          "u": 303,
+          "possible_rows": [
+            419
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 4,
+          "u": 301,
+          "possible_rows": [
+            414
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        }
+      ]
+    },
+    {
+      "view": "side_right2",
+      "box": 0,
+      "original_return_suppressed": false,
+      "trials": [
+        {
+          "seed": 0,
+          "u": 1,
+          "possible_rows": [
+            471
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 1,
+          "u": 2,
+          "possible_rows": [
+            469
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 2,
+          "u": 1,
+          "possible_rows": [
+            470
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 3,
+          "u": 1,
+          "possible_rows": [
+            471
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        },
+        {
+          "seed": 4,
+          "u": 2,
+          "possible_rows": [
+            468
+          ],
+          "possible_legal_ids": [
+            561
+          ]
+        }
+      ]
+    }
+  ],
+  "model_launch": 2,
+  "model_snapshot": "/home/zyq/AV-Nav/runs/qwen_hf_cache/hub/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "released": {
+    "ended": 1796904831.9011838,
+    "returncode": 0
+  },
+  "source_sha256": {
+    "views/render.json": "a7a7342bd1afb993061af2930896fab902d685be5ee97808adda45d612c5def6",
+    "views/views.json": "3e3d40134ac87637d96cdf2466b0fa1a298bb60bc19bf0d69c6c42a18a9b42ef",
+    "perception/results.json": "a346814f276eeb9f69fd77dc7c42cb469cbdb0711f9fe8b41bc471f75f19a7c2",
+    "pointnav_02/summary.json": "8d968951a4d5e80b47bde5f8c67389a8bb60ebb0c598b3817b30278bc712595e",
+    "pointnav_gate_02/summary.json": "aab8bf2d63a4600176742de7ff5540730185deaaed12705b65226aef50c15864",
+    "perception/history_262_yolov7_0_annotation.qwen.json": "31a69c307a37d08b9e770bdf9a68d0c55fb16039debfd5631ae16795920ed4d8",
+    "perception/retreat4_left_yolov7_0_annotation.qwen.json": "6dbdf28890b82474890c47956bbaa2f7abf69d8a862a8d981d36ab56a9c61b3d",
+    "perception/retreat4_same_yolov7_0_annotation.qwen.json": "117be98f37c61f4c6eed0064b47fec16cb21e9e342285d92b0461cc1c9087c01",
+    "perception/side_right2_yolov7_0_annotation.qwen.json": "2ebebbb54cd384b92e1f262e619c837731072b7bf4efc270fcc1c3dd5e770742",
+    "gate_only.json": "453420470c3d82de422f241e094b0521451eace805ca81ea713d1ab215266d80",
+    "point_identity.json": "8b54f566092d761267b7aa7661d85cacdd73e6a0882077d981d801a0dea04f0c",
+    "qwen_retry/launch.json": "99876832c194ca3f6d98779f3395a1efc2da282f99abdbc10b4817213dd5bf3b",
+    "qwen_retry/models.json": "89bca687c4887dc23683cfc921a56f3b2e28a0c6b108ef01826836fbed16e026",
+    "qwen_retry/released.json": "a917f0728dd3c30f056d3ca19a6f94cc45a171e43ffc3b1a7dc48d794d5eae26"
+  }
+}

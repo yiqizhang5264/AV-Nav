@@ -1,0 +1,664 @@
+{
+  "uid": "p53SfW6mjZe:42",
+  "t": 262,
+  "input_hashes": {
+    "actions.json": "e061d7dd80e6ab25ad3df50470e36f8aaa2c23ad252404ec95e5ff254822ce6b",
+    "history_262.npz": "4dabee146ffa538d97bcfadb313c7a9ef3750f2ddb0f520c05b2a30b9c86848c",
+    "history_262_yolov7_0_mask.png": "5184701e44cb841669af5b4a22f1e118adbeebf5d5e93305cca46e6da1ffa1cf"
+  },
+  "disclosure": "Coarse sensitivity analysis designed after seeing measured-surface residuals for this episode. Fixed four lengths before computing predictions. No future data/ground-truth enters scores, no independent validation. This is not Zhu's stochastic model.",
+  "design": "Directions come from matched depth patches at 0..6 and 24..30 image pixels inwards from each actually truncated mask edge (every third scanline). Extrapolate 3-D secant in 0.05-m steps for each of 0, 0.25, 0.50, 1 m; discard conflicts with measured free rays. Unknown geometry, detection response and full collision map are not estimated. Rank by all hypotheses passing 1-m gate and preserving >=half known cluster in view, then action count.",
+  "boundary_row_counts": {
+    "left": 73,
+    "bottom": 48
+  },
+  "hypothesis_added_points": {
+    "0.0": 0,
+    "0.25": 605,
+    "0.5": 1210,
+    "1.0": 2420
+  },
+  "model_rankings": {
+    "0.0": [
+      "side_right1",
+      "side_right2",
+      "retreat1_same",
+      "retreat1_left",
+      "retreat2_same",
+      "retreat2_left",
+      "retreat4_same",
+      "retreat4_left"
+    ],
+    "0.25": [
+      "side_right2",
+      "retreat2_same",
+      "retreat2_left",
+      "retreat4_same",
+      "retreat4_left"
+    ],
+    "0.5": [
+      "retreat4_same",
+      "retreat4_left"
+    ],
+    "1.0": [
+      "retreat4_same",
+      "retreat4_left"
+    ]
+  },
+  "robust_ranking": [
+    "retreat4_same",
+    "retreat4_left"
+  ],
+  "plans": [
+    {
+      "name": "left30",
+      "actions": [
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 0.9204433891522844,
+          "source_visible_fraction": 0.9978,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.25": {
+          "nearest_m": 0.7968958982486367,
+          "source_visible_fraction": 0.9978,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.5": {
+          "nearest_m": 0.7968958982486367,
+          "source_visible_fraction": 0.9978,
+          "range_gate": false,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": 0.7968958982486367,
+          "source_visible_fraction": 0.9978,
+          "range_gate": false,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "left60",
+      "actions": [
+        2,
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 0.9204433891522844,
+          "source_visible_fraction": 0.825,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.25": {
+          "nearest_m": 0.8371031705497463,
+          "source_visible_fraction": 0.825,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.5": {
+          "nearest_m": 0.8371031705497463,
+          "source_visible_fraction": 0.825,
+          "range_gate": false,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": 0.8371031705497463,
+          "source_visible_fraction": 0.825,
+          "range_gate": false,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "right30",
+      "actions": [
+        3
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": null,
+          "source_visible_fraction": 0.0,
+          "range_gate": null,
+          "qualified": false
+        },
+        "0.25": {
+          "nearest_m": null,
+          "source_visible_fraction": 0.0,
+          "range_gate": null,
+          "qualified": false
+        },
+        "0.5": {
+          "nearest_m": null,
+          "source_visible_fraction": 0.0,
+          "range_gate": null,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": null,
+          "source_visible_fraction": 0.0,
+          "range_gate": null,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "right60",
+      "actions": [
+        3,
+        3
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": null,
+          "source_visible_fraction": 0.0,
+          "range_gate": null,
+          "qualified": false
+        },
+        "0.25": {
+          "nearest_m": null,
+          "source_visible_fraction": 0.0,
+          "range_gate": null,
+          "qualified": false
+        },
+        "0.5": {
+          "nearest_m": null,
+          "source_visible_fraction": 0.0,
+          "range_gate": null,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": null,
+          "source_visible_fraction": 0.0,
+          "range_gate": null,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "original_forward",
+      "actions": [
+        1
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 0.8909363675447869,
+          "source_visible_fraction": 0.4718,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.25": {
+          "nearest_m": 0.8909363675447869,
+          "source_visible_fraction": 0.4718,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.5": {
+          "nearest_m": 0.8909363675447869,
+          "source_visible_fraction": 0.4718,
+          "range_gate": false,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": 0.8909363675447869,
+          "source_visible_fraction": 0.4718,
+          "range_gate": false,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "retreat1_same",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 1.1122442636843026,
+          "source_visible_fraction": 0.9834,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.25": {
+          "nearest_m": 0.8985859856866463,
+          "source_visible_fraction": 0.9834,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.5": {
+          "nearest_m": 0.8985859856866463,
+          "source_visible_fraction": 0.9834,
+          "range_gate": false,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": 0.8985859856866463,
+          "source_visible_fraction": 0.9834,
+          "range_gate": false,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "retreat1_left",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 1.1122442636843026,
+          "source_visible_fraction": 0.9822,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.25": {
+          "nearest_m": 0.8985859856866463,
+          "source_visible_fraction": 0.9822,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.5": {
+          "nearest_m": 0.8587916997434835,
+          "source_visible_fraction": 0.9822,
+          "range_gate": false,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": 0.8587916997434835,
+          "source_visible_fraction": 0.9822,
+          "range_gate": false,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "retreat2_same",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 1.3236157189921587,
+          "source_visible_fraction": 0.9658,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.25": {
+          "nearest_m": 1.1051098432722664,
+          "source_visible_fraction": 0.9658,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.5": {
+          "nearest_m": 0.9085290815106201,
+          "source_visible_fraction": 0.9658,
+          "range_gate": false,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": 0.9085290815106201,
+          "source_visible_fraction": 0.9658,
+          "range_gate": false,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "retreat2_left",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 1.3236157189921587,
+          "source_visible_fraction": 0.9644,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.25": {
+          "nearest_m": 1.1051098432722664,
+          "source_visible_fraction": 0.9644,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.5": {
+          "nearest_m": 0.9085290815106201,
+          "source_visible_fraction": 0.9644,
+          "range_gate": false,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": 0.9085290815106201,
+          "source_visible_fraction": 0.9644,
+          "range_gate": false,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "retreat4_same",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 1.776710756001695,
+          "source_visible_fraction": 0.9296,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.25": {
+          "nearest_m": 1.556884629555728,
+          "source_visible_fraction": 0.9296,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.5": {
+          "nearest_m": 1.3548791937837525,
+          "source_visible_fraction": 0.9296,
+          "range_gate": true,
+          "qualified": true
+        },
+        "1.0": {
+          "nearest_m": 1.0170119909571276,
+          "source_visible_fraction": 0.9296,
+          "range_gate": true,
+          "qualified": true
+        }
+      },
+      "passes_all": true
+    },
+    {
+      "name": "retreat4_left",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 1.776710756001695,
+          "source_visible_fraction": 0.9294,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.25": {
+          "nearest_m": 1.556884629555728,
+          "source_visible_fraction": 0.9294,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.5": {
+          "nearest_m": 1.3548791937837525,
+          "source_visible_fraction": 0.9294,
+          "range_gate": true,
+          "qualified": true
+        },
+        "1.0": {
+          "nearest_m": 1.0745186074471147,
+          "source_visible_fraction": 0.9294,
+          "range_gate": true,
+          "qualified": true
+        }
+      },
+      "passes_all": true
+    },
+    {
+      "name": "side_left1",
+      "actions": [
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        3,
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 0.8103816919276224,
+          "source_visible_fraction": 0.9524,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.25": {
+          "nearest_m": 0.7271317116981381,
+          "source_visible_fraction": 0.9524,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.5": {
+          "nearest_m": 0.7197569810623897,
+          "source_visible_fraction": 0.9524,
+          "range_gate": false,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": 0.7197569810623897,
+          "source_visible_fraction": 0.9524,
+          "range_gate": false,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "side_left2",
+      "actions": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        3,
+        3,
+        3,
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 0.7888179449501391,
+          "source_visible_fraction": 0.724,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.25": {
+          "nearest_m": 0.6059941022559815,
+          "source_visible_fraction": 0.724,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.5": {
+          "nearest_m": 0.5674092531753409,
+          "source_visible_fraction": 0.724,
+          "range_gate": false,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": 0.5674092531753409,
+          "source_visible_fraction": 0.724,
+          "range_gate": false,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "side_right1",
+      "actions": [
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 1.0782919728240636,
+          "source_visible_fraction": 0.9994,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.25": {
+          "nearest_m": 0.8751875232043377,
+          "source_visible_fraction": 0.9994,
+          "range_gate": false,
+          "qualified": false
+        },
+        "0.5": {
+          "nearest_m": 0.8751875232043377,
+          "source_visible_fraction": 0.9994,
+          "range_gate": false,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": 0.8751875232043377,
+          "source_visible_fraction": 0.9994,
+          "range_gate": false,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    },
+    {
+      "name": "side_right2",
+      "actions": [
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "models": {
+        "0.0": {
+          "nearest_m": 1.2631909979950509,
+          "source_visible_fraction": 0.999,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.25": {
+          "nearest_m": 1.0668929749030387,
+          "source_visible_fraction": 0.999,
+          "range_gate": true,
+          "qualified": true
+        },
+        "0.5": {
+          "nearest_m": 0.989461304140863,
+          "source_visible_fraction": 0.999,
+          "range_gate": false,
+          "qualified": false
+        },
+        "1.0": {
+          "nearest_m": 0.989461304140863,
+          "source_visible_fraction": 0.999,
+          "range_gate": false,
+          "qualified": false
+        }
+      },
+      "passes_all": false
+    }
+  ]
+}

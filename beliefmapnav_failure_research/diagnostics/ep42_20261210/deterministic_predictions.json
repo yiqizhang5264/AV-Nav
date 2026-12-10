@@ -1,0 +1,540 @@
+{
+  "uid": "p53SfW6mjZe:42",
+  "step": 262,
+  "camera": {
+    "min_depth": 0.5,
+    "max_depth": 5.0,
+    "width": 640,
+    "height": 480,
+    "hfov": 79,
+    "normalize_depth": true,
+    "erosion": 5,
+    "focal": 388.1910413097385
+  },
+  "input_hashes": {
+    "history_262.npz": "4dabee146ffa538d97bcfadb313c7a9ef3750f2ddb0f520c05b2a30b9c86848c",
+    "history_262_yolov7_0_mask.png": "5184701e44cb841669af5b4a22f1e118adbeebf5d5e93305cca46e6da1ffa1cf",
+    "actions.json": "e061d7dd80e6ab25ad3df50470e36f8aaa2c23ad252404ec95e5ff254822ce6b"
+  },
+  "method": "Retrospective single-frame deterministic geometry. No labels, future frames, semantic targets, map, oracle path or post-action poses enter ranking. Unknown occluders and blocked movements unmodelled.",
+  "rule": "Minimum predicted 3-D camera distance from visible measured points >=1 m, at least half of original clustered points projected in frame and not occluded by already-seen geometry. Among eligible plans minimize native actions, then maximize retained fraction.",
+  "point_filter": "Mask eroded five iterations as in deployment. Measured in-range axial depths, deterministic seed-0 draw capped at 5000, DBSCAN(0.2 m,100), largest cluster. 3 cm image-space z buffer tolerance; reproduced surface only. Number of visible sparse points is not an expected detector probability.",
+  "source_mask_pixels": 45701,
+  "known_scene_points": 307200,
+  "source_cluster_points": 5000,
+  "origin": {
+    "name": "origin",
+    "actions": [],
+    "actions_needed": 0,
+    "ideal_right_down_forward_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "yaw_deg_right_positive": 0,
+    "seen_projection_fraction": 1.0,
+    "projected_seen_bbox": [
+      0,
+      257,
+      227,
+      479
+    ],
+    "margin_normalized": 0.0,
+    "nearest_visible_seen_point_m": 0.9204433891522844,
+    "p05_visible_seen_point_m": 0.9758855105972253,
+    "predicted_range_gate": false,
+    "range_and_half_surface": false
+  },
+  "rankings": [
+    "side_right1",
+    "side_right2",
+    "retreat1_same",
+    "retreat1_left",
+    "retreat2_same",
+    "retreat2_left",
+    "retreat4_same",
+    "retreat4_left"
+  ],
+  "forecasts": [
+    {
+      "name": "left30",
+      "actions": [
+        2
+      ],
+      "actions_needed": 1,
+      "ideal_right_down_forward_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg_right_positive": -30,
+      "seen_projection_fraction": 0.9978,
+      "projected_seen_bbox": [
+        255,
+        254,
+        435,
+        458
+      ],
+      "margin_normalized": 0.04375,
+      "nearest_visible_seen_point_m": 0.9204433891522844,
+      "p05_visible_seen_point_m": 0.9758322582582175,
+      "predicted_range_gate": false,
+      "range_and_half_surface": false
+    },
+    {
+      "name": "left60",
+      "actions": [
+        2,
+        2
+      ],
+      "actions_needed": 2,
+      "ideal_right_down_forward_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg_right_positive": -60,
+      "seen_projection_fraction": 0.825,
+      "projected_seen_bbox": [
+        465,
+        255,
+        639,
+        479
+      ],
+      "margin_normalized": 0.0,
+      "nearest_visible_seen_point_m": 0.9204433891522844,
+      "p05_visible_seen_point_m": 0.9695882203761895,
+      "predicted_range_gate": false,
+      "range_and_half_surface": false
+    },
+    {
+      "name": "right30",
+      "actions": [
+        3
+      ],
+      "actions_needed": 1,
+      "ideal_right_down_forward_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg_right_positive": 30,
+      "seen_projection_fraction": 0.0,
+      "projected_seen_bbox": null,
+      "margin_normalized": null,
+      "nearest_visible_seen_point_m": null,
+      "p05_visible_seen_point_m": null,
+      "predicted_range_gate": null,
+      "range_and_half_surface": false
+    },
+    {
+      "name": "right60",
+      "actions": [
+        3,
+        3
+      ],
+      "actions_needed": 2,
+      "ideal_right_down_forward_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg_right_positive": 60,
+      "seen_projection_fraction": 0.0,
+      "projected_seen_bbox": null,
+      "margin_normalized": null,
+      "nearest_visible_seen_point_m": null,
+      "p05_visible_seen_point_m": null,
+      "predicted_range_gate": null,
+      "range_and_half_surface": false
+    },
+    {
+      "name": "original_forward",
+      "actions": [
+        1
+      ],
+      "actions_needed": 1,
+      "ideal_right_down_forward_m": [
+        0.0,
+        0.0,
+        0.25
+      ],
+      "yaw_deg_right_positive": 0,
+      "seen_projection_fraction": 0.4718,
+      "projected_seen_bbox": [
+        0,
+        264,
+        208,
+        479
+      ],
+      "margin_normalized": 0.0,
+      "nearest_visible_seen_point_m": 0.8909363675447869,
+      "p05_visible_seen_point_m": 0.9552260144961692,
+      "predicted_range_gate": false,
+      "range_and_half_surface": false
+    },
+    {
+      "name": "retreat1_same",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "actions_needed": 13,
+      "ideal_right_down_forward_m": [
+        3.061616997868383e-17,
+        0.0,
+        -0.25
+      ],
+      "yaw_deg_right_positive": 0,
+      "seen_projection_fraction": 0.9834,
+      "projected_seen_bbox": [
+        63,
+        254,
+        240,
+        428
+      ],
+      "margin_normalized": 0.0984375,
+      "nearest_visible_seen_point_m": 1.1122442636843026,
+      "p05_visible_seen_point_m": 1.1755170699944222,
+      "predicted_range_gate": true,
+      "range_and_half_surface": true
+    },
+    {
+      "name": "retreat1_left",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "actions_needed": 14,
+      "ideal_right_down_forward_m": [
+        3.061616997868383e-17,
+        0.0,
+        -0.25
+      ],
+      "yaw_deg_right_positive": -30,
+      "seen_projection_fraction": 0.9822,
+      "projected_seen_bbox": [
+        296,
+        252,
+        449,
+        421
+      ],
+      "margin_normalized": 0.12083333333333333,
+      "nearest_visible_seen_point_m": 1.1122442636843026,
+      "p05_visible_seen_point_m": 1.1755156649860519,
+      "predicted_range_gate": true,
+      "range_and_half_surface": true
+    },
+    {
+      "name": "retreat2_same",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "actions_needed": 14,
+      "ideal_right_down_forward_m": [
+        6.123233995736766e-17,
+        0.0,
+        -0.5
+      ],
+      "yaw_deg_right_positive": 0,
+      "seen_projection_fraction": 0.9658,
+      "projected_seen_bbox": [
+        106,
+        252,
+        251,
+        396
+      ],
+      "margin_normalized": 0.165625,
+      "nearest_visible_seen_point_m": 1.3236157189921587,
+      "p05_visible_seen_point_m": 1.3901357309085873,
+      "predicted_range_gate": true,
+      "range_and_half_surface": true
+    },
+    {
+      "name": "retreat2_left",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "actions_needed": 15,
+      "ideal_right_down_forward_m": [
+        6.123233995736766e-17,
+        0.0,
+        -0.5
+      ],
+      "yaw_deg_right_positive": -30,
+      "seen_projection_fraction": 0.9644,
+      "projected_seen_bbox": [
+        327,
+        251,
+        460,
+        396
+      ],
+      "margin_normalized": 0.17291666666666666,
+      "nearest_visible_seen_point_m": 1.3236157189921587,
+      "p05_visible_seen_point_m": 1.390077115671049,
+      "predicted_range_gate": true,
+      "range_and_half_surface": true
+    },
+    {
+      "name": "retreat4_same",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "actions_needed": 16,
+      "ideal_right_down_forward_m": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+      ],
+      "yaw_deg_right_positive": 0,
+      "seen_projection_fraction": 0.9296,
+      "projected_seen_bbox": [
+        159,
+        249,
+        265,
+        358
+      ],
+      "margin_normalized": 0.2484375,
+      "nearest_visible_seen_point_m": 1.776710756001695,
+      "p05_visible_seen_point_m": 1.8458938535090135,
+      "predicted_range_gate": true,
+      "range_and_half_surface": true
+    },
+    {
+      "name": "retreat4_left",
+      "actions": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "actions_needed": 17,
+      "ideal_right_down_forward_m": [
+        1.2246467991473532e-16,
+        0.0,
+        -1.0
+      ],
+      "yaw_deg_right_positive": -30,
+      "seen_projection_fraction": 0.9294,
+      "projected_seen_bbox": [
+        371,
+        249,
+        476,
+        362
+      ],
+      "margin_normalized": 0.24375,
+      "nearest_visible_seen_point_m": 1.776710756001695,
+      "p05_visible_seen_point_m": 1.8458912457231285,
+      "predicted_range_gate": true,
+      "range_and_half_surface": true
+    },
+    {
+      "name": "side_left1",
+      "actions": [
+        2,
+        2,
+        2,
+        1,
+        3,
+        3,
+        3,
+        2
+      ],
+      "actions_needed": 8,
+      "ideal_right_down_forward_m": [
+        -0.25,
+        0.0,
+        1.5308084989341915e-17
+      ],
+      "yaw_deg_right_positive": -30,
+      "seen_projection_fraction": 0.9524,
+      "projected_seen_bbox": [
+        320,
+        255,
+        509,
+        479
+      ],
+      "margin_normalized": 0.0,
+      "nearest_visible_seen_point_m": 0.8103816919276224,
+      "p05_visible_seen_point_m": 0.8731994559494383,
+      "predicted_range_gate": false,
+      "range_and_half_surface": false
+    },
+    {
+      "name": "side_left2",
+      "actions": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        3,
+        3,
+        3,
+        2
+      ],
+      "actions_needed": 9,
+      "ideal_right_down_forward_m": [
+        -0.5,
+        0.0,
+        3.061616997868383e-17
+      ],
+      "yaw_deg_right_positive": -30,
+      "seen_projection_fraction": 0.724,
+      "projected_seen_bbox": [
+        400,
+        257,
+        605,
+        479
+      ],
+      "margin_normalized": 0.0,
+      "nearest_visible_seen_point_m": 0.7888179449501391,
+      "p05_visible_seen_point_m": 0.8758031951626237,
+      "predicted_range_gate": false,
+      "range_and_half_surface": false
+    },
+    {
+      "name": "side_right1",
+      "actions": [
+        3,
+        3,
+        3,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "actions_needed": 8,
+      "ideal_right_down_forward_m": [
+        0.25,
+        0.0,
+        1.5308084989341915e-17
+      ],
+      "yaw_deg_right_positive": -30,
+      "seen_projection_fraction": 0.9994,
+      "projected_seen_bbox": [
+        176,
+        253,
+        373,
+        435
+      ],
+      "margin_normalized": 0.09166666666666666,
+      "nearest_visible_seen_point_m": 1.0782919728240636,
+      "p05_visible_seen_point_m": 1.1226513852380475,
+      "predicted_range_gate": true,
+      "range_and_half_surface": true
+    },
+    {
+      "name": "side_right2",
+      "actions": [
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "actions_needed": 9,
+      "ideal_right_down_forward_m": [
+        0.5,
+        0.0,
+        3.061616997868383e-17
+      ],
+      "yaw_deg_right_positive": -30,
+      "seen_projection_fraction": 0.999,
+      "projected_seen_bbox": [
+        115,
+        252,
+        321,
+        417
+      ],
+      "margin_normalized": 0.12916666666666668,
+      "nearest_visible_seen_point_m": 1.2631909979950509,
+      "p05_visible_seen_point_m": 1.2994661676366415,
+      "predicted_range_gate": true,
+      "range_and_half_surface": true
+    }
+  ]
+}
