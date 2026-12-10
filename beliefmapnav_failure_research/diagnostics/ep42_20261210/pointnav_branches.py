@@ -126,7 +126,7 @@ def main():
             old=selected(Path(idx["image_dir"])/"261.jpg")
             prior_xy=None if old is None else (500-np.array(old[:2])[::-1]-.5)/20
             delta=None if prior_xy is None else float(np.linalg.norm(prior_xy-goal))
-            verified_reset=delta is not None and delta>.1+np.sqrt(2)*.05
+            verified_reset=bool(delta is not None and delta>.1+np.sqrt(2)*.05)
             # Forced observing intervenes on the actuators only. Require a new native
             # PointNav goal, or explicitly label reset initialization as conditional.
             wrapper.reset()
