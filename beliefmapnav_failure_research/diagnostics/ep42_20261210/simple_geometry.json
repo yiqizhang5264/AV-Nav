@@ -1,0 +1,78 @@
+{
+  "uid": "p53SfW6mjZe:42",
+  "branch_t": 260,
+  "historical_check_t": 262,
+  "width": 640,
+  "height": 480,
+  "hfov_deg": 79,
+  "yaw_step_deg": 30,
+  "ranking_rule": "argmin absolute horizontal angle between observed 2-D box centre and camera axis after hold/left30/right30",
+  "original_chain_boxes_at_branch_origin": 0,
+  "corrected_dino_origin_score": 0.5088992714881897,
+  "corrected_dino_origin_xyxy_px": [
+    0.03815412521362305,
+    351.87915802001953,
+    26.947872638702393,
+    479.5005226135254
+  ],
+  "corrected_dino_origin_plan": {
+    "center_x_px": 13.493013381958008,
+    "predicted_bearing_deg_right_positive": -38.29383413741059,
+    "absolute_error_deg": {
+      "original": 38.29383413741059,
+      "left30": 8.293834137410592,
+      "right30": 68.29383413741058
+    },
+    "selected": "left30"
+  },
+  "measured_native_branch_pixels": {
+    "original": {
+      "pixels": 2912,
+      "body_shift_m": 0.0
+    },
+    "left30": {
+      "pixels": 34419,
+      "body_shift_m": 0.0
+    },
+    "right30": {
+      "pixels": 0,
+      "body_shift_m": 0.0
+    },
+    "left60": {
+      "pixels": 46214,
+      "body_shift_m": 0.0
+    },
+    "right60": {
+      "pixels": 0,
+      "body_shift_m": 0.0
+    }
+  },
+  "selected_branch_target_pixels": 34419,
+  "historical_native_yolo_box": {
+    "score": 0.8994140625,
+    "xyxy": [
+      0,
+      250,
+      230,
+      479
+    ]
+  },
+  "historical_native_yolo_plan": {
+    "center_x_px": 115.0,
+    "predicted_bearing_deg_right_positive": -27.838108504752686,
+    "absolute_error_deg": {
+      "original": 27.838108504752686,
+      "left30": 2.161891495247314,
+      "right30": 57.83810850475268
+    },
+    "selected": "left30"
+  },
+  "historical_native_yolo_plan_executed_here": false,
+  "privileged_selection": "Study episode/branch time selected retrospectively. Direction rule uses only the origin detector box and camera model.",
+  "source_sha256": {
+    "view_detections.jsonl.gz": "00732c04c488acf7cd2a9dae071b8c9b6f9f509144b7cb060643b236e08b641d",
+    "dino_view_pairs.jsonl.gz": "e0493fc2897229df1ca7d6d8a714ab6df0cd44a6a3a3b96524f85950fa9b4d48",
+    "detections.jsonl.gz": "65c037416cc0a2890914266ecd00d581fa36c3f8a850793040ba5643d16d321e",
+    "forks.jsonl.gz": "f2399451216796dc7832cd49e644cbb100996ea7c020bb1e14ad8b50530cde50"
+  }
+}
