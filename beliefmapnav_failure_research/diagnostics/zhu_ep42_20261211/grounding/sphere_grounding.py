@@ -128,12 +128,44 @@ def main():
             # A step onto a different level, including stairs, is not treated as equivalence.
             same_level = bool(path_m is not None and max_y <= .05)
             necessary = bool(ground_supported and same_level and herr<=.02 and perr<=.02)
+            # Separate hypothetical projection onto t262's floor. This can
+            # move both the camera and the image it will see. Do not retain a
+            # spherical acquisition value for such a substitute.
+            flattened = desired.copy()
+            flattened[1] = init[1]
+            fs = np.asarray(finder.snap_point(flattened.astype(np.float32)),dtype=float)
+            projection = None
+            if np.isfinite(fs).all():
+                plan = hs.ShortestPath()
+                plan.requested_start, plan.requested_end = init.astype(np.float32),fs.astype(np.float32)
+                valid_path = finder.find_path(plan) and np.isfinite(plan.geodesic_distance)
+                same_floor_proj = bool(valid_path and
+                     max(abs(float(pt[1]-init[1])) for pt in plan.points) <= .05)
+                planar_correction = float(np.linalg.norm((flattened-fs)[[0,2]]))
+                mounted = fs + mount
+                c_err = float(np.linalg.norm(world-mounted))
+                hq = h0 + round(hd/cfg["turn_deg"])*cfg["turn_deg"]
+                pq = round(p/tilt)*tilt
+                hr,pr=np.deg2rad([hq,pq])
+                qlook=np.array([np.sin(hr)*np.cos(pr),np.sin(pr),-np.cos(hr)*np.cos(pr)])
+                lookerr=float(np.rad2deg(np.arccos(np.clip(np.dot(qlook,direction),-1.,1.))))
+                projection = dict(desired_horizontal_foot_on_current_floor=flattened.tolist(),
+                        snapped_current_floor_body_m=fs.tolist(),same_floor_path=same_floor_proj,
+                        same_floor_path_m=float(plan.geodesic_distance) if same_floor_proj else None,
+                        horizontal_shift_from_requested_m=planar_correction,
+                        reachable_at_same_xz_10cm=bool(same_floor_proj and planar_correction<=.10),
+                        mounted_camera_world_m=mounted.tolist(),camera_center_error_m=c_err,
+                        nearest_grid_world_heading_deg=float((hq+180)%360-180), nearest_grid_pitch_deg=float(pq),
+                        nearest_grid_optical_direction_error_deg=lookerr,
+                        satisfies_example_10cm_15deg=bool(same_floor_proj and c_err<=.10 and lookerr<=15))
             checks.append(dict(index=i, normalized_eye=eye.tolist(), desired_camera_world_m=world.tolist(),
                     desired_body_world_m=desired.tolist(), look_direction_world=direction.tolist(),
                     requested_world_heading_deg=h, requested_pitch_deg=p,
                     nearest_grid_yaw_error_deg=herr, nearest_grid_pitch_error_deg=perr,
                     navmesh_nearest_foot=foot.tolist() if finite else None,
                     closest_footplanar_error_m=planar_error, closest_footheight_error_m=height_error,
+                    eye_y_minus_current_camera_y_m=float(world[1]-(init+mount)[1]),
+                    eye_y_above_t262_ground_m=float(world[1]-init[1]), tested_floor_projection=projection,
                     same_level_geodesic_m=path_m if same_level else None,
                     passes_necessary_samefloor_pose_conditions=necessary))
         result.update(eyes_source=origin_eyes,transform=transform,strict_sphere_checks=checks,
