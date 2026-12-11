@@ -93,6 +93,8 @@ def evaluate(args):
     rng_seed = args.seed + 1000 * (args.sample + 1)
     torch.manual_seed(rng_seed)
     valid = np.flatnonzero(np.diff(offsets)).tolist()
+    if args.ground_only:
+        valid = [i for i in valid if i >= 120]
     for a in range(0, len(valid), args.batch_size):
         batch = []
         ids = valid[a:a + args.batch_size]
@@ -106,7 +108,7 @@ def evaluate(args):
         for i, ce, ps in zip(ids, cross_entropy.tolist(), future_log[:, CLASS_NAMES.index("sofa")].exp().tolist()):
             outputs[i] = ce
             probs_sofa[i] = ps
-    base.update(sample=args.sample, sample_seed=rng_seed, batch_size=args.batch_size, names=names,
+    base.update(sample=args.sample, sample_seed=rng_seed, batch_size=args.batch_size, ground_only=args.ground_only, names=names,
                 scan_sha256=sha256(args.scan), ce=outputs, sofa_after_simulated_view=probs_sofa,
                 ray_hits=np.diff(offsets).tolist(), added_simulated_noise_std=0.01)
     save(args.output, base)
@@ -154,6 +156,9 @@ if __name__ == "__main__":
         evaluate_p.add_argument("--" + key, type=Path, required=True)
     evaluate_p.add_argument("--scan", type=Path)
     evaluate_p.add_argument("--sample", type=int)
+    evaluate_p.add_argument("--ground-only", action="store_true")
+    evaluate_p.add_argument("--all-ground-samples", action="store_true",
+                            help="Evaluate 16 scans in --scan directory and save all score files to --output directory")
     evaluate_p.add_argument("--seed", type=int, default=0)
     evaluate_p.add_argument("--device", default="cuda")
     evaluate_p.add_argument("--batch-size", type=int, default=8)
@@ -162,7 +167,16 @@ if __name__ == "__main__":
     for p in (evaluate_p, report_p):
         p.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    if args.mode == "score":
+    if args.mode == "score" and args.all_ground_samples:
+        scan_dir, output_dir = args.scan, args.output
+        output_dir.mkdir(parents=True, exist_ok=True)
+        args.ground_only = True
+        for j in range(16):
+            args.sample = j
+            args.scan = scan_dir / f"scan_{j:02d}.npz"
+            args.output = output_dir / f"score_{j:02d}.json"
+            evaluate(args)
+    elif args.mode == "score":
         evaluate(args)
     else:
         summarize(args)
