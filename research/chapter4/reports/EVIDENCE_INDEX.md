@@ -52,3 +52,5 @@
 | 零合法覆盖的实际语义 | ch4_zero_legal_semantics_20261212_a/results/audit.json、ch4_weak_source_semantics_20261212_a/results/audit.json | 高分和低分分开，只有通过校准且有明确像素多数的掩膜有语义结论。 |
 | 前沿相机与 DINO 故障 | ch4_historical_frontier_arrival_review01/、ch4_historical_frontier_arrival_dino_cpu01/、ch4_historical_frontier_arrival_dino_validation01/、ch4_historical_frontier_arrival_dino_handoff01/ | 11 段真实转向、原路线、隔离同权重检测器、点云准入；保留工程修正的代价。 |
 | 原生逐图全量基线与最终配对 | ch4_native_2000_20261212_a/registry.json、ch4_final_protocol_20261212_a/full_native_v2/protocol.json | 两份登记 SHA 分别为 ca0da4c8b2f94f15b1e628e9b76854e3a1c6db36c8532af8f3bd07234eb7bd89、77488e8b61425fd8c01386e8549b9cf85de3dd865a93b79a12805360a54e525e。 |
+| 新 180 起点的冻结选位、真复核与弱框代价 | ch4_live_20261211_a/query180_scored01/summary.json、ch4_dev180_source_20261212_a/evidence/view_evidence.jsonl、ch4_attested_fresh180_20261212_a/effects_v2/measured.json | 逐源逐机位证据 SHA 为 80a6f4c4f3aaf832dceb5f6cf7efd16e2485141cacf90ee3325e31a4e373df29，114 个原生请求。 |
+| 椅子原位、地图朝向及同成本原路线 STOP | ch4_historical_frontier_arrival_oracle_stop02/XB4GS9ShBRE_19_149.json | 四条分支含原始 500 步终局和三条真实 STOP，实到 RGB 核验。 |
