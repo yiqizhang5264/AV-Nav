@@ -6,13 +6,14 @@ from pathlib import Path
 import time
 
 import numpy as np
-from scipy.ndimage import minimum_filter
+from scipy.ndimage import distance_transform_edt, minimum_filter
 from scipy.special import expit
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score
 
 from ray_relay_calibrate import DEV_MANIFEST, FIT_PROTOCOL
 from ray_tail_reanalysis import COHORTS
+from ray_relay_fit_replay import bounds, measured_interval
 from voxel_context_source import digest, put
 
 
@@ -23,6 +24,13 @@ MODELS = {
     "adjusted": ("score","log_mask","log_box","category"),
     "adjusted_saturation": ("score","log_mask","log_box","category","saturated"),
 }
+CONTEXT_MODELS = {
+    "adjusted": MODELS["adjusted"],
+    "equal_inside": (*MODELS["adjusted"], "equal_inside"),
+    "outside": (*MODELS["adjusted"], "outside"),
+    "both": (*MODELS["adjusted"], "equal_inside", "outside"),
+}
+COMPARISONS = [("adjusted_saturation","adjusted")]
 ARCHIVE = dict(COHORTS, fit288=(FIT_PROTOCOL,
                "6ad9360a703d5f9d5dc73e3ad8f345e4473b838a3fc3391cf165b8d0f2883684", 288))
 
@@ -32,17 +40,36 @@ def verified(path, expected):
         raise ValueError(f"Input changed: {path}")
 
 
-def features(mask, depth_norm, det):
+def equal_area_saturation(mask, inner, depth_norm):
+    """Compare interior to the same number of nearest exterior pixels, then subsample identically."""
+    inside = np.flatnonzero(inner)
+    outside = np.flatnonzero(~mask)
+    n = min(len(inside),len(outside))
+    if n==0:
+        return dict(equal_inside=0,outside=0,paired_pixels=0)
+    # Freeze a row-major order for equal-distance ties around the object.
+    exterior_dist = distance_transform_edt(~mask).ravel()[outside]
+    shell = np.sort(outside[np.argsort(exterior_dist,kind="stable")[:n]])
+    sample = np.linspace(0,n-1,min(1024,n),dtype=int)
+    interior = inside[np.linspace(0,len(inside)-1,n,dtype=int)]
+    return dict(equal_inside=int(np.any(depth_norm.ravel()[interior[sample]]==1.)),
+                outside=int(np.any(depth_norm.ravel()[shell[sample]]==1.)), paired_pixels=len(sample))
+
+
+def features(mask, depth_norm, det, context=False):
     conf = np.clip(det["confidence"], 1.e-6, 1-1.e-6)
     x0,y0,x1,y1 = det["xyxy"]
     inner = minimum_filter(mask.astype(np.uint8), size=11, mode="constant", cval=1)>0
     saturated = np.count_nonzero(inner & (depth_norm==1.))
-    return dict(score=float(np.log(conf/(1-conf))), saturated=int(saturated>0),
+    f=dict(score=float(np.log(conf/(1-conf))), saturated=int(saturated>0),mask_pixels=int(mask.sum()),
                 log_mask=float(np.log1p(mask.sum())), log_box=float(np.log1p(max(0.,(x1-x0)*(y1-y0)))),
                 inner_pixels=int(inner.sum()), saturated_pixels=saturated, confidence=float(conf))
+    if context:
+        f.update(equal_area_saturation(mask,inner,depth_norm))
+    return f
 
 
-def archive(root, label):
+def archive(root, label, context):
     proto_sha,outcome_sha,n = ARCHIVE[label]
     verified(root/"protocol.json", proto_sha)
     verified(root/"outcomes.jsonl", outcome_sha)
@@ -67,8 +94,12 @@ def archive(root, label):
         path = root/f"{t['scene']}_{t['row_index']}"/"stay.npz"
         with np.load(path) as z:
             norm = (np.clip(z["depth"],.5,5.)-.5)/4.5
-            f = features(z["predicted_mask"],norm,det)
+            f = features(z["predicted_mask"],norm,det,context)
         overlap = max((x["mask_iou"] for x in det["gt"]), default=0.)
+        if context and overlap>=.5:
+            obj=max(det["gt"],key=lambda g:g["mask_iou"])
+            intersection=bounds(f["mask_pixels"],obj["pixels"],obj["mask_iou"])
+            f["saturated_same_interval"]=measured_interval(f["mask_pixels"],intersection,f["saturated_pixels"])
         rows.append(dict(f, uid=t["row_sha256"], category=t["category"], scene=t["scene"],
                      rgb=prefix["rgb_sha256"], scan_turns=int(prefix["right_turns"]),
                      group="legal" if overlap>=.5 else ("partial" if overlap>0 else "zero")))
@@ -84,7 +115,7 @@ def matrix(rows, cols):
             scale.extend([False]*len(CATEGORIES))
         else:
             arrays.append([r[col] for r in rows])
-            scale.append(col!="saturated")
+            scale.append(col not in ("saturated","equal_inside","outside"))
     return np.asarray(arrays,dtype=float).T,np.array(scale,bool)
 
 
@@ -118,16 +149,22 @@ def score_population(rows):
     summary={m:dict(brier=float(np.mean((p-y)**2)),mean=float(p.mean()),
                      average_precision=float(average_precision_score(y,p)) if y.any() else None)
              for m,p in pred.items()}
-    d=(pred["adjusted_saturation"]-y)**2-(pred["adjusted"]-y)**2
     ids=np.array([r["scene"] for r in rows])
-    totals=np.array([[d[ids==s].sum(),sum(ids==s)] for s in scenes])
     rng=np.random.default_rng(1212580)
-    draws=totals[rng.integers(0,len(scenes),size=(5000,len(scenes)))].sum(axis=1)
+    bootstrap=rng.integers(0,len(scenes),size=(5000,len(scenes)))
+    differences={}
+    for extended,base in COMPARISONS:
+        d=(pred[extended]-y)**2-(pred[base]-y)**2
+        totals=np.array([[d[ids==s].sum(),sum(ids==s)] for s in scenes])
+        draws=totals[bootstrap].sum(axis=1)
+        differences[extended+"_minus_"+base]=dict(brier=float(d.mean()),
+               ci=np.percentile(draws[:,0]/draws[:,1],[2.5,97.5]).tolist())
+    main_effect=next(iter(differences.values()))
     counts=Counter((r["group"],r["saturated"]) for r in rows)
     slices=Counter((r["category"],r["group"],r["saturated"]) for r in rows)
     rgb=Counter(r["rgb"] for r in rows)
     return dict(n=len(rows),scenes=len(scenes),positive=int(y.sum()),metrics=summary,
-          brier_change=float(d.mean()),cluster_ci=np.percentile(draws[:,0]/draws[:,1],[2.5,97.5]).tolist(),
+          brier_change=main_effect["brier"],cluster_ci=main_effect["ci"],comparisons=differences,
           source_counts=[dict(group=g,saturated=v,n=n) for (g,v),n in sorted(counts.items())],
           by_category=[dict(category=c,group=g,saturated=v,n=n) for (c,g,v),n in sorted(slices.items())],
           duplicated_rgb=sum(n-1 for n in rgb.values() if n>1), repeated_row_ids=len(rows)-len({r["uid"] for r in rows}),
@@ -139,8 +176,12 @@ def evaluate(rows):
 
 
 def main(a):
+    global MODELS,COMPARISONS
+    if a.context:
+        MODELS=CONTEXT_MODELS
+        COMPARISONS=[("both","outside"),("outside","adjusted"),("equal_inside","adjusted"),("both","equal_inside")]
     if a.mode in ARCHIVE:
-        rows,counts=archive(a.inputs,a.mode)
+        rows,counts=archive(a.inputs,a.mode,a.context)
         if a.mode=="fit288":
             for s in sorted({r["scene"] for r in rows}):
                 predict([r for r in rows if r["scene"]==s],fit_models([r for r in rows if r["scene"]!=s]))
@@ -182,7 +223,7 @@ def main(a):
             p=source/uid/r["source_arrays"]
             verified(p,r["npz_sha256"])
             with np.load(p) as z:
-                f=features(z["predicted_mask"],z["depth_norm"],det)
+                f=features(z["predicted_mask"],z["depth_norm"],det,a.context)
             rows.append(dict(f,uid=uid,category=r["category"],scene=reg[uid]["scene"],
                              rgb=r["rgb_sha256"],scan_turns=r["scan_turns"]))
         predict(rows,json.loads(a.model.read_text()))
@@ -221,4 +262,5 @@ if __name__=="__main__":
     for arg in ("inputs","out","model","pred"):
         p.add_argument("--"+arg,type=Path,required=arg in ("inputs","out"))
     p.add_argument("--wait",action="store_true")
+    p.add_argument("--context",action="store_true")
     main(p.parse_args())

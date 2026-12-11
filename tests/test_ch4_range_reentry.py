@@ -9,6 +9,7 @@ from ray_relay_evaluate import measure
 from ray_relay_observable import score
 from ray_tail_calibration import distribution, project_depth
 from ray_tail_reanalysis import inspect_rays
+from range_source_identity import equal_area_saturation
 
 
 class TestCensoredSurfaces(unittest.TestCase):
@@ -47,3 +48,14 @@ class TestCensoredSurfaces(unittest.TestCase):
         self.assertEqual(row["forecasts"]["0.25"]["actual"], 0.)
         self.assertEqual(row["forecasts"]["1.0"]["actual"], 1.)
         self.assertAlmostEqual(float(weights.sum()), 1.)
+
+    def test_surrounding_context_does_not_peek_inside_object(self):
+        mask = np.zeros((13, 13), dtype=bool)
+        mask[3:10, 3:10] = True
+        inner = np.zeros_like(mask)
+        inner[4:9, 4:9] = True
+        near = np.where(mask, 1., .5)
+        self.assertEqual(equal_area_saturation(mask, inner, near),
+                         dict(equal_inside=1, outside=0, paired_pixels=25))
+        self.assertEqual(equal_area_saturation(mask, inner, 1.5-near),
+                         dict(equal_inside=0, outside=1, paired_pixels=25))
