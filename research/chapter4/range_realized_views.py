@@ -81,7 +81,7 @@ def main(args):
     meta={r["row_sha256"]:r for r in json.loads((args.root/"protocol.json").read_text())["samples"]}
     counts=Counter()
     rows=[]
-    angles={"stay":0,"forward":1,"ahead2_aim":2,"ahead4_aim":4}
+    angles={"stay":0,"left":0,"right":0} if args.pure_turns else {"stay":0,"forward":1,"ahead2_aim":2,"ahead4_aim":4}
     for trial in map(json.loads,(args.root/"outcomes.jsonl").open()):
         if not trial["acquired"]:
             counts["no_source"]+=1
@@ -106,19 +106,34 @@ def main(args):
             m=[r["views"][name] for r in group_rows]
             reached=[a for a in m if a["achieved"]]
             s=dict(n=len(m),reached=len(reached),target_matching=sum(a["actual_same_iou"] for a in reached),
+                   any_depth_agreement=sum(a["depth_agrees_10cm"]>0 for a in reached),
                    same_support_views=sum(a["agrees_if_same"]>0 for a in reached))
             for key in ("geometrically_possible","depth_agrees_10cm","physical_within_2cm","depth_and_detection_mask","agrees_if_same"):
                 s[key]=float(np.mean([a[key]/a["source_rays"] for a in reached])) if reached else None
             summary[group][name]=s
     args.out.mkdir(parents=True,exist_ok=False)
     put(args.out/"rows.json",rows)
-    put(args.out/"summary.json",dict(cohort=args.cohort,registered=size,status=counts,groups=summary,
+    pairs={}
+    if args.pure_turns:
+        for group_name in ("all","legal","partial","zero"):
+            selected=[r for r in rows if group_name=="all" or r["group"]==group_name]
+            values=[(r["views"]["left"],r["views"]["right"]) for r in selected]
+            summaries={}
+            for key in ("depth_agrees_10cm","physical_within_2cm","depth_and_detection_mask","agrees_if_same"):
+                summaries[key]=dict(either=sum(a[key]>0 or b[key]>0 for a,b in values),
+                    both=sum(a[key]>0 and b[key]>0 for a,b in values),
+                    only_left=sum(a[key]>0 and b[key]==0 for a,b in values),
+                    only_right=sum(a[key]==0 and b[key]>0 for a,b in values))
+            magnitudes=[np.hypot(q["horizontal_forward_m"],q["orthogonal_motion_m"]) for vs in values for q in vs]
+            pairs[group_name]=dict(n=len(selected),outcomes=summaries,max_translation_m=max(magnitudes,default=0.))
+    put(args.out/"summary.json",dict(cohort=args.cohort,registered=size,status=counts,groups=summary,turn_pairs=pairs,
         protocol=p_sha,raw=o_sha,tolerance_m=.1))
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--cohort",choices=ARCHIVE,required=True)
+    p.add_argument("--pure-turns",action="store_true")
     for name in ("root","out"):
         p.add_argument("--"+name,type=Path,required=True)
     main(p.parse_args())
