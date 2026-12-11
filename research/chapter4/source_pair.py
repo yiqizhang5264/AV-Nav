@@ -153,6 +153,8 @@ def run_arm(dst, scene, index, split, arm, cap, gpu):
     status=dict(returncode=proc.returncode,seconds=time.monotonic()-start,arm=arm,cap=cap)
     save(dst/"exit.json",status)
     proc.check_returncode()
+    if (dst/"failed_requests.jsonl").exists():
+        raise RuntimeError("At least one model request failed; retain attempt as a service failure")
     sys.path.insert(0,str(SCRIPTS))
     from build_episode_index import results
     finals=results(dst/"final_result.txt")
