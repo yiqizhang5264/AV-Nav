@@ -47,7 +47,11 @@ def first_worker(native_path, dst, arm, cap, mode):
         from vlfm.policy.itm_policy import BaseITMPolicy
         old=BaseITMPolicy._get_policy_info
         from vlfm.vlm.openai_api import OpenAI_API
-        records=[];reviews=[]
+        records=[];reviews=[];same_frame=[]
+        full_identity=os.environ.get("CH4_DIAGNOSE_OUTPUT_IDENTITY")=="1"
+        if full_identity:
+            identities=load(Path(__file__).with_name("readout_identity.py"),"native_readout_identity")
+            measurements=load(Path(__file__).with_name("readout_measures.py"),"native_readout_measures")
         def bind_review(method,original):
             def traced(client,image,category,*extra,**kwargs):
                 ticket=dict(step=len(records),method=method,contour_rgb_sha256=hash_array(image),
@@ -61,7 +65,13 @@ def first_worker(native_path, dst, arm, cap, mode):
             setattr(OpenAI_API,name_,bind_review(name_,getattr(OpenAI_API,name_)))
         def timed(self,det):
             nested=time.perf_counter()
-            info=old(self,det)
+            check=None
+            if full_identity and mode=="native":
+                info,check=identities.capture(old,self,det,output.compact_info)
+            else:
+                info=old(self,det)
+            if full_identity:
+                same_frame.append(dict(frame=self.step_num,within_frame=check,**measurements.measure(self)))
             elapsed=time.perf_counter()-nested
             positions=self.slam._camera_positions
             obs=self._observations_cache
@@ -90,6 +100,7 @@ def first_worker(native_path, dst, arm, cap, mode):
         BaseITMPolicy._get_policy_info=timed
         @atexit.register
         def done():
+            if full_identity:save(dst/"exact_room_gain_trace.json",dict(mode=mode,frames=same_frame))
             BaseITMPolicy._get_policy_info=old
             save(dst/"output_trace.json",dict(mode=mode,suppressed=restore(),records=records,reviews=reviews))
         return original_run(name,*args,**kwargs)
