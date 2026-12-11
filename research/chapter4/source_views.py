@@ -97,6 +97,17 @@ def build_sim(asset, gpu):
     return sim
 
 
+def free_gpu_mib(gpu):
+    cmd=["nvidia-smi","--id="+str(gpu),"--query-gpu=memory.free","--format=csv,noheader,nounits"]
+    return int(subprocess.check_output(cmd,text=True).strip())
+
+
+def wait_for_memory(gpu, threshold):
+    while threshold and free_gpu_mib(gpu)<threshold:
+        print(f"Waiting without renderer: physical GPU {gpu} currently below {threshold} MiB free",flush=True)
+        time.sleep(20)
+
+
 def set_start(agent, ep):
     state = agent.get_state()
     state.position, state.rotation = ep["start_position"], ep["start_rotation"]
@@ -272,10 +283,16 @@ def main(args):
             check(sha(source.read_bytes())==asset["source_sha256"],"Dataset hash disagrees")
             with gzip.open(source,"rt") as f:
                 dataset=json.load(f)
-            sim=build_sim(asset,args.gpu)
+            sim=None
             try:
                 labels=sem.semantic_table(Path(asset["assets"]["semantic_labels"]["path"]))
                 for r in rows:
+                    if sim is not None and args.running_floor_mib and free_gpu_mib(args.gpu)<args.running_floor_mib:
+                        sim.close()
+                        sim=None
+                    if sim is None:
+                        wait_for_memory(args.gpu,args.start_free_mib)
+                        sim=build_sim(asset,args.gpu)
                     ep=dataset["episodes"][r["row_index"]]
                     check(sha(json.dumps(ep,sort_keys=True).encode())==r["row_sha256"],"Wrong dataset row")
                     key=Path(ep["scene_id"]).name+"_"+r["category"]
@@ -286,7 +303,8 @@ def main(args):
                     records.write(json.dumps(result,allow_nan=False)+"\n")
                     print(scene,r["row_index"],r["category"],"trigger" if result["acquired"] else "zero",flush=True)
             finally:
-                sim.close()
+                if sim is not None:
+                    sim.close()
                 del dataset
     dump(args.out/"complete.json",dict(n=len(trials),categories=count))
 
@@ -298,6 +316,8 @@ if __name__=="__main__":
     parser.add_argument("--gpu",type=int,default=3)
     parser.add_argument("--fold",choices=("fit","development"),default="fit")
     parser.add_argument("--extended",action="store_true",help="Also record the eight predeclared longer translations aimed at the source mask.")
+    parser.add_argument("--start-free-mib",type=int,default=0,help="Wait without an EGL context unless physical GPU has this much headroom.")
+    parser.add_argument("--running-floor-mib",type=int,default=0,help="Between episodes release the renderer when other workloads reduce free memory.")
     parser.add_argument("--per-category",type=int,default=1,help="0 selects all sealed fit pilot rows.")
     parser.add_argument("--yolo-port",type=int,default=17661)
     parser.add_argument("--sam-port",type=int,default=17662)
