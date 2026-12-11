@@ -8,8 +8,11 @@ def install(spec,out):
     from vlfm.policy.base_objectnav_policy import TorchActionIDs_plook
     from vlfm.policy.habitat_policies import HabitatMixin
     meta=json.loads(Path(spec).read_text())
-    if set(meta)!={"source_rgb","commands"} or any(a not in (1,2,3) for a in meta["commands"]):
+    if set(meta) not in ({"source_rgb","commands"},{"source_rgb","commands","release"}) or any(a not in (1,2,3) for a in meta["commands"]):
         raise ValueError("Expected an observation hash and a movement sequence")
+    release=meta.get("release")
+    if release not in (None,"new_positive_review","native_goal_available"):
+        raise ValueError("Unknown camera termination comparison")
     if len(meta["source_rgb"])!=64 or len(meta["commands"])>24:
         raise ValueError("Unregistered visual fork")
     actions={1:TorchActionIDs_plook.MOVE_FORWARD,2:TorchActionIDs_plook.TURN_LEFT,
@@ -24,6 +27,18 @@ def install(spec,out):
     index=0
     last_t=None
     rgb_hash=None
+    if release=="new_positive_review":
+        from research.chapter4.live_adapter import _FRAME
+        from vlfm.policy.base_objectnav_policy import parse_vqa_binary_answer
+        from vlfm.vlm.openai_api import OpenAI_API
+        native_review=OpenAI_API.detection_refinement
+        def review(client,*args,**kwargs):
+            answer=native_review(client,*args,**kwargs)
+            frame=_FRAME.get()
+            if frame is not None and parse_vqa_binary_answer(answer)=="yes":
+                frame.policy._ch4_fork_accepted_t=int(frame.policy._num_steps)
+            return answer
+        OpenAI_API.detection_refinement=review
 
     def act(p,observations,*args,**kwargs):
         nonlocal rgb_hash
@@ -40,7 +55,12 @@ def install(spec,out):
             started=True
             emit(t=t,event="trigger",rgb=rgb_hash)
         if started and index<len(meta["commands"]):
-            if last_t is not None and t!=last_t+1:
+            ready=(release=="new_positive_review" and getattr(p,"_ch4_fork_accepted_t",-1)==t
+                   or release=="native_goal_available" and p._object_map.has_object(p._target_object))
+            if ready:
+                emit(t=t,event="release",criterion=release,delivered=index,rgb=rgb_hash)
+                index=len(meta["commands"])
+            elif last_t is not None and t!=last_t+1:
                 emit(t=t,event="native_interruption",delivered=index)
                 index=len(meta["commands"])
             else:
