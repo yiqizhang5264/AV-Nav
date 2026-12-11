@@ -34,7 +34,7 @@ def measure(meta,seq,camera,local,mods):
             e=SimpleNamespace(goals=goals,_shortest_path_cache=None)
             ms=Measures([Distance(adapter,SimpleNamespace(distance_to=distance_type)),
                          Success(adapter,SimpleNamespace(success_distance=lim)),SPL(adapter,SimpleNamespace())])
-            task=SimpleNamespace(measurements=ms)
+            task=SimpleNamespace(measurements=ms,add_perf_timing=lambda *args:None)
             stop.reset(task=task);ms.reset_measures(episode=e,task=task)
             return e,task
         def step(a,e,task):
