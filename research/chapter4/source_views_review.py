@@ -18,8 +18,6 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from types import SimpleNamespace
 
-import cv2
-import numpy as np
 import requests
 
 
@@ -41,6 +39,7 @@ def record(path, data):
 
 
 def native(root):
+    import cv2
     api=root/"vlm/openai_api.py"
     policy=root/"policy/base_objectnav_policy.py"
     for p,expected in [(api,API_SHA),(policy,POLICY_SHA)]:
@@ -131,6 +130,8 @@ def load(root, manifest, fold):
 
 
 def endpoint(root, fold, ep, name, reviewer, transport, alias, selection):
+    import cv2
+    import numpy as np
     out=dict(fold=fold,study=selection,scene=ep["scene"],row_index=ep["row_index"],
              row_sha256=ep["row_sha256"],category=ep["category"],object_phrase=alias,
              branch=name,source_acquired=ep["acquired"],input_root=str(root))
