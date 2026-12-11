@@ -62,23 +62,30 @@ def trial(base,out):
         original=next(json.loads(line) for line in f if json.loads(line)['episode_uid']==uid)
     prior=dict(actions=[v['action'] for v in original['rows']],image_dir=m['image_dir'],stdout=m['stdout_path'])
     out.mkdir(exist_ok=True,parents=True)
+    native_only=base.name=="ch4_native_2000_20261212_a"
+    if native_only and file_hash(base/"registry.json")!="ca0da4c8b2f94f15b1e628e9b76854e3a1c6db36c8532af8f3bd07234eb7bd89":raise ValueError("Unknown full-output baseline registry")
     plan=dict(uid=uid,split='val historical discovery subset',row_index=96,budget=cap,
               selector='Previously documented t38–45 spatial oscillation; mechanism probe only, no prevalence or efficacy estimate.',
               canonical=file_hash(RUNNER),observer=file_hash(Path(__file__).with_name('frontier_acyclic_shadow.py')),
               matched_model_lease=immutable_hash(SERVICES),master_sha=file_hash(master),timeline_sha=file_hash(timeline),
-              timing='Wait for first original 2000 completion, canonical56, and passive gate outcome. Enqueue one shared-GPU turn, after any existing waiters.',
+              timing=('Full native production started; enter normal GPU queue after its first genuinely new dispatch and archived first completion.' if native_only else 'Wait for first original 2000 completion, canonical56, and passive gate outcome. Enqueue one shared-GPU turn, after any existing waiters.'),
               settings=dict(physical_policy_gpu=3,render_gpu=2,seed=100,paired_requests=True,voxel='bounded',output='native'))
     if (out/'plan.json').exists():
         if json.loads((out/'plan.json').read_bytes())!=plan:raise ValueError('Targeted shadow registration differs')
     else:atomic_json(out/'plan.json',plan)
     if (out/'summary.json').exists():return
-    while not (base/'passive_gate/comparison.json').is_file() or not any((base/'slots').glob('*/canonical_completed.json')):
-        override=base/'canonical_gate/comparison.json'
-        if override.is_file() and json.loads(override.read_bytes()).get('passed') is False:
-            return
-        time.sleep(45)
-    controls=dict(prior_canonical=file_hash(base/'canonical_gate/comparison.json'),
-                  prior_passive=file_hash(base/'passive_gate/comparison.json'),open_loop_shadow_only=True)
+    if native_only:
+        while not (base/'slots/0000/canonical_completed.json').is_file() or not (base/'dispatch_logs').is_dir():time.sleep(45)
+        controls=dict(full_native_registry=file_hash(base/'registry.json'),original_first_complete=file_hash(base/'slots/0000/canonical_completed.json'),
+                      source_earlier_failed_compact=True,open_loop_shadow_only=True)
+    else:
+        while not (base/'passive_gate/comparison.json').is_file() or not any((base/'slots').glob('*/canonical_completed.json')):
+            override=base/'canonical_gate/comparison.json'
+            if override.is_file() and json.loads(override.read_bytes()).get('passed') is False:
+                return
+            time.sleep(45)
+        controls=dict(prior_canonical=file_hash(base/'canonical_gate/comparison.json'),
+                      prior_passive=file_hash(base/'passive_gate/comparison.json'),open_loop_shadow_only=True)
     for i in range(1,4):
         dst=out/f'attempt_{i:03}'
         if dst.exists():continue
