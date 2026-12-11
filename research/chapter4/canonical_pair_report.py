@@ -1,7 +1,6 @@
 """Produce complete matched navigation metrics for two certified canonical cohorts, withholding interim efficacy."""
 import argparse
 from collections import Counter,defaultdict
-import importlib.util
 import json
 from pathlib import Path
 
@@ -21,7 +20,7 @@ def read(p):return json.loads(p.read_bytes())
 def cohort(root):
     p=read(root/"registry.json")
     if p["cohort_sha"]!=COHORT_SHA or p["count"]!=2000 or len(p["queue"])!=2000 or canonical_hash(p["queue"])!=p["queue_sha"]:
-        raise ValueError("Only the 2,000 sealed human-study identities are eligible here")
+        raise ValueError("Only the 2,000 sealed historical HM3Dv1 identities are eligible here")
     index={x["uid"]:x["index"] for x in p["queue"]}
     if len(index)!=2000 or set(index.values())!=set(range(2000)):raise ValueError("Duplicate or incomplete input registry")
     done={u for u,i in index.items() if (root/"slots"/f"{i:04d}"/"canonical_completed.json").is_file()}
@@ -90,3 +89,4 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("baseline",type=Path);p.add_argument("output",type=Path);p.add_argument("--candidate",type=Path);a=p.parse_args()
     report=compare_run(a.baseline,a.candidate)
     with a.output.open("x") as f:json.dump(report,f,indent=2,allow_nan=False)
+
