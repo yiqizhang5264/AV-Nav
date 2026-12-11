@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"research/chapter4"))
 from relay_attained_oracle import indicators, feasible_witnesses
+from relay_review_evidence import metrics
 
 
 class TestObservedBranchOpportunity(unittest.TestCase):
@@ -25,3 +26,14 @@ class TestObservedBranchOpportunity(unittest.TestCase):
         self.assertEqual(feasible_witnesses(pool,1,"direct"),[])
         self.assertEqual(feasible_witnesses(pool,2,"direct"),[(2,"first")])
         self.assertEqual(feasible_witnesses(pool,None,"direct"),[(2,"first"),(4,"later")])
+
+    def test_forced_qwen_does_not_count_as_native(self):
+        v=dict(achieved=True,source_relative_identity="same_legal",force_review_accepted=True,
+            native_accepted=False,commands=[],near_surface={"eroded_pixels":201,"legal_measurable_pixels":{"9":100}},
+            accepted_zero_legal_overlap=False,accepted_ambiguous=False,accepted_other_or_new_legal=False,actual_review=1)
+        self.assertEqual(metrics(v,9)["weak_forced_verified"],1)
+        self.assertEqual(metrics(v,9)["verified_at_native_gate"],0)
+        v["native_accepted"]=True
+        self.assertEqual(metrics(v,9)["native_verified_reliable"],0)
+        v["near_surface"]["legal_measurable_pixels"]["9"]=101
+        self.assertEqual(metrics(v,9)["native_verified_reliable"],1)
