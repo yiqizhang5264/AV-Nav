@@ -1,0 +1,2290 @@
+{
+  "uid": "p53SfW6mjZe:42",
+  "dataset_sha256": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+  "step": 262,
+  "candidate_sha256": "6368384ca94d7c543f4087cc0214b693ec03a3565b2a320c2c70121e1e284748",
+  "actuator": "Habitat native 0.25 m, 30 degrees, no sliding, no episode STOP. Feedback uses robot position and heading (ideal odometry) plus camera pose goal only. No scene truth or future images for steering.",
+  "controller": "Single local straight segment then align absolute yaw. Block terminates this test; there is no global detour planning.",
+  "result": [
+    {
+      "name": "left30",
+      "command_count": 1,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -0.9388664960861206,
+        3.404813051223755,
+        8.567577362060547
+      ],
+      "goal_episode_forward_left_m": [
+        -2.0692409897754453,
+        -7.309220935637009
+      ],
+      "camera_requested_world_m": [
+        -0.9388664960861206,
+        4.284812927246094,
+        8.567577362060547
+      ],
+      "camera_achieved_world_m": [
+        -0.9388664960861206,
+        4.284812927246094,
+        8.567577362060547
+      ],
+      "h_requested_deg": 51.068078995594504,
+      "h_achieved_deg": 51.068082052794765,
+      "terminal_yaw_error_deg": 3.0572002742701443e-06,
+      "camera_position_error_m": 0.0,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": -30.000000752142455,
+          "position_error_before_m": 0.0,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "left60",
+      "command_count": 2,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -0.9388664960861206,
+        3.404813051223755,
+        8.567577362060547
+      ],
+      "goal_episode_forward_left_m": [
+        -2.0692409897754453,
+        -7.309220935637009
+      ],
+      "camera_requested_world_m": [
+        -0.9388664960861206,
+        4.284812927246094,
+        8.567577362060547
+      ],
+      "camera_achieved_world_m": [
+        -0.9388664960861206,
+        4.284812927246094,
+        8.567577362060547
+      ],
+      "h_requested_deg": 21.06807899559449,
+      "h_achieved_deg": 21.06808060079489,
+      "terminal_yaw_error_deg": 1.6052003957156558e-06,
+      "camera_position_error_m": 0.0,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": -60.00000075214248,
+          "position_error_before_m": 0.0,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 51.068082052794765,
+          "h_error_deg": -30.000003057200274,
+          "position_error_before_m": 0.0,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "right30",
+      "command_count": 1,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -0.9388664960861206,
+        3.404813051223755,
+        8.567577362060547
+      ],
+      "goal_episode_forward_left_m": [
+        -2.0692409897754453,
+        -7.309220935637009
+      ],
+      "camera_requested_world_m": [
+        -0.9388664960861206,
+        4.284812927246094,
+        8.567577362060547
+      ],
+      "camera_achieved_world_m": [
+        -0.9388664960861206,
+        4.284812927246094,
+        8.567577362060547
+      ],
+      "h_requested_deg": 111.06807899559453,
+      "h_achieved_deg": 111.06808054471993,
+      "terminal_yaw_error_deg": 1.5491253861910081e-06,
+      "camera_position_error_m": 0.0,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": 29.999999247857545,
+          "position_error_before_m": 0.0,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "right60",
+      "command_count": 2,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -0.9388664960861206,
+        3.404813051223755,
+        8.567577362060547
+      ],
+      "goal_episode_forward_left_m": [
+        -2.0692409897754453,
+        -7.309220935637009
+      ],
+      "camera_requested_world_m": [
+        -0.9388664960861206,
+        4.284812927246094,
+        8.567577362060547
+      ],
+      "camera_achieved_world_m": [
+        -0.9388664960861206,
+        4.284812927246094,
+        8.567577362060547
+      ],
+      "h_requested_deg": 141.0680789955945,
+      "h_achieved_deg": 141.06808150590248,
+      "terminal_yaw_error_deg": 2.5103079792643257e-06,
+      "camera_position_error_m": 0.0,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": 59.999999247857545,
+          "position_error_before_m": 0.0,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 111.06808054471993,
+          "h_error_deg": 29.999998450874557,
+          "position_error_before_m": 0.0,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "original_forward",
+      "command_count": 1,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -0.6918981162932116,
+        3.404813051223755,
+        8.52876216680836
+      ],
+      "goal_episode_forward_left_m": [
+        -1.819240989775472,
+        -7.30922082066086
+      ],
+      "camera_requested_world_m": [
+        -0.6918981162932116,
+        4.284812927246094,
+        8.52876216680836
+      ],
+      "camera_achieved_world_m": [
+        -0.6918981075286865,
+        4.284812927246094,
+        8.528761863708496
+      ],
+      "h_requested_deg": 81.06807899559452,
+      "h_achieved_deg": 81.06807974773697,
+      "terminal_yaw_error_deg": 7.521424549850053e-07,
+      "camera_position_error_m": 3.032265557494824e-07,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": -7.521423128764582e-07,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "retreat1_same",
+      "command_count": 13,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -1.1858348758790296,
+        3.404813051223755,
+        8.606392557312734
+      ],
+      "goal_episode_forward_left_m": [
+        -2.3192409897754187,
+        -7.309221050613158
+      ],
+      "camera_requested_world_m": [
+        -1.1858348758790296,
+        4.284812927246094,
+        8.606392557312734
+      ],
+      "camera_achieved_world_m": [
+        -1.1858348846435547,
+        4.284812927246094,
+        8.606392860412598
+      ],
+      "h_requested_deg": 81.06807899559452,
+      "h_achieved_deg": 81.06808418667488,
+      "terminal_yaw_error_deg": 5.191080362010325e-06,
+      "camera_position_error_m": 3.032265557494824e-07,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": 179.99999924785766,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 111.06808054471993,
+          "h_error_deg": 149.99999845087473,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 2,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 141.06808150590248,
+          "h_error_deg": 119.99999748969219,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 3,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 171.06807975761902,
+          "h_error_deg": 89.99999923797566,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 4,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -158.9319193992051,
+          "h_error_deg": 59.999998394799746,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 5,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -128.9319210287452,
+          "h_error_deg": 30.00000002433984,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 6,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": -5.191080219901778e-06,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 7,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 179.9999948089196,
+          "position_error_before_m": 3.032265557494823e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 8,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -68.93191382404493,
+          "h_error_deg": 149.99999281963943,
+          "position_error_before_m": 3.032265557494823e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 9,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -38.931918494097516,
+          "h_error_deg": 119.99999748969202,
+          "position_error_before_m": 3.032265557494823e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 10,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -8.931920242380988,
+          "h_error_deg": 89.99999923797549,
+          "position_error_before_m": 3.032265557494823e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 11,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": 21.06808060079489,
+          "h_error_deg": 59.99999839479963,
+          "position_error_before_m": 3.032265557494823e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 12,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": 51.06807897125481,
+          "h_error_deg": 30.0000000243397,
+          "position_error_before_m": 3.032265557494823e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "retreat1_left",
+      "command_count": 12,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -1.1858348758790296,
+        3.404813051223755,
+        8.606392557312734
+      ],
+      "goal_episode_forward_left_m": [
+        -2.3192409897754187,
+        -7.309221050613158
+      ],
+      "camera_requested_world_m": [
+        -1.1858348758790296,
+        4.284812927246094,
+        8.606392557312734
+      ],
+      "camera_achieved_world_m": [
+        -1.1858348846435547,
+        4.284812927246094,
+        8.606392860412598
+      ],
+      "h_requested_deg": 51.068078995594504,
+      "h_achieved_deg": 51.06807897125481,
+      "terminal_yaw_error_deg": 2.4339698256881093e-08,
+      "camera_position_error_m": 3.032265557494824e-07,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": 179.99999924785766,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 111.06808054471993,
+          "h_error_deg": 149.99999845087473,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 2,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 141.06808150590248,
+          "h_error_deg": 119.99999748969219,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 3,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 171.06807975761902,
+          "h_error_deg": 89.99999923797566,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 4,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -158.9319193992051,
+          "h_error_deg": 59.999998394799746,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 5,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -128.9319210287452,
+          "h_error_deg": 30.00000002433984,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 6,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": -5.191080219901778e-06,
+          "position_error_before_m": 0.2499999999999999,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 7,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 149.9999948089196,
+          "position_error_before_m": 3.032265557494823e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 8,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -68.93191382404493,
+          "h_error_deg": 119.99999281963943,
+          "position_error_before_m": 3.032265557494823e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 9,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -38.931918494097516,
+          "h_error_deg": 89.99999748969202,
+          "position_error_before_m": 3.032265557494823e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 10,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -8.931920242380988,
+          "h_error_deg": 59.99999923797549,
+          "position_error_before_m": 3.032265557494823e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 11,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": 21.06808060079489,
+          "h_error_deg": 29.999998394799604,
+          "position_error_before_m": 3.032265557494823e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "retreat2_same",
+      "command_count": 14,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -1.4328032556719386,
+        3.404813051223755,
+        8.645207752564922
+      ],
+      "goal_episode_forward_left_m": [
+        -2.569240989775392,
+        -7.309221165589307
+      ],
+      "camera_requested_world_m": [
+        -1.4328032556719386,
+        4.284812927246094,
+        8.645207752564922
+      ],
+      "camera_achieved_world_m": [
+        -1.4328032732009888,
+        4.284812927246094,
+        8.645208358764648
+      ],
+      "h_requested_deg": 81.06807899559452,
+      "h_achieved_deg": 81.06808418667488,
+      "terminal_yaw_error_deg": 5.191080362010325e-06,
+      "camera_position_error_m": 6.064531114989648e-07,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": 179.99999924785766,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 111.06808054471993,
+          "h_error_deg": 149.99999845087473,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 2,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 141.06808150590248,
+          "h_error_deg": 119.99999748969219,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 3,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 171.06807975761902,
+          "h_error_deg": 89.99999923797566,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 4,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -158.9319193992051,
+          "h_error_deg": 59.999998394799746,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 5,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -128.9319210287452,
+          "h_error_deg": 30.00000002433984,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 6,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": -5.191080219901778e-06,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 7,
+          "stage": "position",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 6.312006686925997e-05,
+          "position_error_before_m": 0.24999994428241384,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 8,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 179.9999948089196,
+          "position_error_before_m": 6.064531114989647e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 9,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": -68.93191382404493,
+          "h_error_deg": 149.99999281963943,
+          "position_error_before_m": 6.064531114989647e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 10,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": -38.931918494097516,
+          "h_error_deg": 119.99999748969202,
+          "position_error_before_m": 6.064531114989647e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 11,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": -8.931920242380988,
+          "h_error_deg": 89.99999923797549,
+          "position_error_before_m": 6.064531114989647e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 12,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": 21.06808060079489,
+          "h_error_deg": 59.99999839479963,
+          "position_error_before_m": 6.064531114989647e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 13,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": 51.06807897125481,
+          "h_error_deg": 30.0000000243397,
+          "position_error_before_m": 6.064531114989647e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "retreat2_left",
+      "command_count": 13,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -1.4328032556719386,
+        3.404813051223755,
+        8.645207752564922
+      ],
+      "goal_episode_forward_left_m": [
+        -2.569240989775392,
+        -7.309221165589307
+      ],
+      "camera_requested_world_m": [
+        -1.4328032556719386,
+        4.284812927246094,
+        8.645207752564922
+      ],
+      "camera_achieved_world_m": [
+        -1.4328032732009888,
+        4.284812927246094,
+        8.645208358764648
+      ],
+      "h_requested_deg": 51.068078995594504,
+      "h_achieved_deg": 51.06807897125481,
+      "terminal_yaw_error_deg": 2.4339698256881093e-08,
+      "camera_position_error_m": 6.064531114989648e-07,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": 179.99999924785766,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 111.06808054471993,
+          "h_error_deg": 149.99999845087473,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 2,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 141.06808150590248,
+          "h_error_deg": 119.99999748969219,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 3,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 171.06807975761902,
+          "h_error_deg": 89.99999923797566,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 4,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -158.9319193992051,
+          "h_error_deg": 59.999998394799746,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 5,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -128.9319210287452,
+          "h_error_deg": 30.00000002433984,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 6,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": -5.191080219901778e-06,
+          "position_error_before_m": 0.4999999999999998,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 7,
+          "stage": "position",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 6.312006686925997e-05,
+          "position_error_before_m": 0.24999994428241384,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 8,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 149.9999948089196,
+          "position_error_before_m": 6.064531114989647e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 9,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": -68.93191382404493,
+          "h_error_deg": 119.99999281963943,
+          "position_error_before_m": 6.064531114989647e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 10,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": -38.931918494097516,
+          "h_error_deg": 89.99999748969202,
+          "position_error_before_m": 6.064531114989647e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 11,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": -8.931920242380988,
+          "h_error_deg": 59.99999923797549,
+          "position_error_before_m": 6.064531114989647e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 12,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": 21.06808060079489,
+          "h_error_deg": 29.999998394799604,
+          "position_error_before_m": 6.064531114989647e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "retreat4_same",
+      "command_count": 16,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -1.9267400152577565,
+        3.404813051223755,
+        8.722838143069296
+      ],
+      "goal_episode_forward_left_m": [
+        -3.069240989775339,
+        -7.309221395541604
+      ],
+      "camera_requested_world_m": [
+        -1.9267400152577565,
+        4.284812927246094,
+        8.722838143069296
+      ],
+      "camera_achieved_world_m": [
+        -1.926740050315857,
+        4.284812927246094,
+        8.72283935546875
+      ],
+      "h_requested_deg": 81.06807899559452,
+      "h_achieved_deg": 81.06808418667488,
+      "terminal_yaw_error_deg": 5.191080362010325e-06,
+      "camera_position_error_m": 1.2129062229979295e-06,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": 179.99999924785766,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 111.06808054471993,
+          "h_error_deg": 149.99999845087473,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 2,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 141.06808150590248,
+          "h_error_deg": 119.99999748969219,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 3,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 171.06807975761902,
+          "h_error_deg": 89.99999923797566,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 4,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -158.9319193992051,
+          "h_error_deg": 59.999998394799746,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 5,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -128.9319210287452,
+          "h_error_deg": 30.00000002433984,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 6,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": -5.191080219901778e-06,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 7,
+          "stage": "position",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 1.757929874202091e-05,
+          "position_error_before_m": 0.7499999442822951,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 8,
+          "stage": "position",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 6.312006686925997e-05,
+          "position_error_before_m": 0.4999998885648277,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 9,
+          "stage": "position",
+          "position_before": [
+            -1.6797716617584229,
+            3.404813051223755,
+            8.6840238571167
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 0.0001997424524233793,
+          "position_error_before_m": 0.2499998328483077,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 10,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.926740050315857,
+            3.404813051223755,
+            8.72283935546875
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 179.9999948089196,
+          "position_error_before_m": 1.2129062229979293e-06,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 11,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.926740050315857,
+            3.404813051223755,
+            8.72283935546875
+          ],
+          "heading_before_deg": -68.93191382404493,
+          "h_error_deg": 149.99999281963943,
+          "position_error_before_m": 1.2129062229979293e-06,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 12,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.926740050315857,
+            3.404813051223755,
+            8.72283935546875
+          ],
+          "heading_before_deg": -38.931918494097516,
+          "h_error_deg": 119.99999748969202,
+          "position_error_before_m": 1.2129062229979293e-06,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 13,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.926740050315857,
+            3.404813051223755,
+            8.72283935546875
+          ],
+          "heading_before_deg": -8.931920242380988,
+          "h_error_deg": 89.99999923797549,
+          "position_error_before_m": 1.2129062229979293e-06,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 14,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.926740050315857,
+            3.404813051223755,
+            8.72283935546875
+          ],
+          "heading_before_deg": 21.06808060079489,
+          "h_error_deg": 59.99999839479963,
+          "position_error_before_m": 1.2129062229979293e-06,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 15,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.926740050315857,
+            3.404813051223755,
+            8.72283935546875
+          ],
+          "heading_before_deg": 51.06807897125481,
+          "h_error_deg": 30.0000000243397,
+          "position_error_before_m": 1.2129062229979293e-06,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "retreat4_left",
+      "command_count": 15,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -1.9267400152577565,
+        3.404813051223755,
+        8.722838143069296
+      ],
+      "goal_episode_forward_left_m": [
+        -3.069240989775339,
+        -7.309221395541604
+      ],
+      "camera_requested_world_m": [
+        -1.9267400152577565,
+        4.284812927246094,
+        8.722838143069296
+      ],
+      "camera_achieved_world_m": [
+        -1.926740050315857,
+        4.284812927246094,
+        8.72283935546875
+      ],
+      "h_requested_deg": 51.068078995594504,
+      "h_achieved_deg": 51.06807897125481,
+      "terminal_yaw_error_deg": 2.4339698256881093e-08,
+      "camera_position_error_m": 1.2129062229979295e-06,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": 179.99999924785766,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 111.06808054471993,
+          "h_error_deg": 149.99999845087473,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 2,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 141.06808150590248,
+          "h_error_deg": 119.99999748969219,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 3,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 171.06807975761902,
+          "h_error_deg": 89.99999923797566,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 4,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -158.9319193992051,
+          "h_error_deg": 59.999998394799746,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 5,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -128.9319210287452,
+          "h_error_deg": 30.00000002433984,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 6,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": -5.191080219901778e-06,
+          "position_error_before_m": 0.9999999999999996,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 7,
+          "stage": "position",
+          "position_before": [
+            -1.1858348846435547,
+            3.404813051223755,
+            8.606392860412598
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 1.757929874202091e-05,
+          "position_error_before_m": 0.7499999442822951,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 8,
+          "stage": "position",
+          "position_before": [
+            -1.4328032732009888,
+            3.404813051223755,
+            8.645208358764648
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 6.312006686925997e-05,
+          "position_error_before_m": 0.4999998885648277,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 9,
+          "stage": "position",
+          "position_before": [
+            -1.6797716617584229,
+            3.404813051223755,
+            8.6840238571167
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 0.0001997424524233793,
+          "position_error_before_m": 0.2499998328483077,
+          "action": 1,
+          "travel_m": 0.2500000596046448,
+          "collision": false
+        },
+        {
+          "step": 10,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.926740050315857,
+            3.404813051223755,
+            8.72283935546875
+          ],
+          "heading_before_deg": -98.93191581332512,
+          "h_error_deg": 149.9999948089196,
+          "position_error_before_m": 1.2129062229979293e-06,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 11,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.926740050315857,
+            3.404813051223755,
+            8.72283935546875
+          ],
+          "heading_before_deg": -68.93191382404493,
+          "h_error_deg": 119.99999281963943,
+          "position_error_before_m": 1.2129062229979293e-06,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 12,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.926740050315857,
+            3.404813051223755,
+            8.72283935546875
+          ],
+          "heading_before_deg": -38.931918494097516,
+          "h_error_deg": 89.99999748969202,
+          "position_error_before_m": 1.2129062229979293e-06,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 13,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.926740050315857,
+            3.404813051223755,
+            8.72283935546875
+          ],
+          "heading_before_deg": -8.931920242380988,
+          "h_error_deg": 59.99999923797549,
+          "position_error_before_m": 1.2129062229979293e-06,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 14,
+          "stage": "final_yaw",
+          "position_before": [
+            -1.926740050315857,
+            3.404813051223755,
+            8.72283935546875
+          ],
+          "heading_before_deg": 21.06808060079489,
+          "h_error_deg": 29.999998394799604,
+          "position_error_before_m": 1.2129062229979293e-06,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "side_left1",
+      "command_count": 6,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -0.9776816913383087,
+        3.404813051223755,
+        8.320608982267638
+      ],
+      "goal_episode_forward_left_m": [
+        -2.0692411047515953,
+        -7.059220935637035
+      ],
+      "camera_requested_world_m": [
+        -0.9776816913383087,
+        4.284812927246094,
+        8.320608982267638
+      ],
+      "camera_achieved_world_m": [
+        -0.9776816964149475,
+        4.284812927246094,
+        8.320609092712402
+      ],
+      "h_requested_deg": 51.068078995594504,
+      "h_achieved_deg": 51.06807897125481,
+      "terminal_yaw_error_deg": 2.4339698256881093e-08,
+      "camera_position_error_m": 1.1056137777088847e-07,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": -90.0000007521425,
+          "position_error_before_m": 0.25000000000000006,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 51.068082052794765,
+          "h_error_deg": -60.00000305720029,
+          "position_error_before_m": 0.25000000000000006,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 2,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 21.06808060079489,
+          "h_error_deg": -30.000001605200396,
+          "position_error_before_m": 0.25000000000000006,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 3,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -8.931918540018257,
+          "h_error_deg": -2.4643872507112974e-06,
+          "position_error_before_m": 0.25000000000000006,
+          "action": 1,
+          "travel_m": 0.24999988079071045,
+          "collision": false
+        },
+        {
+          "step": 4,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9776816964149475,
+            3.404813051223755,
+            8.320609092712402
+          ],
+          "heading_before_deg": -8.931918540018257,
+          "h_error_deg": 59.99999753561275,
+          "position_error_before_m": 1.1056137777088845e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 5,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9776816964149475,
+            3.404813051223755,
+            8.320609092712402
+          ],
+          "heading_before_deg": 21.06808060079489,
+          "h_error_deg": 29.999998394799604,
+          "position_error_before_m": 1.1056137777088845e-07,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "side_left2",
+      "command_count": 6,
+      "termination": "blocked_on_direct_segment",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -1.0164968865904969,
+        3.404813051223755,
+        8.073640602474729
+      ],
+      "goal_episode_forward_left_m": [
+        -2.0692412197277448,
+        -6.809220935637061
+      ],
+      "camera_requested_world_m": [
+        -1.0164968865904969,
+        4.284812927246094,
+        8.073640602474729
+      ],
+      "camera_achieved_world_m": [
+        -0.9868594408035278,
+        4.284812927246094,
+        8.262213706970215
+      ],
+      "h_requested_deg": 51.068078995594504,
+      "h_achieved_deg": -8.931918540018257,
+      "terminal_yaw_error_deg": 59.99999753561275,
+      "camera_position_error_m": 0.19088790933906993,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": -90.0000007521425,
+          "position_error_before_m": 0.5000000000000001,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 51.068082052794765,
+          "h_error_deg": -60.00000305720029,
+          "position_error_before_m": 0.5000000000000001,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 2,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 21.06808060079489,
+          "h_error_deg": -30.000001605200396,
+          "position_error_before_m": 0.5000000000000001,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 3,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": -8.931918540018257,
+          "h_error_deg": -2.4643872507112974e-06,
+          "position_error_before_m": 0.5000000000000001,
+          "action": 1,
+          "travel_m": 0.24999988079071045,
+          "collision": false
+        },
+        {
+          "step": 4,
+          "stage": "position",
+          "position_before": [
+            -0.9776816964149475,
+            3.404813051223755,
+            8.320609092712402
+          ],
+          "heading_before_deg": -8.931918540018257,
+          "h_error_deg": 2.614954127011515e-06,
+          "position_error_before_m": 0.2500001083172563,
+          "action": 1,
+          "travel_m": 0.059112198650836945,
+          "collision": true
+        },
+        {
+          "step": 5,
+          "stage": "position",
+          "position_before": [
+            -0.9868594408035278,
+            3.404813051223755,
+            8.262213706970215
+          ],
+          "heading_before_deg": -8.931918540018257,
+          "h_error_deg": -1.4586894280910201e-05,
+          "position_error_before_m": 0.19088790933906993,
+          "action": 1,
+          "travel_m": 0.0,
+          "collision": true
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "side_right1",
+      "command_count": 8,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -0.9000513008339326,
+        3.404813051223755,
+        8.814545741853456
+      ],
+      "goal_episode_forward_left_m": [
+        -2.069240874799296,
+        -7.559220935636983
+      ],
+      "camera_requested_world_m": [
+        -0.9000513008339326,
+        4.284812927246094,
+        8.814545741853456
+      ],
+      "camera_achieved_world_m": [
+        -0.9000512957572937,
+        4.284812927246094,
+        8.814545631408691
+      ],
+      "h_requested_deg": 51.068078995594504,
+      "h_achieved_deg": 51.068082052794765,
+      "terminal_yaw_error_deg": 3.0572002742701443e-06,
+      "camera_position_error_m": 1.1056137777598627e-07,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": 89.99999924785755,
+          "position_error_before_m": 0.25,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 111.06808054471993,
+          "h_error_deg": 59.99999845087456,
+          "position_error_before_m": 0.25,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 2,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 141.06808150590248,
+          "h_error_deg": 29.99999748969202,
+          "position_error_before_m": 0.25,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 3,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 171.06807975761902,
+          "h_error_deg": -7.620245128237002e-07,
+          "position_error_before_m": 0.25,
+          "action": 1,
+          "travel_m": 0.24999988079071045,
+          "collision": false
+        },
+        {
+          "step": 4,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9000512957572937,
+            3.404813051223755,
+            8.814545631408691
+          ],
+          "heading_before_deg": 171.06807975761902,
+          "h_error_deg": -120.00000076202451,
+          "position_error_before_m": 1.1056137777598628e-07,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 5,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9000512957572937,
+            3.404813051223755,
+            8.814545631408691
+          ],
+          "heading_before_deg": 141.06808150590248,
+          "h_error_deg": -90.00000251030798,
+          "position_error_before_m": 1.1056137777598628e-07,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 6,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9000512957572937,
+            3.404813051223755,
+            8.814545631408691
+          ],
+          "heading_before_deg": 111.06808054471993,
+          "h_error_deg": -60.00000154912543,
+          "position_error_before_m": 1.1056137777598628e-07,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 7,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.9000512957572937,
+            3.404813051223755,
+            8.814545631408691
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": -30.000000752142455,
+          "position_error_before_m": 1.1056137777598628e-07,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    },
+    {
+      "name": "side_right2",
+      "command_count": 9,
+      "termination": "observation_pose_reached",
+      "episode_STOP_count": 0,
+      "navpoint_body_world_m": [
+        -0.8612361055817446,
+        3.404813051223755,
+        9.061514121646365
+      ],
+      "goal_episode_forward_left_m": [
+        -2.0692407598231464,
+        -7.809220935636956
+      ],
+      "camera_requested_world_m": [
+        -0.8612361055817446,
+        4.284812927246094,
+        9.061514121646365
+      ],
+      "camera_achieved_world_m": [
+        -0.8612360954284668,
+        4.284812927246094,
+        9.061513900756836
+      ],
+      "h_requested_deg": 51.068078995594504,
+      "h_achieved_deg": 51.068082052794765,
+      "terminal_yaw_error_deg": 3.0572002742701443e-06,
+      "camera_position_error_m": 2.2112275555197254e-07,
+      "anchor_error_m": 0.0,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": 89.99999924785755,
+          "position_error_before_m": 0.5,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 1,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 111.06808054471993,
+          "h_error_deg": 59.99999845087456,
+          "position_error_before_m": 0.5,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 2,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 141.06808150590248,
+          "h_error_deg": 29.99999748969202,
+          "position_error_before_m": 0.5,
+          "action": 3,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 3,
+          "stage": "position",
+          "position_before": [
+            -0.9388664960861206,
+            3.404813051223755,
+            8.567577362060547
+          ],
+          "heading_before_deg": 171.06807975761902,
+          "h_error_deg": -7.620245128237002e-07,
+          "position_error_before_m": 0.5,
+          "action": 1,
+          "travel_m": 0.24999988079071045,
+          "collision": false
+        },
+        {
+          "step": 4,
+          "stage": "position",
+          "position_before": [
+            -0.9000512957572937,
+            3.404813051223755,
+            8.814545631408691
+          ],
+          "heading_before_deg": 171.06807975761902,
+          "h_error_deg": 4.317316921742531e-06,
+          "position_error_before_m": 0.2500001083172562,
+          "action": 1,
+          "travel_m": 0.24999988079071045,
+          "collision": false
+        },
+        {
+          "step": 5,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.8612360954284668,
+            3.404813051223755,
+            9.061513900756836
+          ],
+          "heading_before_deg": 171.06807975761902,
+          "h_error_deg": -120.00000076202451,
+          "position_error_before_m": 2.2112275555197257e-07,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 6,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.8612360954284668,
+            3.404813051223755,
+            9.061513900756836
+          ],
+          "heading_before_deg": 141.06808150590248,
+          "h_error_deg": -90.00000251030798,
+          "position_error_before_m": 2.2112275555197257e-07,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 7,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.8612360954284668,
+            3.404813051223755,
+            9.061513900756836
+          ],
+          "heading_before_deg": 111.06808054471993,
+          "h_error_deg": -60.00000154912543,
+          "position_error_before_m": 2.2112275555197257e-07,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        },
+        {
+          "step": 8,
+          "stage": "final_yaw",
+          "position_before": [
+            -0.8612360954284668,
+            3.404813051223755,
+            9.061513900756836
+          ],
+          "heading_before_deg": 81.06807974773697,
+          "h_error_deg": -30.000000752142455,
+          "position_error_before_m": 2.2112275555197257e-07,
+          "action": 2,
+          "travel_m": 0.0,
+          "collision": false
+        }
+      ],
+      "terminal_difference_from_archived_view_m": 0.0
+    }
+  ]
+}
