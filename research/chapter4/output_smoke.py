@@ -116,9 +116,11 @@ def controller(a):
         except BlockingIOError:raise SystemExit("GPU lock already in use; no run started")
         out.mkdir(parents=True,exist_ok=False)
         if a.services:
+            from service_generation import resolve_service
             identities={}
             env={}
-            for folder in a.services:
+            for expected in a.services:
+                folder=resolve_service(expected)
                 plan=folder/"plan.json";ready=folder/"ready.json"
                 p=json.loads(plan.read_bytes())
                 for service,rec in p["ports"].items():
@@ -126,6 +128,7 @@ def controller(a):
                     if not Path(f"/proc/{pid}/cmdline").exists():raise RuntimeError("Expired "+service)
                     with socket.create_connection(("127.0.0.1",int(rec["port"])),timeout=5):pass
                     identities[service]=dict(pid=pid,port=rec["port"],plan_sha256=hashlib.sha256(plan.read_bytes()).hexdigest(),
+                                             lease=str(folder),expected_lease=str(expected),
                                              current_cmdline_sha256=hashlib.sha256(Path(f"/proc/{pid}/cmdline").read_bytes()).hexdigest())
                 env.update(json.loads(ready.read_bytes())["env"])
             os.environ.update(env)
