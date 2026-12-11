@@ -1,5 +1,7 @@
-﻿"""Consume completed, registered native frontier-policy starts without reserving a GPU while waiting."""
+"""Consume completed, registered native frontier-policy starts without reserving a GPU while waiting."""
 import argparse
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
@@ -31,6 +33,21 @@ def available(ports):
         except OSError:
             return False
     return True
+
+
+@contextmanager
+def priority(a,key):
+    if a.renderer_lock is None:
+        yield
+        return
+    flag=a.renderer_lock.with_suffix(".priority")
+    with flag.open("x") as f:f.write(key)
+    try:
+        with a.renderer_lock.open("a") as lock:
+            fcntl.flock(lock,fcntl.LOCK_EX)
+            yield
+    finally:
+        flag.unlink()
 
 
 def main(a):
@@ -68,7 +85,7 @@ def main(a):
                 n=problems.get(key,0)+1
                 if n>3:continue
                 root=a.out/(f"{i:02d}_{name}_attempt{n:02d}")
-                with (a.out/(root.name+".log")).open("x") as out:
+                with priority(a,key), (a.out/(root.name+".log")).open("x") as out:
                     cmd=[sys.executable,str(rt/"natural_view_replay.py"),"--manifest",str(a.split/"manifest.json"),"--attempt",str(att),"--out",str(root),"--gpu",str(a.gpu)]
                     run=subprocess.run(cmd,stdout=out,stderr=subprocess.STDOUT,cwd=att/"workspace",env=env)
                     if run.returncode==0:
@@ -88,5 +105,6 @@ def main(a):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for v in ("split","cohorts","out","preexisting","after","geom","value","model"):p.add_argument("--"+v,type=Path,required=True)
+    p.add_argument("--renderer-lock",type=Path)
     p.add_argument("--n",type=int,default=16);p.add_argument("--hours",type=float,default=36);p.add_argument("--gpu",type=int,default=2)
     main(p.parse_args())
