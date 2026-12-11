@@ -61,6 +61,11 @@ def station(grid,K,qa,qb,st,obs_range):
             # Keep the TensorMap owner alive while copying its CPU view.
             ray_result=grid.ray_cast(**kwargs)
             first=ray_result["depth"].numpy().squeeze().copy()
+            # The CPU kernel can repeatedly grow its range buffer to exactly the
+            # failing count. Reserve headroom using duplicate coordinates; all
+            # reported renders still receive the unmodified native block list.
+            reserve=dict(kwargs,block_coords=t.Tensor(np.repeat(p,3,axis=0)))
+            reserve_result=grid.ray_cast(**reserve)
             field=first
             for render_passes in range(2,6):
                 ray_result=grid.ray_cast(**kwargs)
