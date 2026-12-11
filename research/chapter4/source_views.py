@@ -72,7 +72,7 @@ class Services:
         return wire.str_to_bool_arr(raw["cropped_mask"], shape).astype(bool)
 
 
-def build_sim(asset, gpu):
+def build_sim(asset, gpu, policy_mesh=False):
     cfg = hs.SimulatorConfiguration()
     cfg.scene_id = asset["assets"]["visual"]["path"]
     cfg.scene_dataset_config_file = asset["scene_config"]["path"]
@@ -88,12 +88,19 @@ def build_sim(asset, gpu):
         s.uuid, s.sensor_type, s.sensor_subtype = name, kind, hs.SensorSubType.PINHOLE
         s.resolution, s.position, s.hfov = [480, 640], [0,.88,0], 79
         spec.append(s)
+    if policy_mesh:
+        nav = hs.nav.NavMeshSettings()
+        nav.set_defaults()
+        nav.agent_radius, nav.agent_height = body.radius, body.height
+        nav.include_static_objects = False
+        cfg.navmesh_settings = nav
     body.sensor_specifications = spec
     body.action_space = {1: hs.ActionSpec("move_forward", hs.ActuationSpec(amount=.25)),
                          2: hs.ActionSpec("turn_left", hs.ActuationSpec(amount=30)),
                          3: hs.ActionSpec("turn_right", hs.ActuationSpec(amount=30))}
     sim = hs.Simulator(hs.Configuration(cfg, [body]))
-    check(sim.pathfinder.load_nav_mesh(asset["assets"]["navmesh"]["path"]), "Archived navmesh failed to load")
+    if not policy_mesh:
+        check(sim.pathfinder.load_nav_mesh(asset["assets"]["navmesh"]["path"]), "Archived navmesh failed to load")
     return sim
 
 
@@ -216,6 +223,14 @@ def run_trial(sim, ep, row, detector, out, legal, extended):
     if not boxes:
         dump(directory/"result.json", trial)
         return trial
+    return capture_cue(sim, trial, directory, row, detector, legal, extended, enc, boxes)
+
+
+def capture_cue(sim, trial, directory, row, detector, legal, extended, enc, boxes, controls=None):
+    category = row["category"]
+    agent = sim.get_agent(0)
+    obs = sim.get_sensor_observations()
+    rgb = rgb_only(obs)
     trial["acquired"] = True
     base = agent.get_state()
     base_rgb = sha(rgb.tobytes())
@@ -228,7 +243,8 @@ def run_trial(sim, ep, row, detector, out, legal, extended):
     trial["frozen_ranks"] = dict(scores=scores, chosen=selected)
     dump(directory/"before_branches.json", dict(uid=row["row_sha256"], prefix=trial["prefix"],
         source_rgb_sha256=base_rgb, source_mask_sha256=sha(mask.tobytes()), frozen_ranks=trial["frozen_ranks"]))
-    for name, commands in plans.items():
+    external = controls(depth, mask) if controls else {}
+    for name, commands in {**plans, **external}.items():
         agent.set_state(base, True)
         check(sha(rgb_only(sim.get_sensor_observations()).tobytes()) == base_rgb, "RGB prefix restoration failed")
         motions = []
@@ -252,7 +268,10 @@ def run_trial(sim, ep, row, detector, out, legal, extended):
             s["action"]!=1 or abs(s["moved_m"]-.25)<.02 for s in motions), rgb_sha256=image_hash,
             body_world=agent.get_state().position.tolist(), depth_sha256=sha(end["depth"].tobytes()),
             detections=records, legal_pixels={str(n):int(np.sum(labels==n)) for n in legal})
-        trial["branches"][name] = info
+        if name in external:
+            trial.setdefault("controls", {})[name] = info
+        else:
+            trial["branches"][name] = info
     dump(directory/"result.json", trial)
     return trial
 
