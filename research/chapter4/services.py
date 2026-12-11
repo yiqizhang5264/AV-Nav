@@ -60,6 +60,10 @@ def run(a):
             if name=="qwen":
                 cmd=json.loads(qref.read_text())["cmd"].copy()
                 cmd[cmd.index("--port")+1]=str(port)
+                prefix=Path(cmd[0]).parents[1]
+                child_env["LD_LIBRARY_PATH"]=os.pathsep.join(filter(None, (str(prefix/"lib"),
+                                                         child_env.get("LD_LIBRARY_PATH"))))
+                child_env["PATH"]=str(prefix/"bin")+os.pathsep+child_env["PATH"]
                 meta=dict(launch_source=digest(qref),model=cmd[cmd.index("--model")+1])
             else:
                 rec=json.loads((previous/(name+".json")).read_text())
