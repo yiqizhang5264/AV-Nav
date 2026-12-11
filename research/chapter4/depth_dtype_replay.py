@@ -222,6 +222,8 @@ def evaluate_case(r, a, model):
         float_candidates=(gf>.01)&hmask
         frow["semantic_gain_gate"]=dict(native=int(native_candidates.sum()),floating=int(float_candidates.sum()),
                                          disagreement=int((native_candidates!=float_candidates).sum()))
+        if getattr(a,"station",False):
+            frow["station"]=a.station(grid,K,qa,qb,st,obs_range)
         frames.append(frow)
     return dict(row_sha256=r["row_sha256"],category=r["category"],scene=r["scene"],fold=r["fold"],
                 wall_s=time.monotonic()-start,frames=frames)
@@ -230,6 +232,9 @@ def evaluate_case(r, a, model):
 def main(a):
     os.environ.update(CUDA_VISIBLE_DEVICES="",OMP_NUM_THREADS="2",OPENBLAS_NUM_THREADS="1",
                       MKL_NUM_THREADS="2",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1")
+    if a.station:
+        from depth_station import station
+        a.station=station
     os.chdir(POLICY);sys.path[:]=[str(POLICY),*filter(None,json.loads(HISTORICAL.read_text())["paths"])]
     import cv2
     import torch
@@ -259,4 +264,5 @@ def main(a):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for n in ("cases","cache","out"):p.add_argument("--"+n,type=Path,required=True)
+    p.add_argument("--station",action="store_true")
     main(p.parse_args())
