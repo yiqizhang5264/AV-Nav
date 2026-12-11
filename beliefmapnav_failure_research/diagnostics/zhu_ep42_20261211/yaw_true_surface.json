@@ -1,0 +1,652 @@
+{
+  "uid": "p53SfW6mjZe:42",
+  "step": 262,
+  "instance": 561,
+  "hfov_deg": 79.0,
+  "width": 640,
+  "height": 480,
+  "ref_catalog_sha256": "3e3d40134ac87637d96cdf2466b0fa1a298bb60bc19bf0d69c6c42a18a9b42ef",
+  "note": "Reference means the t262 frame, not every preceding frame. Voxel grid is aligned to Habitat world origin. Offscreen counts refer to held-out sofa surface samples. Left/right indicators only count forward half-space. Numbers depend on rendered pixel sampling; voxel counts do not measure exact surface area.",
+  "records": [
+    {
+      "name": "history_262",
+      "camera_translation_m": 0.0,
+      "official_depth_buffer_sha256": "b3ee9c8c6e4972c75033f33cfa546527c8b41983c61f752ec9852bc291403889",
+      "input_sha256": "4dabee146ffa538d97bcfadb313c7a9ef3750f2ddb0f520c05b2a30b9c86848c",
+      "target_pixels": 30464,
+      "finite_pixels": 30464,
+      "target_pixels_outside_reference_frustum": 0,
+      "frustum_outside_fraction_of_visible": 0.0,
+      "left_of_reference_frame": 0,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 30464,
+      "in_ref_frustum_and_project_to_sofa": 30464,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 0,
+        "0.02": 0,
+        "0.05": 0
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 5788,
+          "reference_visible": 5788,
+          "new_cell_count": 0,
+          "new_cells_with_outside_reference_ray": 0
+        },
+        "0.02": {
+          "visible": 1647,
+          "reference_visible": 1647,
+          "new_cell_count": 0,
+          "new_cells_with_outside_reference_ray": 0
+        },
+        "0.05": {
+          "visible": 341,
+          "reference_visible": 341,
+          "new_cell_count": 0,
+          "new_cells_with_outside_reference_ray": 0
+        }
+      }
+    },
+    {
+      "name": "left30",
+      "camera_translation_m": 0.0,
+      "official_depth_buffer_sha256": "e78e74c94e63e0c295a9f5614627dedf33be0e00ff275dc13ba85f520be65dae",
+      "input_sha256": "d49dbbf56036ebecffabbc065f8980b2c7db55135db472fbc203fa8f1089e5cc",
+      "target_pixels": 46734,
+      "finite_pixels": 46734,
+      "target_pixels_outside_reference_frustum": 23942,
+      "frustum_outside_fraction_of_visible": 0.512303676124449,
+      "left_of_reference_frame": 19822,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 22792,
+      "in_ref_frustum_and_project_to_sofa": 22697,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 23183,
+        "0.02": 22261,
+        "0.05": 19422
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 8242,
+          "reference_visible": 5788,
+          "new_cell_count": 2885,
+          "new_cells_with_outside_reference_ray": 2623
+        },
+        "0.02": {
+          "visible": 2364,
+          "reference_visible": 1647,
+          "new_cell_count": 765,
+          "new_cells_with_outside_reference_ray": 734
+        },
+        "0.05": {
+          "visible": 500,
+          "reference_visible": 341,
+          "new_cell_count": 160,
+          "new_cells_with_outside_reference_ray": 156
+        }
+      }
+    },
+    {
+      "name": "left60",
+      "camera_translation_m": 0.0,
+      "official_depth_buffer_sha256": "76a2ebd52c62ce83140fe02efb957f96ba1a98d6f95b5808c23226e51ffba9c1",
+      "input_sha256": "3e2bbd0c38af1f6942165c214d02a3ac0f93d9e3d9eebd36a0aea33733c50bed",
+      "target_pixels": 69277,
+      "finite_pixels": 69277,
+      "target_pixels_outside_reference_frustum": 47292,
+      "frustum_outside_fraction_of_visible": 0.6826508076273511,
+      "left_of_reference_frame": 34210,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 11442,
+      "in_ref_frustum": 21985,
+      "in_ref_frustum_and_project_to_sofa": 21935,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 46682,
+        "0.02": 45983,
+        "0.05": 44078
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 7412,
+          "reference_visible": 5788,
+          "new_cell_count": 4517,
+          "new_cells_with_outside_reference_ray": 4401
+        },
+        "0.02": {
+          "visible": 2090,
+          "reference_visible": 1647,
+          "new_cell_count": 1250,
+          "new_cells_with_outside_reference_ray": 1234
+        },
+        "0.05": {
+          "visible": 456,
+          "reference_visible": 341,
+          "new_cell_count": 267,
+          "new_cells_with_outside_reference_ray": 267
+        }
+      }
+    },
+    {
+      "name": "right30",
+      "camera_translation_m": 0.0,
+      "official_depth_buffer_sha256": "9f14f5c5629e7418d1f4c93e2b67082354d7a837c77add5a59c719b70c31987d",
+      "input_sha256": "4e264fb2040eb079bcedc8a19eaac8a50b9a91b310fccbf9795b9ba77fbd3524",
+      "target_pixels": 0,
+      "finite_pixels": 0,
+      "target_pixels_outside_reference_frustum": 0,
+      "frustum_outside_fraction_of_visible": null,
+      "left_of_reference_frame": 0,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 0,
+      "in_ref_frustum_and_project_to_sofa": 0,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 0,
+        "0.02": 0,
+        "0.05": 0
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 0,
+          "reference_visible": 5788,
+          "new_cell_count": 0,
+          "new_cells_with_outside_reference_ray": 0
+        },
+        "0.02": {
+          "visible": 0,
+          "reference_visible": 1647,
+          "new_cell_count": 0,
+          "new_cells_with_outside_reference_ray": 0
+        },
+        "0.05": {
+          "visible": 0,
+          "reference_visible": 341,
+          "new_cell_count": 0,
+          "new_cells_with_outside_reference_ray": 0
+        }
+      }
+    },
+    {
+      "name": "right60",
+      "camera_translation_m": 0.0,
+      "official_depth_buffer_sha256": "175478c01a3dd43a527e3b00d20f2d6c171a931cae9af4435f9ab65036223bac",
+      "input_sha256": "aff550676ad8a5382e4a8695c7ba8e69d0cf0b7849232aae5c18c0b78aaccec4",
+      "target_pixels": 0,
+      "finite_pixels": 0,
+      "target_pixels_outside_reference_frustum": 0,
+      "frustum_outside_fraction_of_visible": null,
+      "left_of_reference_frame": 0,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 0,
+      "in_ref_frustum_and_project_to_sofa": 0,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 0,
+        "0.02": 0,
+        "0.05": 0
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 0,
+          "reference_visible": 5788,
+          "new_cell_count": 0,
+          "new_cells_with_outside_reference_ray": 0
+        },
+        "0.02": {
+          "visible": 0,
+          "reference_visible": 1647,
+          "new_cell_count": 0,
+          "new_cells_with_outside_reference_ray": 0
+        },
+        "0.05": {
+          "visible": 0,
+          "reference_visible": 341,
+          "new_cell_count": 0,
+          "new_cells_with_outside_reference_ray": 0
+        }
+      }
+    },
+    {
+      "name": "original_forward",
+      "camera_translation_m": 0.25000005571794137,
+      "official_depth_buffer_sha256": "243f685b4440ce21c07ba631cfd1241690b817f1b2da6740e6142e618f1d7650",
+      "input_sha256": "2c79d7144dae874d970197e116a9ed2ad519737282068d570ababdf59750fef1",
+      "target_pixels": 28227,
+      "finite_pixels": 28227,
+      "target_pixels_outside_reference_frustum": 0,
+      "frustum_outside_fraction_of_visible": 0.0,
+      "left_of_reference_frame": 0,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 28227,
+      "in_ref_frustum_and_project_to_sofa": 28007,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 93,
+        "0.02": 27,
+        "0.05": 0
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 4366,
+          "reference_visible": 5788,
+          "new_cell_count": 417,
+          "new_cells_with_outside_reference_ray": 0
+        },
+        "0.02": {
+          "visible": 1238,
+          "reference_visible": 1647,
+          "new_cell_count": 65,
+          "new_cells_with_outside_reference_ray": 0
+        },
+        "0.05": {
+          "visible": 254,
+          "reference_visible": 341,
+          "new_cell_count": 6,
+          "new_cells_with_outside_reference_ray": 0
+        }
+      }
+    },
+    {
+      "name": "retreat1_same",
+      "camera_translation_m": 0.25000005571794137,
+      "official_depth_buffer_sha256": "d81f5619161d72d0aeb2a29ebb9b3395b10437dd2caa6bf5bb6b9c8145f04b8a",
+      "input_sha256": "a9c72ea4fe97789965cf87ec441efb7b665a1c314f2aede396917907461df928",
+      "target_pixels": 32015,
+      "finite_pixels": 32015,
+      "target_pixels_outside_reference_frustum": 15326,
+      "frustum_outside_fraction_of_visible": 0.4787131032328596,
+      "left_of_reference_frame": 9976,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 16689,
+      "in_ref_frustum_and_project_to_sofa": 16637,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 14726,
+        "0.02": 14010,
+        "0.05": 11745
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 6941,
+          "reference_visible": 5788,
+          "new_cell_count": 1914,
+          "new_cells_with_outside_reference_ray": 1745
+        },
+        "0.02": {
+          "visible": 2059,
+          "reference_visible": 1647,
+          "new_cell_count": 487,
+          "new_cells_with_outside_reference_ray": 471
+        },
+        "0.05": {
+          "visible": 424,
+          "reference_visible": 341,
+          "new_cell_count": 94,
+          "new_cells_with_outside_reference_ray": 94
+        }
+      }
+    },
+    {
+      "name": "retreat1_left",
+      "camera_translation_m": 0.25000005571794137,
+      "official_depth_buffer_sha256": "48115aacc664352c11b6f8c45b4b2395cec3a337432db8937e463d60eb63a04e",
+      "input_sha256": "b94a91007d7b6046cd104914b943e492ab85d191bb29234270765f8edd725d13",
+      "target_pixels": 48869,
+      "finite_pixels": 48869,
+      "target_pixels_outside_reference_frustum": 34398,
+      "frustum_outside_fraction_of_visible": 0.7038818064621744,
+      "left_of_reference_frame": 29106,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 14471,
+      "in_ref_frustum_and_project_to_sofa": 14418,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 33970,
+        "0.02": 33462,
+        "0.05": 31891
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 9676,
+          "reference_visible": 5788,
+          "new_cell_count": 4777,
+          "new_cells_with_outside_reference_ray": 4587
+        },
+        "0.02": {
+          "visible": 2829,
+          "reference_visible": 1647,
+          "new_cell_count": 1280,
+          "new_cells_with_outside_reference_ray": 1261
+        },
+        "0.05": {
+          "visible": 596,
+          "reference_visible": 341,
+          "new_cell_count": 265,
+          "new_cells_with_outside_reference_ray": 264
+        }
+      }
+    },
+    {
+      "name": "retreat2_same",
+      "camera_translation_m": 0.5000001114358827,
+      "official_depth_buffer_sha256": "a1c0f7314581e862118bfd6030354940eab16572e88887826707dd19cad6b684",
+      "input_sha256": "4f460cda7605065b69fd69761906add4de172e9997b9ebe0a2353626e17fca20",
+      "target_pixels": 34245,
+      "finite_pixels": 34245,
+      "target_pixels_outside_reference_frustum": 23796,
+      "frustum_outside_fraction_of_visible": 0.6948751642575558,
+      "left_of_reference_frame": 19175,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 10449,
+      "in_ref_frustum_and_project_to_sofa": 10425,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 23465,
+        "0.02": 23086,
+        "0.05": 21892
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 8542,
+          "reference_visible": 5788,
+          "new_cell_count": 4109,
+          "new_cells_with_outside_reference_ray": 3974
+        },
+        "0.02": {
+          "visible": 2632,
+          "reference_visible": 1647,
+          "new_cell_count": 1112,
+          "new_cells_with_outside_reference_ray": 1097
+        },
+        "0.05": {
+          "visible": 542,
+          "reference_visible": 341,
+          "new_cell_count": 219,
+          "new_cells_with_outside_reference_ray": 217
+        }
+      }
+    },
+    {
+      "name": "retreat2_left",
+      "camera_translation_m": 0.5000001114358827,
+      "official_depth_buffer_sha256": "3911c787e161d72ca5333ab9d5bd4473b18969db9d4f0a5b031f38c142325a5f",
+      "input_sha256": "646a6aa4a38bcc52d65ab4fb4586355174a1f4579b6efa9ca66d9d122aa37367",
+      "target_pixels": 59587,
+      "finite_pixels": 59587,
+      "target_pixels_outside_reference_frustum": 49639,
+      "frustum_outside_fraction_of_visible": 0.8330508332354373,
+      "left_of_reference_frame": 28309,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 16926,
+      "in_ref_frustum": 9948,
+      "in_ref_frustum_and_project_to_sofa": 9918,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 49369,
+        "0.02": 49058,
+        "0.05": 48099
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 13091,
+          "reference_visible": 5788,
+          "new_cell_count": 8623,
+          "new_cells_with_outside_reference_ray": 8479
+        },
+        "0.02": {
+          "visible": 3928,
+          "reference_visible": 1647,
+          "new_cell_count": 2426,
+          "new_cells_with_outside_reference_ray": 2414
+        },
+        "0.05": {
+          "visible": 796,
+          "reference_visible": 341,
+          "new_cell_count": 477,
+          "new_cells_with_outside_reference_ray": 475
+        }
+      }
+    },
+    {
+      "name": "retreat4_same",
+      "camera_translation_m": 1.0000002228717655,
+      "official_depth_buffer_sha256": "67b738a237dfee42449b9c373bdfbbd0eb31842903d2a24e55442eeef20dd863",
+      "input_sha256": "4a1508cb82ec6463bb67352c0225f7652f8e5ccbaa5f36dd0dfe53e763d498c6",
+      "target_pixels": 33488,
+      "finite_pixels": 33488,
+      "target_pixels_outside_reference_frustum": 28364,
+      "frustum_outside_fraction_of_visible": 0.846989966555184,
+      "left_of_reference_frame": 17239,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 8510,
+      "in_ref_frustum": 5124,
+      "in_ref_frustum_and_project_to_sofa": 5108,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 28242,
+        "0.02": 28084,
+        "0.05": 27607
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 10127,
+          "reference_visible": 5788,
+          "new_cell_count": 6924,
+          "new_cells_with_outside_reference_ray": 6855
+        },
+        "0.02": {
+          "visible": 3507,
+          "reference_visible": 1647,
+          "new_cell_count": 2135,
+          "new_cells_with_outside_reference_ray": 2119
+        },
+        "0.05": {
+          "visible": 736,
+          "reference_visible": 341,
+          "new_cell_count": 420,
+          "new_cells_with_outside_reference_ray": 420
+        }
+      }
+    },
+    {
+      "name": "retreat4_left",
+      "camera_translation_m": 1.0000002228717655,
+      "official_depth_buffer_sha256": "57b108f22c490b54edbf7c6ef86336ba2cc964d1ac513a13ec1bd9bea996acc8",
+      "input_sha256": "e501f69f91f87409e37f46dbb63f2bcdf25d768bc498b66ae48ec729ed6216c2",
+      "target_pixels": 42942,
+      "finite_pixels": 42942,
+      "target_pixels_outside_reference_frustum": 37467,
+      "frustum_outside_fraction_of_visible": 0.872502445158586,
+      "left_of_reference_frame": 16049,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 18822,
+      "in_ref_frustum": 5475,
+      "in_ref_frustum_and_project_to_sofa": 5462,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 37347,
+        "0.02": 37192,
+        "0.05": 36726
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 14222,
+          "reference_visible": 5788,
+          "new_cell_count": 10871,
+          "new_cells_with_outside_reference_ray": 10787
+        },
+        "0.02": {
+          "visible": 4717,
+          "reference_visible": 1647,
+          "new_cell_count": 3361,
+          "new_cells_with_outside_reference_ray": 3340
+        },
+        "0.05": {
+          "visible": 988,
+          "reference_visible": 341,
+          "new_cell_count": 674,
+          "new_cells_with_outside_reference_ray": 671
+        }
+      }
+    },
+    {
+      "name": "side_left1",
+      "camera_translation_m": 0.2499998916827458,
+      "official_depth_buffer_sha256": "dc67f53702763829bf1eaf782c65e7ac6ad4976ce7293dfe41b8a7c12cf5fe4f",
+      "input_sha256": "a55284f3c1400ea4943fb625052e8821528665a1784993dfa9ae48eb861f830d",
+      "target_pixels": 40980,
+      "finite_pixels": 40980,
+      "target_pixels_outside_reference_frustum": 17243,
+      "frustum_outside_fraction_of_visible": 0.4207662274280137,
+      "left_of_reference_frame": 16761,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 23737,
+      "in_ref_frustum_and_project_to_sofa": 23705,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 16653,
+        "0.02": 16008,
+        "0.05": 14383
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 6841,
+          "reference_visible": 5788,
+          "new_cell_count": 2001,
+          "new_cells_with_outside_reference_ray": 1817
+        },
+        "0.02": {
+          "visible": 2000,
+          "reference_visible": 1647,
+          "new_cell_count": 547,
+          "new_cells_with_outside_reference_ray": 517
+        },
+        "0.05": {
+          "visible": 424,
+          "reference_visible": 341,
+          "new_cell_count": 114,
+          "new_cells_with_outside_reference_ray": 111
+        }
+      }
+    },
+    {
+      "name": "side_left2",
+      "camera_translation_m": 0.30911209066093703,
+      "official_depth_buffer_sha256": "22f8e587e0625cca7921165b507a94dedbac160521befd30c30e949c6e25ac74",
+      "input_sha256": "09665d80e6e1ad92448741c6838c92b7f8128c432dd8a036b0aff823b3829d76",
+      "target_pixels": 39522,
+      "finite_pixels": 39522,
+      "target_pixels_outside_reference_frustum": 16185,
+      "frustum_outside_fraction_of_visible": 0.40951874905116137,
+      "left_of_reference_frame": 16090,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 23337,
+      "in_ref_frustum_and_project_to_sofa": 23302,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 15705,
+        "0.02": 15175,
+        "0.05": 13689
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 6383,
+          "reference_visible": 5788,
+          "new_cell_count": 1850,
+          "new_cells_with_outside_reference_ray": 1660
+        },
+        "0.02": {
+          "visible": 1841,
+          "reference_visible": 1647,
+          "new_cell_count": 487,
+          "new_cells_with_outside_reference_ray": 467
+        },
+        "0.05": {
+          "visible": 404,
+          "reference_visible": 341,
+          "new_cell_count": 108,
+          "new_cells_with_outside_reference_ray": 107
+        }
+      }
+    },
+    {
+      "name": "side_right1",
+      "camera_translation_m": 0.2499998916827458,
+      "official_depth_buffer_sha256": "a748cc202f722717f046e066faa4f997ce62b5b7457120e4a14a07154bd7ad51",
+      "input_sha256": "4eed1c5d0a4d1027ecda31ce05906275474acf293691a2df63d914fdc579a080",
+      "target_pixels": 47544,
+      "finite_pixels": 47544,
+      "target_pixels_outside_reference_frustum": 26752,
+      "frustum_outside_fraction_of_visible": 0.5626787817600538,
+      "left_of_reference_frame": 18960,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 20792,
+      "in_ref_frustum_and_project_to_sofa": 20613,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 26224,
+        "0.02": 25368,
+        "0.05": 22853
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 8911,
+          "reference_visible": 5788,
+          "new_cell_count": 3622,
+          "new_cells_with_outside_reference_ray": 3235
+        },
+        "0.02": {
+          "visible": 2581,
+          "reference_visible": 1647,
+          "new_cell_count": 988,
+          "new_cells_with_outside_reference_ray": 898
+        },
+        "0.05": {
+          "visible": 530,
+          "reference_visible": 341,
+          "new_cell_count": 197,
+          "new_cells_with_outside_reference_ray": 185
+        }
+      }
+    },
+    {
+      "name": "side_right2",
+      "camera_translation_m": 0.4999997833654916,
+      "official_depth_buffer_sha256": "e8a2fbc7c71c62992073efc52d2f2e763b31a77e1ecd545f5e3646e316e7f5c6",
+      "input_sha256": "9450fd0422a1b82e1d7c280ee8affceb6fdcb2b74c7e55ef3521f969a7ae32ca",
+      "target_pixels": 44138,
+      "finite_pixels": 44138,
+      "target_pixels_outside_reference_frustum": 25111,
+      "frustum_outside_fraction_of_visible": 0.56892020481218,
+      "left_of_reference_frame": 14487,
+      "right_of_reference_frame": 0,
+      "behind_ref_camera": 0,
+      "in_ref_frustum": 19027,
+      "in_ref_frustum_and_project_to_sofa": 18734,
+      "target_pixels_beyond_ref_distance": {
+        "0.01": 24998,
+        "0.02": 24167,
+        "0.05": 21895
+      },
+      "voxels": {
+        "0.01": {
+          "visible": 9248,
+          "reference_visible": 5788,
+          "new_cell_count": 4126,
+          "new_cells_with_outside_reference_ray": 3598
+        },
+        "0.02": {
+          "visible": 2738,
+          "reference_visible": 1647,
+          "new_cell_count": 1159,
+          "new_cells_with_outside_reference_ray": 1021
+        },
+        "0.05": {
+          "visible": 565,
+          "reference_visible": 341,
+          "new_cell_count": 232,
+          "new_cells_with_outside_reference_ray": 207
+        }
+      }
+    }
+  ]
+}

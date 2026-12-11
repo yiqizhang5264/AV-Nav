@@ -1,0 +1,1683 @@
+{
+  "episode": "p53SfW6mjZe:42",
+  "t": 262,
+  "current_points": 2754,
+  "samples": 16,
+  "camera_axes": "world Y up, negative camera Z forward; pinhole nearest-pixel lookup",
+  "input_sha256": "057cd053e7bfbf4ae6b7400f16636e102e81a22d9d88bfad9d16b46f9e0303ea",
+  "depth_sha256": "b3ee9c8c6e4972c75033f33cfa546527c8b41983c61f752ec9852bc291403889",
+  "mask_sha256": "5184701e44cb841669af5b4a22f1e118adbeebf5d5e93305cca46e6da1ffa1cf",
+  "classification": [
+    "out_of_view",
+    "unknown_depth",
+    "free_mask",
+    "free_nonmask",
+    "same_mask",
+    "same_nonmask",
+    "behind_mask",
+    "behind_nonmask"
+  ],
+  "convention": "Only pure-yaw candidates share the source eye. Behind observed first depth is invisible there; for translated views it is unknown. Outside the original frustum is always retained. association additionally withholds contact with current nonmask pixels as a sensitivity to the predicted mask, not semantic truth. Per-ray scores count no hits as zero; a per-hit mean is undefined for an empty scan.",
+  "thresholds_m": {
+    "0.02": {
+      "views": {
+        "left30": {
+          "counts": {
+            "out_of_view": 12631,
+            "unknown_depth": 0,
+            "free_mask": 169,
+            "free_nonmask": 6934,
+            "same_mask": 4588,
+            "same_nonmask": 191,
+            "behind_mask": 155,
+            "behind_nonmask": 243
+          },
+          "weights": {
+            "out_of_view": 11306.82104935973,
+            "unknown_depth": 0.0,
+            "free_mask": 118.12763348289205,
+            "free_nonmask": 8791.067883109225,
+            "same_mask": 2.0626322946866296,
+            "same_nonmask": 30.793390569563115,
+            "behind_mask": 1.0747640675730339,
+            "behind_nonmask": 114.57027399420988
+          },
+          "scores": {
+            "original_mean": 0.8155147279394104,
+            "original_per_ray": 0.4143171717707902,
+            "depth_mean": 0.6485802873303934,
+            "depth_per_ray": 0.23070632064257773,
+            "association_mean": 0.6539835837540374,
+            "association_per_ray": 0.23007982750761752
+          }
+        },
+        "left60": {
+          "counts": {
+            "out_of_view": 10068,
+            "unknown_depth": 0,
+            "free_mask": 130,
+            "free_nonmask": 2470,
+            "same_mask": 5174,
+            "same_nonmask": 51,
+            "behind_mask": 296,
+            "behind_nonmask": 3
+          },
+          "weights": {
+            "out_of_view": 7913.186492014317,
+            "unknown_depth": 0.0,
+            "free_mask": 139.5554079564461,
+            "free_nonmask": 2161.2259799205326,
+            "same_mask": 2.08089213660396,
+            "same_nonmask": 0.16579546475572868,
+            "behind_mask": 1.5951159340987686,
+            "behind_nonmask": 0.2004682382403819
+          },
+          "scores": {
+            "original_mean": 0.5599897779840455,
+            "original_per_ray": 0.207885948723653,
+            "depth_mean": 0.5162259774580721,
+            "depth_per_ray": 0.16103990030142568,
+            "association_mean": 0.5179386758340672,
+            "association_per_ray": 0.16103652718406003
+          }
+        },
+        "right30": {
+          "counts": {
+            "out_of_view": 0,
+            "unknown_depth": 0,
+            "free_mask": 0,
+            "free_nonmask": 3571,
+            "same_mask": 0,
+            "same_nonmask": 30,
+            "behind_mask": 0,
+            "behind_nonmask": 89
+          },
+          "weights": {
+            "out_of_view": 0.0,
+            "unknown_depth": 0.0,
+            "free_mask": 0.0,
+            "free_nonmask": 6010.838717105824,
+            "same_mask": 0.0,
+            "same_nonmask": 28.537986609664962,
+            "behind_mask": 0.0,
+            "behind_nonmask": 120.34952426920431
+          },
+          "scores": {
+            "original_mean": 1.6413416567586991,
+            "original_per_ray": 0.12531995092742296,
+            "depth_mean": null,
+            "depth_per_ray": 0.000580606823927103,
+            "association_mean": null,
+            "association_per_ray": 0.0
+          }
+        },
+        "right60": {
+          "counts": {
+            "out_of_view": 0,
+            "unknown_depth": 0,
+            "free_mask": 0,
+            "free_nonmask": 0,
+            "same_mask": 0,
+            "same_nonmask": 0,
+            "behind_mask": 0,
+            "behind_nonmask": 0
+          },
+          "weights": {
+            "out_of_view": 0.0,
+            "unknown_depth": 0.0,
+            "free_mask": 0.0,
+            "free_nonmask": 0.0,
+            "same_mask": 0.0,
+            "same_nonmask": 0.0,
+            "behind_mask": 0.0,
+            "behind_nonmask": 0.0
+          },
+          "scores": {
+            "original_mean": null,
+            "original_per_ray": 0.0,
+            "depth_mean": null,
+            "depth_per_ray": 0.0,
+            "association_mean": null,
+            "association_per_ray": 0.0
+          }
+        },
+        "original_forward": {
+          "counts": {
+            "out_of_view": 0,
+            "unknown_depth": 0,
+            "free_mask": 151,
+            "free_nonmask": 9259,
+            "same_mask": 5825,
+            "same_nonmask": 152,
+            "behind_mask": 507,
+            "behind_nonmask": 140
+          },
+          "weights": {
+            "out_of_view": 0.0,
+            "unknown_depth": 0.0,
+            "free_mask": 44.66434419866083,
+            "free_nonmask": 12557.209638573846,
+            "same_mask": 2.951971229937346,
+            "same_nonmask": 28.418017281162598,
+            "behind_mask": 6.092561609673237,
+            "behind_nonmask": 87.60150476936312
+          },
+          "scores": {
+            "original_mean": 0.7426233182311983,
+            "original_per_ray": 0.25893021723760257,
+            "depth_mean": 0.018661177258177626,
+            "depth_per_ray": 0.002544434710492682,
+            "association_mean": 0.014750655968096268,
+            "association_per_ray": 0.0019662686688023626
+          }
+        },
+        "retreat1_same": {
+          "counts": {
+            "out_of_view": 5535,
+            "unknown_depth": 0,
+            "free_mask": 105,
+            "free_nonmask": 4646,
+            "same_mask": 3791,
+            "same_nonmask": 79,
+            "behind_mask": 122,
+            "behind_nonmask": 311
+          },
+          "weights": {
+            "out_of_view": 1799.8703763723481,
+            "unknown_depth": 0.0,
+            "free_mask": 54.910823131160065,
+            "free_nonmask": 4584.185568111805,
+            "same_mask": 1.5973406147153686,
+            "same_nonmask": 33.78154729457625,
+            "behind_mask": 0.3052649746134867,
+            "behind_nonmask": 240.93242571310134
+          },
+          "scores": {
+            "original_mean": 0.45946691831593534,
+            "original_per_ray": 0.1366288929486556,
+            "depth_mean": 0.21003010806891298,
+            "depth_per_ray": 0.04224623524921376,
+            "association_mean": 0.20825155450280297,
+            "association_per_ray": 0.04155894791005002
+          }
+        },
+        "retreat1_left": {
+          "counts": {
+            "out_of_view": 11581,
+            "unknown_depth": 0,
+            "free_mask": 111,
+            "free_nonmask": 4947,
+            "same_mask": 3002,
+            "same_nonmask": 118,
+            "behind_mask": 110,
+            "behind_nonmask": 357
+          },
+          "weights": {
+            "out_of_view": 10920.862709611398,
+            "unknown_depth": 0.0,
+            "free_mask": 51.30761341201214,
+            "free_nonmask": 5445.837391152691,
+            "same_mask": 1.2805007995392068,
+            "same_nonmask": 50.647026186939804,
+            "behind_mask": 0.1811687155796343,
+            "behind_nonmask": 272.8509941147446
+          },
+          "scores": {
+            "original_mean": 0.826266374128116,
+            "original_per_ray": 0.34063654386378794,
+            "depth_mean": 0.7381737640413033,
+            "depth_per_ray": 0.22879684243628334,
+            "association_mean": 0.7405354017013515,
+            "association_per_ray": 0.22776642605064412
+          }
+        },
+        "retreat2_same": {
+          "counts": {
+            "out_of_view": 8220,
+            "unknown_depth": 0,
+            "free_mask": 54,
+            "free_nonmask": 3388,
+            "same_mask": 2377,
+            "same_nonmask": 55,
+            "behind_mask": 79,
+            "behind_nonmask": 229
+          },
+          "weights": {
+            "out_of_view": 3483.600566465396,
+            "unknown_depth": 0.0,
+            "free_mask": 28.04874683694249,
+            "free_nonmask": 3095.0814041469057,
+            "same_mask": 0.992566875027986,
+            "same_nonmask": 21.58883561960266,
+            "behind_mask": 0.1252410794998558,
+            "behind_nonmask": 182.01552277300243
+          },
+          "scores": {
+            "original_mean": 0.47215931111589177,
+            "original_per_ray": 0.1385793636840083,
+            "depth_mean": 0.33545726782276536,
+            "depth_per_ray": 0.07503911809921322,
+            "association_mean": 0.3351163425519179,
+            "association_per_ray": 0.07459989211411389
+          }
+        },
+        "retreat2_left": {
+          "counts": {
+            "out_of_view": 10738,
+            "unknown_depth": 0,
+            "free_mask": 52,
+            "free_nonmask": 3791,
+            "same_mask": 2135,
+            "same_nonmask": 75,
+            "behind_mask": 33,
+            "behind_nonmask": 335
+          },
+          "weights": {
+            "out_of_view": 10904.876578395051,
+            "unknown_depth": 0.0,
+            "free_mask": 30.478245162037943,
+            "free_nonmask": 3953.9498531750305,
+            "same_mask": 0.9855312935768549,
+            "same_nonmask": 46.386957003504165,
+            "behind_mask": 0.028313853709903743,
+            "behind_nonmask": 324.48056770646735
+          },
+          "scores": {
+            "original_mean": 0.888676950728737,
+            "original_per_ray": 0.3104896249713009,
+            "depth_mean": 0.8445137318372549,
+            "depth_per_ray": 0.2294262277883364,
+            "association_mean": 0.8457984585132772,
+            "association_per_ray": 0.22848248273211277
+          }
+        },
+        "retreat4_same": {
+          "counts": {
+            "out_of_view": 10520,
+            "unknown_depth": 0,
+            "free_mask": 34,
+            "free_nonmask": 1917,
+            "same_mask": 1262,
+            "same_nonmask": 39,
+            "behind_mask": 21,
+            "behind_nonmask": 152
+          },
+          "weights": {
+            "out_of_view": 11362.105042404832,
+            "unknown_depth": 0.0,
+            "free_mask": 11.42024087262878,
+            "free_nonmask": 1766.8732931977968,
+            "same_mask": 0.588341198165974,
+            "same_nonmask": 22.772100120899076,
+            "behind_mask": 0.10028467192325233,
+            "behind_nonmask": 137.7964403898283
+          },
+          "scores": {
+            "original_mean": 0.953450254711314,
+            "original_per_ray": 0.27062287888297676,
+            "depth_mean": 0.960035685809516,
+            "depth_per_ray": 0.23444340431285904,
+            "association_mean": 0.961257830520044,
+            "association_per_ray": 0.23398010474985248
+          }
+        },
+        "retreat4_left": {
+          "counts": {
+            "out_of_view": 9379,
+            "unknown_depth": 0,
+            "free_mask": 26,
+            "free_nonmask": 2334,
+            "same_mask": 1221,
+            "same_nonmask": 64,
+            "behind_mask": 19,
+            "behind_nonmask": 190
+          },
+          "weights": {
+            "out_of_view": 12552.46752790434,
+            "unknown_depth": 0.0,
+            "free_mask": 15.193898076153726,
+            "free_nonmask": 2316.03273648591,
+            "same_mask": 0.5647996221654005,
+            "same_nonmask": 25.355324729559623,
+            "behind_mask": 0.037435844508259576,
+            "behind_nonmask": 175.51698960977376
+          },
+          "scores": {
+            "original_mean": 1.1392204632041503,
+            "original_per_ray": 0.3069085431370527,
+            "depth_mean": 1.1719304979048641,
+            "depth_per_ray": 0.2594796158388336,
+            "association_mean": 1.1765212518280141,
+            "association_per_ray": 0.2589637604366209
+          }
+        },
+        "side_left1": {
+          "counts": {
+            "out_of_view": 13620,
+            "unknown_depth": 0,
+            "free_mask": 119,
+            "free_nonmask": 5131,
+            "same_mask": 5126,
+            "same_nonmask": 85,
+            "behind_mask": 153,
+            "behind_nonmask": 74
+          },
+          "weights": {
+            "out_of_view": 13525.101312917759,
+            "unknown_depth": 0.0,
+            "free_mask": 104.8443799542882,
+            "free_nonmask": 3869.7618394939436,
+            "same_mask": 2.144195731487764,
+            "same_nonmask": 15.268310838327388,
+            "behind_mask": 0.24377557563470686,
+            "behind_nonmask": 28.84194960665535
+          },
+          "scores": {
+            "original_mean": 0.719797952880779,
+            "original_per_ray": 0.35697847013586614,
+            "depth_mean": 0.7077521912213749,
+            "depth_per_ray": 0.2761148995904513,
+            "association_mean": 0.7101237516202052,
+            "association_per_ray": 0.275804265011221
+          }
+        },
+        "side_left2": {
+          "counts": {
+            "out_of_view": 15679,
+            "unknown_depth": 0,
+            "free_mask": 4,
+            "free_nonmask": 3800,
+            "same_mask": 4741,
+            "same_nonmask": 103,
+            "behind_mask": 223,
+            "behind_nonmask": 4
+          },
+          "weights": {
+            "out_of_view": 16679.522115976804,
+            "unknown_depth": 0.0,
+            "free_mask": 0.010640535929055383,
+            "free_nonmask": 2200.1624041194764,
+            "same_mask": 1.9640445023720545,
+            "same_nonmask": 0.5284836707770372,
+            "behind_mask": 0.3754525427811578,
+            "behind_nonmask": 0.9985144495569162
+          },
+          "scores": {
+            "original_mean": 0.7646855814602396,
+            "original_per_ray": 0.3841870454060404,
+            "depth_mean": 0.79649373622685,
+            "depth_per_ray": 0.33942441022018005,
+            "association_mean": 0.8004565070992119,
+            "association_per_ray": 0.33941365819237296
+          }
+        },
+        "side_right1": {
+          "counts": {
+            "out_of_view": 10800,
+            "unknown_depth": 0,
+            "free_mask": 178,
+            "free_nonmask": 5780,
+            "same_mask": 4141,
+            "same_nonmask": 178,
+            "behind_mask": 293,
+            "behind_nonmask": 408
+          },
+          "weights": {
+            "out_of_view": 7241.909039033881,
+            "unknown_depth": 0.0,
+            "free_mask": 75.86298000353628,
+            "free_nonmask": 6537.078900866599,
+            "same_mask": 1.938772209869624,
+            "same_nonmask": 69.07164923974628,
+            "behind_mask": 3.0121088701464633,
+            "behind_nonmask": 247.46561261762892
+          },
+          "scores": {
+            "original_mean": 0.6504558721828344,
+            "original_per_ray": 0.2884183565845013,
+            "depth_mean": 0.47666861987109604,
+            "depth_per_ray": 0.1538777095941421,
+            "association_mean": 0.477673309580078,
+            "association_per_ray": 0.15247244329287774
+          }
+        },
+        "side_right2": {
+          "counts": {
+            "out_of_view": 8977,
+            "unknown_depth": 0,
+            "free_mask": 195,
+            "free_nonmask": 5154,
+            "same_mask": 3697,
+            "same_nonmask": 171,
+            "behind_mask": 330,
+            "behind_nonmask": 472
+          },
+          "weights": {
+            "out_of_view": 4578.098499774196,
+            "unknown_depth": 0.0,
+            "free_mask": 48.39469608513548,
+            "free_nonmask": 5360.585970369564,
+            "same_mask": 1.800226542259714,
+            "same_nonmask": 64.83943370958774,
+            "behind_mask": 4.704878280630536,
+            "behind_nonmask": 339.2157268324119
+          },
+          "scores": {
+            "original_mean": 0.5469189971276476,
+            "original_per_ray": 0.21154051577949595,
+            "depth_mean": 0.364772615499944,
+            "depth_per_ray": 0.10149452240273206,
+            "association_mean": 0.36452486225215663,
+            "association_per_ray": 0.10017536074685665
+          }
+        }
+      },
+      "ranks": {
+        "original_mean": [
+          "right30",
+          "retreat4_left",
+          "retreat4_same",
+          "retreat2_left",
+          "retreat1_left",
+          "left30",
+          "side_left2",
+          "original_forward",
+          "side_left1",
+          "side_right1",
+          "left60",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same"
+        ],
+        "original_per_ray": [
+          "left30",
+          "side_left2",
+          "side_left1",
+          "retreat1_left",
+          "retreat2_left",
+          "retreat4_left",
+          "side_right1",
+          "retreat4_same",
+          "original_forward",
+          "side_right2",
+          "left60",
+          "retreat2_same",
+          "retreat1_same",
+          "right30",
+          "right60"
+        ],
+        "depth_mean": [
+          "retreat4_left",
+          "retreat4_same",
+          "retreat2_left",
+          "side_left2",
+          "retreat1_left",
+          "side_left1",
+          "left30",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward"
+        ],
+        "depth_per_ray": [
+          "side_left2",
+          "side_left1",
+          "retreat4_left",
+          "retreat4_same",
+          "left30",
+          "retreat2_left",
+          "retreat1_left",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward",
+          "right30",
+          "right60"
+        ],
+        "association_mean": [
+          "retreat4_left",
+          "retreat4_same",
+          "retreat2_left",
+          "side_left2",
+          "retreat1_left",
+          "side_left1",
+          "left30",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward"
+        ],
+        "association_per_ray": [
+          "side_left2",
+          "side_left1",
+          "retreat4_left",
+          "retreat4_same",
+          "left30",
+          "retreat2_left",
+          "retreat1_left",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward",
+          "right30",
+          "right60"
+        ]
+      }
+    },
+    "0.05": {
+      "views": {
+        "left30": {
+          "counts": {
+            "out_of_view": 12631,
+            "unknown_depth": 0,
+            "free_mask": 117,
+            "free_nonmask": 6846,
+            "same_mask": 4727,
+            "same_nonmask": 341,
+            "behind_mask": 68,
+            "behind_nonmask": 181
+          },
+          "weights": {
+            "out_of_view": 11306.82104935973,
+            "unknown_depth": 0.0,
+            "free_mask": 117.99440448680225,
+            "free_nonmask": 8746.98213507487,
+            "same_mask": 2.3571420303470227,
+            "same_nonmask": 101.36657563088316,
+            "behind_mask": 0.9134833280024516,
+            "behind_nonmask": 88.08283696724432
+          },
+          "scores": {
+            "original_mean": 0.8155147279394104,
+            "original_per_ray": 0.4143171717707902,
+            "depth_mean": 0.641953227415266,
+            "depth_per_ray": 0.23214812758424808,
+            "association_mean": 0.6487251148236263,
+            "association_per_ray": 0.23008581932352862
+          }
+        },
+        "left60": {
+          "counts": {
+            "out_of_view": 10068,
+            "unknown_depth": 0,
+            "free_mask": 123,
+            "free_nonmask": 2469,
+            "same_mask": 5334,
+            "same_nonmask": 53,
+            "behind_mask": 143,
+            "behind_nonmask": 2
+          },
+          "weights": {
+            "out_of_view": 7913.186492014317,
+            "unknown_depth": 0.0,
+            "free_mask": 139.51929305469812,
+            "free_nonmask": 2161.2244702486764,
+            "same_mask": 2.385048337220548,
+            "same_nonmask": 0.18530952011855625,
+            "behind_mask": 1.3270746352301195,
+            "behind_nonmask": 0.18246385473392118
+          },
+          "scores": {
+            "original_mean": 0.5599897779840455,
+            "original_per_ray": 0.207885948723653,
+            "depth_mean": 0.5108016257972198,
+            "depth_per_ray": 0.1610464853896414,
+            "association_mean": 0.5125455106992322,
+            "association_per_ray": 0.16104271525780306
+          }
+        },
+        "right30": {
+          "counts": {
+            "out_of_view": 0,
+            "unknown_depth": 0,
+            "free_mask": 0,
+            "free_nonmask": 3531,
+            "same_mask": 0,
+            "same_nonmask": 94,
+            "behind_mask": 0,
+            "behind_nonmask": 65
+          },
+          "weights": {
+            "out_of_view": 0.0,
+            "unknown_depth": 0.0,
+            "free_mask": 0.0,
+            "free_nonmask": 5968.586344548847,
+            "same_mask": 0.0,
+            "same_nonmask": 97.4131883124982,
+            "behind_mask": 0.0,
+            "behind_nonmask": 93.72669512334751
+          },
+          "scores": {
+            "original_mean": 1.6413416567586991,
+            "original_per_ray": 0.12531995092742296,
+            "depth_mean": null,
+            "depth_per_ray": 0.0019818763898213337,
+            "association_mean": null,
+            "association_per_ray": 0.0
+          }
+        },
+        "right60": {
+          "counts": {
+            "out_of_view": 0,
+            "unknown_depth": 0,
+            "free_mask": 0,
+            "free_nonmask": 0,
+            "same_mask": 0,
+            "same_nonmask": 0,
+            "behind_mask": 0,
+            "behind_nonmask": 0
+          },
+          "weights": {
+            "out_of_view": 0.0,
+            "unknown_depth": 0.0,
+            "free_mask": 0.0,
+            "free_nonmask": 0.0,
+            "same_mask": 0.0,
+            "same_nonmask": 0.0,
+            "behind_mask": 0.0,
+            "behind_nonmask": 0.0
+          },
+          "scores": {
+            "original_mean": null,
+            "original_per_ray": 0.0,
+            "depth_mean": null,
+            "depth_per_ray": 0.0,
+            "association_mean": null,
+            "association_per_ray": 0.0
+          }
+        },
+        "original_forward": {
+          "counts": {
+            "out_of_view": 0,
+            "unknown_depth": 0,
+            "free_mask": 66,
+            "free_nonmask": 9183,
+            "same_mask": 6162,
+            "same_nonmask": 260,
+            "behind_mask": 255,
+            "behind_nonmask": 108
+          },
+          "weights": {
+            "out_of_view": 0.0,
+            "unknown_depth": 0.0,
+            "free_mask": 44.546116397896405,
+            "free_nonmask": 12523.256227940557,
+            "same_mask": 3.73113307902232,
+            "same_nonmask": 80.96673781938912,
+            "behind_mask": 5.431627561352693,
+            "behind_nonmask": 69.00619486442228
+          },
+          "scores": {
+            "original_mean": 0.7426233182311983,
+            "original_per_ray": 0.25893021723760257,
+            "depth_mean": 0.023237513133906762,
+            "depth_per_ray": 0.003237623968997933,
+            "association_mean": 0.011896186834853743,
+            "association_per_ray": 0.001590351471044867
+          }
+        },
+        "retreat1_same": {
+          "counts": {
+            "out_of_view": 5535,
+            "unknown_depth": 0,
+            "free_mask": 64,
+            "free_nonmask": 4596,
+            "same_mask": 3914,
+            "same_nonmask": 184,
+            "behind_mask": 40,
+            "behind_nonmask": 256
+          },
+          "weights": {
+            "out_of_view": 1799.8703763723481,
+            "unknown_depth": 0.0,
+            "free_mask": 54.86884903565184,
+            "free_nonmask": 4557.006044931956,
+            "same_mask": 1.7573218071763275,
+            "same_nonmask": 95.8967854091006,
+            "behind_mask": 0.18725787766074523,
+            "behind_nonmask": 205.9967107784262
+          },
+          "scores": {
+            "original_mean": 0.45946691831593534,
+            "original_per_ray": 0.1366288929486556,
+            "depth_mean": 0.21086866985869085,
+            "depth_per_ray": 0.04280005802906722,
+            "association_mean": 0.20495378380868612,
+            "association_per_ray": 0.040849032935294835
+          }
+        },
+        "retreat1_left": {
+          "counts": {
+            "out_of_view": 11581,
+            "unknown_depth": 0,
+            "free_mask": 69,
+            "free_nonmask": 4880,
+            "same_mask": 3103,
+            "same_nonmask": 239,
+            "behind_mask": 51,
+            "behind_nonmask": 303
+          },
+          "weights": {
+            "out_of_view": 10920.862709611398,
+            "unknown_depth": 0.0,
+            "free_mask": 51.25342981389933,
+            "free_nonmask": 5395.874508860185,
+            "same_mask": 1.438333524824541,
+            "same_nonmask": 137.82644199967817,
+            "behind_mask": 0.07751958840712463,
+            "behind_nonmask": 235.6344605945129
+          },
+          "scores": {
+            "original_mean": 0.826266374128116,
+            "original_per_ray": 0.34063654386378794,
+            "depth_mean": 0.7362516055925568,
+            "depth_per_ray": 0.22981444224688355,
+            "association_mean": 0.738668717949972,
+            "association_per_ray": 0.22701035610593956
+          }
+        },
+        "retreat2_same": {
+          "counts": {
+            "out_of_view": 8220,
+            "unknown_depth": 0,
+            "free_mask": 32,
+            "free_nonmask": 3350,
+            "same_mask": 2465,
+            "same_nonmask": 121,
+            "behind_mask": 13,
+            "behind_nonmask": 201
+          },
+          "weights": {
+            "out_of_view": 3483.600566465396,
+            "unknown_depth": 0.0,
+            "free_mask": 28.016223427463608,
+            "free_nonmask": 3071.2931204498605,
+            "same_mask": 1.1232367609797873,
+            "same_nonmask": 63.55646217639986,
+            "behind_mask": 0.02709460302694055,
+            "behind_nonmask": 163.83617991325139
+          },
+          "scores": {
+            "original_mean": 0.47215931111589177,
+            "original_per_ray": 0.1385793636840083,
+            "depth_mean": 0.3357571143162222,
+            "depth_per_ray": 0.07552375366046252,
+            "association_mean": 0.3335933745887271,
+            "association_per_ray": 0.07423069412725125
+          }
+        },
+        "retreat2_left": {
+          "counts": {
+            "out_of_view": 10738,
+            "unknown_depth": 0,
+            "free_mask": 28,
+            "free_nonmask": 3752,
+            "same_mask": 2179,
+            "same_nonmask": 166,
+            "behind_mask": 13,
+            "behind_nonmask": 283
+          },
+          "weights": {
+            "out_of_view": 10904.876578395051,
+            "unknown_depth": 0.0,
+            "free_mask": 30.447303507724197,
+            "free_nonmask": 3929.2529797567877,
+            "same_mask": 1.0346314635498135,
+            "same_nonmask": 112.88461765560525,
+            "behind_mask": 0.010155338050692483,
+            "behind_nonmask": 282.67978047260925
+          },
+          "scores": {
+            "original_mean": 0.888676950728737,
+            "original_per_ray": 0.3104896249713009,
+            "depth_mean": 0.8424481986888084,
+            "depth_per_ray": 0.2299293164738946,
+            "association_mean": 0.8443492129418428,
+            "association_per_ray": 0.22763267304828416
+          }
+        },
+        "retreat4_same": {
+          "counts": {
+            "out_of_view": 10520,
+            "unknown_depth": 0,
+            "free_mask": 15,
+            "free_nonmask": 1896,
+            "same_mask": 1299,
+            "same_nonmask": 77,
+            "behind_mask": 3,
+            "behind_nonmask": 135
+          },
+          "weights": {
+            "out_of_view": 11362.105042404832,
+            "unknown_depth": 0.0,
+            "free_mask": 11.403394647234153,
+            "free_nonmask": 1757.7010053491717,
+            "same_mask": 0.6334292138648483,
+            "same_nonmask": 41.95001424697115,
+            "behind_mask": 0.07204288161900149,
+            "behind_nonmask": 127.79081411238144
+          },
+          "scores": {
+            "original_mean": 0.953450254711314,
+            "original_per_ray": 0.27062287888297676,
+            "depth_mean": 0.9576130075851368,
+            "depth_per_ray": 0.23463035772419572,
+            "association_mean": 0.9602597980517973,
+            "association_per_ray": 0.2337768824994445
+          }
+        },
+        "retreat4_left": {
+          "counts": {
+            "out_of_view": 9379,
+            "unknown_depth": 0,
+            "free_mask": 16,
+            "free_nonmask": 2308,
+            "same_mask": 1248,
+            "same_nonmask": 117,
+            "behind_mask": 2,
+            "behind_nonmask": 163
+          },
+          "weights": {
+            "out_of_view": 12552.46752790434,
+            "unknown_depth": 0.0,
+            "free_mask": 15.171212551997275,
+            "free_nonmask": 2300.3335938730975,
+            "same_mask": 0.6212414839702094,
+            "same_nonmask": 63.92008243665858,
+            "behind_mask": 0.00367950685990081,
+            "behind_nonmask": 152.65137451548745
+          },
+          "scores": {
+            "original_mean": 1.1392204632041503,
+            "original_per_ray": 0.3069085431370527,
+            "depth_mean": 1.1695017669509533,
+            "depth_per_ray": 0.25979947725112545,
+            "association_mean": 1.1762527541493912,
+            "association_per_ray": 0.2584990198447807
+          }
+        },
+        "side_left1": {
+          "counts": {
+            "out_of_view": 13620,
+            "unknown_depth": 0,
+            "free_mask": 102,
+            "free_nonmask": 5101,
+            "same_mask": 5240,
+            "same_nonmask": 138,
+            "behind_mask": 56,
+            "behind_nonmask": 51
+          },
+          "weights": {
+            "out_of_view": 13525.101312917759,
+            "unknown_depth": 0.0,
+            "free_mask": 104.83064358198833,
+            "free_nonmask": 3850.084793665118,
+            "same_mask": 2.287219611866804,
+            "same_nonmask": 42.13353262481991,
+            "behind_mask": 0.1144880675555534,
+            "behind_nonmask": 21.65377364898869
+          },
+          "scores": {
+            "original_mean": 0.719797952880779,
+            "original_per_ray": 0.35697847013586614,
+            "depth_mean": 0.7070518535799746,
+            "depth_per_ray": 0.2765155095798948,
+            "association_mean": 0.7099452524936493,
+            "association_per_ray": 0.275658300664188
+          }
+        },
+        "side_left2": {
+          "counts": {
+            "out_of_view": 15679,
+            "unknown_depth": 0,
+            "free_mask": 1,
+            "free_nonmask": 3787,
+            "same_mask": 4897,
+            "same_nonmask": 118,
+            "behind_mask": 70,
+            "behind_nonmask": 2
+          },
+          "weights": {
+            "out_of_view": 16679.522115976804,
+            "unknown_depth": 0.0,
+            "free_mask": 0.005485008393022466,
+            "free_nonmask": 2199.6611379474775,
+            "same_mask": 2.1904126646100908,
+            "same_nonmask": 1.6501975099799466,
+            "behind_mask": 0.15423990807915436,
+            "behind_nonmask": 0.37806678235330005
+          },
+          "scores": {
+            "original_mean": 0.7646855814602396,
+            "original_per_ray": 0.3841870454060404,
+            "depth_mean": 0.7959230399109697,
+            "depth_per_ray": 0.33943471339603326,
+            "association_mean": 0.8003873102272091,
+            "association_per_ray": 0.33940114004174493
+          }
+        },
+        "side_right1": {
+          "counts": {
+            "out_of_view": 10800,
+            "unknown_depth": 0,
+            "free_mask": 96,
+            "free_nonmask": 5720,
+            "same_mask": 4333,
+            "same_nonmask": 310,
+            "behind_mask": 183,
+            "behind_nonmask": 336
+          },
+          "weights": {
+            "out_of_view": 7241.909039033881,
+            "unknown_depth": 0.0,
+            "free_mask": 75.74082362058061,
+            "free_nonmask": 6505.277698357629,
+            "same_mask": 2.2523394989300125,
+            "same_nonmask": 133.06065569453642,
+            "behind_mask": 2.8206979640417544,
+            "behind_nonmask": 215.27780867180974
+          },
+          "scores": {
+            "original_mean": 0.6504558721828344,
+            "original_per_ray": 0.2884183565845013,
+            "depth_mean": 0.4745144254978758,
+            "depth_per_ray": 0.15452719199347326,
+            "association_mean": 0.47536973669908966,
+            "association_per_ray": 0.15182006602312545
+          }
+        },
+        "side_right2": {
+          "counts": {
+            "out_of_view": 8977,
+            "unknown_depth": 0,
+            "free_mask": 80,
+            "free_nonmask": 5064,
+            "same_mask": 3944,
+            "same_nonmask": 324,
+            "behind_mask": 198,
+            "behind_nonmask": 409
+          },
+          "weights": {
+            "out_of_view": 4578.098499774196,
+            "unknown_depth": 0.0,
+            "free_mask": 48.26368377795986,
+            "free_nonmask": 5325.41770473611,
+            "same_mask": 2.250058899320022,
+            "same_nonmask": 141.8599990467719,
+            "behind_mask": 4.38605823074583,
+            "behind_nonmask": 297.36342712868213
+          },
+          "scores": {
+            "original_mean": 0.5469189971276476,
+            "original_per_ray": 0.21154051577949595,
+            "depth_mean": 0.3618879895146908,
+            "depth_per_ray": 0.10221268805093824,
+            "association_mean": 0.36000542780328404,
+            "association_per_ray": 0.09932653898179004
+          }
+        }
+      },
+      "ranks": {
+        "original_mean": [
+          "right30",
+          "retreat4_left",
+          "retreat4_same",
+          "retreat2_left",
+          "retreat1_left",
+          "left30",
+          "side_left2",
+          "original_forward",
+          "side_left1",
+          "side_right1",
+          "left60",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same"
+        ],
+        "original_per_ray": [
+          "left30",
+          "side_left2",
+          "side_left1",
+          "retreat1_left",
+          "retreat2_left",
+          "retreat4_left",
+          "side_right1",
+          "retreat4_same",
+          "original_forward",
+          "side_right2",
+          "left60",
+          "retreat2_same",
+          "retreat1_same",
+          "right30",
+          "right60"
+        ],
+        "depth_mean": [
+          "retreat4_left",
+          "retreat4_same",
+          "retreat2_left",
+          "side_left2",
+          "retreat1_left",
+          "side_left1",
+          "left30",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward"
+        ],
+        "depth_per_ray": [
+          "side_left2",
+          "side_left1",
+          "retreat4_left",
+          "retreat4_same",
+          "left30",
+          "retreat2_left",
+          "retreat1_left",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward",
+          "right30",
+          "right60"
+        ],
+        "association_mean": [
+          "retreat4_left",
+          "retreat4_same",
+          "retreat2_left",
+          "side_left2",
+          "retreat1_left",
+          "side_left1",
+          "left30",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward"
+        ],
+        "association_per_ray": [
+          "side_left2",
+          "side_left1",
+          "retreat4_left",
+          "retreat4_same",
+          "left30",
+          "retreat2_left",
+          "retreat1_left",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward",
+          "right30",
+          "right60"
+        ]
+      }
+    },
+    "0.1": {
+      "views": {
+        "left30": {
+          "counts": {
+            "out_of_view": 12631,
+            "unknown_depth": 0,
+            "free_mask": 105,
+            "free_nonmask": 6719,
+            "same_mask": 4793,
+            "same_nonmask": 538,
+            "behind_mask": 14,
+            "behind_nonmask": 111
+          },
+          "weights": {
+            "out_of_view": 11306.82104935973,
+            "unknown_depth": 0.0,
+            "free_mask": 117.93199302310897,
+            "free_nonmask": 8686.11427195915,
+            "same_mask": 2.552626051986653,
+            "same_nonmask": 195.41721718496115,
+            "behind_mask": 0.7804107700560824,
+            "behind_nonmask": 54.90005852888729
+          },
+          "scores": {
+            "original_mean": 0.8155147279394104,
+            "original_per_ray": 0.4143171717707902,
+            "depth_mean": 0.6379117735451134,
+            "depth_per_ray": 0.23406556991773841,
+            "association_mean": 0.6462674504876391,
+            "association_per_ray": 0.2300897964561303
+          }
+        },
+        "left60": {
+          "counts": {
+            "out_of_view": 10068,
+            "unknown_depth": 0,
+            "free_mask": 116,
+            "free_nonmask": 2466,
+            "same_mask": 5438,
+            "same_nonmask": 57,
+            "behind_mask": 46,
+            "behind_nonmask": 1
+          },
+          "weights": {
+            "out_of_view": 7913.186492014317,
+            "unknown_depth": 0.0,
+            "free_mask": 139.49742546709166,
+            "free_nonmask": 2161.1832950535113,
+            "same_mask": 2.6015731683110466,
+            "same_nonmask": 0.2626926053073796,
+            "behind_mask": 1.13241739174611,
+            "behind_nonmask": 0.14625596470988603
+          },
+          "scores": {
+            "original_mean": 0.5599897779840455,
+            "original_per_ray": 0.207885948723653,
+            "depth_mean": 0.5072728266623319,
+            "depth_per_ray": 0.16105246496150583,
+            "association_mean": 0.5091197999164581,
+            "association_per_ray": 0.16104712046676894
+          }
+        },
+        "right30": {
+          "counts": {
+            "out_of_view": 0,
+            "unknown_depth": 0,
+            "free_mask": 0,
+            "free_nonmask": 3476,
+            "same_mask": 0,
+            "same_nonmask": 181,
+            "behind_mask": 0,
+            "behind_nonmask": 33
+          },
+          "weights": {
+            "out_of_view": 0.0,
+            "unknown_depth": 0.0,
+            "free_mask": 0.0,
+            "free_nonmask": 5915.601845467391,
+            "same_mask": 0.0,
+            "same_nonmask": 192.91009935897802,
+            "behind_mask": 0.0,
+            "behind_nonmask": 51.21428315832321
+          },
+          "scores": {
+            "original_mean": 1.6413416567586991,
+            "original_per_ray": 0.12531995092742296,
+            "depth_mean": 1.1007916844273926,
+            "depth_per_ray": 0.0039247660188594154,
+            "association_mean": null,
+            "association_per_ray": 0.0
+          }
+        },
+        "right60": {
+          "counts": {
+            "out_of_view": 0,
+            "unknown_depth": 0,
+            "free_mask": 0,
+            "free_nonmask": 0,
+            "same_mask": 0,
+            "same_nonmask": 0,
+            "behind_mask": 0,
+            "behind_nonmask": 0
+          },
+          "weights": {
+            "out_of_view": 0.0,
+            "unknown_depth": 0.0,
+            "free_mask": 0.0,
+            "free_nonmask": 0.0,
+            "same_mask": 0.0,
+            "same_nonmask": 0.0,
+            "behind_mask": 0.0,
+            "behind_nonmask": 0.0
+          },
+          "scores": {
+            "original_mean": null,
+            "original_per_ray": 0.0,
+            "depth_mean": null,
+            "depth_per_ray": 0.0,
+            "association_mean": null,
+            "association_per_ray": 0.0
+          }
+        },
+        "original_forward": {
+          "counts": {
+            "out_of_view": 0,
+            "unknown_depth": 0,
+            "free_mask": 60,
+            "free_nonmask": 9124,
+            "same_mask": 6311,
+            "same_nonmask": 364,
+            "behind_mask": 112,
+            "behind_nonmask": 63
+          },
+          "weights": {
+            "out_of_view": 0.0,
+            "unknown_depth": 0.0,
+            "free_mask": 44.52178152310197,
+            "free_nonmask": 12483.00899556714,
+            "same_mask": 4.277300573083,
+            "same_nonmask": 153.12714479350993,
+            "behind_mask": 4.909794942086446,
+            "behind_nonmask": 37.093020263723886
+          },
+          "scores": {
+            "original_mean": 0.7426233182311983,
+            "original_per_ray": 0.25893021723760257,
+            "depth_mean": 0.028798485152228857,
+            "depth_per_ray": 0.004056951102140366,
+            "association_mean": 0.007127596011955804,
+            "association_per_ray": 0.0009415713659442816
+          }
+        },
+        "retreat1_same": {
+          "counts": {
+            "out_of_view": 5535,
+            "unknown_depth": 0,
+            "free_mask": 50,
+            "free_nonmask": 4502,
+            "same_mask": 3953,
+            "same_nonmask": 345,
+            "behind_mask": 15,
+            "behind_nonmask": 189
+          },
+          "weights": {
+            "out_of_view": 1799.8703763723481,
+            "unknown_depth": 0.0,
+            "free_mask": 54.75850093759346,
+            "free_nonmask": 4502.895422111589,
+            "same_mask": 1.900359761463159,
+            "same_nonmask": 193.01043724425912,
+            "behind_mask": 0.1545680214322826,
+            "behind_nonmask": 162.9936817636347
+          },
+          "scores": {
+            "original_mean": 0.45946691831593534,
+            "original_per_ray": 0.1366288929486556,
+            "depth_mean": 0.2140292947241979,
+            "depth_per_ray": 0.04390318650641149,
+            "association_mean": 0.20172705973234906,
+            "association_per_ray": 0.039976379108050096
+          }
+        },
+        "retreat1_left": {
+          "counts": {
+            "out_of_view": 11581,
+            "unknown_depth": 0,
+            "free_mask": 68,
+            "free_nonmask": 4769,
+            "same_mask": 3149,
+            "same_nonmask": 431,
+            "behind_mask": 6,
+            "behind_nonmask": 222
+          },
+          "weights": {
+            "out_of_view": 10920.862709611398,
+            "unknown_depth": 0.0,
+            "free_mask": 51.25028472675524,
+            "free_nonmask": 5323.201611238002,
+            "same_mask": 1.5121241266046614,
+            "same_nonmask": 265.6336913902563,
+            "behind_mask": 0.006874073771096256,
+            "behind_nonmask": 180.50010882611662
+          },
+          "scores": {
+            "original_mean": 0.826266374128116,
+            "original_per_ray": 0.34063654386378794,
+            "depth_mean": 0.7357229068394648,
+            "depth_per_ray": 0.23129304012101534,
+            "association_mean": 0.7389887489696481,
+            "association_per_ray": 0.2258887088345925
+          }
+        },
+        "retreat2_same": {
+          "counts": {
+            "out_of_view": 8220,
+            "unknown_depth": 0,
+            "free_mask": 25,
+            "free_nonmask": 3297,
+            "same_mask": 2483,
+            "same_nonmask": 231,
+            "behind_mask": 2,
+            "behind_nonmask": 144
+          },
+          "weights": {
+            "out_of_view": 3483.600566465396,
+            "unknown_depth": 0.0,
+            "free_mask": 27.992870726809905,
+            "free_nonmask": 3041.568146302585,
+            "same_mask": 1.1669677720205727,
+            "same_nonmask": 128.1571644005204,
+            "behind_mask": 0.006716292639854496,
+            "behind_nonmask": 128.96045183640572
+          },
+          "scores": {
+            "original_mean": 0.47215931111589177,
+            "original_per_ray": 0.1385793636840083,
+            "depth_mean": 0.33661983546551943,
+            "depth_per_ray": 0.07612898491957565,
+            "association_mean": 0.3319572122890629,
+            "association_per_ray": 0.07352162073499474
+          }
+        },
+        "retreat2_left": {
+          "counts": {
+            "out_of_view": 10738,
+            "unknown_depth": 0,
+            "free_mask": 28,
+            "free_nonmask": 3669,
+            "same_mask": 2181,
+            "same_nonmask": 313,
+            "behind_mask": 11,
+            "behind_nonmask": 219
+          },
+          "weights": {
+            "out_of_view": 10904.876578395051,
+            "unknown_depth": 0.0,
+            "free_mask": 30.447303507724197,
+            "free_nonmask": 3871.5153078873864,
+            "same_mask": 1.0375129070022306,
+            "same_nonmask": 215.1191316453255,
+            "behind_mask": 0.007273894598275398,
+            "behind_nonmask": 238.18293835229065
+          },
+          "scores": {
+            "original_mean": 0.888676950728737,
+            "original_per_ray": 0.3104896249713009,
+            "depth_mean": 0.8415904206530193,
+            "depth_per_ray": 0.23110399241524798,
+            "association_mean": 0.8450806916399664,
+            "association_per_ray": 0.22672738247780239
+          }
+        },
+        "retreat4_same": {
+          "counts": {
+            "out_of_view": 10520,
+            "unknown_depth": 0,
+            "free_mask": 15,
+            "free_nonmask": 1852,
+            "same_mask": 1301,
+            "same_nonmask": 160,
+            "behind_mask": 1,
+            "behind_nonmask": 96
+          },
+          "weights": {
+            "out_of_view": 11362.105042404832,
+            "unknown_depth": 0.0,
+            "free_mask": 11.403394647234153,
+            "free_nonmask": 1731.6672657018923,
+            "same_mask": 0.6356208297273993,
+            "same_nonmask": 91.37450493730505,
+            "behind_mask": 0.06985126575645051,
+            "behind_nonmask": 104.40006306932663
+          },
+          "scores": {
+            "original_mean": 0.953450254711314,
+            "original_per_ray": 0.27062287888297676,
+            "depth_mean": 0.9563104084094816,
+            "depth_per_ray": 0.2351600155132436,
+            "association_mean": 0.9614267927973639,
+            "association_per_ray": 0.23330099645120528
+          }
+        },
+        "retreat4_left": {
+          "counts": {
+            "out_of_view": 9379,
+            "unknown_depth": 0,
+            "free_mask": 16,
+            "free_nonmask": 2259,
+            "same_mask": 1250,
+            "same_nonmask": 203,
+            "behind_mask": 0,
+            "behind_nonmask": 126
+          },
+          "weights": {
+            "out_of_view": 12552.46752790434,
+            "unknown_depth": 0.0,
+            "free_mask": 15.171212551997275,
+            "free_nonmask": 2266.7106080378026,
+            "same_mask": 0.6249209908301102,
+            "same_nonmask": 124.65397122320314,
+            "behind_mask": 0.0,
+            "behind_nonmask": 125.5404715642374
+          },
+          "scores": {
+            "original_mean": 1.1392204632041503,
+            "original_per_ray": 0.3069085431370527,
+            "depth_mean": 1.1673282589330274,
+            "depth_per_ray": 0.2604835386491417,
+            "association_mean": 1.1777701402073442,
+            "association_per_ray": 0.2579474471122113
+          }
+        },
+        "side_left1": {
+          "counts": {
+            "out_of_view": 13620,
+            "unknown_depth": 0,
+            "free_mask": 101,
+            "free_nonmask": 5038,
+            "same_mask": 5271,
+            "same_nonmask": 224,
+            "behind_mask": 26,
+            "behind_nonmask": 28
+          },
+          "weights": {
+            "out_of_view": 13525.101312917759,
+            "unknown_depth": 0.0,
+            "free_mask": 104.80808461639386,
+            "free_nonmask": 3828.2204429661224,
+            "same_mask": 2.3605066707027778,
+            "same_nonmask": 73.09076627970099,
+            "behind_mask": 0.06375997431404293,
+            "behind_nonmask": 12.560890693102865
+          },
+          "scores": {
+            "original_mean": 0.719797952880779,
+            "original_per_ray": 0.35697847013586614,
+            "depth_mean": 0.7058519708852429,
+            "depth_per_ray": 0.2769607998969641,
+            "association_mean": 0.7102790597104416,
+            "association_per_ray": 0.2754737644501928
+          }
+        },
+        "side_left2": {
+          "counts": {
+            "out_of_view": 15679,
+            "unknown_depth": 0,
+            "free_mask": 0,
+            "free_nonmask": 3779,
+            "same_mask": 4948,
+            "same_nonmask": 126,
+            "behind_mask": 20,
+            "behind_nonmask": 2
+          },
+          "weights": {
+            "out_of_view": 16679.522115976804,
+            "unknown_depth": 0.0,
+            "free_mask": 0.0,
+            "free_nonmask": 2198.27213589757,
+            "same_mask": 2.284216550996981,
+            "same_nonmask": 3.0391995598874333,
+            "behind_mask": 0.06592103008528598,
+            "behind_nonmask": 0.37806678235330005
+          },
+          "scores": {
+            "original_mean": 0.7646855814602396,
+            "original_per_ray": 0.3841870454060404,
+            "depth_mean": 0.7956402507955961,
+            "depth_per_ray": 0.33946308430786387,
+            "association_mean": 0.8003466944919109,
+            "association_per_ray": 0.3394012516345264
+          }
+        },
+        "side_right1": {
+          "counts": {
+            "out_of_view": 10800,
+            "unknown_depth": 0,
+            "free_mask": 86,
+            "free_nonmask": 5600,
+            "same_mask": 4504,
+            "same_nonmask": 522,
+            "behind_mask": 22,
+            "behind_nonmask": 244
+          },
+          "weights": {
+            "out_of_view": 7241.909039033881,
+            "unknown_depth": 0.0,
+            "free_mask": 75.72138513337622,
+            "free_nonmask": 6422.828013410697,
+            "same_mask": 2.7010629040012075,
+            "same_nonmask": 274.5744793601277,
+            "behind_mask": 2.391413046174944,
+            "behind_nonmask": 156.21366995315026
+          },
+          "scores": {
+            "original_mean": 0.6504558721828344,
+            "original_per_ray": 0.2884183565845013,
+            "depth_mean": 0.475853972072099,
+            "depth_per_ray": 0.15620503060500762,
+            "association_mean": 0.4740474068646099,
+            "association_per_ray": 0.1506187985216717
+          }
+        },
+        "side_right2": {
+          "counts": {
+            "out_of_view": 8977,
+            "unknown_depth": 0,
+            "free_mask": 77,
+            "free_nonmask": 4953,
+            "same_mask": 4045,
+            "same_nonmask": 543,
+            "behind_mask": 100,
+            "behind_nonmask": 301
+          },
+          "weights": {
+            "out_of_view": 4578.098499774196,
+            "unknown_depth": 0.0,
+            "free_mask": 48.25076710673862,
+            "free_nonmask": 5250.475934947666,
+            "same_mask": 2.7538065134712624,
+            "same_nonmask": 284.19743587055706,
+            "behind_mask": 3.89522728781583,
+            "behind_nonmask": 229.96776009334107
+          },
+          "scores": {
+            "original_mean": 0.5469189971276476,
+            "original_per_ray": 0.21154051577949595,
+            "depth_mean": 0.36438455468068254,
+            "depth_per_ray": 0.10373764505085005,
+            "association_mean": 0.3578017993712657,
+            "association_per_ray": 0.09795563341611377
+          }
+        }
+      },
+      "ranks": {
+        "original_mean": [
+          "right30",
+          "retreat4_left",
+          "retreat4_same",
+          "retreat2_left",
+          "retreat1_left",
+          "left30",
+          "side_left2",
+          "original_forward",
+          "side_left1",
+          "side_right1",
+          "left60",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same"
+        ],
+        "original_per_ray": [
+          "left30",
+          "side_left2",
+          "side_left1",
+          "retreat1_left",
+          "retreat2_left",
+          "retreat4_left",
+          "side_right1",
+          "retreat4_same",
+          "original_forward",
+          "side_right2",
+          "left60",
+          "retreat2_same",
+          "retreat1_same",
+          "right30",
+          "right60"
+        ],
+        "depth_mean": [
+          "retreat4_left",
+          "right30",
+          "retreat4_same",
+          "retreat2_left",
+          "side_left2",
+          "retreat1_left",
+          "side_left1",
+          "left30",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward"
+        ],
+        "depth_per_ray": [
+          "side_left2",
+          "side_left1",
+          "retreat4_left",
+          "retreat4_same",
+          "left30",
+          "retreat1_left",
+          "retreat2_left",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward",
+          "right30",
+          "right60"
+        ],
+        "association_mean": [
+          "retreat4_left",
+          "retreat4_same",
+          "retreat2_left",
+          "side_left2",
+          "retreat1_left",
+          "side_left1",
+          "left30",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward"
+        ],
+        "association_per_ray": [
+          "side_left2",
+          "side_left1",
+          "retreat4_left",
+          "retreat4_same",
+          "left30",
+          "retreat2_left",
+          "retreat1_left",
+          "left60",
+          "side_right1",
+          "side_right2",
+          "retreat2_same",
+          "retreat1_same",
+          "original_forward",
+          "right30",
+          "right60"
+        ]
+      }
+    }
+  }
+}
