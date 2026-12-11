@@ -19,3 +19,9 @@
 例 `nACV8wLu1u5[8902]` 的左转和退后机位，原始点都在合法集合以外的同一株plant（语义ID189）。两掩膜的绝对优势语义分别为1543/1545和931/936个plant像素。该行评估原始分片的plant合法实例共有19个，未包含189。给出的证据可以支持两次视觉类别复核，不能授予导航评估成功。
 
 原始代码固定于a089ff3d9a9b7a2ab8a2fce59bc5aef8c47fba39；入口 `research/chapter4/zero_overlap_surface_audit.py`。含全95机位的定量记录在 `/home/zyq/AV-Nav/runs/ch4_zero_legal_semantics_20261212_a/results/audit.json`。原始三种子点位在 `/home/zyq/AV-Nav/runs/ch4_native_point_mesh_20261212_a/{fit288,dev60,new407_b}/points.jsonl`。全程使用CPU，未调用Qwen、未重新运行导航，也未读取16个最终封存场景。
+
+## 同一口径核查所有弱框原位强制复核
+
+原位低于0.80的强制复核分别覆盖训练85、开发17、后采训练130个，共232个真实源图；Qwen依次接受26、4、41个；其中与合法实例IoU为零的分别为15、1、20个。本次逐像素网格分析穷尽这36个源图。31个通过两项校准，其中25个具有可解释原始语义名的掩膜绝对多数；3个没有另一行合法可见的独立相机控制、1个独立参考超出容差、1个自身相机超出容差。通过校准的6个未能确定具体多数语义名或数据库标为unknown，合计11个不能裁断。
+
+这些图中既有chair→chair（1）、plant→decorative plant（2）、→flower（2）、→bouquet（1）、tv_monitor→screen（1），也有chair→door、window、stairs、wall和sofa→bed、dining table，plant→shelf（2）。报告现有语义名并保留占比，未用名称相似性重新标注评估成功。原始研究设计对实际动作用途使用合法实例接受/零重合的定义，不能把两种实验终点混为一次识别准确率。数据保存于 `/home/zyq/AV-Nav/runs/ch4_weak_source_semantics_20261212_a/results/audit.json`，脚本版本873b5f7。
