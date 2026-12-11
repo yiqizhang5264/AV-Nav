@@ -1,0 +1,977 @@
+{
+  "n": 20,
+  "status": {
+    "bound_cue_with_forks": 5,
+    "no_cue_in_bound_prefix": 14,
+    "no_ordinary_explore": 1
+  },
+  "source_role": {
+    "incomplete_goal_map_unbound": 1,
+    "no_legal_pixels": 3,
+    "weak_true": 1
+  },
+  "total_source_steps": 418,
+  "reached_measurement": 19,
+  "source_frames_queried_before_freeze": 348,
+  "photos": 570,
+  "scope_results": {
+    "any_valid_legal": {
+      "n": 5,
+      "initially_strong": 0,
+      "actual_next_six_new": 1,
+      "actual_next_six_incomplete_unknown": 0,
+      "any_controlled_within_six_new": 1,
+      "controlled_unique_beyond_actual_route": []
+    },
+    "same_source": {
+      "n": 1,
+      "initially_strong": 0,
+      "actual_next_six_new": 1,
+      "actual_next_six_incomplete_unknown": 0,
+      "any_controlled_within_six_new": 1,
+      "controlled_unique_beyond_actual_route": []
+    }
+  },
+  "partial_goal_map_rows": [
+    "4ok3usBNeis:7"
+  ],
+  "input_sources": [
+    {
+      "root": "/home/zyq/AV-Nav/runs/ch4_historical_explore_views_pilot02",
+      "sha": "bfbea4e7b8d2be4c1e8c545b10f4a9ffed28f2c93b2e2ffb00bbddeb097094ad"
+    },
+    {
+      "root": "/home/zyq/AV-Nav/runs/ch4_historical_explore_views_followup17",
+      "sha": "5d3cada55ff509d1fa87e4de38a2105b72febc4ca6c52785b3d2d4753c72d698"
+    }
+  ],
+  "interpretation": "Historical JPEG camera agreement is approximate; geometry checked independently. Any valid positive in a partial goal inventory is real; observed negatives only apply to the verified subset. Costs count return-to-gaze and forward. The first continuous ordinary explore segment truncates at 24 observed actions. No simulator STOP, Qwen or S(R/PL) change is measured.",
+  "rows": [
+    {
+      "uid": "4ok3usBNeis:7",
+      "status": "bound_cue_with_forks",
+      "category": "chair",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 5,
+      "map_complete": false,
+      "source_geometry": true,
+      "map_unknown": 5,
+      "bound_status": {
+        "equivalent_sampled_poses": 6,
+        "unique_sampled_pose": 26
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      },
+      "cue_t": 16,
+      "source_role": "incomplete_goal_map_unbound",
+      "source_instance": null,
+      "source_score": 0.2880859375,
+      "top_legal_iou": 0.0,
+      "legal_pixels": 0,
+      "source_box": [
+        326.0000228881836,
+        435.0000286102295,
+        367.99999237060547,
+        480.0
+      ],
+      "source_pose": {
+        "position": [
+          7.015250205993652,
+          0.34447479248046875,
+          3.3780500888824463
+        ],
+        "rotation": [
+          0.5528843402862549,
+          0.0,
+          -0.8332580327987671,
+          0.0
+        ],
+        "pitch": 0
+      },
+      "same_category_nonlegal_fraction": 0.0,
+      "timing": {
+        "any_valid_legal": {
+          "source_hit": false,
+          "actual_next_six": {
+            "cost": 6,
+            "actual_steps": 6,
+            "bound_steps": 6,
+            "hits": [],
+            "observed_success": false,
+            "complete_negative": true
+          },
+          "branches": {
+            "direct": {
+              "cost": 1,
+              "plan_reached": true,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 1,
+                "actual_steps": 1,
+                "bound_steps": 1,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            },
+            "offset_left": {
+              "cost": 5,
+              "plan_reached": true,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 5,
+                "actual_steps": 5,
+                "bound_steps": 5,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            },
+            "offset_right": {
+              "cost": 5,
+              "plan_reached": false,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 5,
+                "actual_steps": 5,
+                "bound_steps": 5,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "uid": "5cdEh9F2hJL:44",
+      "status": "no_cue_in_bound_prefix",
+      "category": "sofa",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 6,
+        "unique_sampled_pose": 26
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "6s7QHgap2fW:5",
+      "status": "no_cue_in_bound_prefix",
+      "category": "sofa",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 11,
+        "unique_sampled_pose": 21
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "DYehNKdT76V:79",
+      "status": "no_cue_in_bound_prefix",
+      "category": "toilet",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 4,
+        "unique_sampled_pose": 28
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "Dd4bFSTQ8gi:16",
+      "status": "bound_cue_with_forks",
+      "category": "sofa",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 7,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 4,
+        "unique_sampled_pose": 28
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      },
+      "cue_t": 18,
+      "source_role": "no_legal_pixels",
+      "source_instance": null,
+      "source_score": 0.8017578125,
+      "top_legal_iou": 0.0,
+      "legal_pixels": 0,
+      "source_box": [
+        0.0,
+        252.0000171661377,
+        121.00000381469727,
+        479.00001525878906
+      ],
+      "source_pose": {
+        "position": [
+          7.298907279968262,
+          0.948823094367981,
+          4.800635814666748
+        ],
+        "rotation": [
+          -0.8269584774971008,
+          0.0,
+          -0.5622630715370178,
+          0.0
+        ],
+        "pitch": 0
+      },
+      "same_category_nonlegal_fraction": 0.0,
+      "timing": {
+        "any_valid_legal": {
+          "source_hit": false,
+          "actual_next_six": {
+            "cost": 6,
+            "actual_steps": 6,
+            "bound_steps": 6,
+            "hits": [],
+            "observed_success": false,
+            "complete_negative": true
+          },
+          "branches": {
+            "direct": {
+              "cost": 2,
+              "plan_reached": true,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 2,
+                "actual_steps": 2,
+                "bound_steps": 2,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            },
+            "offset_left": {
+              "cost": 4,
+              "plan_reached": true,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 4,
+                "actual_steps": 4,
+                "bound_steps": 4,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            },
+            "offset_right": {
+              "cost": 6,
+              "plan_reached": true,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 6,
+                "actual_steps": 6,
+                "bound_steps": 6,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "uid": "Nfvxx8J5NCo:56",
+      "status": "bound_cue_with_forks",
+      "category": "chair",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 15,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 4,
+        "unique_sampled_pose": 28
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      },
+      "cue_t": 26,
+      "source_role": "no_legal_pixels",
+      "source_instance": null,
+      "source_score": 0.54345703125,
+      "top_legal_iou": 0.0,
+      "legal_pixels": 0,
+      "source_box": [
+        156.00000381469727,
+        251.00000381469727,
+        188.99999618530273,
+        313.0000305175781
+      ],
+      "source_pose": {
+        "position": [
+          -4.6749396324157715,
+          1.0608570575714111,
+          1.2011957168579102
+        ],
+        "rotation": [
+          -0.9743251204490662,
+          0.0,
+          -0.225145623087883,
+          0.0
+        ],
+        "pitch": 0
+      },
+      "same_category_nonlegal_fraction": 0.0,
+      "timing": {
+        "any_valid_legal": {
+          "source_hit": false,
+          "actual_next_six": {
+            "cost": 6,
+            "actual_steps": 6,
+            "bound_steps": 6,
+            "hits": [],
+            "observed_success": false,
+            "complete_negative": true
+          },
+          "branches": {
+            "direct": {
+              "cost": 2,
+              "plan_reached": true,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 2,
+                "actual_steps": 2,
+                "bound_steps": 2,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            },
+            "offset_left": {
+              "cost": 4,
+              "plan_reached": true,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 4,
+                "actual_steps": 4,
+                "bound_steps": 4,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            },
+            "offset_right": {
+              "cost": 6,
+              "plan_reached": true,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 6,
+                "actual_steps": 6,
+                "bound_steps": 6,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "uid": "QaLdnwvtxbs:85",
+      "status": "bound_cue_with_forks",
+      "category": "sofa",
+      "n_source_steps": 7,
+      "n_pre_cue_tested": 4,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 2,
+        "unique_sampled_pose": 13
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      },
+      "cue_t": 15,
+      "source_role": "weak_true",
+      "source_instance": 28,
+      "source_score": 0.7490234375,
+      "top_legal_iou": 0.8595327372368041,
+      "legal_pixels": 6928,
+      "source_box": [
+        526.0000228881836,
+        247.00000762939453,
+        640.0,
+        321.0000228881836
+      ],
+      "source_pose": {
+        "position": [
+          1.9576183557510376,
+          1.0157390832901,
+          -2.03467059135437
+        ],
+        "rotation": [
+          0.5634700655937195,
+          0.0,
+          -0.8261365294456482,
+          0.0
+        ],
+        "pitch": 0
+      },
+      "same_category_nonlegal_fraction": 0.0,
+      "timing": {
+        "any_valid_legal": {
+          "source_hit": false,
+          "actual_next_six": {
+            "cost": 6,
+            "actual_steps": 6,
+            "bound_steps": 6,
+            "hits": [
+              16,
+              17,
+              19,
+              20,
+              21
+            ],
+            "observed_success": true,
+            "complete_negative": false
+          },
+          "branches": {
+            "direct": {
+              "cost": 2,
+              "plan_reached": true,
+              "hits": [
+                2
+              ],
+              "original_at_same_cost": {
+                "cost": 2,
+                "actual_steps": 2,
+                "bound_steps": 2,
+                "hits": [
+                  16,
+                  17
+                ],
+                "observed_success": true,
+                "complete_negative": false
+              },
+              "terminal_hit": true,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            },
+            "offset_left": {
+              "cost": 6,
+              "plan_reached": true,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 6,
+                "actual_steps": 6,
+                "bound_steps": 6,
+                "hits": [
+                  16,
+                  17,
+                  19,
+                  20,
+                  21
+                ],
+                "observed_success": true,
+                "complete_negative": false
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": true
+            },
+            "offset_right": {
+              "cost": 4,
+              "plan_reached": true,
+              "hits": [
+                2,
+                3,
+                4
+              ],
+              "original_at_same_cost": {
+                "cost": 4,
+                "actual_steps": 4,
+                "bound_steps": 4,
+                "hits": [
+                  16,
+                  17,
+                  19
+                ],
+                "observed_success": true,
+                "complete_negative": false
+              },
+              "terminal_hit": true,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            }
+          }
+        },
+        "same_source": {
+          "source_hit": false,
+          "actual_next_six": {
+            "cost": 6,
+            "actual_steps": 6,
+            "bound_steps": 6,
+            "hits": [
+              16,
+              17,
+              19,
+              20,
+              21
+            ],
+            "observed_success": true,
+            "complete_negative": false
+          },
+          "branches": {
+            "direct": {
+              "cost": 2,
+              "plan_reached": true,
+              "hits": [
+                2
+              ],
+              "original_at_same_cost": {
+                "cost": 2,
+                "actual_steps": 2,
+                "bound_steps": 2,
+                "hits": [
+                  16,
+                  17
+                ],
+                "observed_success": true,
+                "complete_negative": false
+              },
+              "terminal_hit": true,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            },
+            "offset_left": {
+              "cost": 6,
+              "plan_reached": true,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 6,
+                "actual_steps": 6,
+                "bound_steps": 6,
+                "hits": [
+                  16,
+                  17,
+                  19,
+                  20,
+                  21
+                ],
+                "observed_success": true,
+                "complete_negative": false
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": true
+            },
+            "offset_right": {
+              "cost": 4,
+              "plan_reached": true,
+              "hits": [
+                2,
+                3,
+                4
+              ],
+              "original_at_same_cost": {
+                "cost": 4,
+                "actual_steps": 4,
+                "bound_steps": 4,
+                "hits": [
+                  16,
+                  17,
+                  19
+                ],
+                "observed_success": true,
+                "complete_negative": false
+              },
+              "terminal_hit": true,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "uid": "TEEsavR23oF:0",
+      "status": "no_cue_in_bound_prefix",
+      "category": "toilet",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 6,
+        "unique_sampled_pose": 26
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "XB4GS9ShBRE:19",
+      "status": "no_cue_in_bound_prefix",
+      "category": "chair",
+      "n_source_steps": 3,
+      "n_pre_cue_tested": 3,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "unique_sampled_pose": 9,
+        "equivalent_sampled_poses": 2
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "bxsVRursffK:54",
+      "status": "no_cue_in_bound_prefix",
+      "category": "toilet",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 4,
+        "unique_sampled_pose": 28
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "cvZr5TUy5C5:0",
+      "status": "bound_cue_with_forks",
+      "category": "sofa",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 2,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 6,
+        "unique_sampled_pose": 26
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      },
+      "cue_t": 13,
+      "source_role": "no_legal_pixels",
+      "source_instance": null,
+      "source_score": 0.304931640625,
+      "top_legal_iou": 0.0,
+      "legal_pixels": 0,
+      "source_box": [
+        65.99999904632568,
+        171.00000858306885,
+        457.99999237060547,
+        480.0
+      ],
+      "source_pose": {
+        "position": [
+          0.08409000188112259,
+          -1.5898576974868774,
+          1.5120799541473389
+        ],
+        "rotation": [
+          0.34182852506637573,
+          0.0,
+          -0.9397623538970947,
+          0.0
+        ],
+        "pitch": 0
+      },
+      "same_category_nonlegal_fraction": 0.0,
+      "timing": {
+        "any_valid_legal": {
+          "source_hit": false,
+          "actual_next_six": {
+            "cost": 6,
+            "actual_steps": 6,
+            "bound_steps": 6,
+            "hits": [],
+            "observed_success": false,
+            "complete_negative": true
+          },
+          "branches": {
+            "direct": {
+              "cost": 1,
+              "plan_reached": false,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 1,
+                "actual_steps": 1,
+                "bound_steps": 1,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            },
+            "offset_left": {
+              "cost": 5,
+              "plan_reached": true,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 5,
+                "actual_steps": 5,
+                "bound_steps": 5,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            },
+            "offset_right": {
+              "cost": 6,
+              "plan_reached": false,
+              "hits": [],
+              "original_at_same_cost": {
+                "cost": 6,
+                "actual_steps": 6,
+                "bound_steps": 6,
+                "hits": [],
+                "observed_success": false,
+                "complete_negative": true
+              },
+              "terminal_hit": false,
+              "new_beyond_source_and_actual": false,
+              "actual_only": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "uid": "mL8ThkuaVTM:58",
+      "status": "no_cue_in_bound_prefix",
+      "category": "toilet",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 4,
+        "unique_sampled_pose": 28
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "mv2HUxq3B53:62",
+      "status": "no_cue_in_bound_prefix",
+      "category": "sofa",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 11,
+        "unique_sampled_pose": 21
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "p53SfW6mjZe:97",
+      "status": "no_cue_in_bound_prefix",
+      "category": "bed",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 4,
+        "unique_sampled_pose": 28
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "q3zU7Yy5E5s:6",
+      "status": "no_cue_in_bound_prefix",
+      "category": "tv_monitor",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 19,
+        "unique_sampled_pose": 13
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "qyAac8rV8Zk:37",
+      "status": "no_cue_in_bound_prefix",
+      "category": "bed",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 8,
+        "unique_sampled_pose": 24
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "svBbv1Pavdk:47",
+      "status": "no_ordinary_explore"
+    },
+    {
+      "uid": "wcojb4TFT35:0",
+      "status": "no_cue_in_bound_prefix",
+      "category": "toilet",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 6,
+        "unique_sampled_pose": 26
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "ziup5kvtCCR:47",
+      "status": "no_cue_in_bound_prefix",
+      "category": "toilet",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 11,
+        "unique_sampled_pose": 21
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    },
+    {
+      "uid": "zt1RVoi7PcG:45",
+      "status": "no_cue_in_bound_prefix",
+      "category": "toilet",
+      "n_source_steps": 24,
+      "n_pre_cue_tested": 24,
+      "map_complete": true,
+      "source_geometry": true,
+      "map_unknown": 0,
+      "bound_status": {
+        "equivalent_sampled_poses": 8,
+        "unique_sampled_pose": 24
+      },
+      "native_pose_crosscheck": {
+        "xyz_max_error_m": 0.0,
+        "rotation_max_error_deg": 2.4148365394514667e-06,
+        "tilt_max_error_deg": 0.0
+      }
+    }
+  ]
+}

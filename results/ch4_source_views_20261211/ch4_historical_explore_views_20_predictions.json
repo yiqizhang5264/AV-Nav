@@ -1,0 +1,487 @@
+{
+  "schema": 1,
+  "method_sha": "6438ff4073d8cbbb0248df9ca4708b6b62a0df0512eee9ee14bf9e2276d9ccd0",
+  "registration_sha": "8b8d53e06ab0d99f797701bb563f4a759d0fb78a9ec9f1dc87a9a4ee9684d78a",
+  "primary": "consistent_novelty_per_cost",
+  "total": 20,
+  "scored": 5,
+  "rows": {
+    "4ok3usBNeis:7": {
+      "source_t": 16,
+      "source_rgb_sha": "4b7ca615059994296565ec8f2d0242d49bb0bb4dfeea34949c4413ff7454ba01",
+      "mask_sha": "b6cc99f907614fd98c8a21fc5fb70e58d9f0c1347e02c34bb981ab15c725f432",
+      "source_depth_sha": "ee2d93b6b2d813dc953c634641e966617238f7f3df0f172622349b22e09009d0",
+      "commands_sha": "a66306cb11ae7ea08a75efd2f80fb744605de61f1062d106f917105e39c9bf7e",
+      "measured_support": {
+        "stay": 847,
+        "direct": 97,
+        "offset_left": 353,
+        "offset_right": 353
+      },
+      "scores": {
+        "stay": {
+          "naive_novelty": 0.0,
+          "consistent_novelty": 0.0,
+          "naive_novelty_per_cost": 0.0,
+          "consistent_novelty_per_cost": 0.0
+        },
+        "direct": {
+          "naive_novelty": 0.0,
+          "consistent_novelty": 0.0,
+          "naive_novelty_per_cost": 0.0,
+          "consistent_novelty_per_cost": 0.0
+        },
+        "offset_left": {
+          "naive_novelty": 0.0,
+          "consistent_novelty": 0.0,
+          "naive_novelty_per_cost": 0.0,
+          "consistent_novelty_per_cost": 0.0
+        },
+        "offset_right": {
+          "naive_novelty": 0.0,
+          "consistent_novelty": 0.0,
+          "naive_novelty_per_cost": 0.0,
+          "consistent_novelty_per_cost": 0.0
+        }
+      },
+      "choices": {
+        "naive_novelty": "stay",
+        "consistent_novelty": "stay",
+        "naive_novelty_per_cost": "stay",
+        "consistent_novelty_per_cost": "stay",
+        "measured_support": "stay"
+      },
+      "hypotheses": [
+        {
+          "fraction": 0.0,
+          "proposed": 0,
+          "survived": 0,
+          "penalty_m": 0.0
+        },
+        {
+          "fraction": 0.25,
+          "proposed": 32,
+          "survived": 8,
+          "penalty_m": 0.0
+        },
+        {
+          "fraction": 0.5,
+          "proposed": 48,
+          "survived": 12,
+          "penalty_m": 0.0
+        }
+      ],
+      "weight": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "commands": {
+        "stay": [],
+        "direct": [
+          1
+        ],
+        "offset_left": [
+          2,
+          2,
+          1,
+          3,
+          3
+        ],
+        "offset_right": [
+          3,
+          3,
+          1,
+          2,
+          2
+        ]
+      }
+    },
+    "Dd4bFSTQ8gi:16": {
+      "source_t": 18,
+      "source_rgb_sha": "e0f6921a4effde1adc3e4ff21d173a268128c570982d76c3995461929c7981e8",
+      "mask_sha": "7e903b6d5c5a351d68f590bf55074d39209581c04705725b556992e778ebeed3",
+      "source_depth_sha": "e421e1f47391de4f03da7599cf849dd7130c3033b532dfe73853b7ddfff41cdb",
+      "commands_sha": "d9aa76cf02b5ae76b3eb2f2dacee68fe9bba121247ebc0754195ffcb4e21473b",
+      "measured_support": {
+        "stay": 23846,
+        "direct": 19263,
+        "offset_left": 17900,
+        "offset_right": 14406
+      },
+      "scores": {
+        "stay": {
+          "naive_novelty": 0.0,
+          "consistent_novelty": 0.0,
+          "naive_novelty_per_cost": 0.0,
+          "consistent_novelty_per_cost": 0.0
+        },
+        "direct": {
+          "naive_novelty": 106.66666666666667,
+          "consistent_novelty": 47.150473129899055,
+          "naive_novelty_per_cost": 35.55555555555556,
+          "consistent_novelty_per_cost": 15.716824376633019
+        },
+        "offset_left": {
+          "naive_novelty": 107.66666666666667,
+          "consistent_novelty": 51.78567852475295,
+          "naive_novelty_per_cost": 21.533333333333335,
+          "consistent_novelty_per_cost": 10.35713570495059
+        },
+        "offset_right": {
+          "naive_novelty": 116.0,
+          "consistent_novelty": 50.75921928526628,
+          "naive_novelty_per_cost": 16.571428571428573,
+          "consistent_novelty_per_cost": 7.251317040752326
+        }
+      },
+      "choices": {
+        "naive_novelty": "offset_right",
+        "consistent_novelty": "offset_left",
+        "naive_novelty_per_cost": "direct",
+        "consistent_novelty_per_cost": "direct",
+        "measured_support": "stay"
+      },
+      "hypotheses": [
+        {
+          "fraction": 0.0,
+          "proposed": 0,
+          "survived": 0,
+          "penalty_m": 0.0
+        },
+        {
+          "fraction": 0.25,
+          "proposed": 513,
+          "survived": 187,
+          "penalty_m": 0.07228855217641789
+        },
+        {
+          "fraction": 0.5,
+          "proposed": 903,
+          "survived": 398,
+          "penalty_m": 0.054702274321453644
+        }
+      ],
+      "weight": [
+        1.0,
+        0.2355643761276709,
+        0.33485908199082837
+      ],
+      "commands": {
+        "stay": [],
+        "direct": [
+          2,
+          1
+        ],
+        "offset_left": [
+          2,
+          2,
+          1,
+          3
+        ],
+        "offset_right": [
+          3,
+          3,
+          1,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "Nfvxx8J5NCo:56": {
+      "source_t": 26,
+      "source_rgb_sha": "47d3cdd07ca047fca8630adaf382dbeebb16ac2117cbee9575b76165c0d6f1bd",
+      "mask_sha": "2f642f43b4d8a24795814449e7755a5db6f45ff07c6551dda68c8c239da73c2a",
+      "source_depth_sha": "409805341b077864807b11b8dc9ebbfe03e5a18a1614587d2ca4e9dcfbaae6e6",
+      "commands_sha": "ad53f3379f22d7fa071d461f4aba451644d8c11dca87967eda5d2e356c2cef24",
+      "measured_support": {
+        "stay": 3,
+        "direct": 3,
+        "offset_left": 2,
+        "offset_right": 3
+      },
+      "scores": {
+        "stay": {
+          "naive_novelty": 0.0,
+          "consistent_novelty": 0.0,
+          "naive_novelty_per_cost": 0.0,
+          "consistent_novelty_per_cost": 0.0
+        },
+        "direct": {
+          "naive_novelty": 0.0,
+          "consistent_novelty": 0.0,
+          "naive_novelty_per_cost": 0.0,
+          "consistent_novelty_per_cost": 0.0
+        },
+        "offset_left": {
+          "naive_novelty": 0.0,
+          "consistent_novelty": 0.0,
+          "naive_novelty_per_cost": 0.0,
+          "consistent_novelty_per_cost": 0.0
+        },
+        "offset_right": {
+          "naive_novelty": 0.0,
+          "consistent_novelty": 0.0,
+          "naive_novelty_per_cost": 0.0,
+          "consistent_novelty_per_cost": 0.0
+        }
+      },
+      "choices": {
+        "naive_novelty": "stay",
+        "consistent_novelty": "stay",
+        "naive_novelty_per_cost": "stay",
+        "consistent_novelty_per_cost": "stay",
+        "measured_support": "stay"
+      },
+      "hypotheses": [
+        {
+          "fraction": 0.0,
+          "proposed": 0,
+          "survived": 0,
+          "penalty_m": 0.0
+        },
+        {
+          "fraction": 0.25,
+          "proposed": 0,
+          "survived": 0,
+          "penalty_m": 0.0
+        },
+        {
+          "fraction": 0.5,
+          "proposed": 0,
+          "survived": 0,
+          "penalty_m": 0.0
+        }
+      ],
+      "weight": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "commands": {
+        "stay": [],
+        "direct": [
+          2,
+          1
+        ],
+        "offset_left": [
+          2,
+          2,
+          1,
+          3
+        ],
+        "offset_right": [
+          3,
+          3,
+          1,
+          2,
+          2,
+          2
+        ]
+      }
+    },
+    "QaLdnwvtxbs:85": {
+      "source_t": 15,
+      "source_rgb_sha": "7ee6da8480471b2cd9fe5cabdd176ebeeb845ef73e3fc70d1032dab207ed52e0",
+      "mask_sha": "576725224235ce30b884c4224746eedaeb82d0f92af073446ef8f3b01e843216",
+      "source_depth_sha": "3cff5e402b34a6b8ce0eabe3b2a2709cd8564dd578f5ec06f37f27cb9a788a40",
+      "commands_sha": "a450b14b59af7c55a4248131df1a43c9f9b5d2383a4c6486673b6bfde149499b",
+      "measured_support": {
+        "stay": 5960,
+        "direct": 1077,
+        "offset_left": 408,
+        "offset_right": 968
+      },
+      "scores": {
+        "stay": {
+          "naive_novelty": 0.0,
+          "consistent_novelty": 0.0,
+          "naive_novelty_per_cost": 0.0,
+          "consistent_novelty_per_cost": 0.0
+        },
+        "direct": {
+          "naive_novelty": 12.333333333333334,
+          "consistent_novelty": 11.579387206617294,
+          "naive_novelty_per_cost": 4.111111111111112,
+          "consistent_novelty_per_cost": 3.859795735539098
+        },
+        "offset_left": {
+          "naive_novelty": 12.666666666666666,
+          "consistent_novelty": 11.906894386391693,
+          "naive_novelty_per_cost": 1.8095238095238095,
+          "consistent_novelty_per_cost": 1.7009849123416705
+        },
+        "offset_right": {
+          "naive_novelty": 13.0,
+          "consistent_novelty": 12.909700432586773,
+          "naive_novelty_per_cost": 2.6,
+          "consistent_novelty_per_cost": 2.5819400865173545
+        }
+      },
+      "choices": {
+        "naive_novelty": "offset_right",
+        "consistent_novelty": "offset_right",
+        "naive_novelty_per_cost": "direct",
+        "consistent_novelty_per_cost": "direct",
+        "measured_support": "stay"
+      },
+      "hypotheses": [
+        {
+          "fraction": 0.0,
+          "proposed": 0,
+          "survived": 0,
+          "penalty_m": 0.0
+        },
+        {
+          "fraction": 0.25,
+          "proposed": 142,
+          "survived": 132,
+          "penalty_m": 0.0018592088994845537
+        },
+        {
+          "fraction": 0.5,
+          "proposed": 242,
+          "survived": 232,
+          "penalty_m": 0.0010909407592016801
+        }
+      ],
+      "weight": [
+        1.0,
+        0.9634986637594136,
+        0.9784174933859432
+      ],
+      "commands": {
+        "stay": [],
+        "direct": [
+          3,
+          1
+        ],
+        "offset_left": [
+          2,
+          2,
+          1,
+          3,
+          3,
+          3
+        ],
+        "offset_right": [
+          3,
+          3,
+          1,
+          2
+        ]
+      }
+    },
+    "cvZr5TUy5C5:0": {
+      "source_t": 13,
+      "source_rgb_sha": "1e48b2094f745eb425d453325ef58bdcd861fc253acd9d8d9756de49779be16c",
+      "mask_sha": "009394a57824b057d6fe8ef5427f6be3527419e1e22ef9426cc75315434bf3e8",
+      "source_depth_sha": "46cb4d608f863fe2fcb1b206b459bbe78fcc2163c2cf0e21e17dca14f870d243",
+      "commands_sha": "138be603e74a4f739c529fc441d778a9dfdca87f2a3696c580af30c9c42d4d27",
+      "measured_support": {
+        "stay": 40692,
+        "direct": 21852,
+        "offset_left": 30485,
+        "offset_right": 29129
+      },
+      "scores": {
+        "stay": {
+          "naive_novelty": 0.0,
+          "consistent_novelty": 0.0,
+          "naive_novelty_per_cost": 0.0,
+          "consistent_novelty_per_cost": 0.0
+        },
+        "direct": {
+          "naive_novelty": 281.3333333333333,
+          "consistent_novelty": 144.29879635243964,
+          "naive_novelty_per_cost": 140.66666666666666,
+          "consistent_novelty_per_cost": 72.14939817621982
+        },
+        "offset_left": {
+          "naive_novelty": 234.33333333333334,
+          "consistent_novelty": 122.3589793285609,
+          "naive_novelty_per_cost": 39.05555555555556,
+          "consistent_novelty_per_cost": 20.393163221426818
+        },
+        "offset_right": {
+          "naive_novelty": 179.66666666666666,
+          "consistent_novelty": 69.33214904279103,
+          "naive_novelty_per_cost": 25.666666666666664,
+          "consistent_novelty_per_cost": 9.90459272039872
+        }
+      },
+      "choices": {
+        "naive_novelty": "direct",
+        "consistent_novelty": "direct",
+        "naive_novelty_per_cost": "direct",
+        "consistent_novelty_per_cost": "direct",
+        "measured_support": "stay"
+      },
+      "hypotheses": [
+        {
+          "fraction": 0.0,
+          "proposed": 0,
+          "survived": 0,
+          "penalty_m": 0.0
+        },
+        {
+          "fraction": 0.25,
+          "proposed": 3456,
+          "survived": 2145,
+          "penalty_m": 0.014973357888973422
+        },
+        {
+          "fraction": 0.5,
+          "proposed": 4008,
+          "survived": 2604,
+          "penalty_m": 0.019946384766025695
+        }
+      ],
+      "weight": [
+        1.0,
+        0.7412130650929806,
+        0.6710392188750463
+      ],
+      "commands": {
+        "stay": [],
+        "direct": [
+          1
+        ],
+        "offset_left": [
+          2,
+          2,
+          1,
+          3,
+          3
+        ],
+        "offset_right": [
+          3,
+          3,
+          1,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  },
+  "unscored": [
+    "5cdEh9F2hJL:44",
+    "6s7QHgap2fW:5",
+    "DYehNKdT76V:79",
+    "TEEsavR23oF:0",
+    "XB4GS9ShBRE:19",
+    "bxsVRursffK:54",
+    "mL8ThkuaVTM:58",
+    "mv2HUxq3B53:62",
+    "p53SfW6mjZe:97",
+    "q3zU7Yy5E5s:6",
+    "qyAac8rV8Zk:37",
+    "svBbv1Pavdk:47",
+    "wcojb4TFT35:0",
+    "ziup5kvtCCR:47",
+    "zt1RVoi7PcG:45"
+  ],
+  "implementation": "afe6668b80903ce63a62a0e9361bc328d66b61772647a68a758800963a3a330a"
+}

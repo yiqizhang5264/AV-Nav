@@ -1,0 +1,91 @@
+{
+  "expanded_fit": {
+    "n": 65,
+    "counts": {
+      "0": 2,
+      "0.05": 1,
+      "0.25": 1,
+      "0.5": 1
+    },
+    "positive": [
+      {
+        "scene": "u9rPN5cHWBg",
+        "row": 9011,
+        "category": "plant",
+        "fraction": 0.017766497461928935,
+        "matching_instances": [
+          {
+            "id": 1261,
+            "pixels": 7,
+            "mask_share": 0.017766497461928935,
+            "instance_pixels_in_image": 326,
+            "dataset_goal_even_without_viewpoint": false,
+            "relation": "literal_query_nonlegal",
+            "raw": "plant",
+            "runtime": [
+              "plant"
+            ],
+            "exact": true
+          }
+        ]
+      },
+      {
+        "scene": "GGBvSFddQgs",
+        "row": 4259,
+        "category": "chair",
+        "fraction": 0.5897878638381845,
+        "matching_instances": [
+          {
+            "id": 49,
+            "pixels": 1382,
+            "mask_share": 0.34089787863838183,
+            "instance_pixels_in_image": 1568,
+            "dataset_goal_even_without_viewpoint": false,
+            "relation": "literal_query_nonlegal",
+            "raw": "chair",
+            "runtime": [
+              "chair"
+            ],
+            "exact": true
+          },
+          {
+            "id": 50,
+            "pixels": 1003,
+            "mask_share": 0.24740996546620622,
+            "instance_pixels_in_image": 1072,
+            "dataset_goal_even_without_viewpoint": false,
+            "relation": "literal_query_nonlegal",
+            "raw": "chair",
+            "runtime": [
+              "chair"
+            ],
+            "exact": true
+          },
+          {
+            "id": 52,
+            "pixels": 6,
+            "mask_share": 0.0014800197335964479,
+            "instance_pixels_in_image": 456,
+            "dataset_goal_even_without_viewpoint": false,
+            "relation": "literal_query_nonlegal",
+            "raw": "chair",
+            "runtime": [
+              "chair"
+            ],
+            "exact": true
+          }
+        ]
+      }
+    ]
+  },
+  "fresh_development": {
+    "n": 14,
+    "counts": {
+      "0": 0,
+      "0.05": 0,
+      "0.25": 0,
+      "0.5": 0
+    },
+    "positive": []
+  }
+}

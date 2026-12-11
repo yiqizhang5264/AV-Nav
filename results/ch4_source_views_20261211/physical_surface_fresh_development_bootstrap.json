@@ -1,0 +1,92 @@
+{
+  "atom": "scene bootstrap, 3000 fixed-seed replicates; each statistic is a paired within-start difference, 2cm occupancy",
+  "data": {
+    "all_bound": {
+      "rho_diff": {
+        "n": 11,
+        "mean_delta": 0.04669584472249884,
+        "ci95": [
+          -0.041250698430613145,
+          0.15031532137980522
+        ],
+        "valid_resamples": 3000
+      },
+      "selected_actual_delta": {
+        "n": 20,
+        "mean_delta": 0.018117519042437434,
+        "ci95": [
+          0.0,
+          0.0472630931541846
+        ],
+        "valid_resamples": 3000
+      },
+      "selected_minus_forward": {
+        "n": 20,
+        "mean_delta": -0.06707018918945433,
+        "ci95": [
+          -0.29250077409423164,
+          0.11937176360896336
+        ],
+        "valid_resamples": 3000
+      }
+    },
+    "legal": {
+      "rho_diff": {
+        "n": 2,
+        "mean_delta": 0.038432402267039256,
+        "ci95": [
+          0.0,
+          0.07686480453407851
+        ],
+        "valid_resamples": 2666
+      },
+      "selected_actual_delta": {
+        "n": 6,
+        "mean_delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid_resamples": 2994
+      },
+      "selected_minus_forward": {
+        "n": 6,
+        "mean_delta": -0.2475144578356614,
+        "ci95": [
+          -0.5724907063197026,
+          0.1026679028403607
+        ],
+        "valid_resamples": 2994
+      }
+    },
+    "other": {
+      "rho_diff": {
+        "n": 9,
+        "mean_delta": 0.04853216526815652,
+        "ci95": [
+          -0.055024115798850984,
+          0.17018946560945816
+        ],
+        "valid_resamples": 2998
+      },
+      "selected_actual_delta": {
+        "n": 14,
+        "mean_delta": 0.025882170060624904,
+        "ci95": [
+          0.0,
+          0.06794069640914037
+        ],
+        "valid_resamples": 3000
+      },
+      "selected_minus_forward": {
+        "n": 14,
+        "mean_delta": 0.010263068801777266,
+        "ci95": [
+          -0.2664927763884281,
+          0.1973058571823923
+        ],
+        "valid_resamples": 3000
+      }
+    }
+  }
+}

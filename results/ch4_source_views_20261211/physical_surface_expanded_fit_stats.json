@@ -1,0 +1,266 @@
+{
+  "all_bound": {
+    "0.02m": {
+      "examples": 82,
+      "nonzero_oracle": 82,
+      "paired_ranking_n": 56,
+      "mean_rho_naive_vs_consistent": [
+        0.6162073192494554,
+        0.6212468645929287
+      ],
+      "rho_means": {
+        "naive_novelty": {
+          "n": 60,
+          "mean": 0.6250409603308332
+        },
+        "consistent_novelty": {
+          "n": 56,
+          "mean": 0.6212468645929287
+        },
+        "naive_novelty_per_cost": {
+          "n": 60,
+          "mean": 0.3274182332562025
+        },
+        "consistent_novelty_per_cost": {
+          "n": 56,
+          "mean": 0.50719998557363
+        }
+      },
+      "selected_fraction_of_positive_oracle": {
+        "naive_novelty": 0.36841376278149957,
+        "consistent_novelty": 0.3347044586365952,
+        "naive_novelty_per_cost": 0.4028093059788461,
+        "consistent_novelty_per_cost": 0.39487418426326726,
+        "stationary": 0.0,
+        "forward": 0.31785956425917294
+      },
+      "average_commands": {
+        "naive_novelty": 5.402439024390244,
+        "consistent_novelty": 5.390243902439025,
+        "naive_novelty_per_cost": 0.9146341463414634,
+        "consistent_novelty_per_cost": 1.5365853658536586,
+        "stationary": 0.0,
+        "forward": 1.0
+      }
+    },
+    "0.05m": {
+      "examples": 82,
+      "nonzero_oracle": 82,
+      "paired_ranking_n": 56,
+      "mean_rho_naive_vs_consistent": [
+        0.5586310735749993,
+        0.5891499862050028
+      ],
+      "rho_means": {
+        "naive_novelty": {
+          "n": 60,
+          "mean": 0.5479462900372584
+        },
+        "consistent_novelty": {
+          "n": 56,
+          "mean": 0.5891499862050029
+        },
+        "naive_novelty_per_cost": {
+          "n": 60,
+          "mean": 0.25044153486689896
+        },
+        "consistent_novelty_per_cost": {
+          "n": 56,
+          "mean": 0.46290898006969095
+        }
+      },
+      "selected_fraction_of_positive_oracle": {
+        "naive_novelty": 0.3696145855520466,
+        "consistent_novelty": 0.3289382161079392,
+        "naive_novelty_per_cost": 0.35790326115319865,
+        "consistent_novelty_per_cost": 0.3533787373576866,
+        "stationary": 0.0,
+        "forward": 0.26374713431767194
+      },
+      "average_commands": {
+        "naive_novelty": 5.402439024390244,
+        "consistent_novelty": 5.390243902439025,
+        "naive_novelty_per_cost": 0.9146341463414634,
+        "consistent_novelty_per_cost": 1.5365853658536586,
+        "stationary": 0.0,
+        "forward": 1.0
+      }
+    }
+  },
+  "legal": {
+    "0.02m": {
+      "examples": 17,
+      "nonzero_oracle": 17,
+      "paired_ranking_n": 10,
+      "mean_rho_naive_vs_consistent": [
+        0.6134211853475431,
+        0.5292529921171363
+      ],
+      "rho_means": {
+        "naive_novelty": {
+          "n": 10,
+          "mean": 0.6134211853475432
+        },
+        "consistent_novelty": {
+          "n": 10,
+          "mean": 0.5292529921171363
+        },
+        "naive_novelty_per_cost": {
+          "n": 10,
+          "mean": 0.5778887421366778
+        },
+        "consistent_novelty_per_cost": {
+          "n": 10,
+          "mean": 0.506967956792645
+        }
+      },
+      "selected_fraction_of_positive_oracle": {
+        "naive_novelty": 0.35917294359464064,
+        "consistent_novelty": 0.32568878069871304,
+        "naive_novelty_per_cost": 0.45123576628220136,
+        "consistent_novelty_per_cost": 0.4337395370212663,
+        "stationary": 0.0,
+        "forward": 0.5674184852276712
+      },
+      "average_commands": {
+        "naive_novelty": 2.8823529411764706,
+        "consistent_novelty": 3.176470588235294,
+        "naive_novelty_per_cost": 0.5882352941176471,
+        "consistent_novelty_per_cost": 0.5882352941176471,
+        "stationary": 0.0,
+        "forward": 1.0
+      }
+    },
+    "0.05m": {
+      "examples": 17,
+      "nonzero_oracle": 17,
+      "paired_ranking_n": 10,
+      "mean_rho_naive_vs_consistent": [
+        0.5086797809032834,
+        0.48045477108984774
+      ],
+      "rho_means": {
+        "naive_novelty": {
+          "n": 10,
+          "mean": 0.5086797809032834
+        },
+        "consistent_novelty": {
+          "n": 10,
+          "mean": 0.48045477108984774
+        },
+        "naive_novelty_per_cost": {
+          "n": 10,
+          "mean": 0.4763173973410645
+        },
+        "consistent_novelty_per_cost": {
+          "n": 10,
+          "mean": 0.45025065372520406
+        }
+      },
+      "selected_fraction_of_positive_oracle": {
+        "naive_novelty": 0.33001891029572694,
+        "consistent_novelty": 0.29136344811085296,
+        "naive_novelty_per_cost": 0.3712841758005793,
+        "consistent_novelty_per_cost": 0.37800686487620955,
+        "stationary": 0.0,
+        "forward": 0.4774887286348357
+      },
+      "average_commands": {
+        "naive_novelty": 2.8823529411764706,
+        "consistent_novelty": 3.176470588235294,
+        "naive_novelty_per_cost": 0.5882352941176471,
+        "consistent_novelty_per_cost": 0.5882352941176471,
+        "stationary": 0.0,
+        "forward": 1.0
+      }
+    }
+  },
+  "other_unambiguous_name": {
+    "0.02m": {
+      "examples": 65,
+      "nonzero_oracle": 65,
+      "paired_ranking_n": 46,
+      "mean_rho_naive_vs_consistent": [
+        0.6168130005324796,
+        0.6412455325224486
+      ],
+      "rho_means": {
+        "naive_novelty": {
+          "n": 50,
+          "mean": 0.6273649153274913
+        },
+        "consistent_novelty": {
+          "n": 46,
+          "mean": 0.6412455325224488
+        },
+        "naive_novelty_per_cost": {
+          "n": 50,
+          "mean": 0.2773241314801075
+        },
+        "consistent_novelty_per_cost": {
+          "n": 46,
+          "mean": 0.5072504266129746
+        }
+      },
+      "selected_fraction_of_positive_oracle": {
+        "naive_novelty": 0.37083059241498567,
+        "consistent_novelty": 0.33706240517419517,
+        "naive_novelty_per_cost": 0.3901439240533531,
+        "consistent_novelty_per_cost": 0.38470939969579054,
+        "stationary": 0.0,
+        "forward": 0.2525903080058734
+      },
+      "average_commands": {
+        "naive_novelty": 6.061538461538461,
+        "consistent_novelty": 5.969230769230769,
+        "naive_novelty_per_cost": 1.0,
+        "consistent_novelty_per_cost": 1.7846153846153847,
+        "stationary": 0.0,
+        "forward": 1.0
+      }
+    },
+    "0.05m": {
+      "examples": 65,
+      "nonzero_oracle": 65,
+      "paired_ranking_n": 46,
+      "mean_rho_naive_vs_consistent": [
+        0.5694900502427637,
+        0.612779380795254
+      ],
+      "rho_means": {
+        "naive_novelty": {
+          "n": 50,
+          "mean": 0.5557995918640534
+        },
+        "consistent_novelty": {
+          "n": 46,
+          "mean": 0.612779380795254
+        },
+        "naive_novelty_per_cost": {
+          "n": 50,
+          "mean": 0.20526636237206586
+        },
+        "consistent_novelty_per_cost": {
+          "n": 46,
+          "mean": 0.4656607901445794
+        }
+      },
+      "selected_fraction_of_positive_oracle": {
+        "naive_novelty": 0.379970377542161,
+        "consistent_novelty": 0.33876546312256167,
+        "naive_novelty_per_cost": 0.35440363732234526,
+        "consistent_novelty_per_cost": 0.34693753477591915,
+        "stationary": 0.0,
+        "forward": 0.207845486573183
+      },
+      "average_commands": {
+        "naive_novelty": 6.061538461538461,
+        "consistent_novelty": 5.969230769230769,
+        "naive_novelty_per_cost": 1.0,
+        "consistent_novelty_per_cost": 1.7846153846153847,
+        "stationary": 0.0,
+        "forward": 1.0
+      }
+    }
+  }
+}

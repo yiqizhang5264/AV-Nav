@@ -1,0 +1,92 @@
+{
+  "atom": "scene bootstrap, 3000 fixed-seed replicates; each statistic is a paired within-start difference, 2cm occupancy",
+  "data": {
+    "all_bound": {
+      "rho_diff": {
+        "n": 56,
+        "mean_delta": 0.005039545343473449,
+        "ci95": [
+          -0.04771808597986574,
+          0.04497597078086423
+        ],
+        "valid_resamples": 3000
+      },
+      "selected_actual_delta": {
+        "n": 82,
+        "mean_delta": -0.03370930414490433,
+        "ci95": [
+          -0.09142724693492203,
+          0.018419445090047816
+        ],
+        "valid_resamples": 3000
+      },
+      "selected_minus_forward": {
+        "n": 82,
+        "mean_delta": 0.01684489437742221,
+        "ci95": [
+          -0.07346650207570625,
+          0.11270889196105176
+        ],
+        "valid_resamples": 3000
+      }
+    },
+    "legal": {
+      "rho_diff": {
+        "n": 10,
+        "mean_delta": -0.08416819323040678,
+        "ci95": [
+          -0.30862538525153765,
+          0.017281012857651445
+        ],
+        "valid_resamples": 3000
+      },
+      "selected_actual_delta": {
+        "n": 17,
+        "mean_delta": -0.0334841628959276,
+        "ci95": [
+          -0.11384615384615385,
+          0.0
+        ],
+        "valid_resamples": 3000
+      },
+      "selected_minus_forward": {
+        "n": 17,
+        "mean_delta": -0.24172970452895826,
+        "ci95": [
+          -0.4336317163738363,
+          -0.04821503438025569
+        ],
+        "valid_resamples": 3000
+      }
+    },
+    "other": {
+      "rho_diff": {
+        "n": 46,
+        "mean_delta": 0.02443253198996915,
+        "ci95": [
+          -0.013565852503188402,
+          0.06325942405531247
+        ],
+        "valid_resamples": 3000
+      },
+      "selected_actual_delta": {
+        "n": 65,
+        "mean_delta": -0.033768187240790545,
+        "ci95": [
+          -0.10442184650459935,
+          0.031340292865458565
+        ],
+        "valid_resamples": 3000
+      },
+      "selected_minus_forward": {
+        "n": 65,
+        "mean_delta": 0.08447209716832171,
+        "ci95": [
+          -0.016911836393222846,
+          0.18604248517292568
+        ],
+        "valid_resamples": 3000
+      }
+    }
+  }
+}
