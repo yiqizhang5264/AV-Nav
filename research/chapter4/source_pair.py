@@ -80,6 +80,9 @@ def worker(dst, arm, cap):
     if arm == "passive":
         from aa_observer import install
         install(dst/"events.jsonl", f"{ident['scene']}:{ident['row_index']}")
+    elif arm in ("frontier_shadow","frontier_align"):
+        from research.chapter4.frontier_alignment import install
+        install(arm.removeprefix("frontier_"),dst/"ch4_frontier.jsonl",step_budget=cap)
     elif arm != "baseline":
         from research.chapter4.live_adapter import install
         install("baseline" if arm=="sham" else arm, dst, cap)
@@ -177,7 +180,7 @@ if __name__=="__main__":
         p.add_argument("index",type=int)
         p.add_argument("--split",choices=("train","val"),default="train")
         p.add_argument("--arm",choices=("baseline","passive","sham","shared","evidence","direct","active","fixed","history_active",
-                       "one_frontier","one_direct","one_review"),required=True)
+                       "one_frontier","one_direct","one_review","frontier_shadow","frontier_align"),required=True)
         p.add_argument("--cap",type=int,default=500)
         p.add_argument("--gpu",type=int,required=True)
         a=p.parse_args()
