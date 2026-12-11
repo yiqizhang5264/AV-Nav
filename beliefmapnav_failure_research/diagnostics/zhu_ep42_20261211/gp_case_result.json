@@ -1,0 +1,559 @@
+{
+  "transform": {
+    "center_world_m": [
+      0.19026568075465433,
+      3.811715035801008,
+      7.738031981471684
+    ],
+    "scale_per_m": 2.1911580399911728,
+    "original_camera_world_m": [
+      -0.9388664960861206,
+      4.284812927246094,
+      8.567577362060547
+    ],
+    "original_camera_wxyz": [
+      -0.7600199580192566,
+      0.0,
+      0.6498996615409851,
+      0.0
+    ],
+    "n": 2754,
+    "native_resolution": [
+      640,
+      480
+    ],
+    "hfov": 79,
+    "stride": 4,
+    "extent_world_m": [
+      1.140949194157657,
+      0.8547861937782071,
+      0.5529667541570014
+    ],
+    "point_cloud_frame": "right-handed Habitat world axes; Y-up, standardized by the observed AABB only",
+    "normalization": "observed midrange, largest visible AABB edge spans 2.5 upstream units",
+    "clipping": "3x3 mask erosion; exclude >6cm depth jumps across centered two-pixel normal stencil",
+    "depth_sha256": "b3ee9c8c6e4972c75033f33cfa546527c8b41983c61f752ec9852bc291403889",
+    "mask_png_sha256": "5184701e44cb841669af5b4a22f1e118adbeebf5d5e93305cca46e6da1ffa1cf",
+    "input_file_sha256": "057cd053e7bfbf4ae6b7400f16636e102e81a22d9d88bfad9d16b46f9e0303ea"
+  },
+  "gp": {
+    "upstream": "31dd1fe04920b6c51f56d0347e93894bf37bc8fc",
+    "torch": "2.5.1+cu124",
+    "gpu": "NVIDIA RTX 6000 Ada Generation",
+    "max_allocated": 1621174784,
+    "seconds": 18.12015748117119,
+    "n_scan": 2754,
+    "s": 16,
+    "grid": 100,
+    "grid_radius": 3.5,
+    "lattice_L": 50,
+    "noise": 0.01,
+    "variance": 0.2,
+    "lengthscale": 0.005,
+    "prior_seed": 32,
+    "xi_seed": 0,
+    "iso_level": -0.003128794254735112,
+    "interpolation_density": 50,
+    "cross_cov_maxerr": 1.0913936421275139e-11,
+    "prior_maxerr": 5.0640664994716644e-09,
+    "v_prior_maxerr": 1.1175870895385742e-07,
+    "update_maxerr": 1.0913936421275139e-11,
+    "meshes": [
+      {
+        "file": "mesh_00.npz",
+        "verts": 236504,
+        "faces": 465293,
+        "sha256": "4a2d9be85e939b9517131045154a49a59d6178c8fc6b939878ae31974c8adc1d"
+      },
+      {
+        "file": "mesh_01.npz",
+        "verts": 227483,
+        "faces": 446666,
+        "sha256": "09399e1efd60cca2418c6cb1c1eaa30538f8b3dfe78c778f8c22181f96ab736b"
+      },
+      {
+        "file": "mesh_02.npz",
+        "verts": 226720,
+        "faces": 444774,
+        "sha256": "b4dba8b56ff6afefc2faa639505495d3a426ed477403eb0d600398fe3a81b867"
+      },
+      {
+        "file": "mesh_03.npz",
+        "verts": 222854,
+        "faces": 436463,
+        "sha256": "882cf553238e347d3c59b4068744ed68083a307d2d73778b4157b385a776b890"
+      },
+      {
+        "file": "mesh_04.npz",
+        "verts": 222749,
+        "faces": 437367,
+        "sha256": "e98822f579576dcea6efb1bf924f9e256ddfb9cd10e876ce4a6ecd77fcc4cf67"
+      },
+      {
+        "file": "mesh_05.npz",
+        "verts": 219479,
+        "faces": 429408,
+        "sha256": "758eddd51e9e054be561e7d129e11b44db48010229098e70b1ecfa2e6194442f"
+      },
+      {
+        "file": "mesh_06.npz",
+        "verts": 221843,
+        "faces": 433806,
+        "sha256": "da8ad688466a3324fd0a32cd303fae992f986585410442e98427e7da42c1465b"
+      },
+      {
+        "file": "mesh_07.npz",
+        "verts": 220409,
+        "faces": 432036,
+        "sha256": "a21b005c017345710ea368fa77ea606ef656752877eb41ff5cac1fb814371d9a"
+      },
+      {
+        "file": "mesh_08.npz",
+        "verts": 243408,
+        "faces": 477886,
+        "sha256": "e49c3851d0aef74e9a2347f9f058666af948b00051f3084f077d2cb3ab182ef8"
+      },
+      {
+        "file": "mesh_09.npz",
+        "verts": 236628,
+        "faces": 464144,
+        "sha256": "c93b61e91949319895ed82bf662a06601b4e6a60c332a7aa887b3383d75e71ad"
+      },
+      {
+        "file": "mesh_10.npz",
+        "verts": 207394,
+        "faces": 406275,
+        "sha256": "469dce4c4aa174fcc4991abed1c5fa8f1a3339a7bd82088291f8532d6c9625cb"
+      },
+      {
+        "file": "mesh_11.npz",
+        "verts": 222434,
+        "faces": 435547,
+        "sha256": "dfa32ab6764f7cc76fabf825ca59e9dcacf49672cadd47e21aab0d036f354fbc"
+      },
+      {
+        "file": "mesh_12.npz",
+        "verts": 241158,
+        "faces": 473399,
+        "sha256": "90412d3c34690fe2e7845be9c572e182a8aaaa497c52de8fefdd0b86a0a84a4e"
+      },
+      {
+        "file": "mesh_13.npz",
+        "verts": 221839,
+        "faces": 435324,
+        "sha256": "1232efd0f681e9fc8304345268312afb6f23ff41fd0192edefa3cc85bc15313d"
+      },
+      {
+        "file": "mesh_14.npz",
+        "verts": 221375,
+        "faces": 433174,
+        "sha256": "7352464bdf7781afd22e86a5815407d5c577ebfb3046dafa0ae399dcef75f2e5"
+      },
+      {
+        "file": "mesh_15.npz",
+        "verts": 217887,
+        "faces": 427675,
+        "sha256": "2e66f88f583e32e74fbc5f9b9b07be00587a811fa37ab62284661b1a1662a058"
+      }
+    ],
+    "marching_cubes": "skimage lorensen on upstream XYZ scalar grid; separate from optional gpytoolbox extractor"
+  },
+  "official_mesh_check": {
+    "rays": "actual scan mask/depth/pose; sensor range to first posterior surface in metres",
+    "n_per_mesh": 2754,
+    "rows": [
+      {
+        "mesh": 0,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 5.960464477539062e-07,
+        "v": 236504,
+        "f": 465293,
+        "sha256": "c2b29c5694e6a793a5e0b5b8a3e9b9d5943244c0ec7af5c40332ae42e1f637a8",
+        "hit": 2754,
+        "early_over_10cm": 4,
+        "late_over_10cm": 29,
+        "abs_error_median_m": 0.004918213982848196,
+        "abs_error_p90_m": 0.014619644351662154
+      },
+      {
+        "mesh": 1,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 5.364418029785156e-07,
+        "v": 227483,
+        "f": 446666,
+        "sha256": "c74810de46250f72c60ad0b222f3e6411dc6c346f76fc67d33d2001546bdabc8",
+        "hit": 2754,
+        "early_over_10cm": 271,
+        "late_over_10cm": 25,
+        "abs_error_median_m": 0.006038460521871014,
+        "abs_error_p90_m": 0.1332459138080937
+      },
+      {
+        "mesh": 2,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 2.1457672119140625e-06,
+        "v": 226720,
+        "f": 444774,
+        "sha256": "b07db71c9998cd050ed875d07afb57b60f40967ee5bd9ecaef1015ae6f46dbe4",
+        "hit": 2754,
+        "early_over_10cm": 11,
+        "late_over_10cm": 35,
+        "abs_error_median_m": 0.005540922053976605,
+        "abs_error_p90_m": 0.015775939559342735
+      },
+      {
+        "mesh": 3,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 7.152557373046875e-07,
+        "v": 222854,
+        "f": 436463,
+        "sha256": "e78aa399bf0fef775f9f0384b37d5bcc054717d1eb8bc10be8be634a41760b1d",
+        "hit": 2754,
+        "early_over_10cm": 70,
+        "late_over_10cm": 29,
+        "abs_error_median_m": 0.006370995535792234,
+        "abs_error_p90_m": 0.018241647047555088
+      },
+      {
+        "mesh": 4,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 1.0728836059570312e-06,
+        "v": 222749,
+        "f": 437367,
+        "sha256": "781caba899063d75166e4871450a2a82c92ae7489a775f35fa452783a07df3ff",
+        "hit": 2754,
+        "early_over_10cm": 20,
+        "late_over_10cm": 29,
+        "abs_error_median_m": 0.005420779032734746,
+        "abs_error_p90_m": 0.014508226838303603
+      },
+      {
+        "mesh": 5,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 7.152557373046875e-07,
+        "v": 219479,
+        "f": 429408,
+        "sha256": "e5e9c672a9f5d8806ecfad216e2c96b1232eac4502bcaa0a0da6d838e8a0dd2d",
+        "hit": 2754,
+        "early_over_10cm": 31,
+        "late_over_10cm": 21,
+        "abs_error_median_m": 0.006075137854836488,
+        "abs_error_p90_m": 0.016476405174498977
+      },
+      {
+        "mesh": 6,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 5.960464477539062e-07,
+        "v": 221843,
+        "f": 433806,
+        "sha256": "1df8c048ed055f85e4a265179a19aa8205c0d39ae9ad8ed53dcbf5581c1ab04c",
+        "hit": 2754,
+        "early_over_10cm": 74,
+        "late_over_10cm": 29,
+        "abs_error_median_m": 0.0059858743578647955,
+        "abs_error_p90_m": 0.016782207061565774
+      },
+      {
+        "mesh": 7,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 9.5367431640625e-07,
+        "v": 220409,
+        "f": 432036,
+        "sha256": "134581f9c06a0ec45c9987662655a2272c89b861ff0bc1bc74d514f72d26cf3c",
+        "hit": 2754,
+        "early_over_10cm": 117,
+        "late_over_10cm": 22,
+        "abs_error_median_m": 0.006321182170144435,
+        "abs_error_p90_m": 0.01954936717731657
+      },
+      {
+        "mesh": 8,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 5.960464477539062e-07,
+        "v": 243408,
+        "f": 477886,
+        "sha256": "2772ff8f6bd5b261d4a5ceee209b66e04ef2c063f10e207922f6271b3b435fa0",
+        "hit": 2754,
+        "early_over_10cm": 3,
+        "late_over_10cm": 32,
+        "abs_error_median_m": 0.005449870465603968,
+        "abs_error_p90_m": 0.015526109308337222
+      },
+      {
+        "mesh": 9,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 3.6954879760742188e-06,
+        "v": 236628,
+        "f": 464144,
+        "sha256": "f19c025e800fefe5c630667f09f6231251e93d6ee74663863d74700da961520f",
+        "hit": 2754,
+        "early_over_10cm": 4,
+        "late_over_10cm": 31,
+        "abs_error_median_m": 0.005798728266150688,
+        "abs_error_p90_m": 0.01561577337196564
+      },
+      {
+        "mesh": 10,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 9.5367431640625e-07,
+        "v": 207394,
+        "f": 406275,
+        "sha256": "3ca2f6e0ad350d69557ccded8d50697ed01d3cb01008dd6a7a90e89ec9a43701",
+        "hit": 2754,
+        "early_over_10cm": 5,
+        "late_over_10cm": 25,
+        "abs_error_median_m": 0.00575773158591808,
+        "abs_error_p90_m": 0.01525457343568464
+      },
+      {
+        "mesh": 11,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 7.152557373046875e-07,
+        "v": 222434,
+        "f": 435547,
+        "sha256": "fee94352de4b23a863482dec9de511c123965e3b97fa7d16717fc308dbff896f",
+        "hit": 2754,
+        "early_over_10cm": 14,
+        "late_over_10cm": 30,
+        "abs_error_median_m": 0.005603089554086282,
+        "abs_error_p90_m": 0.015595460761504091
+      },
+      {
+        "mesh": 12,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 1.6689300537109375e-06,
+        "v": 241158,
+        "f": 473399,
+        "sha256": "080e288287ca19979858373ddb23b65a4a12c2aceee7b9d8abe5d9f768bfd8c3",
+        "hit": 2754,
+        "early_over_10cm": 6,
+        "late_over_10cm": 39,
+        "abs_error_median_m": 0.005309054806133862,
+        "abs_error_p90_m": 0.017530576811088168
+      },
+      {
+        "mesh": 13,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 1.5497207641601562e-06,
+        "v": 221839,
+        "f": 435324,
+        "sha256": "6b775dafe59650ce8836a380b41c4ee4dcd3166912b769da3861e4d01017e0c2",
+        "hit": 2754,
+        "early_over_10cm": 27,
+        "late_over_10cm": 37,
+        "abs_error_median_m": 0.005196123771414041,
+        "abs_error_p90_m": 0.016588322936634377
+      },
+      {
+        "mesh": 14,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 1.0728836059570312e-06,
+        "v": 221375,
+        "f": 433174,
+        "sha256": "5fc077e32063427fafbab73bb97d7dd32740a13e1315b906d8df6ebe0854e65f",
+        "hit": 2754,
+        "early_over_10cm": 136,
+        "late_over_10cm": 27,
+        "abs_error_median_m": 0.005597866057480028,
+        "abs_error_p90_m": 0.02068096315785635
+      },
+      {
+        "mesh": 15,
+        "measured_rays": 2754,
+        "official_vs_lorensen_hit_mismatch": 0,
+        "official_difference_p95_m": 2.384185791015625e-07,
+        "official_difference_max_m": 1.0728836059570312e-06,
+        "v": 217887,
+        "f": 427675,
+        "sha256": "bf530e38eb6cd3338a8681b495e105830b388744f9a0ce31e77a14bf64018c2a",
+        "hit": 2754,
+        "early_over_10cm": 87,
+        "late_over_10cm": 20,
+        "abs_error_median_m": 0.006174361357131564,
+        "abs_error_p90_m": 0.01697184128159947
+      }
+    ]
+  },
+  "lorensen_mesh_check": {
+    "rays": "actual scan mask/depth/pose; sensor range to first posterior surface in metres",
+    "n_per_mesh": 2754,
+    "rows": [
+      {
+        "mesh": 0,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 4,
+        "late_over_10cm": 29,
+        "abs_error_median_m": 0.004918213982848196,
+        "abs_error_p90_m": 0.014619429774940962
+      },
+      {
+        "mesh": 1,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 271,
+        "late_over_10cm": 25,
+        "abs_error_median_m": 0.0060385201265157895,
+        "abs_error_p90_m": 0.13324559194301192
+      },
+      {
+        "mesh": 2,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 11,
+        "late_over_10cm": 35,
+        "abs_error_median_m": 0.005540922053976605,
+        "abs_error_p90_m": 0.015775891875626915
+      },
+      {
+        "mesh": 3,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 70,
+        "late_over_10cm": 29,
+        "abs_error_median_m": 0.006370816721857908,
+        "abs_error_p90_m": 0.01824181394056046
+      },
+      {
+        "mesh": 4,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 20,
+        "late_over_10cm": 29,
+        "abs_error_median_m": 0.005420659823445195,
+        "abs_error_p90_m": 0.014508322205735244
+      },
+      {
+        "mesh": 5,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 31,
+        "late_over_10cm": 21,
+        "abs_error_median_m": 0.006075137854836488,
+        "abs_error_p90_m": 0.016476357490783158
+      },
+      {
+        "mesh": 6,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 74,
+        "late_over_10cm": 29,
+        "abs_error_median_m": 0.0059858743578647955,
+        "abs_error_p90_m": 0.016782159377849954
+      },
+      {
+        "mesh": 7,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 117,
+        "late_over_10cm": 22,
+        "abs_error_median_m": 0.006321003356210109,
+        "abs_error_p90_m": 0.019549420821496865
+      },
+      {
+        "mesh": 8,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 3,
+        "late_over_10cm": 32,
+        "abs_error_median_m": 0.005449870465603968,
+        "abs_error_p90_m": 0.015526145071124087
+      },
+      {
+        "mesh": 9,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 4,
+        "late_over_10cm": 31,
+        "abs_error_median_m": 0.005798728266150688,
+        "abs_error_p90_m": 0.01561577337196564
+      },
+      {
+        "mesh": 10,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 5,
+        "late_over_10cm": 25,
+        "abs_error_median_m": 0.005757671981273305,
+        "abs_error_p90_m": 0.015254907221695382
+      },
+      {
+        "mesh": 11,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 14,
+        "late_over_10cm": 30,
+        "abs_error_median_m": 0.005603089554086282,
+        "abs_error_p90_m": 0.015595508445219912
+      },
+      {
+        "mesh": 12,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 6,
+        "late_over_10cm": 39,
+        "abs_error_median_m": 0.005309174015423412,
+        "abs_error_p90_m": 0.01753066025759085
+      },
+      {
+        "mesh": 13,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 27,
+        "late_over_10cm": 37,
+        "abs_error_median_m": 0.005196183376058816,
+        "abs_error_p90_m": 0.016588275252918554
+      },
+      {
+        "mesh": 14,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 136,
+        "late_over_10cm": 27,
+        "abs_error_median_m": 0.005597925662124803,
+        "abs_error_p90_m": 0.020681046604359033
+      },
+      {
+        "mesh": 15,
+        "measured_rays": 2754,
+        "hit": 2754,
+        "early_over_10cm": 87,
+        "late_over_10cm": 20,
+        "abs_error_median_m": 0.006174242147842013,
+        "abs_error_p90_m": 0.016971757835096784
+      }
+    ]
+  },
+  "zero_fields_sha256": "a02cad32eb79ac42819fa5948fe2543e8d083a3290fb402d9d20d2d84835e9bc",
+  "server_run": "/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/zhu_gp_ep42_20261211"
+}
