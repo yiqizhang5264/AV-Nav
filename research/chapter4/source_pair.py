@@ -89,6 +89,9 @@ def worker(dst, arm, cap):
     if os.environ.get("CH4_PAIRED_TRACE")=="1":
         from research.chapter4.paired_trace import install
         install(dst,ident["episode_sha256"])
+    if os.environ.get("CH4_INITIAL_FORK"):
+        from research.chapter4.initial_view_fork import install
+        install(os.environ["CH4_INITIAL_FORK"],dst)
     options = [f"habitat.dataset.data_path={Path.cwd()}/hm3d_source/{ident['split']}.json.gz",
                f"habitat.dataset.split={ident['split']}", f"habitat_baselines.eval.split={ident['split']}",
                "habitat_baselines.test_episode_count=1",f"habitat.environment.max_episode_steps={cap}",
