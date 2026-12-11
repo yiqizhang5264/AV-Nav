@@ -37,3 +37,7 @@
 | 开发床五个预定自然分支 | ch4_live_20261211_a/qk_bed_view_oracle01/{plan.json,各分支/attempt_001/record.json} | 仅把已有自然终局记录列入对照，五个机位属于有真值辅助选择的解释实验。 |
 | 原轨迹前沿切换、摆动与实际视线 | ch4_historical_frontier_all20a/{summary.json,episodes.jsonl,windows.jsonl,context.json} | 原位姿、连续环标、真实动作、局部弱线索、原成功对照。 |
 | 近距目标的等成本观测 | ch4_live_20261211_a/{near_views01/,near_view_reviews01/,handoff_scored01/} | 摄像机动作、可达性、RGB 与检测、表面点归属和历史配对。完成状态见各运行目录。 |
+| 床、枕头与终点实例的区分 | ch4_live_20261211_a/{qk_camera_binding01/,qk_surface_evidence01/,qk_terminal_identity01/,qk_release_natural02/} | 原生观测张量、实际复核、实例掩码、点云准入，以及原生 STOP 到每个合法实例视点的测地距离。 |
+| 自然普通探索的弱线索 | ch4_live_20261211_a/{natural_transfer40_01/,natural_transfer40_scored01/,natural_distance_audit01/} | 按场景哈希选 40 集，首个弱线索上冻结行动并核查原路线。 |
+| 源掩码内饱和射线归属 | ch4_20261211_split/{range_owner_4836fec/,range_rays_truth_a0e816c/}、本地 runs/ch4_20261211_split/voxel_context_local/RAY_OWNERSHIP_RANKING.md | 像素归属、场景分组、动作不变对照和可改变最优命令的解析界限。 |
+| 动作效用与概率分数审计 | ch4_open_loss_audit_20261212_a/results.json | 复核/移动的固定交换率、合法实例标签和遥测分数的不同评价对象。 |
