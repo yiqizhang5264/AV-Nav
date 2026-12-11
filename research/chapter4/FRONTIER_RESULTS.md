@@ -67,3 +67,9 @@
 独立服务器结果根 `/home/zyq/AV-Nav/runs/ch4_20261211_split/`。`frontier_pose_a8811d3/` 保存6个原样本及两条站点扫描，`frontier_blind_seal_v1/manifest.json` 封存 SHA-256 `c01796c6ed7e92ef9e654093154dabc1751f621c2ab5cbcd4d6189c91441caf7`，`frontier_blind_measure_v1/windows.jsonl` 是每帧含SHA的结果，`frontier_blind_title_v1`、`frontier_moving_title_v1` 保留匿名图题及独立数字，`frontier_moving_title_v1/moving.json` 汇总动态判定，`natural_cue_1f6ba0a/episodes.jsonl` 为全量原生标记窗口。原始4条自然终局保留在 `/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/room_routes_20261208.xW5vn3/policy_forks_continued/` 各臂的 `worker.log`、`final_result.txt`。`room_route_yaw_scan_01`、`room_route_yaw_detect_01`、`room_route_yaw_suffix_01`、`room_route_yaw_navigation_01.json` 给出视觉证据、原生与干预检测及受控终局。
 
 脚本 `frontier_pose_pair.py` 固定 `a8811d3`，`frontier_blind_audit.py` 固定 `2458cef`，`natural_cue_opportunity.py` 固定 `1f6ba0a`，`frontier_title_review.py` 固定 `b0445d0`。调用见各脚本 `--help`。本审查全部使用现成日志、图像和姿态，未重新产生检测、生成模型回复或模拟器视野。
+
+## 普通换点与确切的往返摆动
+
+固定上述78个盲抽窗口，按连续可辨认的黄环读取 A→B→A，要求两站相距至少1.0 m、12步以内返回A邻域（0.35 m）。同一窗口有多次重叠返回也只做一集计数。68个可读窗口中，失败5/32、成功5/36至少返回一次；A→B→A→B为3/32、0/36。要求同一段内出现相反转向且累计平移不超过0.25 m时，两个组均无命中。将候选间距改为0.75/1.50 m，失败返回分别5/4集，成功均5集。遮挡会截断连续证据，一次24步窗口也不能覆盖整集。
+
+单列既有指定失败 `mv2HUxq3B53:96` 和同场、同目标、同版本成功 `:35`。复读全部500/151步，严格原地反向转动的ABA重叠窗口有16/6个，ABAB有8/6个（均为窗口数）。:96 的 t38–45 连续八次转动无世界坐标平移，t38–45六次左右反转均伴随远端目标坐标改变。相同RGB在t40/42/44分别选择三个目标，且大幅换点会使原PointNav重置；退火随机数、浮点分数、优化列表和旧目标保留分支尚未逐决策记录。成功对照亦有该行为。`frontier_returns.py` 固定 `74778c9`，`frontier_blind_measure_v1/returns.json` 和 `frontier_nominated_mv2_v1/{mv2HUxq3B53_96,mv2HUxq3B53_35}.json` 保存全部窗口。既有原相机图的像素重复及位姿复核见历史档案的 `diagnostics/mv2HUxq3B53_96_frontier_followup_20261208.md`。
