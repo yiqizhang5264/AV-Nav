@@ -270,5 +270,81 @@ def main():
         sys.stdout.write(output)
 
 
+def verify_pilots(argv):
+    """Read-only native navmesh checks and cross-release scan overlap."""
+    import habitat_sim
+    import numpy as np
+
+    ap = argparse.ArgumentParser(description=verify_pilots.__doc__)
+    ap.add_argument("--manifest", type=Path, required=True)
+    ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--release", type=Path, required=True)
+    args = ap.parse_args(argv)
+    if args.output.exists():
+        raise FileExistsError(args.output)
+    d = json.loads(args.manifest.read_text())
+    inventory = {s["scene"]: s for s in d["inventory"]}
+    by_scene = defaultdict(list)
+    for row in d["pilot"]:
+        by_scene[row["scene"]].append(row)
+    rows = []
+    for scan, subset in by_scene.items():
+        scene = inventory[scan]
+        pf = habitat_sim.PathFinder()
+        if not pf.load_nav_mesh(scene["assets"]["navmesh"]["path"]):
+            raise ValueError("Could not load navmesh for " + scan)
+        source = Path(scene["source"])
+        if digest_file(source) != scene["source_sha256"]:
+            raise ValueError("Episode shard changed: " + str(source))
+        with gzip.open(source, "rt", encoding="utf-8") as f:
+            source_data = json.load(f)
+        for row in subset:
+            ep = source_data["episodes"][row["row_index"]]
+            if row_hash(ep) != row["row_sha256"]:
+                raise ValueError("Source episode no longer matches " + row["row_sha256"])
+            start = np.array(ep["start_position"], dtype=np.float32)
+            snapped = pf.snap_point(start)
+            goals = source_data["goals_by_category"][Path(ep["scene_id"]).name + "_" + row["category"]]
+            views = [v["agent_state"]["position"] for g in goals for v in g["view_points"]]
+            query = habitat_sim.MultiGoalShortestPath()
+            query.requested_start = start
+            query.requested_ends = np.asarray(views,dtype=np.float32)
+            reachable = bool(pf.find_path(query))
+            dist = float(query.geodesic_distance) if reachable else None
+            expected = row["initial_geodesic"]
+            diff = abs(expected - dist) if dist is not None else None
+            snap_m = float(np.linalg.norm(snapped - start))
+            rows.append(dict(scene=scan, fold=row["fold"], row_index=row["row_index"],
+                             row_sha256=row["row_sha256"], category=row["category"],
+                             source_geodesic_m=expected, measured_geodesic_m=dist,
+                             abs_dist_difference_m=diff, reachable=reachable,
+                             start_navigable=bool(pf.is_navigable(start)),
+                             snap_displacement_m=snap_m if math.isfinite(snap_m) else None,
+                             n_official_viewpoints=len(views)))
+        del source_data
+    folds = {name:set(scans) for name,scans in d["folds"].items()}
+    folds["historical_discovery"] = set(d["val_vs_history"])
+    prior = set.union(*folds.values())
+    cross = {}
+    for split in ("train","val","test"):
+        content = args.release/split/"content"
+        if not content.is_dir():
+            continue
+        names = {p.name[:-8] for p in content.glob("*.json.gz")}
+        cross[split] = dict(release_scans=len(names),
+            overlap_by_fold={k:sorted(names & v) for k,v in folds.items()},
+            outside_all_v1=sorted(names-prior))
+    out = dict(input_sha256=digest_file(args.manifest), operation="Habitat PathFinder only, no renderer",
+               habitat_sim_version=str(getattr(habitat_sim,"__version__",None)),
+               native_requirement="Distances are computed to all official viewpoints for the target class. Frozen episode distance and deployed navmesh distance are reported separately. These differences are not navigation outcomes.",
+               independent_release=str(args.release),release_scan_identity=cross,checks=rows)
+    with args.output.open("x",encoding="utf-8") as f:
+        json.dump(out,f,sort_keys=True,indent=2,allow_nan=False)
+        f.write("\n")
+
+
 if __name__=="__main__":
-    main()
+    if sys.argv[1:2] == ["verify"]:
+        verify_pilots(sys.argv[2:])
+    else:
+        main()
