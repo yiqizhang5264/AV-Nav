@@ -1,4 +1,4 @@
-﻿"""Audit every prior weak, zero-legal-IoU source accepted by the unmodified verifier."""
+"""Audit every prior weak, zero-legal-IoU source accepted by the unmodified verifier."""
 import argparse
 from collections import Counter,defaultdict
 import gzip
@@ -11,12 +11,14 @@ import numpy as np
 from cloud_point_mesh import PANELS, frame, rows, write, SemanticScene
 
 
-def run(root,scenes,reviews,out):
+def run(root,scenes,reviews,out,fresh=None):
     out.mkdir(parents=True,exist_ok=False)
     signed={}
     byscene=defaultdict(list)
-    for fold,folder in PANELS.items():
-        data=root/folder
+    panels={fold:root/folder for fold,folder in PANELS.items()}
+    if fresh is not None:
+        panels["fresh180"]=fresh
+    for fold,data in panels.items():
         protocol=json.loads((data/"protocol.json").read_bytes())
         refs={s["row_sha256"]:s for s in protocol["samples"]}
         for c in rows(data/"outcomes.jsonl"):
@@ -33,7 +35,7 @@ def run(root,scenes,reviews,out):
         q=json.loads(p.read_bytes())
         if q["arm"]!="stay" or q["status"]!="reviewed" or q["score"]>=.80:
             continue
-        fold,uid=q["fold"],q["row_sha256"]
+        fold,uid=(q["fold"] if fresh is None else "fresh180"),q["row_sha256"]
         c,ident,data=signed[(fold,uid)]
         b=c["branches"]["stay"]
         if (b["rgb_sha256"],b["detections"][0]["confidence"])!=(q["rgb_sha256"],q["score"]):
@@ -97,4 +99,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for n in ("root","scenes","reviews","out"):
         p.add_argument(n,type=Path)
-    a=p.parse_args();run(a.root,a.scenes,a.reviews,a.out)
+    p.add_argument("--fresh",type=Path,help="Add a physically measured source panel and score its immutable confirmations")
+    a=p.parse_args();run(a.root,a.scenes,a.reviews,a.out,a.fresh)
