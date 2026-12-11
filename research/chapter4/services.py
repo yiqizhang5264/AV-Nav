@@ -63,6 +63,8 @@ def run(a):
                                 "--format=csv,noheader"],text=True).strip()
             child_env=dict(env,CUDA_VISIBLE_DEVICES=uuid)
             if name=="qwen":
+                # This vLLM version parses CUDA_VISIBLE_DEVICES as integer ordinals.
+                child_env.update(CUDA_DEVICE_ORDER="PCI_BUS_ID",CUDA_VISIBLE_DEVICES=str(gpu))
                 cmd=json.loads(qref.read_text())["cmd"].copy()
                 cmd[cmd.index("--port")+1]=str(port)
                 cmd[cmd.index("--gpu-memory-utilization")+1]=str(a.memory_fraction)

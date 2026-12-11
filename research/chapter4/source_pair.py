@@ -121,7 +121,7 @@ def run_arm(dst, scene, index, split, arm, cap, gpu):
          episode_sha256=canonical(ep),goal_views_sha=canonical(goals),shard=str(shard.resolve()),
          shard_sha256=digest(shard),split_root_sha256=digest(dsroot/(split+".json.gz"))))
     hist = json.loads(HIST.read_text())
-    env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), PYTHONDONTWRITEBYTECODE="1",
+    env = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=str(gpu), PYTHONDONTWRITEBYTECODE="1",
                PYTHONHASHSEED="100", CUPY_SEED="100", gpu_id="0",gpu_num="1",
                start_split=str(index),end_split=str(index+1),result_path=str(dst),
                BELIEFMAPNAV_SAM2_WEIGHTS=str(POLICY/"data/sam2.1_b.pt"), BELIEFMAPNAV_DISABLE_THINKING="1",
