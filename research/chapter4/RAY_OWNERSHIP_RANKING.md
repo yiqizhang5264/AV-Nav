@@ -43,4 +43,6 @@ $$
 
 ## 代码与产物
 
+在前瞻登记的 180 个开发新起点中，49 个出现弱框，其中 13 个含饱和像素。4 个可信合法源的射线归属纯度由 .99909 至 .99962，其他拥有可信正负像素的源非常少。中继池与 14 机位池中的首选命令变化均为 0/49，各有 47 个首选命令能在共同采集中找到真实末端。[新起点的全部对照](RANGE_180_RESULTS.md)
+
 源端与核验代码 `range_owner_predict.py`、`range_owner_evaluate.py` 固定提交 `a0e816c`。首次接入外部 `view_plans` 时缺少其 CLI 初始化的 NumPy 引用；原尝试保留于 `range_rays_ef37853.log`，修复后才完整封存预测。`range_action_bound.py` 固定 `b2ce6ac`。服务器 `/home/zyq/AV-Nav/runs/ch4_20261211_split/` 下的 `range_rays_a0e816c/`、`range_rays_truth_a0e816c/`、`ray_bound_archive_b2ce6ac/` 保存源射线权重、封存哈希、各源归属、选择的真实动作及逐备选差值。新 180 预测及核验固定 `5f2f5ce`，与目前已公开的旧队列分开。

@@ -75,4 +75,4 @@
 
 验证队列固定为先前 12 个开发场景里的 180 个新起点，与旧开发样本没有相同起点。该设计检验同批开发场景的新位姿泛化；最终场景未访问。注册 SHA-256 为 55e20ae585ded3d9c4c85245c252f801f42f21b1d14ebe8345944ad537091d37。正式动作只使用初版训练模型，不为后续校准改动。校准概率另单独预注册，在源归一化记录封存后预测、到真实深度开放后再计算误差。
 
-服务器在 /home/zyq/AV-Nav/runs/ch4_20261211_split/ 下保存 ray_fit_1c9ca79、ray_fit_replay6ea53dc、ray_observable_fit587964d、ray_tail_fca6f61；共享新起点数据在 /home/zyq/AV-Nav/runs/ch4_dev180_source_20261212_a/。行动请求和末端评价分别由固定提交 175d808、84526d1 的独立进程等候数据封存。概率的二次验证由固定提交 1bf6290 的两个进程执行。新验证尚未完成时，这一节只报告注册信息。
+服务器在 /home/zyq/AV-Nav/runs/ch4_20261211_split/ 下保存 ray_fit_1c9ca79、ray_fit_replay6ea53dc、ray_observable_fit587964d、ray_tail_fca6f61；共享新起点数据在 /home/zyq/AV-Nav/runs/ch4_dev180_source_20261212_a/。新队列现已完成 179 个实际动作分支。49 个弱源中，冻结概率动作比精确点多取得 2 个同实例可靠表面，强且可靠的命中均为 1 个。完整报告列出分母、风险、成本及控制实验。[180 个新起点与全部合法源对照](RANGE_180_RESULTS.md)
