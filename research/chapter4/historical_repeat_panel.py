@@ -15,7 +15,7 @@ def main(a):
     canvas=Image.new("RGB",(1016,857),"white");draw=ImageDraw.Draw(canvas)
     family="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
     def font(n):return ImageFont.truetype(family,n)
-    draw.text((15,10),"Two different camera centers can reinforce the right or wrong entity",fill="black",font=font(24))
+    draw.text((15,10),"Two weak detections after a camera translation",fill="black",font=font(24))
     selection=[]
     for i,role in enumerate(("registered_goal","other_known_entity")):
         ys=55+i*390
@@ -52,3 +52,4 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for k in ("run","repeat","manifest","output","evidence"):p.add_argument(k,type=Path)
     main(p.parse_args())
+
