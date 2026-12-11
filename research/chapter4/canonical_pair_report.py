@@ -11,7 +11,8 @@ from resume_episode import canonical_hash,file_hash
 
 COHORT_SHA="3834ee81c7e0597bf0ce7d52e8839569a13a190234396619df10305a50dc0be5"
 PAIR_FIELDS=("scene","row_index","raw_episode_id","category","split","row_sha256","shard_sha256","canonical_episode_sha256",
-             "step_budget","seed","service_revision_sha256","render_gpu","voxel_memory_mode","paired_trace")
+             "step_budget","seed","service_revision_sha256","render_gpu","voxel_memory_mode","paired_trace",
+             "runner_commit","policy_sha256","runtime_sha256","source_manifest_sha256","adapter_sha256","output_mode","policy_gpu","initial_fork")
 
 
 def read(p):return json.loads(p.read_bytes())
@@ -79,7 +80,13 @@ def compare_run(base,candidate):
     for uid in sorted(left):
         sa,a=record(base,left[uid]);sb,b=record(candidate,right[uid])
         if any(sa[k]!=sb[k] for k in PAIR_FIELDS):raise ValueError("Pair input/configuration mismatch for "+uid)
-        if sa["arm"]!="baseline" or sb["arm"]=="baseline":raise ValueError("Distinct candidate policy required")
+        if sa["arm"]!="baseline" or sb["arm"]!="frozen_candidate":raise ValueError("Verified frozen candidate policy required")
+        slot=candidate/"slots"/f"{right[uid]:04d}"
+        credentials=read(slot/"candidate_completed.json")
+        executed=slot/read(slot/"completed.json")["attempt"]/"candidate_runtime.json"
+        if (credentials["artifact"]!=sb["candidate_artifact_sha256"] or file_hash(executed)!=credentials["executed"]
+                or read(executed)["artifact_sha256"]!=credentials["artifact"]):
+            raise ValueError("Candidate artifact differs from registered execution")
         pairs.append((uid,sa["scene"],sa["category"],a,b))
     return dict(state="complete",summary=paired_aggregate(pairs),cases=[
         dict(uid=uid,scene=s,category=t,baseline=a,candidate=b) for uid,s,t,a,b in pairs])

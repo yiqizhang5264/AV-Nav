@@ -23,20 +23,24 @@ def load_native(path):
     return mod
 
 
-def child(path,output,arm,cap,mode):
+def child(path,output,arm,cap,mode,candidate=None):
     from diagnostic_output import install
+    if candidate:
+        from frozen_candidate import install as install_candidate
     runner=load_native(path)
     run=runner.runpy.run_module
     def launch(module,*args,**kwargs):
         if module=="vlfm.run":
             undo=install(mode)
+            if candidate:
+                install_candidate(*candidate,output)
             @atexit.register
             def report():
                 with (output/"output_counters.json").open("x") as f:
                     json.dump(dict(mode=mode,collage_writes_suppressed=undo()),f)
         return run(module,*args,**kwargs)
     runner.runpy.run_module=launch
-    runner.worker(output,arm,cap)
+    runner.worker(output,"baseline" if candidate else arm,cap)
 
 
 def execute(a):
@@ -64,6 +68,13 @@ def execute(a):
         raise ValueError("Runner or policy changed")
     if adapter!=spec["adapter_sha256"] or planhash!=spec["service_revision_sha256"]:
         raise ValueError("Output adapter or services differ")
+    candidate=[]
+    if spec["arm"]=="frozen_candidate":
+        from frozen_candidate import verify
+        candidate=[spec["candidate_artifact"],spec["candidate_artifact_sha256"]]
+        manifest=verify(*candidate)
+        if manifest["shared_services_sha256"]!=planhash or manifest["native_environment_sha256"]!=spec["native_environment_sha256"]:
+            raise ValueError("Frozen candidate uses different native services or environment")
     # Model snapshots and generations are part of these frozen service plans.
     # Refuse an expired lease even if an unrelated process inherited its port.
     for k in ("render_gpu","voxel_memory_mode"):
@@ -79,7 +90,7 @@ def execute(a):
         real=runner.subprocess.run
         def proxy(cmd,*args,**kwargs):
             if isinstance(cmd,list) and len(cmd)>5 and cmd[2]==str(path) and cmd[3]=="worker":
-                call=[*cmd[:2],str(Path(__file__).resolve()),"worker",str(path),*cmd[4:],mode]
+                call=[*cmd[:2],str(Path(__file__).resolve()),"worker",str(path),*cmd[4:],mode,*candidate]
                 runner.save(worker_out/"output_worker.json",dict(actual=call))
                 return real(call,*args,**kwargs)
             return real(cmd,*args,**kwargs)
@@ -94,6 +105,8 @@ def execute(a):
         seed=yaml.safe_load((worker_out/"hydra/.hydra/config.yaml").read_text())["habitat"]["seed"]
         counters=json.loads((worker_out/"output_counters.json").read_bytes())
         if counters["mode"]!=mode:raise ValueError("Output mode changed")
+        if candidate and json.loads((worker_out/"candidate_runtime.json").read_bytes())["artifact_sha256"]!=candidate[1]:
+            raise ValueError("Candidate was not installed in the actual native process")
         return dict(seed=seed,service_revision_sha256=planhash,output_mode=mode,adapter_sha256=adapter,row_sha256=raw_sha)
     label,out=reserve_run(a.slot,spec,native)
     print(label,out)
@@ -101,7 +114,7 @@ def execute(a):
 
 if __name__=="__main__":
     if sys.argv[1]=="worker":
-        child(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4],int(sys.argv[5]),sys.argv[6])
+        child(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4],int(sys.argv[5]),sys.argv[6],sys.argv[7:] or None)
     else:
         p=argparse.ArgumentParser(description=__doc__)
         for name in ("runner","spec","slot","lock"):p.add_argument(name,type=Path)
