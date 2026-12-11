@@ -68,6 +68,7 @@ def run(source,labels_path,helper,out):
                 # One kept observation per materially new view of the same measured surface.
                 eligible=bool(target in ("yes","no","weak") and different and linked and 1-ba>=.10)
                 actions[action]=dict(signal=target,informative=eligible,linked=linked,changed_rgb=different,
+                                     projected_support=r["frozen_ranks"]["scores"][action],
                                      source_supported=ab,endpoint_supported=ba,commands=len(branch["commands"]))
             item["views"]=actions
         result.append(item)
