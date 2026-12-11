@@ -23,6 +23,7 @@ REQUIRED_SPEC={"scene","row_index","raw_episode_id","category","split","row_sha2
                "canonical_episode_sha256","arm","step_budget","seed","runner_commit","policy_sha256",
                "runtime_sha256","source_manifest_sha256","service_revision_sha256","output_mode","adapter_sha256"}
 EVIDENCE=("identity.json","launch.json","exit.json","outcome.json","final_result.txt","hydra_overrides.json","worker.log")
+ADAPTER_EVIDENCE=("output_counters.json","output_worker.json","service_generation.json","hydra/.hydra/config.yaml")
 
 
 def verify_frozen(path,spec):
@@ -50,7 +51,7 @@ def verify_frozen(path,spec):
         raise ValueError("Changed outcome identity or action sequence")
     metrics=out["metrics"]["metrics"]
     if metrics["success"] not in (0,1) or not 0<=metrics["spl"]<=1:raise ValueError("Invalid native metrics")
-    return {name:file_hash(path/name) for name in EVIDENCE}
+    return {name:file_hash(path/name) for name in (*EVIDENCE,*ADAPTER_EVIDENCE) if (path/name).is_file()}
 
 
 def reserve_run(slot,spec,launch):

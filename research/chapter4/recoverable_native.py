@@ -14,6 +14,7 @@ from pathlib import Path
 import sys
 
 from resume_episode import canonical_hash,file_hash,reserve_run
+from service_generation import immutable_hash,resolve_service
 
 
 def load_native(path):
@@ -44,7 +45,12 @@ def execute(a):
     spec=json.loads(a.spec.read_bytes())
     mode=spec["output_mode"]
     adapter=(hashlib.sha256(b"native-output").hexdigest() if mode=="native" else file_hash(Path(__file__).with_name("diagnostic_output.py")))
-    planhash=canonical_hash([file_hash(x/"plan.json") for x in a.services])
+    planhash=immutable_hash(a.services)
+    # Older archived pilot specs used full plan hashes, including lease PIDs.
+    # They remain readable; reusable production specs fingerprint weights and
+    # launch settings, and record the actual generation for each attempt.
+    if spec["service_revision_sha256"]!=planhash:
+        planhash=canonical_hash([file_hash(x/"plan.json") for x in a.services])
     shard=Path(spec["source"]).resolve()
     row=runner.read_gzip(shard)["episodes"][spec["row_index"]]
     raw_sha=hashlib.sha256(json.dumps(row,sort_keys=True).encode()).hexdigest()
@@ -60,19 +66,13 @@ def execute(a):
         raise ValueError("Output adapter or services differ")
     # Model snapshots and generations are part of these frozen service plans.
     # Refuse an expired lease even if an unrelated process inherited its port.
-    def live_leases():
-        for folder in a.services:
-            if (folder/"released.json").is_file() or not (folder/"ready.json").is_file():raise ValueError("Service lease unavailable")
-            plan=json.loads((folder/"plan.json").read_bytes())
-            for backend in plan["ports"].values():os.kill(int(backend["pid"]),0)
     for k in ("render_gpu","voxel_memory_mode"):
         if k not in spec:raise ValueError("Missing runtime field "+k)
     if a.check_only:
-        live_leases()
+        [resolve_service(f) for f in a.services]
         print("verified frozen input, runner, adapter, model leases and canonical dataset origin");return
     import yaml
     def native(worker_out,frozen):
-        for folder in a.services:os.environ.update(json.loads((folder/"ready.json").read_bytes())["env"])
         os.environ.update(OPENAI_API_KEY="local",HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1")
         os.environ["CH4_RENDER_PHYSICAL_GPU"]=str(frozen["render_gpu"])
         os.environ["CH4_NATIVE_VOXEL_MEMORY"]="1" if frozen["voxel_memory_mode"]=="native" else "0"
@@ -85,10 +85,12 @@ def execute(a):
             return real(cmd,*args,**kwargs)
         with a.lock.open("r+") as lock:
             fcntl.flock(lock,fcntl.LOCK_EX)
-            live_leases()
+            leases=[resolve_service(f) for f in a.services]
+            for folder in leases:os.environ.update(json.loads((folder/"ready.json").read_bytes())["env"])
             runner.subprocess.run=proxy
             try:runner.run_arm(worker_out,frozen["scene"],frozen["row_index"],frozen["split"],frozen["arm"],frozen["step_budget"],a.gpu)
             finally:runner.subprocess.run=real
+        runner.save(worker_out/"service_generation.json",{str(f):file_hash(f/"plan.json") for f in leases})
         seed=yaml.safe_load((worker_out/"hydra/.hydra/config.yaml").read_text())["habitat"]["seed"]
         counters=json.loads((worker_out/"output_counters.json").read_bytes())
         if counters["mode"]!=mode:raise ValueError("Output mode changed")
