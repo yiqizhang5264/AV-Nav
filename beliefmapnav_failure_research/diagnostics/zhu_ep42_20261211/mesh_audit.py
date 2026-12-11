@@ -34,7 +34,10 @@ def main():
     directions=measured/(ref*scale)[:,None]
     records=[]
     if args.official:
-        import gpytoolbox
+        # gpytoolbox.marching_cubes is an array-casting wrapper around this
+        # exact extension entry point. Importing just the binding avoids the
+        # unrelated optimization package imported by gpytoolbox.__init__.
+        from gpytoolbox_bindings import _marching_cubes_cpp_impl
         fields=np.load(parent/"zero_fields.npy", mmap_mode="r")
         ax=np.linspace(-1.75,1.75,100)
         coords=np.stack(np.meshgrid(ax,ax,ax,indexing="ij"),-1).reshape(-1,3)
@@ -44,7 +47,7 @@ def main():
             depths=hit_depth(f["verts"],f["faces"],cam,directions,scale)
         row=dict(mesh=i, measured_rays=len(ref))
         if args.official:
-            verts,faces=gpytoolbox.marching_cubes(np.array(fields[i]).ravel().astype("float64"),coords,100,100,100,0.)
+            verts,faces=_marching_cubes_cpp_impl(np.array(fields[i]).ravel().astype("float64"),coords,100,100,100,0.)
             official=hit_depth(verts,faces,cam,directions,scale)
             common=np.isfinite(official)&np.isfinite(depths)
             diff=np.abs(official[common]-depths[common])
