@@ -60,13 +60,13 @@ def source_support(depth,mask):
 def bind(points,end_depth,end_mask,motions):
     """Project source mask into the achieved camera, z-buffer and check measured depth.
 
-    Collectors disable sliding and command at most one forward step. Path
-    lengths are measured; rotated endpoints use the declared actuator quantization.
+    Collectors disable sliding. Each translation length is measured; rotated
+    endpoints use the declared actuator quantization. Incomplete trajectories
+    retain their row but cannot receive a semantic update.
     """
     h,w=end_depth.shape
     f=(w/2)/np.tan(np.deg2rad(RULES["sensor_hfov_deg"]/2))
     yaw=dx=dz=0.
-    require(sum(m["action"]==1 for m in motions)<=1,"unsupported multi-step binding")
     for move in motions:
         action=move["action"]
         if action==1:
@@ -156,6 +156,21 @@ def pair_record(source,endpoint,points,source_meta,endpoint_meta,det_src):
                 endpoint_body_world=endpoint_meta["body_world"],endpoint_detection_count=len(detections))
 
 
+def geometry_audit(row,trial,source,endpoint):
+    """Use pose truth solely to audit the action-derived projection after decisions."""
+    rx,ry,rz,rw=trial["start_rotation"]
+    require(abs(rx)+abs(rz)<1.e-5, "nonlevel source rotation requires a different camera model")
+    yaw=2*np.arctan2(ry,rw) - np.deg2rad(row["prefix"][-1]["right_turns"]*RULES["turn_deg"])
+    start=np.asarray(source["body_world"])
+    pred=start.copy()
+    for motion in endpoint["motions"]:
+        if motion["action"]==1:
+            pred-=motion["moved_m"]*np.array([np.sin(yaw),0.,np.cos(yaw)])
+        else:
+            yaw+=np.deg2rad(RULES["turn_deg"] if motion["action"]==2 else -RULES["turn_deg"])
+    return float(np.linalg.norm(pred-np.asarray(endpoint["body_world"])))
+
+
 def load_snapshot(directory,name,meta):
     with np.load(directory/(name+".npz"),allow_pickle=False) as d:
         depth,mask=d["depth"],d["predicted_mask"]
@@ -221,12 +236,18 @@ def main():
         frozen=json.loads((directory/"before_branches.json").read_bytes())
         require(frozen["uid"]==key and frozen["source_rgb_sha256"]==sm["rgb_sha256"] and
                 frozen["source_mask_sha256"]==digest(snapshot[1].tobytes()),"source binding failed")
-        require(set(r["branches"])==set(meta["plans"]),"branch census mismatch")
+        branch_names=set(meta["plans"])
+        if meta.get("extended",False):
+            branch_names.update(f"{direction}{n}_aim" for direction in
+                                ("ahead","retreat","side_left","side_right") for n in (2,4))
+        require(set(r["branches"])==branch_names==set(frozen["frozen_ranks"]["scores"]),"branch census mismatch")
         points=source_support(*snapshot)
         for name,endpoint in r["branches"].items():
-            require(endpoint["commands"]==meta["plans"][name] and
-                    [m["action"] for m in endpoint["motions"]]==endpoint["commands"],"actuation mismatch")
+            if name in meta["plans"]:
+                require(endpoint["commands"]==meta["plans"][name],"fixed plan mismatch")
+            require([m["action"] for m in endpoint["motions"]]==endpoint["commands"],"actuation mismatch")
             details=pair_record(snapshot,load_snapshot(directory,name,endpoint),points,sm,endpoint,sm["detections"][0])
+            details["body_position_audit_residual_m"]=geometry_audit(r,expected[key],sm,endpoint)
             pairs.append(dict(scene=r["scene"],row_index=r["row_index"],row_sha256=key,category=r["category"],
                               fold=expected[key]["fold"],arm=name,**details))
     tables=summarize(pairs,counts)
