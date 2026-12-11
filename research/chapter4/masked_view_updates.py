@@ -94,6 +94,9 @@ def bind(points,end_depth,end_mask,motions):
     qualified=len(consistent)>=RULES["min_visible_support_pixels"] and frac>=RULES["min_visible_source_fraction"]
     associated=qualified and overlap/max(1,len(consistent))>=RULES["min_association_support_fraction"]
     return dict(n_source=len(points),n_consistent=len(consistent),n_overlap=overlap,
+                n_in_frame=len(selected),n_with_measured_depth=int(np.count_nonzero(ok)),
+                n_behind_measured=int(np.count_nonzero(ok&(dep+RULES["visible_depth_tolerance_m"]<buffer[selected]))),
+                n_in_measured_free=int(np.count_nonzero(ok&(dep-RULES["visible_depth_tolerance_m"]>buffer[selected]))),
                 source_support_fraction=frac,qualified=bool(qualified),associated=bool(associated))
 
 
