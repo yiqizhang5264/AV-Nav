@@ -51,12 +51,24 @@ def station(grid,K,qa,qb,st,obs_range):
             y=np.nan_to_num(uv[:,1]/uv[:,2],nan=-1,posinf=-1,neginf=-1).astype(np.int64)
         visible=(uv[:,2]>0)&(uv[:,2]<5)&(x>=0)&(x<640)&(y>=0)&(y<480)
         field=np.zeros((480,640),np.float32);ok_idx=np.array([],int)
+        render_passes=0
+        first_difference=0
         if visible.any():
-            result=grid.ray_cast(block_coords=t.Tensor(p),
+            kwargs=dict(block_coords=t.Tensor(p),
                 intrinsic=t.Tensor(K.astype(np.float64)),extrinsic=t.Tensor(E.astype(np.float64)),width=640,height=480,
                 render_attributes=["depth","color"],depth_scale=1.,depth_min=.5,depth_max=5.,
                 weight_threshold=1.,trunc_voxel_multiplier=1.,range_map_down_factor=8)
-            field=result["depth"].numpy().squeeze()
+            first=grid.ray_cast(**kwargs)["depth"].numpy().squeeze().copy()
+            field=first
+            for render_passes in range(2,6):
+                next_field=grid.ray_cast(**kwargs)["depth"].numpy().squeeze().copy()
+                if np.array_equal(field,next_field):
+                    field=next_field
+                    break
+                field=next_field
+            else:
+                raise ValueError("Open3D depth failed to stabilize on repeated queries")
+            first_difference=int((first!=field).sum())
             ok_idx=np.flatnonzero(visible&height&(tsdf>=0))
             ok_idx=ok_idx[(uv[ok_idx,2]-field[y[ok_idx],x[ok_idx]]) < .25*1.3]
             if not len(ok_idx):
@@ -83,7 +95,8 @@ def station(grid,K,qa,qb,st,obs_range):
                 vals[name]=dict(semantic=semantic,total=unknown*.007+semantic)
             scores[rule]=vals
         data.append(dict(yaw=yaw,unknown_voxels=unknown,exploration=unknown*.007,survived_cells=len(ok_idx),
-                         duplicate_count=len(flat)-len(np.unique(flat)),scores=scores))
+                         duplicate_count=len(flat)-len(np.unique(flat)),render_passes=render_passes,
+                         cold_vs_stable_depth_pixels=first_difference,scores=scores))
     best={}
     for rule in ("nearest","farthest"):
         best[rule]={}
