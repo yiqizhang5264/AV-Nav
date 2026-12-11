@@ -1,0 +1,53 @@
+{
+  "n": 288,
+  "triggered": 99,
+  "source_states": {
+    "matched_legal": 14,
+    "no_legal_pixels": 65,
+    "legal_pixels_but_no_overlap": 9,
+    "overlap_below_0.5": 11
+  },
+  "states_by_confidence": {
+    "0.40_to_less_than_0.80": {
+      "matched_legal": 7,
+      "no_legal_pixels": 39,
+      "legal_pixels_but_no_overlap": 6,
+      "overlap_below_0.5": 6
+    },
+    ">=0.80": {
+      "legal_pixels_but_no_overlap": 2,
+      "matched_legal": 6,
+      "no_legal_pixels": 5,
+      "overlap_below_0.5": 1
+    },
+    "<0.40": {
+      "no_legal_pixels": 21,
+      "legal_pixels_but_no_overlap": 1,
+      "overlap_below_0.5": 4,
+      "matched_legal": 1
+    }
+  },
+  "oracle_by_source_state": {
+    "matched_legal": {
+      "n": 14,
+      "source_pass": 6,
+      "new_any_legal_under_oracle": 2
+    },
+    "no_legal_pixels": {
+      "n": 65,
+      "source_pass": 0,
+      "new_any_legal_under_oracle": 1
+    },
+    "legal_pixels_but_no_overlap": {
+      "n": 9,
+      "source_pass": 0,
+      "new_any_legal_under_oracle": 2
+    },
+    "overlap_below_0.5": {
+      "n": 11,
+      "source_pass": 0,
+      "new_any_legal_under_oracle": 1
+    }
+  },
+  "interpretation": "Labels refer to protocol-admissible semantic object IDs only. No legal target pixels is not proof that an object of the same visual category is absent. Overlap can also fail because of segmentation or identity ambiguity."
+}

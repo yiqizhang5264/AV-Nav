@@ -1,0 +1,373 @@
+{
+  "n": 288,
+  "sweep_turns_total": 2510,
+  "definition": "Matched upper budget on native actions from the first cue (yaw sweep sunk costs separately). Only actual executed, achieved candidate endpoints eligible. Direct includes hold and forward 0.25/0.5/1m with source-aim alignment if specified. Oracle opportunity and detection are not navigation success.",
+  "cost_curve": {
+    "any_legal": {
+      "0": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 6,
+        "full_pool_pass": 6,
+        "controlled_views": 99,
+        "achieved_views": 99,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "1": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 9,
+        "controlled_views": 396,
+        "achieved_views": 388,
+        "only_opportunity_beyond_direct": 1,
+        "examples": [
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      },
+      "2": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 9,
+        "controlled_views": 423,
+        "achieved_views": 410,
+        "only_opportunity_beyond_direct": 1,
+        "examples": [
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      },
+      "3": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 9,
+        "full_pool_pass": 10,
+        "controlled_views": 668,
+        "achieved_views": 623,
+        "only_opportunity_beyond_direct": 1,
+        "examples": [
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      },
+      "4": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 9,
+        "full_pool_pass": 10,
+        "controlled_views": 715,
+        "achieved_views": 656,
+        "only_opportunity_beyond_direct": 1,
+        "examples": [
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      },
+      "6": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 10,
+        "full_pool_pass": 11,
+        "controlled_views": 766,
+        "achieved_views": 690,
+        "only_opportunity_beyond_direct": 1,
+        "examples": [
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      },
+      "8": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 10,
+        "full_pool_pass": 11,
+        "controlled_views": 896,
+        "achieved_views": 774,
+        "only_opportunity_beyond_direct": 1,
+        "examples": [
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      },
+      "10": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 10,
+        "full_pool_pass": 12,
+        "controlled_views": 1069,
+        "achieved_views": 864,
+        "only_opportunity_beyond_direct": 2,
+        "examples": [
+          [
+            "bf5a5a9e1a808a94cce70d05934ee4f447ab8ca0c1247159af3715fb36195939",
+            "side_left2_aim",
+            9
+          ],
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      },
+      "12": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 10,
+        "full_pool_pass": 12,
+        "controlled_views": 1188,
+        "achieved_views": 916,
+        "only_opportunity_beyond_direct": 2,
+        "examples": [
+          [
+            "bf5a5a9e1a808a94cce70d05934ee4f447ab8ca0c1247159af3715fb36195939",
+            "side_left2_aim",
+            9
+          ],
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      },
+      "14": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 10,
+        "full_pool_pass": 12,
+        "controlled_views": 1287,
+        "achieved_views": 981,
+        "only_opportunity_beyond_direct": 2,
+        "examples": [
+          [
+            "bf5a5a9e1a808a94cce70d05934ee4f447ab8ca0c1247159af3715fb36195939",
+            "side_left2_aim",
+            9
+          ],
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      },
+      "16": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 10,
+        "full_pool_pass": 12,
+        "controlled_views": 1386,
+        "achieved_views": 1020,
+        "only_opportunity_beyond_direct": 2,
+        "examples": [
+          [
+            "bf5a5a9e1a808a94cce70d05934ee4f447ab8ca0c1247159af3715fb36195939",
+            "side_left2_aim",
+            9
+          ],
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      },
+      "18": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 10,
+        "full_pool_pass": 12,
+        "controlled_views": 1386,
+        "achieved_views": 1020,
+        "only_opportunity_beyond_direct": 2,
+        "examples": [
+          [
+            "bf5a5a9e1a808a94cce70d05934ee4f447ab8ca0c1247159af3715fb36195939",
+            "side_left2_aim",
+            9
+          ],
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      },
+      "20": {
+        "n_prefixes": 99,
+        "stay_pass": 6,
+        "direct_pool_pass": 10,
+        "full_pool_pass": 12,
+        "controlled_views": 1386,
+        "achieved_views": 1020,
+        "only_opportunity_beyond_direct": 2,
+        "examples": [
+          [
+            "bf5a5a9e1a808a94cce70d05934ee4f447ab8ca0c1247159af3715fb36195939",
+            "side_left2_aim",
+            9
+          ],
+          [
+            "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+            "right",
+            1
+          ]
+        ]
+      }
+    },
+    "same_source": {
+      "0": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 6,
+        "full_pool_pass": 6,
+        "controlled_views": 14,
+        "achieved_views": 14,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "1": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 56,
+        "achieved_views": 55,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "2": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 62,
+        "achieved_views": 60,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "3": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 98,
+        "achieved_views": 93,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "4": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 103,
+        "achieved_views": 97,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "6": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 112,
+        "achieved_views": 103,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "8": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 130,
+        "achieved_views": 116,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "10": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 158,
+        "achieved_views": 128,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "12": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 168,
+        "achieved_views": 131,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "14": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 182,
+        "achieved_views": 142,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "16": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 196,
+        "achieved_views": 149,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "18": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 196,
+        "achieved_views": 149,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      },
+      "20": {
+        "n_prefixes": 14,
+        "stay_pass": 6,
+        "direct_pool_pass": 8,
+        "full_pool_pass": 8,
+        "controlled_views": 196,
+        "achieved_views": 149,
+        "only_opportunity_beyond_direct": 0,
+        "examples": []
+      }
+    }
+  }
+}
