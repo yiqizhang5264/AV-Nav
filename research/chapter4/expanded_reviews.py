@@ -151,6 +151,8 @@ def main():
     ap.add_argument("--port",type=int,default=17660)
     ap.add_argument("--sam-port",type=int,default=17662)
     ap.add_argument("--catalog",action="store_true")
+    ap.add_argument("--case-traces",action="store_true",
+                    help="Retrospective audit of every view/box of every GT-identified same-instance weak crossing.")
     args=ap.parse_args()
     proto=json.loads((args.source/"protocol.json").read_bytes())
     raw=(args.source/"outcomes.jsonl").read_bytes()
@@ -159,9 +161,17 @@ def main():
     summary=json.loads((args.analysis/"summary.json").read_bytes())
     require(summary["dataset_hash"]==digest(raw),"mismatched two-route data")
     pairs=[json.loads(x) for x in (args.analysis/"pairs.jsonl").read_bytes().splitlines()]
-    selected=select_panel(trials,pairs)
+    if args.case_traces:
+        keys=sorted({r["row_sha256"] for r in pairs if r["oracle_same_source_crossing"]})
+        selected=[dict(row_sha256=k,arm=arm,box_index=idx,roles=["case_trace"])
+                  for k in keys for arm,branch in trials[k]["branches"].items()
+                  for idx in range(max(1,len(branch["detections"])))]
+        rules="Retrospective case demonstration: all prefixes with any real same-instance weak-to-strong crossing; every arm/box, including unreached and absent. No efficacy estimate."
+    else:
+        selected=select_panel(trials,pairs)
+        rules="All union-of-referrals and repeated eligible top boxes, with same-source stay, forward and fixed-centering controls; no labels in selection."
     frozen=dict(source_sha256=digest(raw),pairs_sha256=digest((args.analysis/"pairs.jsonl").read_bytes()),
-                rules="All union-of-referrals and repeated eligible top boxes, with same-source stay, forward and fixed-centering controls; no labels in selection.",
+                rules=rules,
                 eligible_prefixes=len({r["row_sha256"] for r in selected}),candidate_records=selected)
     if args.catalog:
         args.out.mkdir(parents=True,exist_ok=False)
