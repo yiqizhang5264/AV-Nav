@@ -91,7 +91,9 @@ def main(args):
         counts_by_category={k:dict(episodes=len(v),triggered=sum(s["acquired"] for s in v)) for k,v in groups.items()},
         choices=Counter(r["chosen"] for r in results if r["acquired"]),
         zero_cue=sum(not r["acquired"] for r in results),prefix_turns=sum(r["turns_before_trigger_or_scan_end"] for r in results),
-        geometrically_blocked_commands=sum(not b["achieved"] for row in rows for b in row["branches"].values()),
+        unreached_planned_branches=sum(not b["achieved"] for row in rows for b in row["branches"].values()),
+        short_forward_actions=sum(s["action"]==1 and abs(s["moved_m"]-.25)>=.02 for row in rows
+                                  for b in row["branches"].values() for s in b["motions"]),
         any_legal=summarize(results,"any_legal"),same_source_legal=summarize(results,"same_legal"),
         outcomes_sha256=hashlib.sha256((args.run/"outcomes.jsonl").read_bytes()).hexdigest(),
         geometry_sha256=hashlib.sha256(args.geometry.read_bytes()).hexdigest(),
