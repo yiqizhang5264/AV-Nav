@@ -1,4 +1,4 @@
-﻿"""Select a short physical relay action from a masked, right-censored RGB-D view."""
+"""Select a short physical relay action from a masked, right-censored RGB-D view."""
 from math import atan,cos,radians,sin,tan,degrees
 import numpy as np
 
@@ -48,7 +48,7 @@ def clear_motion(obstacles,commands):
 
 
 def ray_scores(depth_norm,mask):
-    import cv2
+    from scipy.ndimage import minimum_filter
     d=np.asarray(depth_norm).squeeze();mask=np.asarray(mask,dtype=bool)
     if d.shape!=(480,640) or mask.shape!=d.shape or not np.isfinite(d).all() or d.min()<0 or d.max()>1:
         raise ValueError("Expected a normalized native depth image at 640x480")
@@ -57,7 +57,7 @@ def ray_scores(depth_norm,mask):
     plans={}
     for k,v in allplans.items():
         if v not in plans.values():plans[k]=v
-    inner=cv2.erode(mask.astype(np.uint8),None,iterations=5)>0
+    inner=minimum_filter(mask.astype(np.uint8),size=11,mode="constant",cval=1)>0
     yy,xx=np.where(inner)
     model_scores={"censored":{},"point":{}}
     if not len(xx):
