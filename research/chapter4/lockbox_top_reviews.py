@@ -74,7 +74,7 @@ class Capture:
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="Answer: no"))])
 
 
-def verify_record(view,root,case,reviewer,helper,alias,request_dir):
+def verify_record(view,root,case,reviewer,helper,alias,request_dir,seed=LOCKED["seed"]):
     arm=view["arm"];b=case["branches"][arm];folder=root/(case["scene"]+"_"+str(case["row_index"]))
     rgb=cv2.cvtColor(cv2.imread(str(folder/(arm+".png"))),cv2.COLOR_BGR2RGB)
     with np.load(folder/(arm+".npz"),allow_pickle=False) as z:
@@ -90,13 +90,13 @@ def verify_record(view,root,case,reviewer,helper,alias,request_dir):
     ok,encoded=cv2.imencode(".jpg",cv2.cvtColor(image,cv2.COLOR_RGB2BGR))
     require(ok,"independent JPEG failed")
     capture=Capture()
-    reviewer.gpt_client=SimpleNamespace(chat=SimpleNamespace(completions=SeededTransport(capture,LOCKED["seed"])))
+    reviewer.gpt_client=SimpleNamespace(chat=SimpleNamespace(completions=SeededTransport(capture,seed)))
     reviewer.detection_refinement(image,alias)
     body=capture.body;contents=body["messages"][0]["content"]
     jpeg=base64.b64decode(contents[1]["image_url"]["url"].split(",",1)[1],validate=True)
     key=digest(json.dumps([helper.REVISION,helper.API_SHA,helper.POLICY_SHA,body],sort_keys=True).encode())
     request=json.loads((request_dir/(key+".json")).read_bytes())
-    require(body["seed"]==LOCKED["seed"] and key==request["request_sha256"]==view["request_sha256"]
+    require(body["seed"]==seed and key==request["request_sha256"]==view["request_sha256"]
             and encoded.tobytes()==jpeg and digest(jpeg)==view["jpeg_sha256"]==request["jpeg_sha256"]
             and digest(contents[0]["text"].encode())==view["prompt_sha256"]==request["prompt_sha256"],
             "independent serialized request mismatch")
