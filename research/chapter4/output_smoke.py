@@ -40,7 +40,10 @@ def first_worker(native_path, dst, arm, cap, mode):
     original_run=runner.runpy.run_module
     def start(name,*args,**kwargs):
         if name!="vlfm.run":return original_run(name,*args,**kwargs)
-        restore=output.install(mode)
+        restore=output.install("compact" if mode=="compact_passive" else mode)
+        if mode=="compact_passive":
+            sidecar=load(Path(__file__).with_name("passive_native_evidence.py"),"frozen_passive_native_evidence")
+            atexit.register(sidecar.install(dst))
         from vlfm.policy.itm_policy import BaseITMPolicy
         old=BaseITMPolicy._get_policy_info
         from vlfm.vlm.openai_api import OpenAI_API
@@ -161,7 +164,7 @@ if __name__=="__main__":
         p=argparse.ArgumentParser(description=__doc__)
         p.add_argument("runner",type=Path);p.add_argument("out",type=Path);p.add_argument("lock",type=Path)
         p.add_argument("scene");p.add_argument("index",type=int)
-        p.add_argument("--modes",nargs="+",choices=["native","sink","compact"],default=["native","compact"])
+        p.add_argument("--modes",nargs="+",choices=["native","sink","compact","compact_passive"],default=["native","compact"])
         p.add_argument("--cap",type=int,default=32);p.add_argument("--gpu",type=int,default=3)
         p.add_argument("--wait-for-lock",action="store_true")
         p.add_argument("--services",type=Path,nargs="+")
