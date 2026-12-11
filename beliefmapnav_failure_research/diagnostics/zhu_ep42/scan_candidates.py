@@ -101,6 +101,7 @@ def main():
     ap.add_argument("out", type=Path)
     ap.add_argument("--backend", choices=["open3d", "official"], default="open3d")
     ap.add_argument("--upstream", type=Path)
+    ap.add_argument("--mesh-dir", type=Path, help="Alternate isosurface extraction of the same GP fields")
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
@@ -119,7 +120,7 @@ def main():
     complete = []
     sample_scores = []
     for s in range(16):
-        mesh_file = args.gp / f"mesh_{s:02d}.npz"
+        mesh_file = (args.mesh_dir or args.gp) / f"mesh_{s:02d}.npz"
         with np.load(mesh_file) as mesh:
             verts = mesh["verts"].astype(np.float32)
             faces = mesh["faces"].astype(np.int64)
@@ -151,7 +152,8 @@ def main():
             avg = float(np.mean(vals)) if None not in vals else None
             rows.append(dict(name=str(names[i]), mean=avg, samples=vals))
         ranks[group] = sorted(rows,key=lambda r:(r['mean'] is None, -(r['mean'] or 0)))
-    meta = dict(backend=args.backend, elapsed=time.monotonic()-started,
+    meta = dict(backend=args.backend, mesh_directory=str(args.mesh_dir or args.gp),
+                elapsed=time.monotonic()-started,
                 source_input_sha=sha(args.gp/"input.npz"), source_transform_sha=sha(args.gp/"transform.json"),
                 prospective_camera_sha=sha(args.prospective), utility="released ChamferRunner single directional mean squared nearest neighbour distance", samples=complete, groups=ranks)
     (out/"geometry_ranks.json").write_text(json.dumps(meta,indent=2,allow_nan=False))
