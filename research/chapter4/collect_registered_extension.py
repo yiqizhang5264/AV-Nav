@@ -1,4 +1,4 @@
-﻿"""Run all frozen fit starts with the original 14-view collector, yielding the renderer to natural replays."""
+"""Run all frozen fit starts with the original 14-view collector, yielding the renderer to natural replays."""
 import argparse
 from collections import Counter
 import fcntl
@@ -31,9 +31,11 @@ def service_id(p):
 
 
 def service_lease(root,expected):
-    for p in sorted(root.glob("vision*"),reverse=True):
+    for plan_file in sorted(root.glob("*/plan.json"),reverse=True):
+        p=plan_file.parent
         if not (p/"ready.json").is_file() or (p/"released.json").exists():continue
         plan=read(p/"plan.json")
+        if not set(expected).issubset(plan.get("ports",{})):continue
         if time.time()+40>plan["start"]+plan["lease_s"] or service_id(p)!=expected:continue
         try:
             for port,*_ in expected.values():
@@ -56,7 +58,14 @@ def main(a,v):
         zsam_wire_sha=sha(Path(v.wire.__file__)),native_version=v.hs.__version__,gpu=a.gpu,
         view_spec="Frozen first target box from a native 12-position yaw sweep, highest score; 14 original physically executed candidate views, source masks and GT bound identically to 288/60; no Qwen; no navigation policy; full generator unchanged.")
     if a.out.exists():
-        if not a.resume or read(a.out/"protocol.json")!=protocol:raise ValueError("Resume provenance mismatch")
+        previous=read(a.out/"protocol.json")
+        if not a.resume or any(previous.get(k)!=value for k,value in protocol.items() if k!="code"):
+            raise ValueError("Resume provenance mismatch")
+        if previous["code"]!=protocol["code"]:
+            n=len(list(a.out.glob("manager_resume_*.json")))+1
+            v.dump(a.out/("manager_resume_%03d.json"%n),dict(original_code=previous["code"],resumed_code=protocol["code"],
+                original_protocol_sha=sha(a.out/"protocol.json"),frozen_image_collector_sha=protocol["collector_sha256"],
+                reason="Lease discovery follows actual service manifests and their port, module and weight fingerprints independently of directory names."))
     else:
         a.out.mkdir(parents=True);v.dump(a.out/"protocol.json",protocol)
     assets={sc["scene"]:sc for sc in manifest["inventory"] if sc["fold"]=="fit"}
