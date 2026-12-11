@@ -19,6 +19,7 @@ import numpy as np
 
 from .instance_policy import (Action, Cue, InstanceEvidence, MotionOption,
                               ViewObservation, ViewPrediction, associate_instance, select_option)
+from .camera_history import CameraHistory
 
 
 _FRAME = ContextVar("ch4_current_rgbd", default=None)
@@ -214,11 +215,13 @@ class Plan:
 
 
 class State:
-    def __init__(self):
+    def __init__(self, use_camera_history=False):
         self.tracks = {}
         self.plan = None
         self.spent = 0
         self.fork_consumed = False
+        self.camera_history = CameraHistory() if use_camera_history else None
+        self.last_camera_height = None
 
 
 def _commit(c):
@@ -228,6 +231,13 @@ def _commit(c):
     floor = str(p._cur_floor_index)
     category = p._target_object
     pose = _pose(p)
+    if s.camera_history is not None:
+        s.last_camera_height = None
+        if c.responses and not p._pitch_angle and p._climb_stair_over:
+            s.last_camera_height = float(c.transform[2,3])
+            h,w = c.depth.shape
+            s.camera_history.record(floor,pose.x,pose.y,pose.yaw,s.last_camera_height,
+                                    c.fx,c.fy,c.near,w,h)
     rows = []
     # Fallback services may return the same box. Prefer actual reviewed masks
     # and then a stronger return. Never add two positive votes at one timestep.
@@ -351,7 +361,12 @@ def _motion_candidates(p, row, pose, step_m, turn_deg):
             if action == _FWD and not _clear_segment(p._obstacle_map, at, following):
                 break
             at = following
-            intermediate.append(_project(row, at, hfov))
+            view = _project(row, at, hfov)
+            state = p._ch4_state
+            if (state.camera_history is not None and state.camera_history.contains(
+                    str(p._cur_floor_index),at.x,at.y,at.yaw,state.last_camera_height)):
+                view=ViewPrediction(view.area,0.)
+            intermediate.append(view)
         else:
             best_path = max(intermediate[:-1], key=lambda p: p.gain(), default=None)
             options.append(MotionOption(key, kind, len(seq), True, end=intermediate[-1],
@@ -429,7 +444,7 @@ def install(arm, out, step_budget=500, *, step_m=.25, turn_deg=30.):
     active (compares prospective approach and view options).
     """
     global _INSTALLED
-    if arm not in {"baseline","shared","evidence","direct","fixed","active",*FORK_ARMS} or step_budget < 1:
+    if arm not in {"baseline","shared","evidence","direct","fixed","active","history_active",*FORK_ARMS} or step_budget < 1:
         raise ValueError("invalid arm or budget")
     if not (0 < step_m < math.inf and 0 < turn_deg <= 180):
         raise ValueError("invalid primitive dimensions")
@@ -472,14 +487,14 @@ def install(arm, out, step_budget=500, *, step_m=.25, turn_deg=30.):
     @hook(BaseObjectNavPolicy, "_reset")
     def reset(original, p, *a, **kw):
         result = original(p,*a,**kw)
-        p._ch4_state = State()
+        p._ch4_state = State(arm=="history_active")
         emit("reset", p)
         return result
 
     @hook(BaseObjectNavPolicy, "_update_object_map")
     def perception(original, p, rgb, depth, tf, lo, hi, fx, fy):
         if not hasattr(p, "_ch4_state"):
-            p._ch4_state = State()
+            p._ch4_state = State(arm=="history_active")
         c = Capture(p,emit,depth,tf,lo,hi,fx,fy)
         token = _FRAME.set(c)
         try:
