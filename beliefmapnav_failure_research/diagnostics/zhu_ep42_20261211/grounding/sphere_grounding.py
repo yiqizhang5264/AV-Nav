@@ -32,6 +32,7 @@ def main():
     import habitat_sim as hs
     import numpy as np
     import probe_action_geometry as geo
+    import probe_habitat_motion as motion
     from runtime_summary import extract_config
 
     assert hs.__version__.split("+")[0] == "0.2.5"
@@ -48,25 +49,27 @@ def main():
     tilt = flat["habitat.task.actions.look_up.tilt_angle"]
     assert cfg["turn_deg"] == tilt == flat["habitat.task.actions.look_down.tilt_angle"] == 30
     ep, mesh, _, _, dataset_hash = geo.episode_geometry(row, cfg)
-    finder, mesh_hash = geo.archived_mesh(hs, mesh)
+    cfg_native, requested_navmesh = motion.create_config(hs, row, ep, mesh, cfg, flat)
+    engine = hs.Simulator(cfg_native)
+    finder = engine.pathfinder
+    mesh_hash = geo.checksum(mesh)
     raw_actions = geo.read_actions(row)
     assert len(raw_actions) == 500
     action_sha = hashlib.sha256(bytes(raw_actions)).hexdigest()
     expected = json.loads(args.views.with_name("render.json").read_bytes())
     assert action_sha == expected["action_hash"] and dataset_hash == expected["dataset_hash"]
-    pre = geo.positions(finder, cfg, ep, raw_actions[:262])[-1]
+    pre = motion.run_motion(engine, ep, raw_actions[:262])[-1]
     delta = float(np.linalg.norm(pre-init))
     if delta > .02:
-        raise ValueError(f"Map-only forward model at t262 disagrees with registered simulation by {delta}m")
+        raise ValueError(f"Native t262 motion disagrees with registered RGB-D simulation by {delta}m")
     h0 = store["start"]["world_heading_deg_from_minus_z_toward_plus_x"]
     errs = []
-    # Start from the actual registered body pose so an endpoint comparison measures
-    # the suffix only. Translation and yaw are unchanged by horizontal sensor mount.
-    q = origin["camera_wxyz"]
-    ep_sim = dict(start_position=init, start_rotation=[q[1], q[2], q[3], q[0]])
+    # Restore each prefix by executing native physics-disabled controls. In
+    # particular, use the navmesh built by the original agent-height/radius
+    # configuration; the distributed basis.navmesh alone differs in this scene.
     for c in store["candidates"]:
         view = next(r for r in vv if r["name"] == c["name"])
-        trajectory = geo.positions(finder, cfg, ep_sim, c["actions"])
+        trajectory = motion.run_motion(engine, ep, raw_actions[:262]+c["actions"])[262:]
         e = float(np.linalg.norm(trajectory[-1] - view["world_position"]))
         displacements = np.linalg.norm(np.diff(trajectory, axis=0),axis=1)
         attempts = [(i+1,float(d)) for i,(a,d) in enumerate(zip(c["actions"],displacements)) if a==1]
@@ -75,7 +78,9 @@ def main():
                            np.linalg.norm(trajectory[-1]-c["body_world_xyz_m"]))))
     assert max(r["independent_suffix_position_error_m"] for r in errs) < .002
     result = dict(uid=store["source_uid"], data_hash=dataset_hash, actions_sha256=action_sha,
-            navmesh_path=str(mesh), navmesh_hash=mesh_hash,
+            source_navmesh_path=str(mesh), source_navmesh_hash=mesh_hash,
+            requested_navmesh=motion.describe_mesh_settings(requested_navmesh),
+            effective_navmesh=motion.describe_mesh_settings(finder.nav_mesh_settings),
             habitat=hs.__version__, native_movement=cfg, tilt_deg=float(tilt),
             anchor_body_error_m=delta, ground_replay=errs)
     if args.transform:
@@ -140,6 +145,7 @@ def main():
            max(r["independent_suffix_position_error_m"] for r in errs))
     if args.transform:
         print("Sphere passes necessary conditions", sum(r["passes_necessary_samefloor_pose_conditions"] for r in checks),"/",len(checks))
+    engine.close()
 
 
 if __name__ == "__main__":
