@@ -1,4 +1,4 @@
-﻿"""Audit each step of a completed shadow-output pair and report the first disagreement per field."""
+"""Audit each step of a completed shadow-output pair and report the first disagreement per field."""
 
 import argparse
 import hashlib
@@ -29,7 +29,8 @@ def compare(native,compact):
             first.setdefault(key, dict(step_ordinal=step,native=left.get(key),compact=right.get(key)))
     gates["state"]=not first
     gates["requests_and_responses"]=a["reviews"]==b["reviews"]
-    gates["same_service_lease"]=native["services"]==compact["services"]
+    gates["same_process_configuration"]=native["configuration"]==compact["configuration"]
+    gates["same_selected_dataset_episode"]=native["identity"]==compact["identity"]
     costs={}
     for label,arm in (("native",native),("compact",compact)):
         records=arm["trace"]["records"]
@@ -42,13 +43,18 @@ def compare(native,compact):
 
 
 def run(pair,out):
-    services=read(pair/"service_generation.json")
     arms=[]
     for mode in ("native","compact"):
         base=pair/mode
         files=[f for f in (base/"merge_images").glob("*/*.jpg") if f.stem.isdigit()]
+        launch=read(base/"launch.json")
+        identity=read(base/"identity.json")
+        configuration={k:launch[k] for k in ("commit","gpu","render_gpu","arm","step_budget","source_manifest","runtime","ports","policy_sha256")}
+        origin={k:identity[k] for k in ("split","scene","row_index","raw_episode_id","category","start_position","start_rotation",
+                                        "episode_sha256","goal_views_sha","split_root_sha256")}
+        origin["selected_live"]=read(base/"selected_live.json")
         arms.append(dict(outcome=read(base/"outcome.json"),trace=read(base/"output_trace.json"),
-                         jpeg_count=len(files),jpeg_bytes=sum(f.stat().st_size for f in files),services=services))
+                         jpeg_count=len(files),jpeg_bytes=sum(f.stat().st_size for f in files),configuration=configuration,identity=origin))
     report=compare(*arms)
     # Both arms use the same acquired lease; keep its hash distinct from per-step response comparison.
     report["service_generation_sha256"]=hashlib.sha256((pair/"service_generation.json").read_bytes()).hexdigest()

@@ -1,4 +1,3 @@
-﻿from copy import deepcopy
 import unittest
 
 from research.chapter4.output_pair_parity import compare
@@ -8,7 +7,7 @@ def sample(jpegs):
     return dict(outcome=dict(identity="scene:1",steps=1,actions=[2],truncated_protocol=True,action_sha256="a",
                              action_mode_sha256="b",metrics={"success":0.0},elapsed_s=2.0),
                 trace=dict(reviews=[],records=[dict(elapsed_s=.3,goal="x",frontier_gains=[],rng="t")]),
-                services={"qwen":"same"},jpeg_bytes=jpegs*100,jpeg_count=jpegs)
+                configuration={"qwen":"same"},identity={"scene":"A"},jpeg_bytes=jpegs*100,jpeg_count=jpegs)
 
 
 class OutputParityTests(unittest.TestCase):
