@@ -58,7 +58,7 @@ def snapshot(v,service,row,sensor,legal_ids,table,name,folder,commands,completed
                 commands=commands,achieved=completed,detections=dets)
 
 
-def replay(row,seq,models,a,modules,folder):
+def replay(row,seq,models,a,modules,folder,*,sequential_metrics=False):
     lib,service,_=modules
     h,v=lib.h,lib.v
     engine,ep,groups,cam,tilt,table,mapping=lib.setup(row,a.gpu)
@@ -78,9 +78,12 @@ def replay(row,seq,models,a,modules,folder):
         t0=None
         cache={}
         last=None
+        native_order={}
         for t,s in enumerate(seq):
             act=s["action"]
             st=agent.get_state()
+            if sequential_metrics:
+                native_order[t]=gps(st.position)
             if t==len(seq)-1:last=gps(st.position)
             if s["mode"]=="explore" and act in (1,2,3) and pitch==0:
                 result["explore"]+=1
@@ -126,7 +129,7 @@ def replay(row,seq,models,a,modules,folder):
                 sr=agent.get_state().sensor_states["rgb"]
                 frames[t]=dict(rgb=v.rgb_only(d).copy(),camera_position=sr.position.tolist(),camera_rotation=v.sem.q_wxyz(sr.rotation))
                 if t==t0:
-                    d0=gps(agent.get_state().position)
+                    d0=native_order[t] if sequential_metrics else gps(agent.get_state().position)
                     if d0 is None or seq[t]["distance_m"] is None or abs(d0-seq[t]["distance_m"])>.01:
                         return dict(result,status="unbound_source_geodesic")
             h.actuate(agent,s["action"],tilt)
