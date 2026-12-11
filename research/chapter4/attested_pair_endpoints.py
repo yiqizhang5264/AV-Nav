@@ -50,7 +50,8 @@ def analyze(source, cloud, out, registration=None):
         table[v["row_sha256"]][v["arm"]]=v
     raw=[json.loads(l) for l in (source/"outcomes.jsonl").open()]
     protocol=json.loads((registration or source/"protocol.json").read_text())
-    refs={r["row_sha256"]:r for r in protocol["samples"]}
+    registered=protocol["samples"] if "samples" in protocol else protocol["rows"]
+    refs={r["row_sha256"]:r for r in registered}
     outrows=[]
     source_summary=[]
     for obs in raw:
@@ -111,5 +112,6 @@ if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     for k in ("source","cloud","out"):
         ap.add_argument(k,type=Path)
+    ap.add_argument("--registration", type=Path)
     a=ap.parse_args()
-    analyze(a.source,a.cloud,a.out)
+    analyze(a.source,a.cloud,a.out,a.registration)
