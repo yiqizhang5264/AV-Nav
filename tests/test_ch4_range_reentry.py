@@ -15,6 +15,7 @@ from range_owner_predict import kernel
 from range_owner_evaluate import weight_metrics
 from range_action_bound import attainable
 from range_cost_envelope import sweep
+from strive_corridor_control import view as corridor_view,choose as corridor_choice
 from scipy.spatial.transform import Rotation
 
 
@@ -106,3 +107,10 @@ class TestCensoredSurfaces(unittest.TestCase):
         self.assertAlmostEqual(q["length_t"],2/3-1/2)
         self.assertEqual(q["prices"]["0.0"],[[1],[1]])
         self.assertEqual(q["prices"]["4.0"],[[],[]])
+
+    def test_view_framing_threshold_cannot_build_cloud_from_clipped_mask(self):
+        norm=np.ones((480,640),np.float32)
+        mask=np.zeros_like(norm,dtype=bool);mask[200:260,300:340]=True
+        self.assertEqual(corridor_choice(mask,norm,[300,200,340,260])["reason"],"no_direct_cloud")
+        pts=np.array([[-.2,-.2,3.],[.2,-.2,3.],[-.2,.2,3.],[.2,.2,3.]])
+        self.assertTrue(corridor_view(pts,[290,210,350,270],4,0.)["meets"])
