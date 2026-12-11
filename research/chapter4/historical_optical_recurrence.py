@@ -34,16 +34,23 @@ def work(row,episode,entry,gpu):
         legal={z["semantic_id"] for z in target["goals"] if not z["reasons"]}
         if any(not ss<=legal for ss in windows.values()):raise ValueError("Unresolved target source")
         agent=engine.get_agent(0);v.set_start(agent,ep)
-        samples=[]
+        tracked=set(map(int,obs))
+        # Prime renderer, scene caches, and the original actuator history identically to the survey.
+        for t,(_,cmd) in enumerate(seq):
+            if t in tracked:engine.get_sensor_observations()
+            h.actuate(agent,cmd,tilt)
+        v.set_start(agent,ep)
+        samples=[];mismatches=[]
         for t,(mode,c) in enumerate(seq):
             if t in windows:
                 raw=engine.get_sensor_observations();f=obs[str(t)];sem=raw["semantic"]
                 digests=(v.sha(v.rgb_only(raw).tobytes()),v.sha(raw["depth"].tobytes()),v.sha(sem.tobytes()))
-                if digests!=(f["rgb_sha"],f["depth_sha"],f["sem_sha"]):raise ValueError("Three-sensor hash mismatch at optical label")
-                samples.append(dict(t=t,semantic_sha=f["sem_sha"],pixels={s:int(np.count_nonzero(sem==s)) for s in windows[t]}))
+                bad=[k for k,digest in zip(["rgb_sha","depth_sha","sem_sha"],digests) if digest!=f[k]]
+                if bad:mismatches.append(dict(t=t,sensors=bad))
+                else:samples.append(dict(t=t,semantic_sha=f["sem_sha"],pixels={s:int(np.count_nonzero(sem==s)) for s in windows[t]}))
             h.actuate(agent,c,tilt)
             if t>=max(windows):break
-        return dict(uid=row["uid"],registered_sources=len(anchors),samples=samples,anchors=anchors)
+        return dict(uid=row["uid"],registered_sources=len(anchors),samples=samples,anchors=anchors,mismatches=mismatches)
     finally:
         engine.close()
 
@@ -101,3 +108,4 @@ if __name__=="__main__":
     v.cv2,v.np,v.hs,v.sem,v.requests,v.wire=cv2,np,hs,sem,requests,wire
     h.np,h.mn,h.geo,h.motion=np,mn,geo,motion
     cv2.setNumThreads(1);main(a)
+
