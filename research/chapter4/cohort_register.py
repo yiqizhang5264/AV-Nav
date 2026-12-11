@@ -239,6 +239,74 @@ def expand_fit(argv):
         os.rename(st,args.output_dir)
 
 
+def fresh_development(argv):
+    parser=argparse.ArgumentParser(description="One prespecified row per usable category in every unused development scan.")
+    parser.add_argument("--manifest",type=Path,required=True)
+    parser.add_argument("--output-dir",type=Path,required=True)
+    parser.add_argument("--seed",default="ch4-unseen-development-20261212-v1")
+    args=parser.parse_args(argv)
+    if args.output_dir.exists():
+        raise FileExistsError(args.output_dir)
+    data=json.loads(args.manifest.read_text())
+    used={r["scene"] for r in data["pilot"] if r["fold"]=="development"}
+    new=[s for s in data["folds"]["development"] if s not in used]
+    if set(new)&(set(data["folds"]["fit"])|set(data["folds"]["holdout"])|set(data["val_vs_history"])):
+        raise ValueError("New development leaked into another fold")
+    inventory=[r for r in data["inventory"] if r["scene"] in new]
+    categories=("bed","chair","plant","sofa","toilet","tv_monitor")
+    selected,unavailable=[],[]
+    for si,scene in enumerate(new):
+        item=next(x for x in inventory if x["scene"]==scene)
+        if item["split"]!="train" or item["fold"]!="development":
+            raise ValueError("Unexpected source fold")
+        eps=read_source(item)
+        groups=metadata_groups(eps)
+        for j,cat in enumerate(sorted(categories,key=lambda c:rank(args.seed,"category",c))):
+            goal=item["goals"].get(cat)
+            if not goal or not goal["oracle_eligible"] or not item["all_assets_present"]:
+                reason="absent_scene_category" if not goal else "strict_goal_mapping" if not goal["oracle_eligible"] else "missing_asset"
+                unavailable.append(dict(scene=scene,category=cat,reason=reason))
+                continue
+            wanted=(si+j)%3
+            bins=[b for b in range(3) if groups.get((cat,b))]
+            if not bins:
+                unavailable.append(dict(scene=scene,category=cat,reason="no_finite_source_distance"))
+                continue
+            b=min(bins,key=lambda b:(abs(b-wanted),b))
+            options=groups[(cat,b)]
+            i=options[int(rank(args.seed,"row",scene,cat,b),16)%len(options)]
+            row=entry("development",item,i,eps[i])
+            row.update(fold="development",distance_bin=b,initial_geodesic=row["source_geodesic_m"])
+            selected.append(row)
+        for asset in item["assets"].values():
+            asset["sha256"]=digest_file(Path(asset["path"]))
+        del eps,groups
+    if len({r["row_sha256"] for r in selected})!=len(selected) or len(selected)+len(unavailable)!=len(new)*len(categories):
+        raise ValueError("Incomplete accounting by source category")
+    digest=digest_file(args.manifest)
+    manifest=dict(schema=data["schema"],seed=args.seed,origin_manifest_sha256=digest,
+                  folds={"development":new},pilot=selected,inventory=inventory)
+    parent=args.output_dir.parent
+    with tempfile.TemporaryDirectory(prefix=".register-dev-",dir=parent) as tmp:
+        st=Path(tmp)/"complete"
+        st.mkdir()
+        manifest_path=st/"manifest.json"
+        manifest_path.write_text(json.dumps(manifest,sort_keys=True,indent=2,allow_nan=False)+"\n")
+        q=st/"development.jsonl"
+        with q.open("x",encoding="utf-8") as f:
+            for r in selected:
+                f.write(json.dumps(r,sort_keys=True)+"\n")
+        summary=dict(code_revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=Path(__file__).parent,text=True).strip(),
+                     seed=args.seed,parent_sha256=digest, original_dev_scene_count=len(data["folds"]["development"]),
+                     earlier_development_scenes=sorted(used),new_scans=new,table_slots=len(new)*len(categories),
+                     unavailable=unavailable,episodes=len(selected),categories=Counter(r["category"] for r in selected),
+                     initial_distance_bins=Counter(r["distance_bin"] for r in selected),
+                     file_sha256={q.name:digest_file(q),manifest_path.name:digest_file(manifest_path)},
+                     rule="One source row per eligible scene/category with rotating distance bin; no replacements for absent categories or failed annotation checks. No policy outcomes used.")
+        (st/"seal.json").write_text(json.dumps(summary,sort_keys=True,indent=2)+"\n")
+        os.rename(st,args.output_dir)
+
+
 def pilot_queues(manifest, inventory):
     roles=defaultdict(list)
     grouped=defaultdict(list)
@@ -309,5 +377,7 @@ def main():
 if __name__=="__main__":
     if sys.argv[1:2]==["expand-fit"]:
         expand_fit(sys.argv[2:])
+    elif sys.argv[1:2]==["fresh-development"]:
+        fresh_development(sys.argv[2:])
     else:
         main()
