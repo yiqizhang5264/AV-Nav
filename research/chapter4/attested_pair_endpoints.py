@@ -1,4 +1,4 @@
-﻿"""First-write counterfactuals at all recorded physical branches of strong empty sources.
+"""First-write counterfactuals at all recorded physical branches of strong empty sources.
 
 Each observation pair is a separate alternative. Its parent is the same stay
 frame; sibling camera responses are never pooled into a trajectory.
@@ -42,14 +42,14 @@ def truth(g):
     return "wrong" if highest["mask_iou"]==0 else None
 
 
-def analyze(source, cloud, out):
+def analyze(source, cloud, out, registration=None):
     out.mkdir(parents=True,exist_ok=False)
     table=defaultdict(dict)
     for l in (cloud/"endpoints.jsonl").open():
         v=json.loads(l)
         table[v["row_sha256"]][v["arm"]]=v
     raw=[json.loads(l) for l in (source/"outcomes.jsonl").open()]
-    protocol=json.loads((source/"protocol.json").read_text())
+    protocol=json.loads((registration or source/"protocol.json").read_text())
     refs={r["row_sha256"]:r for r in protocol["samples"]}
     outrows=[]
     source_summary=[]
