@@ -1,4 +1,4 @@
-﻿"""Fit-only native LAVIS source grid extraction and passive voxel readout."""
+"""Fit-only native LAVIS source grid extraction and passive voxel readout."""
 import argparse
 import ast
 from collections import Counter
@@ -19,8 +19,15 @@ def digest(data):
 
 
 def put(path, value):
-    with path.open("x") as handle:
-        json.dump(value, handle, sort_keys=True, allow_nan=False)
+    from tempfile import NamedTemporaryFile
+    payload = json.dumps(value, sort_keys=True, allow_nan=False)
+    with NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as tmp:
+        temp_path = Path(tmp.name)
+        tmp.write(payload)
+    try:
+        os.link(temp_path, path)
+    finally:
+        temp_path.unlink()
 
 
 def read_voxel_slots(state, indices):

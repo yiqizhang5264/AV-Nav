@@ -23,3 +23,13 @@ class TestPairedDepthReplay(unittest.TestCase):
         pr={"attributes":[["x"]]*4,"probability":[[1]]*4}
         out=measure(mem,vecs,["x"],np.array([[1.,0,0]]),pr,vecs)
         self.assertEqual(out[-1].tolist(),[2,1])
+
+    def test_visibility_rays_exclude_far_and_observed_cells(self):
+        from depth_station import unknown_count
+        mask=np.array([[True]])
+        K=np.eye(3)
+        E=np.eye(4)
+        empty=np.empty((0,3),dtype=int)
+        self.assertEqual(unknown_count(mask,K,E,empty),14)
+        self.assertEqual(unknown_count(mask,K,E,np.array([[0,0,0],[0,0,14]])),13)
+

@@ -1,4 +1,4 @@
-﻿"""CPU reconstruction of four evaluated yaw utilities at the same real station."""
+"""CPU reconstruction of four evaluated yaw utilities at the same real station."""
 import numpy as np
 
 
@@ -90,5 +90,5 @@ def station(grid,K,qa,qb,st,obs_range):
         for arm in ("native","float"):
             vals=[r["scores"][rule][arm]["total"] for r in data]
             m=max(vals)
-            best[rule][arm]=dict(yaw=data[int(np.argmax(vals))]["yaw"],ties=sum(np.isclose(v,m,rtol=0,atol=1e-7) for v in vals))
+            best[rule][arm]=dict(yaw=data[int(np.argmax(vals))]["yaw"],ties=int(np.isclose(vals,m,rtol=0,atol=1e-7).sum()))
     return dict(choices=data,best=best)
