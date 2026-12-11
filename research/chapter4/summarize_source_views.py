@@ -76,7 +76,15 @@ def main(args):
     rows = read_rows(args.run/"outcomes.jsonl")
     geo = json.loads(args.geometry.read_bytes())
     if geo["input_sha256"] != protocol["manifest_sha256"]:
-        raise ValueError("Unmatched geometry file")
+        if not args.expansion_manifest or not args.queue:
+            raise ValueError("Expanded source data require their sealed manifest and geometry queue")
+        manifest_bytes=args.expansion_manifest.read_bytes()
+        expanded=json.loads(manifest_bytes)
+        if (hashlib.sha256(manifest_bytes).hexdigest()!=protocol["manifest_sha256"]
+                or geo["input_sha256"]!=expanded["origin_manifest_sha256"]
+                or hashlib.sha256(args.queue.read_bytes()).hexdigest()!=geo.get("queue_sha256")
+                or read_rows(args.queue)!=expanded["pilot"] or expanded["pilot"]!=protocol["samples"]):
+            raise ValueError("Unmatched original, expanded or source geometry manifest")
     by_key = {g["row_sha256"]:g for g in geo["checks"]}
     keys = [r["row_sha256"] for r in rows]
     if (len(keys)!=len(set(keys)) or set(keys)!={r["row_sha256"] for r in protocol["samples"]}
@@ -113,4 +121,6 @@ if __name__=="__main__":
     p.add_argument("geometry",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("--repeat-reference",type=Path)
+    p.add_argument("--expansion-manifest",type=Path)
+    p.add_argument("--queue",type=Path)
     main(p.parse_args())

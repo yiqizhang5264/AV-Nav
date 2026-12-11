@@ -26,7 +26,10 @@ def main(a):
         target=a.run/filename
         if target.exists():
             raise FileExistsError(f"Result already exists, will not replace {target}")
-        subprocess.run([*args,str(target)],check=True)
+        cmd=[*args,str(target)]
+        if filename=="metrics.json" and a.expansion_manifest:
+            cmd.extend(["--expansion-manifest",str(a.expansion_manifest),"--queue",str(a.queue)])
+        subprocess.run(cmd,check=True)
     with (a.run/"metrics_complete.json").open("x") as f:
         json.dump({"files":[job[0] for job in jobs],"code":subprocess.check_output(
             ["git","-C",str(here),"rev-parse","HEAD"],text=True).strip()},f)
@@ -37,6 +40,8 @@ if __name__=="__main__":
     p.add_argument("--run",type=Path,required=True)
     p.add_argument("--geometry",type=Path,required=True)
     p.add_argument("--producer-pid",type=int)
+    p.add_argument("--expansion-manifest",type=Path)
+    p.add_argument("--queue",type=Path)
     p.add_argument("--timeout-minutes",type=int,default=120)
     args=p.parse_args()
     os.environ["OPENBLAS_NUM_THREADS"]="1"
