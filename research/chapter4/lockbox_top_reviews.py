@@ -1,5 +1,6 @@
 """Archive every real reached top-box >= 0.80 without exposing holdout answers to selection."""
 import argparse
+import ast
 import base64
 from collections import Counter
 import hashlib
@@ -20,6 +21,21 @@ LOCKED=dict(expected_n=407,eligible="all reached camera endpoints including stay
             score_cutoff=.80,seed=173,privileged_selection=False,views_per_source="entire fixed command pool",
             verifier="deployed one-view single contour; same Qwen prompt and JPEG",
             fold_disclosure="no label, success, category or view comparison until downstream pose selection is frozen")
+
+
+def aliases_for(protocol,prior):
+    aliases=protocol.get("aliases")
+    if aliases is None:
+        collector=Path(protocol["collector"])
+        require(digest(collector.read_bytes())==protocol["collector_sha256"],"changed collection source")
+        blocks=ast.parse(collector.read_text()).body
+        matches=[n.value for n in blocks if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="ALIASES" for t in n.targets)]
+        require(len(matches)==1,"could not recover unique deployed class aliases")
+        aliases=ast.literal_eval(matches[0])
+    for path in prior:
+        old=json.loads(path.read_bytes())
+        if "aliases" in old:require(aliases==old["aliases"],"new aliases differ from historical class prompts")
+    return aliases
 
 
 def panel(source,prior):
@@ -99,6 +115,7 @@ def main():
     while not all((a.source/name).is_file() for name in ("complete.json","frozen_predictions_ready.json")):
         time.sleep(12)
     trials,protocol,selected=panel(a.source,a.prior)
+    aliases=aliases_for(protocol,a.prior)
     frozen=dict(source_data_sha256=digest((a.source/"outcomes.jsonl").read_bytes()),
                 source_protocol_sha256=digest((a.source/"protocol.json").read_bytes()),
                 upstream_lock_sha256=digest((a.source/"frozen_predictions_ready.json").read_bytes()),
@@ -117,14 +134,14 @@ def main():
         if path.exists():r=json.loads(path.read_bytes())
         else:
             reviewer.gpt_client=SimpleNamespace(chat=SimpleNamespace(completions=SeededTransport(transport,LOCKED["seed"])))
-            r=endpoint(entry,tr,a.source,reviewer,transport,protocol["aliases"][tr["category"]],wire,17662,a.out,False)
+            r=endpoint(entry,tr,a.source,reviewer,transport,aliases[tr["category"]],wire,17662,a.out,False)
             r["seed"]=LOCKED["seed"];dump(path,r)
         require(all(r[k]==entry[k] for k in entry) and r["seed"]==LOCKED["seed"],"changed trial metadata")
         records.append(r)
     ledger=hashlib.sha256()
     for r in records:
         c=trials[r["row_sha256"]]
-        verify_record(r,a.source,c,reviewer,helper,protocol["aliases"][c["category"]],a.out/"requests")
+        verify_record(r,a.source,c,reviewer,helper,aliases[c["category"]],a.out/"requests")
         ledger.update(json.dumps(r,sort_keys=True).encode()+b"\n")
     finish=dict(n_sources=len(trials),n_endpoint_records=len(selected),n_verified=len(records),
                 unique_requests=len({r["request_sha256"] for r in records if "request_sha256" in r}),
