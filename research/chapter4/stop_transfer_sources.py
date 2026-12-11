@@ -2,7 +2,6 @@
 import argparse
 from collections import Counter,defaultdict
 import csv
-import fcntl
 import gzip
 import hashlib
 import json
@@ -133,6 +132,7 @@ def render_scene(rows,meta,seq,engine,episode,tilt,lib,native,cloud,feature,outp
 
 
 def main(a):
+    import fcntl
     rows=protocol(a)
     sys.path.insert(0,str(a.methods))
     from near_view_forks import common
