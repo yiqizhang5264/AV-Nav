@@ -1,0 +1,9 @@
+{
+  "arm": "direct",
+  "attempt": "/home/zyq/AV-Nav/runs/ch4_live_20261211_a/natural_fit01/6imZUJGRUq4_36468_direct/attempt_001",
+  "row_sha256": "68788d3b09623db1ff010de10d0929047f6b7e4dc2dce06279668258c7668176",
+  "sha_prefix": "192cd55e1d072a6460678170b6fdc5a157608905e1143078d05381cdeb3d33e2",
+  "bound": 68,
+  "expected": 68,
+  "first_mismatch": null
+}

@@ -1,0 +1,135 @@
+{
+  "episodes": 60,
+  "triggers": 23,
+  "source_iou_verified": 5,
+  "oracle_additional": 1,
+  "methods": {
+    "naive_novelty": {
+      "triggered": 23,
+      "moved": 13,
+      "achieved": 21,
+      "commands": 103,
+      "any_match": 2,
+      "gain_over_stay": 0,
+      "loss_vs_stay": 0,
+      "verified_initial_instance": 5,
+      "same_match": 2,
+      "same_gain": 0,
+      "same_loss": 0
+    },
+    "consistent_novelty": {
+      "triggered": 23,
+      "moved": 13,
+      "achieved": 22,
+      "commands": 93,
+      "any_match": 2,
+      "gain_over_stay": 0,
+      "loss_vs_stay": 0,
+      "verified_initial_instance": 5,
+      "same_match": 2,
+      "same_gain": 0,
+      "same_loss": 0
+    },
+    "naive_novelty_per_cost": {
+      "triggered": 23,
+      "moved": 13,
+      "achieved": 22,
+      "commands": 25,
+      "any_match": 1,
+      "gain_over_stay": 0,
+      "loss_vs_stay": 1,
+      "verified_initial_instance": 5,
+      "same_match": 1,
+      "same_gain": 0,
+      "same_loss": 1
+    },
+    "consistent_novelty_per_cost": {
+      "triggered": 23,
+      "moved": 13,
+      "achieved": 22,
+      "commands": 43,
+      "any_match": 2,
+      "gain_over_stay": 0,
+      "loss_vs_stay": 0,
+      "verified_initial_instance": 5,
+      "same_match": 2,
+      "same_gain": 0,
+      "same_loss": 0
+    },
+    "stay": {
+      "triggered": 23,
+      "moved": 0,
+      "achieved": 23,
+      "commands": 0,
+      "any_match": 2,
+      "gain_over_stay": 0,
+      "loss_vs_stay": 0,
+      "verified_initial_instance": 5,
+      "same_match": 2,
+      "same_gain": 0,
+      "same_loss": 0
+    },
+    "forward": {
+      "triggered": 23,
+      "moved": 23,
+      "achieved": 20,
+      "commands": 23,
+      "any_match": 1,
+      "gain_over_stay": 0,
+      "loss_vs_stay": 1,
+      "verified_initial_instance": 5,
+      "same_match": 1,
+      "same_gain": 0,
+      "same_loss": 1
+    }
+  },
+  "choices": {
+    "naive_novelty": {
+      "ahead4_aim": 4,
+      "stay": 10,
+      "side_left4_aim": 1,
+      "side_left2_aim": 3,
+      "forward": 1,
+      "side_right2_aim": 1,
+      "retreat2_aim": 1,
+      "side_right4_aim": 2
+    },
+    "consistent_novelty": {
+      "ahead4_aim": 4,
+      "stay": 10,
+      "side_left4_aim": 1,
+      "side_left2_aim": 3,
+      "forward": 1,
+      "side_right2_aim": 1,
+      "retreat2_aim": 1,
+      "right": 1,
+      "side_right4_aim": 1
+    },
+    "naive_novelty_per_cost": {
+      "forward": 7,
+      "ahead4_aim": 1,
+      "stay": 10,
+      "left": 1,
+      "right": 3,
+      "side_left2_aim": 1
+    },
+    "consistent_novelty_per_cost": {
+      "forward": 4,
+      "ahead4_aim": 3,
+      "stay": 10,
+      "side_left4_aim": 1,
+      "left": 1,
+      "right": 3,
+      "side_left2_aim": 1
+    },
+    "stay": {
+      "stay": 23
+    },
+    "forward": {
+      "forward": 23
+    }
+  },
+  "manifest": "5b80ae5222a08f1a235711603e703da101f3308e4c23433416b2e8f7af99e413",
+  "predictions_sha256": "7071f9f0927fcaaaa6288a941ca0641c9b5f9fd7f3b7f53cc10092ae8982496f",
+  "endpoints": "Requires achieved planned move + YOLO >=0.8 + SAM mask IoU >=0.50 to a legal instance; no Qwen, STOP or SR. Methods with _per_cost charge one plus all native commands."
+}

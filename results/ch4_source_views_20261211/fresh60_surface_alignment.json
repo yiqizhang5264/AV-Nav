@@ -1,0 +1,126 @@
+{
+  "results": {
+    "all_legal": {
+      "naive_novelty": {
+        "selected_failed": 2,
+        "constant_targets": 13,
+        "constant_scores": 10,
+        "rho_nonconstant_prefixes": 4,
+        "mean_within_prefix_spearman": 0.2965596311321613,
+        "prefixes": 23,
+        "mean_selected_new_cells": 268.7826086956522,
+        "mean_pool_oracle_cells": 658.6521739130435
+      },
+      "consistent_novelty": {
+        "selected_failed": 1,
+        "constant_targets": 13,
+        "constant_scores": 10,
+        "rho_nonconstant_prefixes": 4,
+        "mean_within_prefix_spearman": 0.2758829678984279,
+        "prefixes": 23,
+        "mean_selected_new_cells": 268.7826086956522,
+        "mean_pool_oracle_cells": 658.6521739130435
+      },
+      "naive_novelty_per_cost": {
+        "selected_failed": 1,
+        "constant_targets": 13,
+        "constant_scores": 10,
+        "rho_nonconstant_prefixes": 4,
+        "mean_within_prefix_spearman": 0.2799392696748524,
+        "prefixes": 23,
+        "mean_selected_new_cells": 282.7391304347826,
+        "mean_pool_oracle_cells": 658.6521739130435
+      },
+      "consistent_novelty_per_cost": {
+        "selected_failed": 1,
+        "constant_targets": 13,
+        "constant_scores": 10,
+        "rho_nonconstant_prefixes": 4,
+        "mean_within_prefix_spearman": 0.27297610958717033,
+        "prefixes": 23,
+        "mean_selected_new_cells": 268.7826086956522,
+        "mean_pool_oracle_cells": 658.6521739130435
+      }
+    },
+    "source_instance": {
+      "naive_novelty": {
+        "selected_failed": 0,
+        "constant_targets": 0,
+        "constant_scores": 3,
+        "rho_nonconstant_prefixes": 2,
+        "mean_within_prefix_spearman": 0.30267048188349716,
+        "prefixes": 5,
+        "mean_selected_new_cells": 175.6,
+        "mean_pool_oracle_cells": 1271.8
+      },
+      "consistent_novelty": {
+        "selected_failed": 0,
+        "constant_targets": 0,
+        "constant_scores": 3,
+        "rho_nonconstant_prefixes": 2,
+        "mean_within_prefix_spearman": 0.3411028841505364,
+        "prefixes": 5,
+        "mean_selected_new_cells": 175.6,
+        "mean_pool_oracle_cells": 1271.8
+      },
+      "naive_novelty_per_cost": {
+        "selected_failed": 0,
+        "constant_targets": 0,
+        "constant_scores": 3,
+        "rho_nonconstant_prefixes": 2,
+        "mean_within_prefix_spearman": 0.10293659149149749,
+        "prefixes": 5,
+        "mean_selected_new_cells": 172.2,
+        "mean_pool_oracle_cells": 1271.8
+      },
+      "consistent_novelty_per_cost": {
+        "selected_failed": 0,
+        "constant_targets": 0,
+        "constant_scores": 3,
+        "rho_nonconstant_prefixes": 2,
+        "mean_within_prefix_spearman": 0.10388879586950961,
+        "prefixes": 5,
+        "mean_selected_new_cells": 175.6,
+        "mean_pool_oracle_cells": 1271.8
+      }
+    }
+  },
+  "common_prefix_comparisons": {
+    "all_legal": {
+      "naive_novelty vs consistent_novelty": {
+        "paired_prefixes": 4,
+        "mean_rho_naive_and_constrained": [
+          0.2965596311321613,
+          0.2758829678984279
+        ]
+      },
+      "naive_novelty_per_cost vs consistent_novelty_per_cost": {
+        "paired_prefixes": 4,
+        "mean_rho_naive_and_constrained": [
+          0.2799392696748524,
+          0.27297610958717033
+        ]
+      }
+    },
+    "source_instance": {
+      "naive_novelty vs consistent_novelty": {
+        "paired_prefixes": 2,
+        "mean_rho_naive_and_constrained": [
+          0.30267048188349716,
+          0.3411028841505364
+        ]
+      },
+      "naive_novelty_per_cost vs consistent_novelty_per_cost": {
+        "paired_prefixes": 2,
+        "mean_rho_naive_and_constrained": [
+          0.10293659149149749,
+          0.10388879586950961
+        ]
+      }
+    }
+  },
+  "manifest": "5b80ae5222a08f1a235711603e703da101f3308e4c23433416b2e8f7af99e413",
+  "episodes": 60,
+  "rank_metric": "Mean within-prefix Spearman among planned and achieved non-stay views with both score and new 2cm legal-instance surface cell counts nonconstant. In policy selections an unreached planned pose receives zero geometric utility. Unit is the episode-prefix. Cases with no source instance identity are retained in all-legal evaluation.",
+  "predictions_sha256": "7071f9f0927fcaaaa6288a941ca0641c9b5f9fd7f3b7f53cc10092ae8982496f"
+}

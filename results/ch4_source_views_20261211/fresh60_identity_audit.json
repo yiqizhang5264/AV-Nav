@@ -1,0 +1,50 @@
+{
+  "n": 60,
+  "triggered": 23,
+  "source_states": {
+    "no_legal_pixels": 14,
+    "overlap_below_0.5": 2,
+    "matched_legal": 5,
+    "legal_pixels_but_no_overlap": 2
+  },
+  "states_by_confidence": {
+    "0.40_to_less_than_0.80": {
+      "no_legal_pixels": 4,
+      "overlap_below_0.5": 2,
+      "matched_legal": 2,
+      "legal_pixels_but_no_overlap": 1
+    },
+    ">=0.80": {
+      "no_legal_pixels": 4,
+      "matched_legal": 2
+    },
+    "<0.40": {
+      "no_legal_pixels": 6,
+      "legal_pixels_but_no_overlap": 1,
+      "matched_legal": 1
+    }
+  },
+  "oracle_by_source_state": {
+    "no_legal_pixels": {
+      "n": 14,
+      "source_pass": 0,
+      "new_any_legal_under_oracle": 0
+    },
+    "overlap_below_0.5": {
+      "n": 2,
+      "source_pass": 0,
+      "new_any_legal_under_oracle": 0
+    },
+    "matched_legal": {
+      "n": 5,
+      "source_pass": 2,
+      "new_any_legal_under_oracle": 1
+    },
+    "legal_pixels_but_no_overlap": {
+      "n": 2,
+      "source_pass": 0,
+      "new_any_legal_under_oracle": 0
+    }
+  },
+  "interpretation": "Labels refer to protocol-admissible semantic object IDs only. No legal target pixels is not proof that an object of the same visual category is absent. Overlap can also fail because of segmentation or identity ambiguity."
+}

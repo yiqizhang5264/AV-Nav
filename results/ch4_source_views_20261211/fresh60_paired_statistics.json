@@ -1,0 +1,255 @@
+{
+  "episodes": 60,
+  "fold": [
+    "development"
+  ],
+  "seed": 20261211,
+  "n_bootstrap": 3000,
+  "unit": "Each resampled cluster is one scene with all its episodes. Ratios divide by the stated observed subset; differences count both gain and loss. A degenerate percentile interval measures no between-scene variation in the observed sample and is not a population upper bound. These are view-detection endpoints, not SR or SPL.",
+  "rows": {
+    "cue_rate": {
+      "numerator": 23,
+      "denominator": 60,
+      "estimate": 0.38333333333333336,
+      "scene_clusters": 12,
+      "interval": [
+        0.26554175204918035,
+        0.5094532152483635
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": false
+    },
+    "legal_initial_mask_given_trigger": {
+      "numerator": 5,
+      "denominator": 23,
+      "estimate": 0.21739130434782608,
+      "scene_clusters": 12,
+      "interval": [
+        0.1,
+        0.32
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": false
+    },
+    "oracle_extra_given_cue": {
+      "numerator": 1,
+      "denominator": 23,
+      "estimate": 0.043478260869565216,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.15
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": false
+    },
+    "oracle_extra_overall": {
+      "numerator": 1,
+      "denominator": 60,
+      "estimate": 0.016666666666666666,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.05
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": false
+    },
+    "naive_novelty_new_vs_stay_per_episode": {
+      "numerator": 0,
+      "denominator": 60,
+      "estimate": 0.0,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": true
+    },
+    "naive_novelty_lost_vs_stay_per_episode": {
+      "numerator": 0,
+      "denominator": 60,
+      "estimate": 0.0,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": true
+    },
+    "naive_novelty_net_vs_stay_per_episode": {
+      "numerator": 0,
+      "denominator": 60,
+      "estimate": 0.0,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": true
+    },
+    "naive_novelty_net_vs_forward_per_episode": {
+      "numerator": 1,
+      "denominator": 60,
+      "estimate": 0.016666666666666666,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.05172413793103448
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": false
+    },
+    "consistent_novelty_new_vs_stay_per_episode": {
+      "numerator": 0,
+      "denominator": 60,
+      "estimate": 0.0,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": true
+    },
+    "consistent_novelty_lost_vs_stay_per_episode": {
+      "numerator": 0,
+      "denominator": 60,
+      "estimate": 0.0,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": true
+    },
+    "consistent_novelty_net_vs_stay_per_episode": {
+      "numerator": 0,
+      "denominator": 60,
+      "estimate": 0.0,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": true
+    },
+    "consistent_novelty_net_vs_forward_per_episode": {
+      "numerator": 1,
+      "denominator": 60,
+      "estimate": 0.016666666666666666,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.05172413793103448
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": false
+    },
+    "naive_novelty_per_cost_new_vs_stay_per_episode": {
+      "numerator": 0,
+      "denominator": 60,
+      "estimate": 0.0,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": true
+    },
+    "naive_novelty_per_cost_lost_vs_stay_per_episode": {
+      "numerator": 1,
+      "denominator": 60,
+      "estimate": 0.016666666666666666,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.05172413793103448
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": false
+    },
+    "naive_novelty_per_cost_net_vs_stay_per_episode": {
+      "numerator": -1,
+      "denominator": 60,
+      "estimate": -0.016666666666666666,
+      "scene_clusters": 12,
+      "interval": [
+        -0.05172413793103448,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": false
+    },
+    "naive_novelty_per_cost_net_vs_forward_per_episode": {
+      "numerator": 0,
+      "denominator": 60,
+      "estimate": 0.0,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": true
+    },
+    "consistent_novelty_per_cost_new_vs_stay_per_episode": {
+      "numerator": 0,
+      "denominator": 60,
+      "estimate": 0.0,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": true
+    },
+    "consistent_novelty_per_cost_lost_vs_stay_per_episode": {
+      "numerator": 0,
+      "denominator": 60,
+      "estimate": 0.0,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": true
+    },
+    "consistent_novelty_per_cost_net_vs_stay_per_episode": {
+      "numerator": 0,
+      "denominator": 60,
+      "estimate": 0.0,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": true
+    },
+    "consistent_novelty_per_cost_net_vs_forward_per_episode": {
+      "numerator": 1,
+      "denominator": 60,
+      "estimate": 0.016666666666666666,
+      "scene_clusters": 12,
+      "interval": [
+        0.0,
+        0.05172413793103448
+      ],
+      "finite_draws": 3000,
+      "degenerate_bootstrap": false
+    }
+  },
+  "inputs": {
+    "predictions": "7071f9f0927fcaaaa6288a941ca0641c9b5f9fd7f3b7f53cc10092ae8982496f",
+    "outcomes": "cc90bc1e2492abf17d05d0f3dc9b44bb1036752c5a9bcd841386bc3608813246"
+  }
+}

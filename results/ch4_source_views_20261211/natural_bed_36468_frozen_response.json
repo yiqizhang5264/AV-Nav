@@ -1,0 +1,100 @@
+{
+  "model_sha": "96b4ef812b2599a93097a90e8e6bb38c74f0392a44fa67e7077a5e98c938b8ed",
+  "fit_registration": "23c7aabc2c527b2e05e9ab1ad0382bc919d3cd5ba5dfa7d46b0d74ccdb556480",
+  "nature": "Moved real navigation camera. The raw frozen model has physical-scene overlap; leave-one-scene-out is an additional diagnostic. Neither is an independent navigation efficacy test.",
+  "outcomes_sha": "6b6a1f0b330748ca18e44075c780a7529494d3e9c6973a0f9a3e31f212e0639e",
+  "rows": [
+    {
+      "uid": "68788d3b09623db1ff010de10d0929047f6b7e4dc2dce06279668258c7668176",
+      "scene": "6imZUJGRUq4",
+      "row": 36468,
+      "source_t": 19,
+      "acquired": true,
+      "models": {
+        "locked_model_in_sample": {
+          "reference": "forward",
+          "selected": "stay",
+          "scores": {
+            "forward": 0.0,
+            "stay": 0.0490970727486387,
+            "left": -0.0002852633639131803,
+            "right": -0.05686333310043669,
+            "diagonal_left": -0.048899400921546994,
+            "diagonal_right": -0.06602302217590994,
+            "ahead2_aim": -0.0690799776390803,
+            "ahead4_aim": -0.0843875574102733,
+            "retreat2_aim": -0.26516422283989616,
+            "retreat4_aim": -0.3834779761707054,
+            "side_left2_aim": -0.14512598734175725,
+            "side_left4_aim": -0.1649970403090344,
+            "side_right2_aim": -0.16664996099218038,
+            "side_right4_aim": -0.21005080497445291
+          },
+          "selected_label": [
+            "no_strong_box",
+            0
+          ],
+          "action_count": 0
+        },
+        "omit_whole_source_scene": {
+          "reference": "forward",
+          "selected": "stay",
+          "scores": {
+            "forward": 0.0,
+            "stay": 0.04891191971083518,
+            "left": 0.002975677459152019,
+            "right": -0.054550118497011205,
+            "diagonal_left": -0.0502202853118021,
+            "diagonal_right": -0.06782712335785913,
+            "ahead2_aim": -0.07040473258934797,
+            "ahead4_aim": -0.08386843365965885,
+            "retreat2_aim": -0.26864197425982034,
+            "retreat4_aim": -0.37908753596080147,
+            "side_left2_aim": -0.14563377525681936,
+            "side_left4_aim": -0.16986026354530354,
+            "side_right2_aim": -0.17211487553124702,
+            "side_right4_aim": -0.2106240650688715
+          },
+          "selected_label": [
+            "no_strong_box",
+            0
+          ],
+          "action_count": 0
+        }
+      },
+      "controls": {
+        "ordinary": {
+          "commands": [
+            2
+          ],
+          "label": [
+            "no_strong_box",
+            0
+          ]
+        },
+        "direct_toward_mask": {
+          "commands": [
+            1
+          ],
+          "label": [
+            "no_strong_box",
+            0
+          ]
+        },
+        "stationary": {
+          "commands": [],
+          "label": [
+            "no_strong_box",
+            0
+          ]
+        }
+      },
+      "geometry_choices": {
+        "naive_novelty": "ahead4_aim",
+        "consistent_novelty": "left",
+        "naive_novelty_per_cost": "left",
+        "consistent_novelty_per_cost": "left"
+      }
+    }
+  ]
+}

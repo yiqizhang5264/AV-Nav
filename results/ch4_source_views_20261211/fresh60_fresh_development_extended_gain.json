@@ -1,0 +1,35 @@
+{
+  "source_hash": "b1eec5e88412f0be7805ade3543d4d4e3871000053d9d662af79de69a77fdff5",
+  "source_rgb": "9913bc9f978334e991fcff394b43f8bb4c53dd8dd06201dc4f5dcc3ea7608410",
+  "condition": "extended_gain",
+  "scene": "qk9eeNeR4vw",
+  "category": "bed",
+  "index": 16432,
+  "instance": 384,
+  "panels": [
+    {
+      "action": "stay",
+      "commands": 0,
+      "conf": 0.70751953125,
+      "mask_iou": 0.5781806409841372
+    },
+    {
+      "action": "forward",
+      "commands": 1,
+      "conf": null,
+      "mask_iou": null
+    },
+    {
+      "action": "diagonal_left",
+      "commands": 3,
+      "conf": null,
+      "mask_iou": null
+    },
+    {
+      "action": "side_right2_aim",
+      "commands": 7,
+      "conf": 0.912109375,
+      "mask_iou": 0.594011790257524
+    }
+  ]
+}

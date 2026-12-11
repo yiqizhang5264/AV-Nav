@@ -1,0 +1,423 @@
+{
+  "arm": "direct",
+  "scene": "6imZUJGRUq4",
+  "row": 36468,
+  "sampled_steps": [
+    26,
+    41,
+    42,
+    43
+  ],
+  "legal": [
+    212,
+    235,
+    492
+  ],
+  "origin": "All four sensor tensors bitwise bound for entire natural arm before semantic attribution. Actual captured YOLO and review labels, segmented with deployed MobileSAM; only matching reconstructed exact request can directly bind Qwen to that mask. No Qwen request sent.",
+  "records": [
+    {
+      "t": 26,
+      "action": 3,
+      "rgb_sha": "0a212a5b22600ca913cd9b0cb8436c21e34db46122a5e0e07681b6ec357d6b7a",
+      "depth_hash": "5cba171945df5b18ff9e0ef5330b476cfd6dc3fb2996316c9061c635b4889726",
+      "semantic_sha": "ff4e41c2c99ec4f55d1ee93c6ef1629e5b644897de1428395f7eca4b0ff7c0c4",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "history_draws": [
+        {
+          "t": 26,
+          "request": "bd128373eb19411c5839a16bdaab371b4cb2ad0ffa1b37f89e6576fadf47072d",
+          "occurrence": 0,
+          "seed": 189518712,
+          "model": "Qwen/Qwen3.5-9B",
+          "answer_sha256": "5eefa737836cfa49f79f9df007dad91079d61d5480ba1e2e9e896117a216430e",
+          "elapsed_s": 4.0540591487661
+        }
+      ],
+      "boxes": [
+        {
+          "native": {
+            "box": [
+              0.64062,
+              0.52708,
+              1.0,
+              0.69583
+            ],
+            "cue": "reject",
+            "original_review": "reject",
+            "detector_returns": [
+              {
+                "model": "YOLOv7",
+                "score": 0.8740234375,
+                "client_threshold": 0.8
+              }
+            ],
+            "instance": "2",
+            "score": 0.8740234375,
+            "anchor": [
+              0.4014702177740637,
+              3.537686449029259,
+              0.6447065975933348
+            ],
+            "stable_rejected_cloud": false,
+            "native_point_spread": null
+          },
+          "matched_exact_detector": true,
+          "mask_pixels": 13457,
+          "mask_sha": "cff47270370c9718a2862837353fca9f2da316367b022cd0f4f6b8109ce07dc9",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_intersection": 0,
+              "box_vs_visible_bbox_iou": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_intersection": 0,
+              "box_vs_visible_bbox_iou": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_intersection": 0,
+              "box_vs_visible_bbox_iou": 0
+            }
+          ],
+          "dominant_mask_semantic": [
+            [
+              461,
+              8598,
+              "carpet"
+            ],
+            [
+              462,
+              4820,
+              "cloth"
+            ],
+            [
+              421,
+              23,
+              "wall"
+            ],
+            [
+              0,
+              16,
+              null
+            ]
+          ],
+          "request_match": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "t": 41,
+      "action": 1,
+      "rgb_sha": "a0af2c712c3186c9816f9894e090bbb7d8cc451f659d455e7b49eea50e6d8b8c",
+      "depth_hash": "5d01a68874ace005513ebf10f9ecbac4863d00c2309ca95b808bbacd92d7fa4c",
+      "semantic_sha": "be787022ecae87b589abc61266c8ba6b58933a59d00e71689b6dd2c51194db42",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 5455
+      },
+      "history_draws": [
+        {
+          "t": 41,
+          "request": "e5f494d9b170eabfaaac07fc0855b4ad74fd855781e5bf9957589b095d72c9a4",
+          "occurrence": 0,
+          "seed": 245678834,
+          "model": "Qwen/Qwen3.5-9B",
+          "answer_sha256": "e529aa3be7fd0d2cab87e83391e9b741cd5a837cbec1d473757ee3be6be2cf06",
+          "elapsed_s": 5.177028716541827
+        }
+      ],
+      "boxes": [
+        {
+          "native": {
+            "box": [
+              0.26875,
+              0.49375,
+              0.44063,
+              0.65208
+            ],
+            "cue": "reject",
+            "original_review": "reject",
+            "detector_returns": [
+              {
+                "model": "YOLOv7",
+                "score": 0.85400390625,
+                "client_threshold": 0.8
+              }
+            ],
+            "instance": "7",
+            "score": 0.85400390625,
+            "anchor": null,
+            "stable_rejected_cloud": false,
+            "native_point_spread": null
+          },
+          "matched_exact_detector": true,
+          "mask_pixels": 5747,
+          "mask_sha": "2a6895dbd21f03c220bfc4cf249b43a365738d41ef47679bb0b9ee942a5b7dce",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_intersection": 0,
+              "box_vs_visible_bbox_iou": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_intersection": 0,
+              "box_vs_visible_bbox_iou": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 5455,
+              "mask_iou": 0.8300931220388825,
+              "mask_intersection": 5081,
+              "box_vs_visible_bbox_iou": 0.5544515408129106
+            }
+          ],
+          "dominant_mask_semantic": [
+            [
+              492,
+              5081,
+              "bed"
+            ],
+            [
+              493,
+              304,
+              "pillow"
+            ],
+            [
+              495,
+              266,
+              "pillow"
+            ],
+            [
+              494,
+              78,
+              "pillow"
+            ]
+          ],
+          "request_match": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "t": 42,
+      "action": 1,
+      "rgb_sha": "e161d04f3c5264b2229ddc6631192c26cd1890cc61ac340635fee978cd86557d",
+      "depth_hash": "d1b317f809df294bef4218f5c7515bfabb1d45af64b1ed75e15c8985026874cc",
+      "semantic_sha": "5ac30fabbc5eb27c5099bcfe2b6b3f7f9346bb32184c3733e27f03d7698956f9",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 5864
+      },
+      "history_draws": [
+        {
+          "t": 42,
+          "request": "c5b480095e2a20d629eb077c0437fb07d0b573e5503211de235c651433426be0",
+          "occurrence": 0,
+          "seed": 1611359372,
+          "model": "Qwen/Qwen3.5-9B",
+          "answer_sha256": "6bb4d2159fcf8275139e14970efb52320454665c79d287eb076ade6190b74d2c",
+          "elapsed_s": 4.257525431923568
+        }
+      ],
+      "boxes": [
+        {
+          "native": {
+            "box": [
+              0.25938,
+              0.49375,
+              0.43906,
+              0.66042
+            ],
+            "cue": "reject",
+            "original_review": "reject",
+            "detector_returns": [
+              {
+                "model": "YOLOv7",
+                "score": 0.87451171875,
+                "client_threshold": 0.8
+              }
+            ],
+            "instance": "8",
+            "score": 0.87451171875,
+            "anchor": null,
+            "stable_rejected_cloud": false,
+            "native_point_spread": null
+          },
+          "matched_exact_detector": true,
+          "mask_pixels": 6280,
+          "mask_sha": "e0717c8dd8c0e133ce842aebc1d4dab653176f96abcf5f349fc22ad6edc30fe9",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_intersection": 0,
+              "box_vs_visible_bbox_iou": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_intersection": 0,
+              "box_vs_visible_bbox_iou": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 5864,
+              "mask_iou": 0.834441087613293,
+              "mask_intersection": 5524,
+              "box_vs_visible_bbox_iou": 0.5540100008415745
+            }
+          ],
+          "dominant_mask_semantic": [
+            [
+              492,
+              5524,
+              "bed"
+            ],
+            [
+              493,
+              327,
+              "pillow"
+            ],
+            [
+              495,
+              295,
+              "pillow"
+            ],
+            [
+              494,
+              86,
+              "pillow"
+            ]
+          ],
+          "request_match": [
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "t": 43,
+      "action": 2,
+      "rgb_sha": "21e34be076f16d68d5a2bad8afb4583c1c7fed528a1710d26800b697aa72f542",
+      "depth_hash": "8a0d734949679681650eb62b9cb8781263bfabefd74939c8072ebd4ad615bb72",
+      "semantic_sha": "b5bf6c32b9d88508e604f8d45613a897d1deb261269e41fd93158597d6fac05f",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 6394
+      },
+      "history_draws": [
+        {
+          "t": 43,
+          "request": "0970bf17a8c28798aa768103e426a27f17169aed42a9b046b3c36408eeec57d3",
+          "occurrence": 0,
+          "seed": 1131450838,
+          "model": "Qwen/Qwen3.5-9B",
+          "answer_sha256": "68a532a28fd03d02c9fd226fcb6ea79a7d8ec0a8dd3daef65f5b0da36cf0329f",
+          "elapsed_s": 3.806632161140442
+        }
+      ],
+      "boxes": [
+        {
+          "native": {
+            "box": [
+              0.25,
+              0.49375,
+              0.4375,
+              0.66875
+            ],
+            "cue": "accept",
+            "original_review": "accept",
+            "detector_returns": [
+              {
+                "model": "YOLOv7",
+                "score": 0.8681640625,
+                "client_threshold": 0.8
+              }
+            ],
+            "instance": "9",
+            "score": 0.8681640625,
+            "anchor": null,
+            "stable_rejected_cloud": false,
+            "native_point_spread": null
+          },
+          "matched_exact_detector": true,
+          "mask_pixels": 6835,
+          "mask_sha": "38be9cfa322b73ab565f8ba64b9b836cd441506e79b4393f523f435214308b45",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_intersection": 0,
+              "box_vs_visible_bbox_iou": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_intersection": 0,
+              "box_vs_visible_bbox_iou": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 6394,
+              "mask_iou": 0.8360860513532269,
+              "mask_intersection": 6024,
+              "box_vs_visible_bbox_iou": 0.5281692391183767
+            }
+          ],
+          "dominant_mask_semantic": [
+            [
+              492,
+              6024,
+              "bed"
+            ],
+            [
+              493,
+              355,
+              "pillow"
+            ],
+            [
+              495,
+              315,
+              "pillow"
+            ],
+            [
+              494,
+              93,
+              "pillow"
+            ]
+          ],
+          "request_match": [
+            true
+          ]
+        }
+      ]
+    }
+  ]
+}
