@@ -8,6 +8,7 @@ import math
 import os
 import platform
 import subprocess
+import sys
 import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -134,6 +135,110 @@ def heldout_queue(manifest, inventory, scene_quota, seed):
     return out
 
 
+def study_pose(row):
+    return (row["scene"],row["category"],tuple(row["start_position"]),tuple(row["start_rotation"]))
+
+
+def expand_fit(argv):
+    parser=argparse.ArgumentParser(description="Register a disjoint balanced source-view queue.")
+    parser.add_argument("--manifest",type=Path,required=True)
+    parser.add_argument("--output-dir",type=Path,required=True)
+    parser.add_argument("--seed",default="ch4-expanded-fit-20261211-v1")
+    args=parser.parse_args(argv)
+    if args.output_dir.exists():
+        raise FileExistsError(args.output_dir)
+    d=json.loads(args.manifest.read_text())
+    fit=d["folds"]["fit"]
+    inv={r["scene"]:r for r in d["inventory"] if r["scene"] in fit and r["fold"]=="fit"}
+    if set(inv)!=set(fit) or any(not r["all_assets_present"] for r in inv.values()):
+        raise ValueError("Frozen fit scenes are incomplete")
+    prior=[r for r in d["pilot"] if r["fold"]=="fit"]
+    prior_index={(r["scene"],r["row_index"]) for r in prior}
+    prior_hashes={r["row_sha256"] for r in prior}
+    seen={study_pose(r) for r in prior}
+    seen_hashes=set(prior_hashes)
+    counts={}
+    for scene,record in inv.items():
+        groups=metadata_groups(read_source(record))
+        counts[scene]={k:len(v) for k,v in groups.items() if record["goals"][k[0]]["oracle_eligible"]}
+    cats=sorted({cat for g in counts.values() for cat,_ in g})
+    slots=assign_test_slots(counts,6,cats,args.seed)
+    selected=[]
+    for scene in fit:
+        record=inv[scene]
+        eps=read_source(record)
+        groups=metadata_groups(eps)
+        for j,cat,b in slots[scene]:
+            pool=groups[(cat,b)]
+            attempts=0
+            while pool:
+                pos=int(rank(args.seed,"extra-row",scene,j,cat,b,attempts),16)%len(pool)
+                i=pool[pos]
+                pool[pos]=pool[-1]
+                pool.pop()
+                attempts+=1
+                row=entry("fit",record,i,eps[i])
+                pose=study_pose(row)
+                if ((scene,i) not in prior_index and row["row_sha256"] not in seen_hashes
+                        and pose not in seen):
+                    seen.add(pose)
+                    seen_hashes.add(row["row_sha256"])
+                    row.update(fold="fit",distance_bin=b,initial_geodesic=row["source_geodesic_m"])
+                    selected.append(row)
+                    break
+            else:
+                raise ValueError("Expanded fit stratum exhausted: "+scene)
+        for asset in record["assets"].values():
+            asset_hash=digest_file(Path(asset["path"]))
+            if asset.get("sha256",asset_hash)!=asset_hash:
+                raise ValueError("Frozen pilot scene asset changed")
+            asset["sha256"]=asset_hash
+        del eps,groups
+    if any(r["scene"] not in fit for r in selected):
+        raise ValueError("Expanded fit includes another fold")
+    flat=Counter(r["category"] for r in selected)
+    if len(selected)!=6*len(fit) or len(set(flat.values()))!=1:
+        raise ValueError("Expanded source allocation violates the balanced design")
+    batches=[[] for _ in range(6)]
+    for category in cats:
+        rows=sorted((r for r in selected if r["category"]==category),
+                    key=lambda r:rank(args.seed,"batch",r["row_sha256"]))
+        for j,r in enumerate(rows):
+            batches[j%6].append(r)
+    parent=args.output_dir.parent
+    base_hash=digest_file(args.manifest)
+    with tempfile.TemporaryDirectory(prefix=".register-fit-",dir=parent) as tmp:
+        st=Path(tmp)/"complete"
+        st.mkdir()
+        seals={}
+        def dataset(name,rows):
+            scene_set={r["scene"] for r in rows}
+            data=dict(schema=d["schema"],seed=args.seed,origin_manifest_sha256=base_hash,
+                      folds={"fit":[s for s in fit if s in scene_set]},pilot=rows,
+                      inventory=[inv[s] for s in fit if s in scene_set],
+                      eligibility="Assigned before policy execution. Include zero cue detections, blocked views and unreached probes; no baseline or candidate navigation outcomes used in selection.")
+            path=st/name
+            path.write_text(json.dumps(data,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
+            seals[name]=digest_file(path)
+        dataset("manifest.json",selected)
+        for j,rows in enumerate(batches,1):
+            dataset(f"batch_{j:02d}.json",sorted(rows,key=lambda r:(fit.index(r["scene"]),r["row_index"])))
+        with (st/"fit.jsonl").open("x",encoding="utf-8") as f:
+            for row in selected:
+                f.write(json.dumps(row,sort_keys=True)+"\n")
+        seals["fit.jsonl"]=digest_file(st/"fit.jsonl")
+        summary=dict(seed=args.seed,code_revision=subprocess.check_output(["git","rev-parse","HEAD"],
+                     cwd=Path(__file__).parent,text=True).strip(),parent_manifest_sha256=base_hash,
+                     file_sha256=seals,scenes=len(fit),episodes=len(selected),prior_fit=len(prior),
+                     source_row_duplicates=0,source_pose_duplicates=0,other_fold_scene_overlap=sorted(
+                         set(fit)&(set(d["folds"]["development"])|set(d["folds"]["holdout"])|set(d["val_vs_history"]))),
+                     categories=flat,initial_distance_bins=Counter(row["distance_bin"] for row in selected),
+                     geometry_status="No per-episode navmesh selection. Separate after-registration geometry audit.",
+                     allocation="Six rows per physical fit scan; equal category counts; prefer two rows per distance bin within scan with nearest feasible bin fallback; each of six batches category-balanced.")
+        (st/"seal.json").write_text(json.dumps(summary,sort_keys=True,indent=2)+"\n")
+        os.rename(st,args.output_dir)
+
+
 def pilot_queues(manifest, inventory):
     roles=defaultdict(list)
     grouped=defaultdict(list)
@@ -202,4 +307,7 @@ def main():
 
 
 if __name__=="__main__":
-    main()
+    if sys.argv[1:2]==["expand-fit"]:
+        expand_fit(sys.argv[2:])
+    else:
+        main()
