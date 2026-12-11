@@ -55,18 +55,22 @@ def register(root,split,out):
 
 
 def attach(root,split,out):
+    runtime=root/'experiments/aa_wave1_20261203_01/arms/ep83_A0/historical_runtime.json'
+    archived_run=json.loads((root/'diagnostics/full_opportunities_01/run.json').read_text())
+    sys.path[:]=[str(Path(__file__).parent),*filter(None,json.loads(runtime.read_text())['paths'])]
     import habitat_sim as hs
+    if str(Path(hs.__file__).resolve())!=archived_run['habitat_sim_path']:raise ValueError('Wrong historical Habitat-Sim import')
     import numpy as np
     from habitat.tasks.nav.nav import HeadingSensor
     from habitat.utils.geometry_utils import quaternion_from_coeff
     sys.path.insert(0,str(root/'scripts'));import replay_full_opportunities as native
-    regs=json.loads((out/'registration.json').read_text());master=root/'data/episode_master_index.csv';assert sha(master)==regs['master_sha256'];rows={r['episode_uid']:r for r in csv_rows(master)};selected=[rows[q['uid']] for q in regs['chosen']];folder=out/'evidence';folder.mkdir(exist_ok=False)
+    regs=json.loads((out/'registration.json').read_text());master=root/'data/episode_master_index.csv';assert sha(master)==regs['master_sha256'];rows={r['episode_uid']:r for r in csv_rows(master)};selected=[rows[q['uid']] for q in regs['chosen']];folder=out/'evidence_native025';folder.mkdir(exist_ok=False)
     archived=root/'diagnostics/full_opportunities_01/episodes.jsonl';wanted={r['episode_uid'] for r in selected};archive={}
     with archived.open() as f:
         for line_no,line in enumerate(f,1):
             z=json.loads(line)
             if z['episode_uid'] in wanted:
-                archive[z['episode_uid']]=dict(line=line_no,actions_sha=z['actions_sha256'],config_sha=z['config_sha256'],row_sha=z['episode_row_sha256'])
+                archive[z['episode_uid']]=dict(line=line_no,actions_sha=z['actions_sha256'],config_sha=z['config_sha256'],row_sha=z['episode_row_sha256'],path_length=z['replay_path_length_m'])
     assert set(archive)==wanted
     emitted={};step_re=re.compile(rb'^Step: (\d+) \| Mode: ([\w-]+) \| Action: ([0-5])')
     by=collections.defaultdict(list)
@@ -85,22 +89,24 @@ def attach(root,split,out):
     engine=native.EngineCache(hs);entries=[]
     try:
         for spec,r in zip(regs['chosen'],selected):
-            uid=r['episode_uid'];actions=emitted[uid];outdir=folder/uid.replace(':','_');outdir.mkdir();img=Path(r['image_dir']);stderr=Path(r['provenance_path']).with_name('stderr.log');run,flat,cfg=native.run_config(stderr);ep,mesh,_,_,ds_sha=native.geometry.episode_geometry(r,run);s=archive[uid];assert ds_sha and s['row_sha']==r['dataset_row_sha256'] and cfg['extracted_block_sha256']==s['config_sha'];eng=engine.get(r,ep,mesh,run,flat,s['config_sha']);err,rot=native.check_start(eng,ep);assert err<1e-5 and rot<1e-5
+            uid=r['episode_uid'];actions=emitted[uid];outdir=folder/uid.replace(':','_');outdir.mkdir();img=Path(r['image_dir']);stderr=Path(r['provenance_path']).with_name('stderr.log');run,flat,cfg=native.run_config(stderr);ep,mesh,_,_,ds_sha=native.geometry.episode_geometry(r,run);s=archive[uid];assert hashlib.sha256(json.dumps(ep,sort_keys=True).encode()).hexdigest()==s['row_sha'];assert ds_sha and s['row_sha']==r['dataset_row_sha256'] and cfg['extracted_block_sha256']==s['config_sha'];eng=engine.get(r,ep,mesh,run,flat,s['config_sha']);err,rot=native.check_start(eng,ep);assert err<1e-5 and rot<1e-5
             state=eng.get_agent(0);q0=quaternion_from_coeff(ep['start_rotation']);poses=[];pitch=0.;tilt={4:float(flat['habitat.task.actions.look_up.tilt_angle']),5:-float(flat['habitat.task.actions.look_down.tilt_angle'])};frames=[]
             for t,a in enumerate(actions):
                 p=img/f'{t}.jpg';assert p.is_file() and p.stat().st_size>0;frames.append(dict(t=t,bytes=p.stat().st_size,sha256=sha(p)))
                 s0=state.get_state();q=s0.rotation;heading=float(HeadingSensor._quat_to_xy_heading(None,q.inverse()*q0)[0]);poses.append(dict(t=t,xyz=s0.position.tolist(),rotation_xyzw=[q.x,q.y,q.z,q.w],compass_radians=heading,camera_tilt_degrees_from_source_actions=pitch));n=a['action']
                 if n in (1,2,3):state.act(n)
                 elif n in tilt:pitch+=tilt[n]
+            all_xyz=np.asarray([v['xyz'] for v in poses]+[state.get_state().position.tolist()],dtype=float);length=float(np.linalg.norm(np.diff(all_xyz,axis=0),axis=1).sum());delta=abs(length-archive[uid]['path_length']);assert delta<.01
             af=outdir/'actions.jsonl';pf=outdir/'pre_action_poses.jsonl';ff=outdir/'frames.jsonl'
             for f,items in [(af,actions),(pf,poses),(ff,frames)]:
                 with f.open('x') as stream:
                     for item in items:stream.write(json.dumps(item,allow_nan=False)+'\n')
-            record=dict(**spec,episode_uid=uid,scene_id=r['scene_id'],episode_id=r['episode_id'],row_index=int(r['episode_id']),raw_episode_id=r['raw_episode_id'],target_category=r['target_category'],source_group=r['source_group'],run_ordinal=int(r['run_ordinal']),index_basis=r['identity_basis'],image_dir=str(img),original_action_lf_range=[actions[0]['stdout_lf'],actions[-1]['stdout_lf']],stdout_archive_lf_range=[int(r['stdout_start_line']),int(r['stdout_end_line'])],stdout_path=r['stdout_path'],image_frame_manifest=str(ff),image_manifest_sha256=sha(ff),actions_jsonl=str(af),action_records_sha256=sha(af),action_bytes_sha256=archive[uid]['actions_sha'],poses_jsonl=str(pf),poses_sha256=sha(pf),measured_geometry_archive=str(archived),measured_geometry_archive_lf=archive[uid]['line'],visual_scene=str(mesh.with_suffix('.glb')),navmesh=str(mesh),navmesh_sha256=sha(mesh),dataset_file=r['dataset_file'],source_sha256=ds_sha,start_position=ep['start_position'],start_rotation=ep['start_rotation'],config_stderr=str(stderr),config_evidence=cfg,provenance_path=r['provenance_path'],suite_manifest_path=r['suite_manifest_path'],source_root=r['source_root'],policy_sha256_recorded=r['policy_sha256'],policy_sha256_inferred=r['policy_sha256_inferred'],upstream_commit_recorded=r['upstream_commit_recorded'],adapter_commit_recorded=r['adapter_commit_recorded'],qwen_snapshot_recorded=r['qwen_snapshot_recorded'],geometry_notes='No renderer, physics disabled, body movement from native historical actions; pitch accumulated from configured sensor actions. t means pre-action observation. No privileged target or final metric in action/frame/pose outputs.')
+            record=dict(**spec,episode_uid=uid,scene_id=r['scene_id'],episode_id=r['episode_id'],row_index=int(r['episode_id']),raw_episode_id=r['raw_episode_id'],target_category=r['target_category'],source_group=r['source_group'],run_ordinal=int(r['run_ordinal']),index_basis=r['identity_basis'],image_dir=str(img),original_action_lf_range=[actions[0]['stdout_lf'],actions[-1]['stdout_lf']],stdout_archive_lf_range=[int(r['stdout_start_line']),int(r['stdout_end_line'])],stdout_path=r['stdout_path'],image_frame_manifest=str(ff),image_manifest_sha256=sha(ff),actions_jsonl=str(af),action_records_sha256=sha(af),action_bytes_sha256=archive[uid]['actions_sha'],poses_jsonl=str(pf),poses_sha256=sha(pf),measured_geometry_archive=str(archived),measured_geometry_archive_lf=archive[uid]['line'],visual_scene=str(mesh.with_suffix('.glb')),navmesh=str(mesh),navmesh_sha256=sha(mesh),dataset_file=r['dataset_file'],source_sha256=ds_sha,start_position=ep['start_position'],start_rotation=ep['start_rotation'],config_stderr=str(stderr),config_evidence=cfg,geometry_path_crosscheck_delta_m=delta,provenance_path=r['provenance_path'],suite_manifest_path=r['suite_manifest_path'],source_root=r['source_root'],policy_sha256_recorded=r['policy_sha256'],policy_sha256_inferred=r['policy_sha256_inferred'],upstream_commit_recorded=r['upstream_commit_recorded'],adapter_commit_recorded=r['adapter_commit_recorded'],qwen_snapshot_recorded=r['qwen_snapshot_recorded'],geometry_notes='No renderer, physics disabled, body movement from native historical actions; pitch accumulated from configured sensor actions. t means pre-action observation. No privileged target or final metric in action/frame/pose outputs.')
             entries.append(record);print('ATTACH',uid,len(actions),flush=True)
     finally:engine.close()
-    save(out/'manifest.json',dict(registration_sha256=sha(out/'registration.json'),native_geometry_archive_sha256=sha(archived),entries=entries,body_replay_source_sha256={str(p):sha(p) for p in [Path(native.__file__),Path(native.motion.__file__),Path(native.geometry.__file__)]}));print('COMPLETE',sha(out/'manifest.json'),flush=True)
+    save(out/'manifest.json',dict(registration_sha256=sha(out/'registration.json'),native_geometry_archive_sha256=sha(archived),habitat_sim_origin=hs.__file__,historical_runtime_sha256=sha(runtime),entries=entries,body_replay_source_sha256={str(p):sha(p) for p in [Path(native.__file__),Path(native.motion.__file__),Path(native.geometry.__file__)]}));print('COMPLETE',sha(out/'manifest.json'),flush=True)
 
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('mode',choices=['seal','attach']);ap.add_argument('archive',type=Path);ap.add_argument('split',type=Path);ap.add_argument('out',type=Path);a=ap.parse_args();(register if a.mode=='seal' else attach)(a.archive,a.split,a.out)
+
