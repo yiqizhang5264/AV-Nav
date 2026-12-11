@@ -39,7 +39,7 @@ def main(archive,reg,out):
         for a in (axes[0,j],ax):
             a.set_axis_off()
     f.suptitle('Frontier selection at a stationary camera base',x=.035,ha='left',fontsize=19,weight='bold',y=.98)
-    f.text(.035,.922,'6s7QHgap2fW:5   |   Original selected station and camera   |   True range A–B: 6.59 m in the map plane',fontsize=10)
+    f.text(.035,.922,'6s7QHgap2fW:5   |   Original selected station and camera   |   Map-plane separation of A and B: 6.59 m',fontsize=10)
     f.subplots_adjust(left=.035,right=.985,top=.855,bottom=.105,wspace=.08,hspace=.15)
     f.text(.035,.035,'Top: archived camera pane. Bottom: native score-map crop. Solid outline follows the selected station.\n'
            't61 and t63 have byte-identical replayed RGB and depth, matched heading, and the same body position.',fontsize=9)
