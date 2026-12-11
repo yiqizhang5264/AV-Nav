@@ -5,6 +5,8 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"research/chapter4"))
 from relay_attained_oracle import indicators, feasible_witnesses
 from relay_review_evidence import metrics
+from relay_actual_pose import planned_offset
+import numpy as np
 
 
 class TestObservedBranchOpportunity(unittest.TestCase):
@@ -37,3 +39,7 @@ class TestObservedBranchOpportunity(unittest.TestCase):
         self.assertEqual(metrics(v,9)["native_verified_reliable"],0)
         v["near_surface"]["legal_measurable_pixels"]["9"]=101
         self.assertEqual(metrics(v,9)["native_verified_reliable"],1)
+
+    def test_relative_heading_and_short_translation_in_world_frame(self):
+        np.testing.assert_allclose(planned_offset([0,0,0,1],0,[1,1]),[0,0,-.5],atol=1e-8)
+        np.testing.assert_allclose(planned_offset([0,0,0,1],3,[1,2,3,1]),[.5,0,0],atol=1e-8)
