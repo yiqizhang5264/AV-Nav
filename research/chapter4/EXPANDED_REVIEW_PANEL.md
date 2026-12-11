@@ -1,0 +1,9 @@
+# Extended Qwen review panel
+
+Use every additional detector referral produced by strict surface binding, the two-route policy, and the unrestricted high-score comparator. Include already eligible, newly observed top returns as a separately labelled repeat stratum since the original source might have passed its detector gate and failed VQA. Include the source, forward-one and source-centering-rotation controls of every selected prefix. Use achieved camera poses for decisions. Unachieved and empty controls stay recorded. No instance label, legal mask, Oracle crossing or Qwen answer enters panel selection.
+
+Deduplicate candidate identity by source-row hash, executed branch, and endpoint box index. Freeze the catalogue before making any new review request. Decode the archived original RGB, replay the original contour overlay, historical prompt and parser, model revision and disabled thinking setting. Hash-check prior cache entries. For any non-top box the archived mask is unavailable; re-run the original MobileSAM encoding and mark the endpoint as re-segmented. Its original ground-truth mask overlap is an indirect label only.
+
+Reuse the local Qwen service with one offline request at a time, a shared file lock and deference to active/queued inference. No Qwen request is made for a missing or empty segmentation. Cache warm-up hits, distinct new requests, durations, failures, non-reviewable and unresolved cases remain visible. No extrapolation of conditional rates to navigation SR.
+
+Evaluate same-instance false-to-true Qwen reversals on genuinely different achieved views. Include adverse acceptances, previous true acceptance, unchanged rejection, cross-instance or unadjudicable outcomes and invocation costs. Keep original Qwen calls replayed under the native detector gate separate from visits which would have required forcing a below-threshold control query.
