@@ -24,7 +24,8 @@ def compute(args):
     spec = importlib.util.spec_from_file_location("frozen_geometry", args.frozen_geometry)
     model = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(model)
-    from source_views import projected_scores
+    import source_views
+    source_views.np = np  # Renderer-free use of the pinned projection function.
 
     registry = json.loads(args.registration.read_bytes())
     selected = {r["uid"] for r in registry["chosen"]}
@@ -48,7 +49,7 @@ def compute(args):
             score = types.FunctionType(model.score.__code__, {**model.score.__globals__,
                 "view_plans": lambda depth, mask, extended: plans}, model.score.__name__)
             pred = score(depth, mask, True)
-            measured = projected_scores(depth, mask, plans)
+            measured = source_views.projected_scores(depth, mask, plans)
             pred["choices"]["measured_support"] = min(measured, key=lambda k: (-measured[k], len(plans[k]), k))
             rows[uid] = dict(source_t=pre["t"], source_rgb_sha=pre["source_rgb_sha"],
                              mask_sha=pre["source_mask_sha"], source_depth_sha=sha(depth.tobytes()),
@@ -66,3 +67,4 @@ if __name__ == "__main__":
         parser.add_argument(name, type=Path)
     parser.add_argument("runs", nargs="+", type=Path)
     compute(parser.parse_args())
+
