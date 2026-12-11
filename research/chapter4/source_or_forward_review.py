@@ -1,7 +1,6 @@
 """Compare when to spend a real verifier call and when to move, without a selected-case sample."""
 import argparse
 from collections import Counter
-import fcntl
 import json
 from pathlib import Path
 import subprocess
@@ -40,6 +39,7 @@ def plan(runs):
 
 
 def collect(runs, library, helper_path, out):
+    import fcntl
     commit=subprocess.check_output(["git","-C",str(library),"rev-parse","HEAD"],text=True).strip()
     if not commit.startswith("b93fcea"):
         raise ValueError("Use the released multi-seed native transport checkout")
