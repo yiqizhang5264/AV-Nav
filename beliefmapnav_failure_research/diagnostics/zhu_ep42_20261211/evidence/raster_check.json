@@ -1,0 +1,95 @@
+{
+  "seconds": 4.6179496282711625,
+  "rows": [
+    {
+      "i": 0,
+      "name": "sphere_000",
+      "official": 2498,
+      "alternative": 2498,
+      "mean_nn": 1.6307853100570638e-07,
+      "p99_nn": 5.655298456155572e-07,
+      "dot_normal_median": 1.0
+    },
+    {
+      "i": 24,
+      "name": "sphere_024",
+      "official": 2483,
+      "alternative": 2483,
+      "mean_nn": 1.4080678739241495e-07,
+      "p99_nn": 4.1372338824426565e-07,
+      "dot_normal_median": 1.0
+    },
+    {
+      "i": 48,
+      "name": "sphere_048",
+      "official": 2500,
+      "alternative": 2500,
+      "mean_nn": 1.3366076723034468e-07,
+      "p99_nn": 4.3908586977423946e-07,
+      "dot_normal_median": 1.0
+    },
+    {
+      "i": 72,
+      "name": "sphere_072",
+      "official": 2387,
+      "alternative": 2387,
+      "mean_nn": 1.2417505398826875e-07,
+      "p99_nn": 5.06172155008174e-07,
+      "dot_normal_median": 1.0
+    },
+    {
+      "i": 96,
+      "name": "sphere_096",
+      "official": 2403,
+      "alternative": 2403,
+      "mean_nn": 1.6125389332701746e-07,
+      "p99_nn": 5.619886241682595e-07,
+      "dot_normal_median": 1.0
+    },
+    {
+      "i": 120,
+      "name": "left30",
+      "official": 1596,
+      "alternative": 1596,
+      "mean_nn": 2.911760316539602e-07,
+      "p99_nn": 1.0004719740290907e-06,
+      "dot_normal_median": 1.0
+    },
+    {
+      "i": 121,
+      "name": "left60",
+      "official": 1115,
+      "alternative": 1115,
+      "mean_nn": 3.7455687742180863e-07,
+      "p99_nn": 1.3322397565748274e-06,
+      "dot_normal_median": 1.0
+    },
+    {
+      "i": 124,
+      "name": "original_forward",
+      "official": 1033,
+      "alternative": 1033,
+      "mean_nn": 3.2985248469873343e-07,
+      "p99_nn": 1.4521352386271125e-06,
+      "dot_normal_median": 1.0
+    },
+    {
+      "i": 129,
+      "name": "retreat4_same",
+      "official": 866,
+      "alternative": 866,
+      "mean_nn": 4.266945958854762e-07,
+      "p99_nn": 1.7741493094466275e-06,
+      "dot_normal_median": 1.0
+    },
+    {
+      "i": 134,
+      "name": "side_right2",
+      "official": 1217,
+      "alternative": 1217,
+      "mean_nn": 3.364038272433278e-07,
+      "p99_nn": 1.239960636119191e-06,
+      "dot_normal_median": 1.0
+    }
+  ]
+}

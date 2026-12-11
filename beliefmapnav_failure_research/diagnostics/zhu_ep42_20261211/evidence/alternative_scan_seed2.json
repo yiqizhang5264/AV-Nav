@@ -1,0 +1,161 @@
+{
+  "weight_sha256": "c7cce259f5735ba305d9eba9bbd18d1df03437275f0dc6e534cbebd9650bdc99",
+  "weight_dataset": "external ModelNet40 MSG normals",
+  "observed_sha256": "057cd053e7bfbf4ae6b7400f16636e102e81a22d9d88bfad9d16b46f9e0303ea",
+  "current_best": "plant",
+  "current_sofa_probability": 0.0011197588173672557,
+  "groups": {
+    "sphere": {
+      "total": 120,
+      "eligible": 0,
+      "ranking": [],
+      "leave_one_surface_out": {},
+      "missing_view_rule": "any missing posterior scan -> negative infinity"
+    },
+    "ground": {
+      "total": 15,
+      "eligible": 14,
+      "ranking": [
+        {
+          "view": "side_right2",
+          "mean_ce": 5.577458679676056,
+          "range_ce": [
+            4.662736892700195,
+            6.51456356048584
+          ]
+        },
+        {
+          "view": "side_right1",
+          "mean_ce": 5.447764545679092,
+          "range_ce": [
+            4.145602703094482,
+            6.520555019378662
+          ]
+        },
+        {
+          "view": "left30",
+          "mean_ce": 4.756045043468475,
+          "range_ce": [
+            4.188800811767578,
+            5.867222785949707
+          ]
+        },
+        {
+          "view": "retreat4_same",
+          "mean_ce": 4.70329874753952,
+          "range_ce": [
+            3.985367774963379,
+            5.270796775817871
+          ]
+        },
+        {
+          "view": "left60",
+          "mean_ce": 4.620513021945953,
+          "range_ce": [
+            3.672307252883911,
+            5.512050151824951
+          ]
+        },
+        {
+          "view": "retreat2_same",
+          "mean_ce": 4.59878034889698,
+          "range_ce": [
+            3.5963494777679443,
+            5.956816673278809
+          ]
+        },
+        {
+          "view": "retreat1_left",
+          "mean_ce": 4.577727973461151,
+          "range_ce": [
+            3.3384432792663574,
+            5.457756996154785
+          ]
+        },
+        {
+          "view": "retreat1_same",
+          "mean_ce": 4.543131917715073,
+          "range_ce": [
+            3.4467110633850098,
+            5.825925827026367
+          ]
+        },
+        {
+          "view": "side_left2",
+          "mean_ce": 4.483177751302719,
+          "range_ce": [
+            3.1633105278015137,
+            5.590514183044434
+          ]
+        },
+        {
+          "view": "side_left1",
+          "mean_ce": 4.433470651507378,
+          "range_ce": [
+            3.210693120956421,
+            5.361011505126953
+          ]
+        },
+        {
+          "view": "original_forward",
+          "mean_ce": 4.427200958132744,
+          "range_ce": [
+            3.2941946983337402,
+            5.930769443511963
+          ]
+        },
+        {
+          "view": "retreat2_left",
+          "mean_ce": 4.4144425094127655,
+          "range_ce": [
+            3.385673999786377,
+            5.456424713134766
+          ]
+        },
+        {
+          "view": "retreat4_left",
+          "mean_ce": 4.137093394994736,
+          "range_ce": [
+            3.213224411010742,
+            5.477387428283691
+          ]
+        },
+        {
+          "view": "right30",
+          "mean_ce": 3.4504114240407944,
+          "range_ce": [
+            2.3787388801574707,
+            4.819884300231934
+          ]
+        }
+      ],
+      "leave_one_surface_out": {
+        "side_right2": 16
+      },
+      "missing_view_rule": "any missing posterior scan -> negative infinity",
+      "paired_first_minus_second": {
+        "mean": 0.1296941339969635,
+        "se": 0.21783855202096117,
+        "positive": 9
+      }
+    }
+  },
+  "scores_sha256": [
+    "d6c5f25f377568b7fa8a0be13adae07e71e87edab4202614f8c6383c7ca1bfc9",
+    "133e3f85d826b127c739221a7bf6edc19c2788ca0668f62167c915d762ac298d",
+    "68c13b779a2601ce4dea709250c0a09049d1dae73fe960591c43f9474a48da0f",
+    "360f861c95bfa633267f20f6b55ae914092efb0578becab1d509d0f20c8275b5",
+    "9d4ff0958c7cc474c2b35c29944e2af5d4e6a25ee683801f487523a9bf8991c6",
+    "15ab8845579fce5eec1acb0df6ad2a69f43e8036bd815baafd8126ecbcb1bf64",
+    "18f2f2a990139a0d7ab5cba2d34d8b7be949b8688b0793a62da4bbbcf93e2310",
+    "cbb59124c647fad0aa3d6d5293bb23cad9970c9feca3cedf21c54a5b91721324",
+    "69e6abf467608f2406062a0fcd2b04ef5e855751912a4814c8cf3ff2ac39c33c",
+    "5c02dfa43587256405d1cbcfa2bc7219b52bdb562d6c106e21a09c4cf45b6765",
+    "930c2cd84a2ac4ba1130a841435484f1f4cce1139321c9fc228df3a5a30f8b0d",
+    "7ffeb94c95db4aa00bf7fbbaf476d9aa3c5c7b3e231a53e477a84fd85b8aee23",
+    "6298bc778c4f21df88cd95c35722e25a4fa79d350ab3f230f4261d94b8185123",
+    "0d6af37b46a7024c4ca9d2d396870be3a3606d4fc38af3348a6bd85bf1dc7379",
+    "bce62812880e7d2a922e4e023310ee3a6160470b5d90aaa1b1775fcd40de5e48",
+    "1d267a8a12b8a56f0a8d3f893b733183f46da6b09a5760d7214612f97a3895fb"
+  ]
+}

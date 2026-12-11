@@ -1,0 +1,28 @@
+{
+  "name": "side_right2",
+  "t262_native_actions": [
+    3,
+    3,
+    3,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2
+  ],
+  "translation_m": 0.4999997615814209,
+  "camera_xyz": [
+    -0.8612360954284668,
+    4.284812927246094,
+    9.061513900756836
+  ],
+  "raw_rgb_sha256": "9952f1d39fefc2a66d8b7e0e84f591823c1f576704e04adc6986edadb4f9227a",
+  "detector_score": 0.88916015625,
+  "outline_reproduced_pixel_for_pixel": true,
+  "annotation_pixel_sha256": "bc9ab70e7b6a9224d7580ca5f63cfcea074243213e1b4b8d744a6d92743fdf50",
+  "annotation_png_sha256": "2ad33817ea2e760ae23ca84697b3f2d5310af8481c3a68f7e78dfce5715766bf",
+  "qwen_model": "Qwen/Qwen3.5-9B",
+  "qwen_output": "Reasoning: The outlined object is a piece of furniture with multiple cushions that could be interpreted as seat(s) for one or two people. However, the image shows this as a small couch/sofa in a bedroom setting, not a larger multi-seater typically associated with living rooms. According to the given guidelines, the couch should be at least three-seat (living room or bedroom) to qualify. This item does not seem to meet that requirement. Additionally, there are no other couches in the image, so we only consider this one. The reasoning suggests that it does not meet the specified criteria for a couch.\nAnswer: no",
+  "qwen_decision": "no"
+}
