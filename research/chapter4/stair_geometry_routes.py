@@ -1,4 +1,4 @@
-﻿"""Recover measured elevation and certified level-route witnesses at every original staircase entry."""
+"""Recover measured elevation and certified level-route witnesses at every original staircase entry."""
 import csv
 import gzip
 import hashlib
@@ -98,5 +98,6 @@ def main(out, directory):
 
 if __name__=='__main__':
     os.environ['CUDA_VISIBLE_DEVICES']=''
-    sys.path.insert(0,str(census.ROOT/'scripts'))
+    rt=json.loads((census.ROOT/'experiments/aa_wave1_20261203_01/arms/ep83_A0/historical_runtime.json').read_text())
+    sys.path[:]=[str(census.ROOT/'scripts'), *filter(None,rt['paths'])]
     main(Path(sys.argv[1]),Path(sys.argv[2]))
