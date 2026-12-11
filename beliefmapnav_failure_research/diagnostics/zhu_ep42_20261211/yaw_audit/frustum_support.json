@@ -1,0 +1,124 @@
+{
+  "input_sha256": "057cd053e7bfbf4ae6b7400f16636e102e81a22d9d88bfad9d16b46f9e0303ea",
+  "poses_sha256": "6368384ca94d7c543f4087cc0214b693ec03a3565b2a320c2c70121e1e284748",
+  "n_points": 2754,
+  "horizontal_bearing_degrees_right_positive": [
+    -39.27960484749509,
+    -12.98304846423031
+  ],
+  "candidate_results": [
+    {
+      "name": "left30",
+      "actions": 1,
+      "count": 2754,
+      "fraction": 1.0,
+      "official_mean": 0.8155147279394104
+    },
+    {
+      "name": "left60",
+      "actions": 2,
+      "count": 2212,
+      "fraction": 0.8031953522149601,
+      "official_mean": 0.5599897779840455
+    },
+    {
+      "name": "right30",
+      "actions": 1,
+      "count": 0,
+      "fraction": 0.0,
+      "official_mean": 1.6413416567586991
+    },
+    {
+      "name": "right60",
+      "actions": 2,
+      "count": 0,
+      "fraction": 0.0,
+      "official_mean": null
+    },
+    {
+      "name": "original_forward",
+      "actions": 1,
+      "count": 1327,
+      "fraction": 0.4818445896877269,
+      "official_mean": 0.7426233182311983
+    },
+    {
+      "name": "retreat1_same",
+      "actions": 13,
+      "count": 2754,
+      "fraction": 1.0,
+      "official_mean": 0.45946691831593534
+    },
+    {
+      "name": "retreat1_left",
+      "actions": 14,
+      "count": 2754,
+      "fraction": 1.0,
+      "official_mean": 0.826266374128116
+    },
+    {
+      "name": "retreat2_same",
+      "actions": 14,
+      "count": 2754,
+      "fraction": 1.0,
+      "official_mean": 0.47215931111589177
+    },
+    {
+      "name": "retreat2_left",
+      "actions": 15,
+      "count": 2754,
+      "fraction": 1.0,
+      "official_mean": 0.888676950728737
+    },
+    {
+      "name": "retreat4_same",
+      "actions": 16,
+      "count": 2754,
+      "fraction": 1.0,
+      "official_mean": 0.953450254711314
+    },
+    {
+      "name": "retreat4_left",
+      "actions": 17,
+      "count": 2754,
+      "fraction": 1.0,
+      "official_mean": 1.1392204632041503
+    },
+    {
+      "name": "side_left1",
+      "actions": 8,
+      "count": 2713,
+      "fraction": 0.9851125635439361,
+      "official_mean": 0.719797952880779
+    },
+    {
+      "name": "side_left2",
+      "actions": 9,
+      "count": 2332,
+      "fraction": 0.8467683369644154,
+      "official_mean": 0.7646855814602396
+    },
+    {
+      "name": "side_right1",
+      "actions": 8,
+      "count": 2754,
+      "fraction": 1.0,
+      "official_mean": 0.6504558721828344
+    },
+    {
+      "name": "side_right2",
+      "actions": 9,
+      "count": 2754,
+      "fraction": 1.0,
+      "official_mean": 0.5469189971276476
+    }
+  ],
+  "winner_with_nonempty_projection_required": {
+    "name": "retreat4_left",
+    "actions": 17,
+    "count": 2754,
+    "fraction": 1.0,
+    "official_mean": 1.1392204632041503
+  },
+  "qualification": "Frustum membership only; physical occlusion is not tested. This is a retrospective mechanism check on an already studied episode."
+}
