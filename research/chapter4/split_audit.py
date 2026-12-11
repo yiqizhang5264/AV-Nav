@@ -279,13 +279,24 @@ def verify_pilots(argv):
     ap.add_argument("--manifest", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
     ap.add_argument("--release", type=Path, required=True)
+    ap.add_argument("--queue", type=Path, help="Verify a frozen Chapter 4 cohort JSONL instead of pilot")
+    ap.add_argument("--audit-new-val-assets", action="store_true",
+                    help="Check official ObjectNav shards and semantic IDs of physical scans unique to the new val release")
     args = ap.parse_args(argv)
     if args.output.exists():
         raise FileExistsError(args.output)
     d = json.loads(args.manifest.read_text())
     inventory = {s["scene"]: s for s in d["inventory"]}
     by_scene = defaultdict(list)
-    for row in d["pilot"]:
+    queue = d["pilot"]
+    if args.queue is not None:
+        with args.queue.open(encoding="utf-8") as f:
+            queue=[json.loads(line) for line in f if line.strip()]
+        if len({r["uid"] for r in queue}) != len(queue):
+            raise ValueError("Repeated queue UID")
+        if len({r["cohort"] for r in queue}) != 1:
+            raise ValueError("Cannot mix queue roles")
+    for row in queue:
         by_scene[row["scene"]].append(row)
     rows = []
     for scan, subset in by_scene.items():
@@ -311,10 +322,10 @@ def verify_pilots(argv):
             query.requested_ends = np.asarray(views,dtype=np.float32)
             reachable = bool(pf.find_path(query))
             dist = float(query.geodesic_distance) if reachable else None
-            expected = row["initial_geodesic"]
+            expected = row.get("initial_geodesic",row.get("source_geodesic_m"))
             diff = abs(expected - dist) if dist is not None else None
             snap_m = float(np.linalg.norm(snapped - start))
-            rows.append(dict(scene=scan, fold=row["fold"], row_index=row["row_index"],
+            rows.append(dict(scene=scan, fold=row.get("fold",row.get("cohort")), row_index=row["row_index"],
                              row_sha256=row["row_sha256"], category=row["category"],
                              source_geodesic_m=expected, measured_geodesic_m=dist,
                              abs_dist_difference_m=diff, reachable=reachable,
@@ -334,10 +345,45 @@ def verify_pilots(argv):
         cross[split] = dict(release_scans=len(names),
             overlap_by_fold={k:sorted(names & v) for k,v in folds.items()},
             outside_all_v1=sorted(names-prior))
-    out = dict(input_sha256=digest_file(args.manifest), operation="Habitat PathFinder only, no renderer",
+    comparisons={}
+    if args.audit_new_val_assets:
+        for scan in cross["val"]["outside_all_v1"]:
+            path=args.release/"val"/"content"/(scan+".json.gz")
+            with gzip.open(path,"rt",encoding="utf-8") as f:
+                raw=json.load(f)
+            eps=raw["episodes"]
+            if not eps:
+                raise ValueError("Empty val shard: "+str(path))
+            rel=Path(eps[0]["scene_id"])
+            if any(ep["scene_id"]!=str(rel) for ep in eps) or rel.name.split(".")[0]!=scan:
+                raise ValueError("Wrong scan in "+str(path))
+            # Alternate dataset prefix is explicit. Rebind it to the deployed HM3D
+            # dataset only when the entire split/scene ordinal/mesh suffix agrees.
+            root=Path(d["scene_root"])
+            direct=(root/rel).is_file()
+            if not direct and rel.parts[0]!="hm3d_v0.2":
+                raise ValueError("Unknown raw scene prefix "+str(rel))
+            suffix=rel if direct else Path("hm3d",*rel.parts[1:])
+            paths=assets(root,suffix)
+            data_assets={k:asset_record(p) for k,p in paths.items()}
+            annotations=goal_checks(raw,rel.name,read_labels(paths["semantic_labels"]))
+            required=set(e["object_category"] for e in eps)
+            if required-annotations.keys():
+                raise ValueError("New-release episode references absent goal category")
+            mesh=habitat_sim.PathFinder()
+            ok_navmesh=paths["navmesh"].is_file() and bool(mesh.load_nav_mesh(str(paths["navmesh"])))
+            comparisons[scan]=dict(source=str(path),source_sha256=digest_file(path),episodes=len(eps),
+                original_scene_path=str(rel),mapped_scene_path=str(suffix),direct_path_exists=direct,
+                assets=data_assets,navmesh_loaded=ok_navmesh,category_goals=annotations,
+                navigable_starts=sum(mesh.is_navigable(np.array(ep["start_position"],dtype=np.float32))
+                                     for ep in eps) if ok_navmesh else None)
+    out = dict(input_sha256=digest_file(args.manifest),
+               queue_sha256=digest_file(args.queue) if args.queue else None,
+               operation="Habitat PathFinder only, no renderer",
                habitat_sim_version=str(getattr(habitat_sim,"__version__",None)),
                native_requirement="Distances are computed to all official viewpoints for the target class. Frozen episode distance and deployed navmesh distance are reported separately. These differences are not navigation outcomes.",
-               independent_release=str(args.release),release_scan_identity=cross,checks=rows)
+               independent_release=str(args.release),release_scan_identity=cross,
+               new_val_assets=comparisons,checks=rows)
     with args.output.open("x",encoding="utf-8") as f:
         json.dump(out,f,sort_keys=True,indent=2,allow_nan=False)
         f.write("\n")
