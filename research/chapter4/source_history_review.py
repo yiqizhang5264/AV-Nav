@@ -4,10 +4,12 @@ import base64
 import hashlib
 import json
 import math
+import fcntl
 import re
 import subprocess
 import time
 from collections import Counter,defaultdict
+from contextlib import contextmanager
 from pathlib import Path
 
 import cv2
@@ -25,8 +27,34 @@ def suffix():
             "Use information from the LEFT image "
             "only if both proposals are the same physical object. Keep the category criteria of the "
             "preceding question. If identity or category cannot be established from these observations "
-            "use uncertain. For this measurement, reply with exactly two lines and no explanation:\n"
-            "Same object: yes|no|uncertain\nAnswer: yes|no|uncertain")
+            "use uncertain. Output the two JSON fields same and target with a value of yes, no or uncertain.")
+
+
+def appearance_only(native_prompt):
+    lines=[s.strip() for s in native_prompt.strip().splitlines()]
+    first=re.sub(r'please answer yes or no\.?','',lines[0],flags=re.I)
+    rules=[s for s in lines[1:] if re.match(r'^[1-9]\.',s)
+           and not any(k in s.lower() for k in ('reasoning','formulation','only output'))]
+    return "\n".join([first]+rules)
+
+
+@contextmanager
+def scheduled(http,endpoint,lock):
+    with lock.open("a+") as handle:
+        fcntl.flock(handle,fcntl.LOCK_EX)
+        try:
+            while True:
+                stats=http.get(endpoint.rsplit("/v1",1)[0]+"/metrics",timeout=(4,15))
+                stats.raise_for_status()
+                probes=re.findall(r'(?m)^vllm:num_requests_(?:waiting|running)(?:\{[^\n]*\})?\s+([0-9eE+.-]+)',stats.text)
+                if not probes:
+                    raise RuntimeError("Could not read the shared Qwen scheduler load")
+                if not any(float(x)>0 for x in probes):
+                    break
+                time.sleep(1.2)
+            yield
+        finally:
+            fcntl.flock(handle,fcntl.LOCK_UN)
 
 
 def read_jsonl(path):
@@ -122,20 +150,30 @@ def annotated_image(root,row,branch,reference,reviewer):
     return jpeg,image
 
 
-def ask(http,endpoint,outdir,prompt,images,arm,native_defaults):
+def ask(http,endpoint,outdir,prompt,images,arm,native_defaults,lock,reuse_native):
     content=[dict(type="text",text=prompt)]+[dict(type="image_url",image_url={
         "url":"data:image/jpeg;base64,"+image}) for image in images]
     wire=dict(model=MODEL,chat_template_kwargs=dict(enable_thinking=False),
               messages=[dict(role="user",content=content)])
     if not native_defaults:
-        wire.update(temperature=0,max_tokens=64)
+        props={k:{"type":"string","enum":["yes","no","uncertain"]} for k in ("same","target")}
+        schema=dict(type="object",properties=props,required=["same","target"],additionalProperties=False)
+        wire.update(temperature=0,max_tokens=96,response_format=dict(type="json_schema",
+                    json_schema=dict(name="paired_verification",strict=True,schema=schema)))
     key=sha(json.dumps(wire,sort_keys=True).encode())
     fp=outdir/(key+".json")
+    prior=(reuse_native/(key+".json")) if reuse_native and native_defaults else None
+    if prior is not None and prior.is_file() and not fp.exists():
+        saved=json.loads(prior.read_text())
+        if saved.get("request_sha256")!=key:
+            raise ValueError("Wrong native repeat provenance")
+        record(fp,dict(saved,reused_from=str(prior)))
     if not fp.exists():
         start=time.monotonic()
         for attempt in range(3):
             try:
-                res=http.post(endpoint+"/chat/completions",json=wire,timeout=(5,240))
+                with scheduled(http,endpoint,lock):
+                    res=http.post(endpoint+"/chat/completions",json=wire,timeout=(5,240))
                 res.raise_for_status()
                 result=res.json()
                 break
@@ -149,7 +187,7 @@ def ask(http,endpoint,outdir,prompt,images,arm,native_defaults):
                        image_hashes=[sha(base64.b64decode(i)) for i in images],
                        latency_s=dt,usage=result.get("usage",{}),finish_reason=result["choices"][0]["finish_reason"],
                        temperature="native-default" if native_defaults else 0,
-                       max_tokens="native-default" if native_defaults else 64,n_attempts=attempt+1))
+                       max_tokens="native-default" if native_defaults else 96,n_attempts=attempt+1))
         time.sleep(.15)
     raw=json.loads(fp.read_text())
     return dict(request_sha256=key,latency_s=raw["latency_s"],usage=raw["usage"],raw=raw["raw_output"])
@@ -161,12 +199,13 @@ def response(raw,parser,native_defaults):
             return dict(target=parser(raw),same="unmeasured",parse_ok=True)
         except ValueError:
             return dict(target="uncertain",same="unmeasured",parse_ok=False)
-    def extract(key):
-        hits=re.findall(r"(?im)^\s*[*\s]*"+key+r"[*\s]*:\s*[*\s]*(yes|no|uncertain)\b",raw)
-        return hits[-1].lower() if hits else None
-    target,same=extract("Answer"),extract("Same object")
-    return dict(target=target or "uncertain",same=same or "uncertain",
-                parse_ok=target is not None and same is not None)
+    try:
+        value=json.loads(raw)
+        if set(value)!={"same","target"} or not all(w in ("yes","no","uncertain") for w in value.values()):
+            raise ValueError("Unrecognized fields")
+        return dict(value,parse_ok=True)
+    except (ValueError,TypeError):
+        return dict(target="uncertain",same="uncertain",parse_ok=False)
 
 
 def evaluate(frozen,refs):
@@ -218,6 +257,8 @@ def main():
     p.add_argument("--fold",choices=["fit","development"],required=True)
     p.add_argument("--fit-audit",type=Path)
     p.add_argument("--same-pair-registration",type=Path,help="Assert identical episode pairing if the transport changed")
+    p.add_argument("--reuse-native",type=Path,help="Reuse prior identical native repeat request bytes")
+    p.add_argument("--lock",type=Path,required=True,help="Shared offline Qwen request lock")
     p.add_argument("--port",type=int,default=17660)
     a=p.parse_args()
     if a.fold=="development" and (not a.fit_audit or not a.fit_audit.is_file()):
@@ -261,13 +302,14 @@ def main():
             pair=dict(row,native_single=dict(target=last["parsed"],same="unmeasured",usage=original["usage"]),
                 native_two_single_unanimity=dict(target="yes" if first["parsed"]==last["parsed"]=="yes"
                       else "no" if first["parsed"]==last["parsed"]=="no" else "uncertain",same="unmeasured"))
+            comparison_prompt=appearance_only(prompt)+"\n\n"+suffix()
             arms=[("native_repeat",prompt,[image_b],True),
-                  ("repeat_endpoint",prompt+"\n\n"+suffix(),[duplicate],False),
-                  ("real_history",prompt+"\n\n"+suffix(),[real],False)]
+                  ("repeat_endpoint",comparison_prompt,[duplicate],False),
+                  ("real_history",comparison_prompt,[real],False)]
             if int(uid[:2],16)%2:
                 arms[1],arms[2]=arms[2],arms[1]
             for arm,q,images,is_native in arms:
-                resp=ask(http,endpt,cache,q,images,arm,is_native)
+                resp=ask(http,endpt,cache,q,images,arm,is_native,a.lock,a.reuse_native)
                 parsed=response(resp.pop("raw"),parser,is_native)
                 pair[arm]=dict(resp,**parsed)
             stream.write(json.dumps(pair,sort_keys=True,allow_nan=False)+"\n")
@@ -275,7 +317,9 @@ def main():
             print(a.fold,row["scene"],row["row_index"],row["branch"],row["stratum"],len(results),flush=True)
     record(a.out/"summary.json",dict(fold=a.fold,n_registered=len(den),triggered=sum(r["cue"] for r in den),
         review_pairs=len(pairs),episodes_with_pairs=len({r["row_sha256"] for r in pairs}),
-        unique_http_calls=len(list(cache.glob("*.json"))),results=evaluate(results,refs),
+        unique_responses=len(list(cache.glob("*.json"))),
+        new_http_calls=sum("reused_from" not in json.loads(f.read_text()) for f in cache.glob("*.json")),
+        results=evaluate(results,refs),
         note="Only same-budget repeat_endpoint vs real_history isolates the effect of historic image content. Native single uses original category prompt and service defaults. Original-vs-repeat estimates stochastic output consistency. Optional inconclusive is never a NAV STOP. Results are verification measurements."))
 
 
