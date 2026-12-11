@@ -20,7 +20,7 @@ SCHEMA=dict(source='All 2,000 complete historical traces. Include episodes with 
     candidate='Printed near_navigation_counter with no goal_invalidation in the same decision binds a selected goal within 2 m. Explicit object-map nonempty is evidence before arbitration only. No print is unknown. Previous navigate is independent prior-state evidence.',
     distance='Official cached geodesic to the nearest legal viewpoint immediately before the action; strictly <0.1 m. Do not identify the selected object with a legal instance without physical image evidence.',
     controls='All continued navigate-to-navigate decisions form the risk pool. For each direct switch choose a different episode in exact scene/category/deployed policy, minimizing previous selected-goal distance difference, preceding approach length, and initial geodesic difference in that order. Repeat for success-only comparators. Require both values observed when distances are compared. Comparator selection never uses future ranges or query responses.',
-    crossings='Keep actual printed stair_routine_success and original traveled_stairs separately. A valid crossing does not establish intrinsic route necessity. Separate counterfactual geometry audit required.',
+    crossings='Keep actual printed stair_routine_success within the interval or exactly at its first exit decision and original traveled_stairs separately. The completion message may accompany pitch restoration. A valid crossing does not establish intrinsic route necessity. Separate counterfactual geometry audit required.',
     outcomes='Entry and during-interval legal opportunity, later native navigation/STOP, natural success, original native target range versus evaluator distance. Descriptive counts and cluster identities; no generic inference of recoverability.')
 
 
@@ -121,7 +121,7 @@ def run(out):
                         e.update(end=end,length=end-t+1,legal_during=min(ds[t:end+1])<.1,legal_steps=sum(v<.1 for v in ds[t:end+1]),
                                  best_official_during_m=min(ds[t:end+1]),next_navigate=first,terminal_action=r[-1]['action'],
                                  after=r[end+1]['mode'] if end+1<len(r) else None,
-                                 routine_success=any(a['event']=='stair_routine_success' for z2 in r[t:end+1] for a in z2['events']),
+                                 routine_success=any(a['event']=='stair_routine_success' for z2 in r[t:end+2] for a in z2['events']),
                                  later_legal=any(v<.1 for v in ds[end+1:-1]))
                         events.append(e);my.append(e)
                     else:pool[e['scene'],e['category'],e['policy']].append(e)
