@@ -51,6 +51,11 @@ def summarize(row,dest,arm,elapsed):
                 if r["executed"]!=r["native"]:
                     events["frontier_turn_changed"]+=1
                     if first is None:first=r["t"]
+            if path.name=="ch4_linked.jsonl":
+                if r["event"]=="next_evidence" and r["informative"]:events["linked_new_view"]+=1
+                if r["event"]=="action" and r["native"]!=r["executed"]:
+                    events["linked_action_changed"]+=1
+                    if first is None:first=r["t"]
             if r["event"] in ("shared_handoff","primitive") and first is None:
                 first=r["t"]
     if not prefix:
@@ -69,6 +74,7 @@ def summarize(row,dest,arm,elapsed):
         action_count=len(prefix),review_calls=len(read_rows(dest/"draws.jsonl")),runtime_s=elapsed,
         trigger_count=events["option"],shared_handoff_steps=events["shared_handoff"],common_opportunities=events["common_opportunity"],
         frontier_turn_proposed=events["frontier_turn_would_differ"],frontier_turn_changed=events["frontier_turn_changed"],
+        linked_sources=events["source"],linked_new_views=events["linked_new_view"],linked_action_changes=events["linked_action_changed"],
         first_changed_decision_opportunity=first,record=str(dest),
         path_length_m=complete_length,pre_action_gps_path_length_m=gps_length,gps_dim=gps_dim,
         unobserved_terminal_forward=prefix[-1]["action"]==1,
@@ -111,7 +117,8 @@ def main():
     p.add_argument("--count",type=int,required=True)
     p.add_argument("--gpu",type=int,required=True)
     p.add_argument("--arms",nargs="+",choices=("baseline","sham","shared","evidence","direct","fixed","active","history_active",
-                    "one_frontier","one_direct","one_review","frontier_shadow","frontier_align"),required=True)
+                    "one_frontier","one_direct","one_review","frontier_shadow","frontier_align",
+                    "linked_shadow","linked_memory","linked_forward","linked_active"),required=True)
     a=p.parse_args()
     if len(set(a.arms))!=len(a.arms) or a.count<1 or a.offset<0:
         raise ValueError("Invalid arm or cohort selection")

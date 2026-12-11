@@ -436,7 +436,7 @@ def _first_fork(p, budget, step_m, turn_deg):
     return None
 
 
-def install(arm, out, step_budget=500, *, step_m=.25, turn_deg=30.):
+def install(arm, out, step_budget=500, *, step_m=.25, turn_deg=30., on_capture=None):
     """Install once in an isolated evaluator worker. Return the JSONL log path.
 
     Arms: baseline (passive trace), shared (accepted gated points only),
@@ -500,6 +500,8 @@ def install(arm, out, step_budget=500, *, step_m=.25, turn_deg=30.):
         try:
             result = original(p,rgb,depth,tf,lo,hi,fx,fy)
             _commit(c)
+            if on_capture is not None:
+                on_capture(c,rgb)
             return result
         finally:
             _FRAME.reset(token)
@@ -520,6 +522,8 @@ def install(arm, out, step_budget=500, *, step_m=.25, turn_deg=30.):
                             c.box_sources.setdefault(b,[]).append(dict(
                                 model=c.responses.get(id(d),"unknown"),score=val,
                                 client_threshold=float(threshold_value)))
+                            if on_capture is not None:
+                                c.box_sources[b][-1]["raw_xyxy_normalized"]=box.tolist()
         return original(d,*a,**kw)
 
     def capture_detector(cls, label):
