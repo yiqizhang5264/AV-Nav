@@ -1,0 +1,146 @@
+"""Evaluate spherical scanning poses against the registered Habitat ground camera.
+
+Reference only: the navmesh is used to audit physical feasibility, not for acquisition.
+Exact membership needs correct sensor height, quantized heading/pitch and navigation.
+Any replacement pose must be rescored using its own image geometry.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+
+def save(path, result):
+    with path.open("x", encoding="utf-8") as f:
+        json.dump(result, f, indent=2, allow_nan=False)
+        f.write("\n")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root", type=Path, required=True)
+    p.add_argument("--views", type=Path, required=True)
+    p.add_argument("--candidates", type=Path, required=True)
+    p.add_argument("--transform", type=Path)
+    p.add_argument("--eyes", type=Path, help="Optional [N,3] normalized actual author-generated eyes, indexed from zero")
+    p.add_argument("--out", type=Path, required=True)
+    args = p.parse_args()
+    runtime = args.root / "experiments/aa_wave1_20261203_01/arms/ep83_A0/historical_runtime.json"
+    scripts = args.root / "checkout/beliefmapnav_failure_research/scripts"
+    sys.path[:] = [str(scripts), *filter(None, json.loads(runtime.read_text())["paths"])]
+    import habitat_sim as hs
+    import numpy as np
+    import probe_action_geometry as geo
+    from runtime_summary import extract_config
+
+    assert hs.__version__.split("+")[0] == "0.2.5"
+    store = json.loads(args.candidates.read_bytes())
+    vv = json.loads(args.views.read_bytes())
+    origin = next(r for r in vv if r["name"] == "history_262")
+    init = np.array(origin["world_position"])
+    mount = np.array(origin["camera_position"]) - init
+    rows = geo.read_csv(args.root / "data/episode_master_index.csv")
+    row = next(r for r in rows if r["episode_uid"] == store["source_uid"])
+    config_path = Path(row["provenance_path"]).with_name("stderr.log")
+    cfg = geo.settings(config_path)
+    flat, _ = extract_config(config_path)
+    tilt = flat["habitat.task.actions.look_up.tilt_angle"]
+    assert cfg["turn_deg"] == tilt == flat["habitat.task.actions.look_down.tilt_angle"] == 30
+    ep, mesh, _, _, dataset_hash = geo.episode_geometry(row, cfg)
+    finder, mesh_hash = geo.archived_mesh(hs, mesh)
+    raw_actions = geo.read_actions(row)
+    assert len(raw_actions) == 500
+    action_sha = hashlib.sha256(bytes(raw_actions)).hexdigest()
+    expected = json.loads(args.views.with_name("render.json").read_bytes())
+    assert action_sha == expected["action_hash"] and dataset_hash == expected["dataset_hash"]
+    pre = geo.positions(finder, cfg, ep, raw_actions[:262])[-1]
+    delta = float(np.linalg.norm(pre-init))
+    if delta > .02:
+        raise ValueError(f"Map-only forward model at t262 disagrees with registered simulation by {delta}m")
+    h0 = store["start"]["world_heading_deg_from_minus_z_toward_plus_x"]
+    errs = []
+    # Start from the actual registered body pose so an endpoint comparison measures
+    # the suffix only. Translation and yaw are unchanged by horizontal sensor mount.
+    q = origin["camera_wxyz"]
+    ep_sim = dict(start_position=init, start_rotation=[q[1], q[2], q[3], q[0]])
+    for c in store["candidates"]:
+        view = next(r for r in vv if r["name"] == c["name"])
+        trajectory = geo.positions(finder, cfg, ep_sim, c["actions"])
+        e = float(np.linalg.norm(trajectory[-1] - view["world_position"]))
+        displacements = np.linalg.norm(np.diff(trajectory, axis=0),axis=1)
+        attempts = [(i+1,float(d)) for i,(a,d) in enumerate(zip(c["actions"],displacements)) if a==1]
+        errs.append(dict(name=c["name"], independent_suffix_position_error_m=e,
+                       forwards_actual_travel_m=attempts, measured_minus_nominal_m=float(
+                           np.linalg.norm(trajectory[-1]-c["body_world_xyz_m"]))))
+    assert max(r["independent_suffix_position_error_m"] for r in errs) < .002
+    result = dict(uid=store["source_uid"], data_hash=dataset_hash, actions_sha256=action_sha,
+            navmesh_path=str(mesh), navmesh_hash=mesh_hash,
+            habitat=hs.__version__, native_movement=cfg, tilt_deg=float(tilt),
+            anchor_body_error_m=delta, ground_replay=errs)
+    if args.transform:
+        transform = json.loads(args.transform.read_bytes())
+        center = np.asarray(transform["center_world_m"])
+        scale = float(transform["scale_per_m"])
+        assert center.shape == (3,) and scale > 0
+        if args.eyes:
+            eyes = np.asarray(json.loads(args.eyes.read_bytes()), dtype=float)
+            origin_eyes = str(args.eyes)
+        else:
+            # Fallback reproduces deterministic lattice order, never a randomized pool.
+            i = np.arange(120, dtype=np.float32)
+            angle = 2 * np.pi * i / ((1 + 5 ** .5) / 2)
+            z = 1 - 2*(i + .5)/len(i)
+            r = np.sqrt(1-z*z)
+            eyes = np.stack([r*np.cos(angle), r*np.sin(angle), z], axis=-1) * 2.5
+            origin_eyes = "NumPy reproduction of unrotated 120-sample Fibonacci lattice, normalized radius 2.5"
+        assert eyes.ndim == 2 and eyes.shape[1]==3
+        checks = []
+        for i,eye in enumerate(eyes):
+            world = center + eye/scale
+            direction = -eye/np.linalg.norm(eye)
+            # Preserve the exact spherical request. The only tolerated snap here
+            # is submillimetre navmesh precision, never another floor or free cell.
+            desired = world-mount
+            foot = np.asarray(finder.snap_point(desired.astype(np.float32)),dtype=float)
+            finite = np.isfinite(foot).all()
+            height_error = abs(float(foot[1]-desired[1])) if finite else None
+            planar_error = float(np.linalg.norm((foot-desired)[[0,2]])) if finite else None
+            p = float(np.rad2deg(np.arcsin(direction[1])))
+            h = float(np.rad2deg(np.arctan2(direction[0],-direction[2])))
+            hd = float((h-h0+180)%360-180)
+            herr = abs(hd - cfg["turn_deg"]*round(hd/cfg["turn_deg"]))
+            perr = abs(p - tilt*round(p/tilt))
+            req = hs.ShortestPath()
+            path_m, max_y = None,None
+            ground_supported = finite and height_error <= .001 and planar_error <= .001
+            if ground_supported:
+                req.requested_start, req.requested_end = init.astype(np.float32),foot.astype(np.float32)
+                if finder.find_path(req) and np.isfinite(req.geodesic_distance):
+                    path_m = float(req.geodesic_distance)
+                    max_y = max(abs(float(pt[1]-init[1])) for pt in req.points)
+            # Same-level test uses this region's horizontal t262 support surface.
+            # A step onto a different level, including stairs, is not treated as equivalence.
+            same_level = bool(path_m is not None and max_y <= .05)
+            necessary = bool(ground_supported and same_level and herr<=.02 and perr<=.02)
+            checks.append(dict(index=i, normalized_eye=eye.tolist(), desired_camera_world_m=world.tolist(),
+                    desired_body_world_m=desired.tolist(), look_direction_world=direction.tolist(),
+                    requested_world_heading_deg=h, requested_pitch_deg=p,
+                    nearest_grid_yaw_error_deg=herr, nearest_grid_pitch_error_deg=perr,
+                    navmesh_nearest_foot=foot.tolist() if finite else None,
+                    closest_footplanar_error_m=planar_error, closest_footheight_error_m=height_error,
+                    same_level_geodesic_m=path_m if same_level else None,
+                    passes_necessary_samefloor_pose_conditions=necessary))
+        result.update(eyes_source=origin_eyes,transform=transform,strict_sphere_checks=checks,
+                      strict_pitch_yaw_tolerance_deg=.02,strict_foot_envelope_m=.001,
+                      same_floor_path_delta_y_m=.05,
+                      caution="A positive result checks necessary constraints only. Achieved pose requires a verified discrete actuation path. The spherical scan is not teleported.")
+    save(args.out, result)
+    print("Independent motion replay (15 suffixes): max world position error",
+           max(r["independent_suffix_position_error_m"] for r in errs))
+    if args.transform:
+        print("Sphere passes necessary conditions", sum(r["passes_necessary_samefloor_pose_conditions"] for r in checks),"/",len(checks))
+
+
+if __name__ == "__main__":
+    main()
