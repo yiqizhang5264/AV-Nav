@@ -31,7 +31,11 @@ def aliases_for(protocol,prior):
         blocks=ast.parse(collector.read_text()).body
         matches=[n.value for n in blocks if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="ALIASES" for t in n.targets)]
         require(len(matches)==1,"could not recover unique deployed class aliases")
-        aliases=ast.literal_eval(matches[0])
+        value=matches[0]
+        if isinstance(value,ast.Call) and isinstance(value.func,ast.Name) and value.func.id=="dict" and not value.args:
+            aliases={kw.arg:ast.literal_eval(kw.value) for kw in value.keywords}
+        else:
+            aliases=ast.literal_eval(value)
     for path in prior:
         old=json.loads(path.read_bytes())
         if "aliases" in old:require(aliases==old["aliases"],"new aliases differ from historical class prompts")
