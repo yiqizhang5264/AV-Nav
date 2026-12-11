@@ -1,0 +1,176 @@
+{
+  "fold": [
+    "fit"
+  ],
+  "commit": "3de1f2ea7835cc771692f90ae5fafa24dcfac3ff",
+  "distinct_scenes": 8,
+  "geom_disconnected": [],
+  "counts_by_category": {
+    "bed": {
+      "episodes": 7,
+      "triggered": 5
+    },
+    "tv_monitor": {
+      "episodes": 4,
+      "triggered": 4
+    },
+    "toilet": {
+      "episodes": 7,
+      "triggered": 1
+    },
+    "sofa": {
+      "episodes": 8,
+      "triggered": 3
+    },
+    "chair": {
+      "episodes": 5,
+      "triggered": 2
+    },
+    "plant": {
+      "episodes": 1,
+      "triggered": 0
+    }
+  },
+  "choices": {
+    "stay": 15
+  },
+  "zero_cue": 17,
+  "prefix_turns": 227,
+  "geometrically_blocked_commands": 6,
+  "any_legal": {
+    "episodes": 32,
+    "triggers": 15,
+    "verifiable_top_source_instances": 4,
+    "oracle_gain_over_stay": 0,
+    "strategies": {
+      "stay": {
+        "n": 15,
+        "achieved": 15,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 0
+      },
+      "left": {
+        "n": 15,
+        "achieved": 15,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 15
+      },
+      "right": {
+        "n": 15,
+        "achieved": 15,
+        "hit": 1,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 1,
+        "suffix_actions": 15
+      },
+      "forward": {
+        "n": 15,
+        "achieved": 14,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 15
+      },
+      "diagonal_left": {
+        "n": 15,
+        "achieved": 13,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 45
+      },
+      "diagonal_right": {
+        "n": 15,
+        "achieved": 12,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 45
+      },
+      "selected": {
+        "n": 15,
+        "achieved": 15,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 0
+      }
+    }
+  },
+  "same_source_legal": {
+    "episodes": 32,
+    "triggers": 15,
+    "verifiable_top_source_instances": 4,
+    "oracle_gain_over_stay": 0,
+    "strategies": {
+      "stay": {
+        "n": 4,
+        "achieved": 4,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 0
+      },
+      "left": {
+        "n": 4,
+        "achieved": 4,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 4
+      },
+      "right": {
+        "n": 4,
+        "achieved": 4,
+        "hit": 1,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 1,
+        "suffix_actions": 4
+      },
+      "forward": {
+        "n": 4,
+        "achieved": 4,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 4
+      },
+      "diagonal_left": {
+        "n": 4,
+        "achieved": 4,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 12
+      },
+      "diagonal_right": {
+        "n": 4,
+        "achieved": 4,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 12
+      },
+      "selected": {
+        "n": 4,
+        "achieved": 4,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 0
+      }
+    }
+  },
+  "outcomes_sha256": "5f7f573a1179fc763198529f66e1bed7c3f45590cd67fa877920a8758a18d2d5",
+  "geometry_sha256": "273ddcd9b3e6b1670d9e7a966a75593a93df1e45d38bb22ac010da84c75c6400",
+  "endpoint": "A branch reaches its prescribed translation and a deployed YOLO target box has score >=0.80 with deployed SAM mask overlapping a legal semantic instance by >=0.50 IoU. No Qwen or STOP. Source matching requires the highest-scored original target mask IoU >=0.50. All episodes including disconnected remain in trigger denominator.",
+  "repeat": {
+    "overlap": 6,
+    "exact_episode_rows": 6,
+    "different": []
+  }
+}

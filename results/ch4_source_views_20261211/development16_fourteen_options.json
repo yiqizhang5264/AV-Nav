@@ -1,0 +1,305 @@
+{
+  "fold": [
+    "development"
+  ],
+  "commit": "8bd4bc20d57205c99460bf631e7b4693987fe259",
+  "distinct_scenes": 4,
+  "geom_disconnected": [
+    "b3526b4395f3375b2844cfd1b966afc92d67b970df206acd1f9b10d9dfc66430",
+    "db128e19be98450469937caf5d83d5f6a0733a15369b5c41f2f11760f0be0d14",
+    "0f8976d6dd113bcd6df04ea363ba949eba64c54f4c5cdfdcdc16feaeda4b3033"
+  ],
+  "counts_by_category": {
+    "tv_monitor": {
+      "episodes": 3,
+      "triggered": 2
+    },
+    "toilet": {
+      "episodes": 3,
+      "triggered": 1
+    },
+    "chair": {
+      "episodes": 4,
+      "triggered": 0
+    },
+    "sofa": {
+      "episodes": 3,
+      "triggered": 3
+    },
+    "plant": {
+      "episodes": 2,
+      "triggered": 1
+    },
+    "bed": {
+      "episodes": 1,
+      "triggered": 1
+    }
+  },
+  "choices": {
+    "stay": 8
+  },
+  "zero_cue": 8,
+  "prefix_turns": 123,
+  "geometrically_blocked_commands": 20,
+  "any_legal": {
+    "episodes": 16,
+    "triggers": 8,
+    "verifiable_top_source_instances": 2,
+    "oracle_gain_over_stay": 0,
+    "oracle_gain_beyond_original_pool": 0,
+    "strategies": {
+      "stay": {
+        "n": 8,
+        "achieved": 8,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 0
+      },
+      "left": {
+        "n": 8,
+        "achieved": 8,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 8
+      },
+      "right": {
+        "n": 8,
+        "achieved": 8,
+        "hit": 1,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 1,
+        "suffix_actions": 8
+      },
+      "forward": {
+        "n": 8,
+        "achieved": 8,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 8
+      },
+      "diagonal_left": {
+        "n": 8,
+        "achieved": 8,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 24
+      },
+      "diagonal_right": {
+        "n": 8,
+        "achieved": 8,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 24
+      },
+      "ahead2_aim": {
+        "n": 8,
+        "achieved": 8,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 24
+      },
+      "ahead4_aim": {
+        "n": 8,
+        "achieved": 7,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 43
+      },
+      "retreat2_aim": {
+        "n": 8,
+        "achieved": 8,
+        "hit": 1,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 1,
+        "suffix_actions": 109
+      },
+      "retreat4_aim": {
+        "n": 8,
+        "achieved": 3,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 127
+      },
+      "side_left2_aim": {
+        "n": 8,
+        "achieved": 8,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 70
+      },
+      "side_left4_aim": {
+        "n": 8,
+        "achieved": 5,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 88
+      },
+      "side_right2_aim": {
+        "n": 8,
+        "achieved": 4,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 67
+      },
+      "side_right4_aim": {
+        "n": 8,
+        "achieved": 1,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 86
+      },
+      "selected": {
+        "n": 8,
+        "achieved": 8,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 0
+      }
+    }
+  },
+  "same_source_legal": {
+    "episodes": 16,
+    "triggers": 8,
+    "verifiable_top_source_instances": 2,
+    "oracle_gain_over_stay": 0,
+    "oracle_gain_beyond_original_pool": 0,
+    "strategies": {
+      "stay": {
+        "n": 2,
+        "achieved": 2,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 0
+      },
+      "left": {
+        "n": 2,
+        "achieved": 2,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 2
+      },
+      "right": {
+        "n": 2,
+        "achieved": 2,
+        "hit": 1,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 1,
+        "suffix_actions": 2
+      },
+      "forward": {
+        "n": 2,
+        "achieved": 2,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 2
+      },
+      "diagonal_left": {
+        "n": 2,
+        "achieved": 2,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 6
+      },
+      "diagonal_right": {
+        "n": 2,
+        "achieved": 2,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 6
+      },
+      "ahead2_aim": {
+        "n": 2,
+        "achieved": 2,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 6
+      },
+      "ahead4_aim": {
+        "n": 2,
+        "achieved": 2,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 10
+      },
+      "retreat2_aim": {
+        "n": 2,
+        "achieved": 2,
+        "hit": 1,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 1,
+        "suffix_actions": 28
+      },
+      "retreat4_aim": {
+        "n": 2,
+        "achieved": 0,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 32
+      },
+      "side_left2_aim": {
+        "n": 2,
+        "achieved": 2,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 18
+      },
+      "side_left4_aim": {
+        "n": 2,
+        "achieved": 1,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 22
+      },
+      "side_right2_aim": {
+        "n": 2,
+        "achieved": 0,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 16
+      },
+      "side_right4_aim": {
+        "n": 2,
+        "achieved": 0,
+        "hit": 0,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 2,
+        "suffix_actions": 20
+      },
+      "selected": {
+        "n": 2,
+        "achieved": 2,
+        "hit": 2,
+        "gains_over_stay": 0,
+        "losses_vs_stay": 0,
+        "suffix_actions": 0
+      }
+    }
+  },
+  "outcomes_sha256": "83549b2cc43c8e688c51c68acc1be2ad450af3d599d76b974ca9e7a996d2c213",
+  "geometry_sha256": "273ddcd9b3e6b1670d9e7a966a75593a93df1e45d38bb22ac010da84c75c6400",
+  "endpoint": "A branch reaches its prescribed translation and a deployed YOLO target box has score >=0.80 with deployed SAM mask overlapping a legal semantic instance by >=0.50 IoU. No Qwen or STOP. Source matching requires the highest-scored original target mask IoU >=0.50. All episodes including disconnected remain in trigger denominator."
+}
