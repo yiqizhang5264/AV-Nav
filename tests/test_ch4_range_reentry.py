@@ -1,0 +1,49 @@
+from pathlib import Path
+import sys
+import unittest
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"research/chapter4"))
+from ray_relay_evaluate import measure
+from ray_relay_observable import score
+from ray_tail_calibration import distribution, project_depth
+from ray_tail_reanalysis import inspect_rays
+
+
+class TestCensoredSurfaces(unittest.TestCase):
+    def test_one_native_step_cannot_reenter_guarded_range(self):
+        x = np.array([[320], [320]])
+        y = np.array([[240], [240]])
+        z = np.array([[5], [np.nextafter(5., np.inf)]])
+        self.assertEqual(score(x, y, z, .25).ravel().tolist(), [True, False])
+
+    def test_forward_observation_reprojects_past_saturation(self):
+        normalized = np.ones((480, 640), dtype=np.float32)
+        normalized[240, 320] = (4.25-.5)/4.5
+        source = np.zeros_like(normalized, dtype=bool)
+        source[240, 320:322] = True
+        distances = project_depth(normalized, [{"action": 1, "moved_m": 1.}], source)
+        self.assertAlmostEqual(distances[0], 5.25, places=5)
+        self.assertTrue(np.isinf(distances[1]))
+
+    def test_disjoint_instance_not_a_reliable_surface(self):
+        branch = dict(commands=[], motions=[], achieved=True,
+                      detections=[dict(confidence=.9, gt=[dict(instance=1, mask_iou=.7)])],
+                      near_surface=dict(eroded_pixels=120, measurable_pixels=120,
+                                        legal_measurable_pixels={"2": 120}))
+        self.assertFalse(measure(branch, 1, "legal")["direct_same"])
+        branch["near_surface"]["legal_measurable_pixels"] = {"1": 100}
+        self.assertTrue(measure(branch, 1, "legal")["strong_direct_same"])
+
+    def test_known_range_is_excluded_from_saturated_cohort(self):
+        depths = np.ones((480, 640), dtype=np.float32)
+        depths[230:250, 310:330] = 5.6
+        mask = np.zeros_like(depths, dtype=bool)
+        mask[220:260, 300:340] = True
+        values, weights = distribution([.2, .1])
+        row = inspect_rays(dict(depth=depths, predicted_mask=mask), values, weights)
+        self.assertEqual(row["strict_pixels"], 400)
+        self.assertEqual(row["forecasts"]["0.25"]["actual"], 0.)
+        self.assertEqual(row["forecasts"]["1.0"]["actual"], 1.)
+        self.assertAlmostEqual(float(weights.sum()), 1.)

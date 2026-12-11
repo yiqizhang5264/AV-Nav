@@ -9,7 +9,7 @@ from voxel_context_source import digest,put
 
 
 def main(a):
-    while not (a.nav/"summary.json").is_file() or not (a.seal/"seal.json").is_file():
+    while not all(p.is_file() for p in (a.nav/"summary.json",a.nav/"rows.json",a.seal/"seal.json")):
         if not a.wait:raise ValueError("Require sealed forecast and completed prospective panel")
         time.sleep(20)
     s=json.loads((a.seal/"seal.json").read_text());assert digest((a.seal/"index.json").read_bytes())==s["index_sha"]
@@ -32,6 +32,13 @@ def main(a):
                 f=v[k+"_"+model][valid];item[model]=float(f.mean());item[model+"_brier"]=float(np.mean((f-actual)**2))
             x["forecasts"][k]=item
         rows.append(x)
+    summary=group_metrics(rows)
+    a.out.mkdir(exist_ok=False,parents=True);put(a.out/"rows.json",rows)
+    put(a.out/"summary.json",dict(n=s["n"],weak=s["weak"],exposed=s["exposed"],groups=summary,
+        primary_actions_unchanged=s["main_action_sha"],input_forecasts=s["index_sha"]))
+
+
+def group_metrics(rows):
     summary={}
     for group in ("all","legal","partial","zero"):
         records=[r for r in rows if group=="all" or r["group"]==group]
@@ -46,9 +53,7 @@ def main(a):
                 vals["calibrated_minus_uncalibrated_ci"]=np.percentile(draw[:,0]/draw[:,1],[2.5,97.5]).tolist()
             group_results[step]=vals
         summary[group]=dict(n=len(records),by_step=group_results)
-    a.out.mkdir(exist_ok=False,parents=True);put(a.out/"rows.json",rows)
-    put(a.out/"summary.json",dict(n=s["n"],weak=s["weak"],exposed=s["exposed"],groups=summary,
-        primary_actions_unchanged=s["main_action_sha"],input_forecasts=s["index_sha"]))
+    return summary
 
 
 if __name__=="__main__":
