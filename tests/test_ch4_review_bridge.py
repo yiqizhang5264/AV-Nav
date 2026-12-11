@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"research"/"chapter4"))
 from review_bridge import decision, accepted_kind
+from expanded_review_effects import method_opportunity, classify
 
 
 def reviewed(key,p,y,iou=.8,oid=3):
@@ -31,3 +32,13 @@ class BridgeTests(unittest.TestCase):
     def test_existing_eligible_positive_does_not_buy_another_review(self):
         src=reviewed("a",.9,"yes");end=reviewed("b",.3,"no")
         self.assertEqual(decision("repeat_two_yes",src,end,True,True,True),("accept_source",src,{"a"}))
+
+    def test_original_high_detector_rejected_by_qwen_can_be_reassessed(self):
+        origin=dict(status="reviewed",score=.9,parse_ok=True,parsed="no")
+        end=dict(status="reviewed",score=.82,parse_ok=True,parsed="yes")
+        row=dict(action="already_eligible",endpoint_index=None)
+        self.assertEqual(method_opportunity(row,origin,lambda idx:(end,("true",5))),
+                         ("review_yes",("true",5)))
+        self.assertEqual(classify(("true",4),("true",5)),"different_legal")
+        origin["parsed"]="yes"
+        self.assertEqual(method_opportunity(row,origin,lambda idx:[]),("source_already_accepted",None))
