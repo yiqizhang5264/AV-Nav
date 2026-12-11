@@ -94,7 +94,8 @@ def main(args):
     groups=defaultdict(list)
     for row in results:
         groups[row["category"]].append(row)
-    compact = dict(fold=protocol["folds"],commit=protocol["commit"], distinct_scenes=len({r["scene"] for r in rows}),
+    acquisition_commit = protocol["commit"] if "commit" in protocol else protocol["code"]
+    compact = dict(fold=protocol["folds"],commit=acquisition_commit, distinct_scenes=len({r["scene"] for r in rows}),
         geom_disconnected=[r["row_sha256"] for r in results if not r["source_geo_reachable"]],
         counts_by_category={k:dict(episodes=len(v),triggered=sum(s["acquired"] for s in v)) for k,v in groups.items()},
         choices=Counter(r["chosen"] for r in results if r["acquired"]),
