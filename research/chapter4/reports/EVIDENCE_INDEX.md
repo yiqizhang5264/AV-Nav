@@ -33,3 +33,7 @@
 | 空点云原轨迹与局部决策 | ch4_live_20261211_a/historical_handoff01/{episodes.jsonl,summary.json}、landmark_replay01/、conditional_near01/ | 原全 2,000 的源事件、动作、Qwen 日志行、后续原生导航，以及 69 对空云与非空云的控制复放。 |
 | 原位复核或移动的训练与前瞻选择 | ch4_live_20261211_a/source_weak_review01/、query_motion01/、prospective_query180_01/；ch4_dev180_source_20261212_a/registration/ | 训练冻结模型 SHA 3ceb2a9d30587d358f2181032d6b90f1a36a20539879856dd91978057a7a2388，新队列 SHA 55e20ae585ded3d9c4c85245c252f801f42f21b1d14ebe8345944ad537091d37。 |
 | 批量原生基线 | ch4_canonical_2000_20261212/ | 原 20 场景、2,000 唯一原始行，登记 SHA abce80ddc3870cea5ed111b7c2b959bb5ed2bf3e445b6a3e6ac9b9019c13170a。 |
+| 552 条原位/前进复核状态 | ch4_live_20261211_a/source_weak_scores01/{summary.json,new407_rows.json}、source_weak_review01/{completed.json,reviews/,requests/} | 原提示、源框、种子、请求摘要、原位接受和错误空间归属，含整场景自助区间。 |
+| 开发床五个预定自然分支 | ch4_live_20261211_a/qk_bed_view_oracle01/{plan.json,各分支/attempt_001/record.json} | 仅把已有自然终局记录列入对照，五个机位属于有真值辅助选择的解释实验。 |
+| 原轨迹前沿切换、摆动与实际视线 | ch4_historical_frontier_all20a/{summary.json,episodes.jsonl,windows.jsonl,context.json} | 原位姿、连续环标、真实动作、局部弱线索、原成功对照。 |
+| 近距目标的等成本观测 | ch4_live_20261211_a/{near_views01/,near_view_reviews01/,handoff_scored01/} | 摄像机动作、可达性、RGB 与检测、表面点归属和历史配对。完成状态见各运行目录。 |
