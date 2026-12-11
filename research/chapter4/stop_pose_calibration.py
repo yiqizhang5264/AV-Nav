@@ -59,9 +59,9 @@ def acquire(case,asset,modules,out,gpu):
         legal=[g["semantic_id"] for g in mapping["goals"] if not g["reasons"]]
         targets=np.asarray([a["agent_state"]["position"] for g in goals for a in g["view_points"]],np.float32)
         dist=h.geo.distance_query(v.hs,sim.pathfinder,targets)
-        initial_geo=dist(ep["start_position"])
+        initial_geo=dist(np.asarray(ep["start_position"],dtype=np.float32))
         from_start=h.geo.distance_query(v.hs,sim.pathfinder,np.asarray([ep["start_position"]],np.float32))
-        reachable=from_start(anchor["position"])
+        reachable=from_start(np.asarray(anchor["position"],dtype=np.float32))
         base=dict(uid=row["uid"],fold=case["fold"],scene=row["scene"],row_index=row["row_index"],
                   category=row["category"],goal=row["category"],instance=case["instance"],anchor=anchor,
                   legal_ids=legal,complete=mapping["aligned"],initial_geodesic=initial_geo,
