@@ -1,0 +1,10 @@
+{
+  "source_sha": {
+    "fit288_motion_ceiling.json": "93e76cc9861c7f5bfcf396c8c0a7553d79cfcd2a693508dca9237a612429475e",
+    "dev60_motion_ceiling.json": "9e91b5d4cf4d123396570426000783d6ac991d485fa37d02b79b93048d111250",
+    "prospective407_motion_ceiling.json": "91be46094f8f6c3048871212ddb8c1951af300b95d4f73c9229f6b785f164955",
+    "prospective40701/evaluation.json": "a3b4672c1fa508cd42c740dc9444f3f3ce142d8ef961fdd2abc94ce0577cb04a",
+    "historical_handoff01/summary.json": "356b834f7e22c5fd7864bc63216e20c0fb634c4b2a2220e451ce2adbd9a1c760"
+  },
+  "script_sha": "fa8a906a163181eac66adeb30e8a2dbf025ee6b1243b1c5725528a0d39f0cc08"
+}
