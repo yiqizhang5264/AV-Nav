@@ -44,7 +44,7 @@ def main(a):
     rot=Rotation.from_quat(sample["start_rotation"])*Rotation.from_euler("y",-30*original["prefix"][-1]["right_turns"],degrees=True)
     origin=np.array(original["branches"]["stay"]["body_world"])
     a.out.mkdir(parents=True,exist_ok=False)
-    plt.rcParams.update({"font.family":["Noto Sans CJK SC","Noto Serif CJK SC","DejaVu Sans"],"axes.unicode_minus":False})
+    plt.rcParams.update({"font.family":["Noto Sans CJK JP","AR PL UKai CN","DejaVu Sans"],"axes.unicode_minus":False})
     fig,axes=plt.subplots(2,3,figsize=(13.3,7.85),gridspec_kw={"height_ratios":[1.1,1]})
     fig.subplots_adjust(left=.035,right=.985,bottom=.112,top=.895,hspace=.19,wspace=.055)
     fig.suptitle("相同站位的两次转向提供了不同的几何证据与目标判断",fontsize=20,fontweight="bold",y=.988)
