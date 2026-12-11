@@ -14,3 +14,10 @@
 | 新开发床的五臂延续 | `ch4_live_20261211_a/qk_bed_view_oracle01/` | 以真实源 RGB 为触发器，实际执行预注册动作后继续原策略至终局。所选机位利用事后信息。代码 `7fb2357`。 |
 | 2,000 集原始行为对照 | `ch4_live_20261211_a/historical_heading_audit01/{episodes.jsonl,summary.json}` | 按原日志逐步解析探索中的连续反向转头，保留持续时间与观察机会数，按场景、目标、源码及起点距离分层。代码 `aefb34a`。 |
 | 前沿最佳朝向与实到姿态 | `ch4_20261211_split/frontier_pose_a8811d3/` | 原调试图位置、双面板航向读取、同预算反方向对照。扩展盲读 78 集，动态前沿重建代码 `b0445d0`。 |
+
+| 原版弱线索的连续身份 | ch4_natural_bed_full_history_01/trace.json | 从 t0、t12 的弱框，经 t51 首次原版确认，到 t82 STOP 的真值、掩码与请求绑定。 |
+| 真实复核端点与校准 | ch4_live_20261211_a/{fit288_complete_verifier,fresh60_complete_verifier,fit288_review_oof,fresh60_review_evaluation}.json | 全分支真实确认器与单次动作价值，保留空回复和未到达。代码 f02ff13、5952c76。 |
+| 源掩码实际属于谁 | ch4_source_mask_ownership_01/、ch4_semantic_mesh_control_20261212_a/results.json | 场景语义实例与任务合法清单的差别，原深度与 mesh 重合。 |
+| 新起点预测登记 | ch4_source_views_20261211_h407/、ch4_blind_qwen_h407_20261212_a/、ch4_live_20261211_a/prospective40701/ | 407 新起点、源端公开和动作锁定后真实机位解封，代码 d45b9d4。 |
+| Zhu 几何与真实相机 | ch4_live_20261211_a/gp_geometry_panel01.json、gp_geometry01/ | 七个现场的源 SHA、16 个后验场/网格、相机坐标、14 机位分数及数值一致性，代码 295c2d4。 |
+| 原生前沿对准的闭环 | ch4_20261211_split/frontier_natural_ccc090e/ | 训练偏移 4 与 8，反序运行 shadow 和 align，500 步，核对前沿 真正到站与方向改变。 |
