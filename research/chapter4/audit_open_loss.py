@@ -1,4 +1,4 @@
-﻿"""Independently recompute existing open-cohort probability scores and conditional camera decision accounting."""
+"""Independently recompute existing open-cohort probability scores and conditional camera decision accounting."""
 
 import argparse
 from collections import Counter
@@ -66,7 +66,12 @@ def main(root,checkout,out):
             d["sensitivity"]={f"actions={ap}/queries={qp}":
                 (a["delta_any_legal"]-a["delta_zero"]-ap*a["delta_cost"]-qp*a["delta_calls"])/a["n"]
                 for ap in (.01,.02,.05) for qp in (.01,.02,.05)}
-            ds=[float(np.mean(x)) for x in d.pop("scene_delta").values()]
+            scenes=d.pop("scene_delta")
+            blocks=np.asarray([(len(v),sum(v)) for _,v in sorted(scenes.items())],dtype=float)
+            sampled=np.random.default_rng(718).integers(0,len(blocks),size=(5000,len(blocks)))
+            totals=blocks[sampled].sum(axis=1)
+            d["scene_cluster_paired_delta95"]=np.quantile(totals[:,1]/totals[:,0],[.025,.975]).tolist()
+            ds=[float(np.mean(x)) for x in scenes.values()]
             d["scene_direction"]=Counter("positive" if x>1e-10 else ("negative" if x< -1e-10 else "zero") for x in ds)
         result[fold]=dict(instance=score,excluded=inst["summary"]["counts"],query_on_weak_only=accum,
                           instance_artifact_sha=digest(root/"instance_value01"/(ifile+".json")),
