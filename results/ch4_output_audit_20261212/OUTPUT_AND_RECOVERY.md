@@ -41,3 +41,11 @@
 以真实训练前缀 `6imZUJGRUq4` 数据行 36468 的既有 32 步结果副本做故障注入。测试保留不完整 attempt_0001；在 attempt_0002 成功完成；再次启动时跳过并复用；改变种子会拒绝复用；在单独测试副本修改 worker.log 也会拒绝复用。以上 5 项通过。该试验测试输出事务，没有重新运行导航。现有 2,000 集原始文件继续只读。
 
 服务器结果根目录为 `/home/zyq/AV-Nav/runs/ch4_baseline_output_20261212_a/`。`census/summary.json` 与 `census/timings.jsonl` 保存全量字节核查和抽样时延，`cadence.json` 为所有集内相邻图像时差，`cpu_replay/` 为固定输入逐次结果，`dispatch_cost.json` 为插件空转开销，`resume_cpu/report.json` 为恢复检查。代码在独立分支 `research/ch4-eval-output-20261212`。所有 GPU 完整轨迹比较应从该目录对应试次的 `comparison.json`、`output_trace.json` 和原 `outcome.json` 核验。
+
+## 实际32步对照
+
+同一注册训练起点6imZUJGRUq4[36468]，共享GPU3、物理GPU2渲染，原生写图与紧凑写图均正常结束。32个动作、模式顺序、原版传感器RGB/深度/GPS/朝向、终点指标、随机数状态、对象点云和前沿坐标顺序均一致。双方无人为复核且原生Qwen调用均为零。动作SHA `f4962b1d7250baff5595514fc7aca0b8beb0ca1414aa4c2baf88565a502ef938` 也和此前两份相同32步原版记录一致，终点距离4.3509302139米。原生与紧凑产出32/0张拼图，累计readout耗时5.078/1.096秒，总进程时间154.42/148.93秒。一条短训练片段的耗时不能直接外推全量。
+
+预设的**完整内部状态相等门没有通过**。t12–31共20步的房间坐标和类别原始枚举顺序哈希不同；前沿增益在t12/16/19/25/26不同。t12六个前沿中一个的前两项增益哈希不同。仅凭哈希不能确定是实质空间类别差异、架构输出改写、Open3D并行体素枚举顺序，还是数值归约次序差异。保留原结果，不把检验条件改成只要求动作相等。正式原生2000任务继续使用原本的输出路径。56步真实Qwen轨迹登记了同一帧SLAM实际输出进入两个readout的直接对照、排序前后语义体素绑定和前沿浮点数值。此时尚无该试验结果。
+
+32步原始逐步证据 `/home/zyq/AV-Nav/runs/ch4_baseline_output_20261212_a/fit32_pair_b/{comparison,parity}.json`。同帧对照函数来自 `afe72d7310a127f7e946787912a01003ad88d655`。56步注册 `/home/zyq/AV-Nav/runs/ch4_canonical_2000_20261212/readout_identity_56a/plan.json`。
