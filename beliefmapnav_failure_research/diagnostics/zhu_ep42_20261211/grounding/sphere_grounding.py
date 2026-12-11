@@ -100,6 +100,40 @@ def main():
             eyes = np.stack([r*np.cos(angle), r*np.sin(angle), z], axis=-1) * 2.5
             origin_eyes = "NumPy reproduction of unrotated 120-sample Fibonacci lattice, normalized radius 2.5"
         assert eyes.ndim == 2 and eyes.shape[1]==3
+        triangles = np.asarray(finder.build_navmesh_vertices(),dtype=float).reshape(-1,3,3)
+        # A level patch has all three vertices near the anchor floor.
+        triangles = triangles[(abs(triangles[:,:,1]-init[1]) <= .05).all(axis=1)]
+        tri_xz = triangles[:,:,[0,2]]
+        edge = np.roll(tri_xz,-1,axis=1) - tri_xz
+        edge_norm2=np.sum(edge**2,axis=2)
+        def closest_level_patch(xz):
+            off = xz - tri_xz
+            side = edge[:,:,0]*off[:,:,1] - edge[:,:,1]*off[:,:,0]
+            area2 = np.abs(np.cross(tri_xz[:,1]-tri_xz[:,0],tri_xz[:,2]-tri_xz[:,0]))
+            inside = ((side.min(axis=1)>=-1e-9)|(side.max(axis=1)<=1e-9)) & (area2>1e-9)
+            t = np.clip(np.sum(off*edge,axis=2)/np.maximum(1e-15,edge_norm2),0.,1.)
+            endpoints = tri_xz+t[:,:,None]*edge
+            near_idx = np.argmin(np.sum((endpoints-xz)**2,axis=2),axis=1)
+            idx=np.arange(len(triangles))
+            best_xz=endpoints[idx,near_idx]
+            best_xz[inside]=xz
+            distances=np.linalg.norm(best_xz-xz,axis=1)
+            lower=float(distances.min())
+            for it in np.argsort(distances,kind="stable")[:128]:
+                a,b,c=triangles[it]
+                mat=np.column_stack([(b-a)[[0,2]],(c-a)[[0,2]]])
+                if abs(np.linalg.det(mat))<=1e-10:
+                    continue
+                w=np.linalg.solve(mat,best_xz[it]-a[[0,2]])
+                hit=a+w[0]*(b-a)+w[1]*(c-a)
+                route=hs.ShortestPath()
+                route.requested_start,route.requested_end=init.astype(np.float32),hit.astype(np.float32)
+                if finder.find_path(route) and np.isfinite(route.geodesic_distance) and max(
+                        abs(float(pt[1]-init[1])) for pt in route.points)<=.05:
+                    return dict(lower_bound_any_level_patch_xz_m=lower,
+                             horizontal_shift_m=float(distances[it]),body_world_m=hit.tolist(),
+                             path_m=float(route.geodesic_distance))
+            return dict(lower_bound_any_level_patch_xz_m=lower,body_world_m=None)
         checks = []
         for i,eye in enumerate(eyes):
             world = center + eye/scale
@@ -133,6 +167,11 @@ def main():
             # spherical acquisition value for such a substitute.
             flattened = desired.copy()
             flattened[1] = init[1]
+            restricted = closest_level_patch(flattened[[0,2]])
+            if restricted["body_world_m"] is not None:
+                reye = np.asarray(restricted["body_world_m"]) + mount
+                restricted["camera_world_m"] = reye.tolist()
+                restricted["camera_center_error_m"] = float(np.linalg.norm(reye-world))
             fs = np.asarray(finder.snap_point(flattened.astype(np.float32)),dtype=float)
             projection = None
             if np.isfinite(fs).all():
@@ -166,6 +205,7 @@ def main():
                     closest_footplanar_error_m=planar_error, closest_footheight_error_m=height_error,
                     eye_y_minus_current_camera_y_m=float(world[1]-(init+mount)[1]),
                     eye_y_above_t262_ground_m=float(world[1]-init[1]), tested_floor_projection=projection,
+                    constrained_same_floor_triangle_projection=restricted,
                     same_level_geodesic_m=path_m if same_level else None,
                     passes_necessary_samefloor_pose_conditions=necessary))
         result.update(eyes_source=origin_eyes,transform=transform,strict_sphere_checks=checks,
