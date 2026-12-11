@@ -1,6 +1,5 @@
 """Identify repeated camera evidence and selected spatial targets on the same blind native trajectories."""
 import argparse
-from collections import Counter
 import hashlib
 import json
 import math
@@ -26,7 +25,8 @@ def run(frontiers,observations,out):
     result=[]
     for e in history:
         uid=e['uid']; name=uid.replace(':','_')
-        f=observations/name/'trajectory.json'; obs=load(f)['observations']
+        f=observations/name/'trajectory.json'; source=load(f)
+        obs=source['observations'] if e['steps'] else {}
         spans=catalog[uid]['stalled_intervals']; previous={}; repeated=[]
         for r in e['steps']:
             t=r['policy_step']; frame=obs[str(t)]
