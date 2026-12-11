@@ -245,6 +245,15 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(p._explore({}),99)
         self.assertIsNone(p._get_target_object_location(np.zeros(2)))
 
+    def test_matched_direct_uses_first_weak_localized_view(self):
+        p,path=self.setup_worker("direct")
+        p.score=.4
+        self.ingest(p)
+        self.assertIn(p._explore({}),(1,2,3))
+        event=next(r for r in map(json.loads,path.read_text().splitlines()) if r["event"]=="option")
+        self.assertEqual(event["action"],"approach")
+        self.assertEqual(event["source_groups"],1)
+
 
 if __name__ == "__main__":
     unittest.main()

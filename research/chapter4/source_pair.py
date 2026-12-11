@@ -91,6 +91,8 @@ def worker(dst, arm, cap):
                "habitat_baselines.test_episode_count=1",f"habitat.environment.max_episode_steps={cap}",
                "habitat_baselines.eval.video_option=[]","habitat_baselines.torch_gpu_id=0",
                "habitat_baselines.rl.policy.use_vqa=true",f"hydra.run.dir={dst}/hydra"]
+    if os.environ.get("CH4_RENDER_PHYSICAL_GPU"):
+        options.append("habitat.simulator.habitat_sim_v0.gpu_device_id=1")
     save(dst/"hydra_overrides.json", options)
     sys.argv = ["vlfm.run", *options]
     runpy.run_module("vlfm.run", run_name="__main__", alter_sys=True)
@@ -124,14 +126,18 @@ def run_arm(dst, scene, index, split, arm, cap, gpu):
          episode_sha256=canonical(ep),goal_views_sha=canonical(goals),shard=str(shard.resolve()),
          shard_sha256=digest(shard),split_root_sha256=digest(dsroot/(split+".json.gz"))))
     hist = json.loads(HIST.read_text())
-    env = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=str(gpu), PYTHONDONTWRITEBYTECODE="1",
+    render_gpu=os.environ.get("CH4_RENDER_PHYSICAL_GPU")
+    if render_gpu is not None and (not render_gpu.isdigit() or int(render_gpu)==gpu):
+        raise ValueError("The optional dedicated renderer must be on a different physical GPU")
+    visible=str(gpu) if render_gpu is None else f"{gpu},{render_gpu}"
+    env = dict(os.environ, CUDA_DEVICE_ORDER="PCI_BUS_ID", CUDA_VISIBLE_DEVICES=visible, PYTHONDONTWRITEBYTECODE="1",
                PYTHONHASHSEED="100", CUPY_SEED="100", gpu_id="0",gpu_num="1",
                start_split=str(index),end_split=str(index+1),result_path=str(dst),
                BELIEFMAPNAV_SAM2_WEIGHTS=str(POLICY/"data/sam2.1_b.pt"), BELIEFMAPNAV_DISABLE_THINKING="1",
                HYDRA_FULL_ERROR="1", PYTHONPATH=os.pathsep.join([str(work),*filter(None,hist["paths"])]))
     cmd=[PYTHON,"-u",str(Path(__file__).resolve()),"worker",str(dst),arm,str(cap)]
     save(dst/"launch.json",dict(cmd=cmd,commit=subprocess.check_output(["git","-C",str(Path(__file__).parent),
-         "rev-parse","HEAD"],text=True).strip(),cwd=str(work),gpu=gpu,arm=arm,step_budget=cap,
+         "rev-parse","HEAD"],text=True).strip(),cwd=str(work),gpu=gpu,render_gpu=render_gpu,arm=arm,step_budget=cap,
          source_manifest=digest(REF/"source_manifest.json"),runtime=digest(HIST),
          ports={k:env.get(k) for k in ("YOLOV7_PORT","GROUNDING_DINO_PORT","SAM_PORT","OPENAI_BASE_URL")},
          policy_sha256=digest(POLICY/"vlfm/policy/base_objectnav_policy.py")))
@@ -162,7 +168,7 @@ if __name__=="__main__":
         p.add_argument("scene")
         p.add_argument("index",type=int)
         p.add_argument("--split",choices=("train","val"),default="train")
-        p.add_argument("--arm",choices=("baseline","passive","sham","shared","evidence","active","fixed"),required=True)
+        p.add_argument("--arm",choices=("baseline","passive","sham","shared","evidence","direct","active","fixed"),required=True)
         p.add_argument("--cap",type=int,default=500)
         p.add_argument("--gpu",type=int,required=True)
         a=p.parse_args()

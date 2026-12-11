@@ -19,7 +19,7 @@ def main():
     p.add_argument("--fold",choices=("fit","development"),required=True)
     p.add_argument("--offset",type=int,default=0)
     p.add_argument("--count",type=int,default=1)
-    p.add_argument("--arms",nargs="+",choices=("baseline","passive","sham","shared","evidence","active","fixed"),
+    p.add_argument("--arms",nargs="+",choices=("baseline","passive","sham","shared","evidence","direct","active","fixed"),
                    default=("baseline","passive"))
     p.add_argument("--cap",type=int,default=500)
     p.add_argument("--gpu",type=int,required=True)

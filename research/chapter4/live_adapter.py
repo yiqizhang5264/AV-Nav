@@ -377,17 +377,17 @@ def _pick(p, arm, budget, step_m, turn_deg):
                 continue
             choice = next(o for o in options if o.key == key)
             reason = "fixed_one_turn_toward_ray"
-        elif arm == "evidence":
+        elif arm in ("evidence","direct"):
             # No dedicated review. Corroborated weak instances may take a
             # reversible direct step; global STOP still requires native gates.
-            if groups < 2:
+            if arm=="evidence" and groups < 2:
                 continue
             options = [o for o in options if o.action != Action.REVIEW]
             choice = next((o for o in options if o.action == Action.APPROACH and
                            o.steps+o.reserve_steps <= budget-t), None)
             if choice is None:
                 continue
-            reason = "multi_view_direct_probe"
+            reason = "multi_view_direct_probe" if arm=="evidence" else "shared_trigger_direct_probe"
         else:
             decision = select_option(row.evidence, options, max(0,budget-t), localization_ok=False)
             choice, reason = decision.option, decision.reason
@@ -409,7 +409,7 @@ def install(arm, out, step_budget=500, *, step_m=.25, turn_deg=30.):
     active (compares prospective approach and view options).
     """
     global _INSTALLED
-    if arm not in {"baseline","shared","evidence","fixed","active"} or step_budget < 1:
+    if arm not in {"baseline","shared","evidence","direct","fixed","active"} or step_budget < 1:
         raise ValueError("invalid arm or budget")
     if not (0 < step_m < math.inf and 0 < turn_deg <= 180):
         raise ValueError("invalid primitive dimensions")
