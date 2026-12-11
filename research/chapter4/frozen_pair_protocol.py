@@ -12,19 +12,19 @@ import subprocess
 import sys
 import time
 
-from canonical_baseline_queue import BASE,LIVE,LOCK,RUNNER,SERVICES,assert_gate,seal_trial
+from canonical_baseline_queue import BASE,LIVE,LOCK,RUNNER,SERVICES
 from canonical_pair_report import PAIR_FIELDS,paired_aggregate,record
 from frozen_candidate import verify
 from resume_episode import atomic_json,canonical_hash,file_hash,verify_frozen
 from service_generation import resolve_service,immutable_hash
 
 
-ORIGINAL=BASE/'ch4_canonical_2000_20261212'
+ORIGINAL=BASE/'ch4_native_2000_20261212_a'
 QUEUES=BASE/'ch4_20261211_split/cohorts_v1'
 PUBLIC_SHA='8557ce4072776adf2b24d703554e368ac576a35ed21cbc4c0b29a015f60e37b4'
 HELD_SHA='ecdd20f0e882b1d2178b5ef334dbbe820d259b5f82e10f84aa003db1a38a83f1'
 HISTORY_SHA='3834ee81c7e0597bf0ce7d52e8839569a13a190234396619df10305a50dc0be5'
-BASE_REGISTRY='abce80ddc3870cea5ed111b7c2b959bb5ed2bf3e445b6a3e6ac9b9019c13170a'
+BASE_REGISTRY='ca0da4c8b2f94f15b1e628e9b76854e3a1c6db36c8532af8f3bd07234eb7bd89'
 
 
 def read(p):return json.loads(p.read_bytes())
@@ -43,12 +43,12 @@ def enrollment(out):
     if (held['episodes'],held['scenes'],held['file_sha256'])!=(192,16,HELD_SHA):raise ValueError('Public independent cohort does not match')
     if meta['historical_discovery']['file_sha256']!=HISTORY_SHA:raise ValueError('Historical cohort changed')
     out.mkdir(parents=True,exist_ok=True)
-    tools=['frozen_pair_protocol.py','frozen_candidate.py','recoverable_native.py','canonical_pair_report.py','resume_episode.py','diagnostic_output.py']
-    plan=dict(schema='ch4-paired-release-v1',source_public_digest=PUBLIC_SHA,original_registry=BASE_REGISTRY,
+    tools=['frozen_pair_protocol.py','frozen_candidate.py','recoverable_native.py','canonical_pair_report.py','resume_episode.py','diagnostic_output.py','full_native_2000.py']
+    plan=dict(schema='ch4-paired-release-full-native-v2',source_public_digest=PUBLIC_SHA,original_registry=BASE_REGISTRY,
         cohorts={k:{n:meta[k][n] for n in ['episodes','scenes','file_sha256']} for k in ['fit','historical_discovery','heldout']},
         natural_step_budget=500,seed=100,full_pair_only=True,isolated_candidate=True,
         executor={n:file_hash(Path(__file__).with_name(n)) for n in tools},base_worker=str(RUNNER),
-        source_policy='Frozen native canonical 52dd9ab, bounded voxel lookup, compact output after its independent gate.',
+        source_policy='Frozen native canonical 52dd9ab, bounded voxel lookup, unchanged native output with every generated JPEG archived and verified.',
         endpoints=['failure_to_success','success_to_failure','net_recovered','SR percentage points','SPL','steps','pre-action GPS path metres','Qwen requests','wall seconds'],
         uncertainty='3,000 physical-scene cluster bootstrap replicates, seed 20261212; keep all selected identities.',
         unlock='No heldout row or result opened at registration. Before materializing any independent row, validate fixed source code, config and additional weights and a genuine 500-step-budget training-source pair with a natural terminal for this very artifact.',
@@ -75,6 +75,8 @@ def release_checked(out,artifact,digest):
 
 
 def setup_role(out,role,artifact,digest):
+    if role not in ('fit','historical_discovery','heldout'):raise ValueError('Unknown evaluation cohort')
+    if role!='fit':release_checked(out,artifact,digest)
     reference=read(ORIGINAL/'registry.json');meta=read(out/'protocol.json')['cohorts'][role]
     if role=='historical_discovery':
         left=ORIGINAL
@@ -132,7 +134,11 @@ def setup_role(out,role,artifact,digest):
 
 def extra_receipt(folder,i,digest):
     slot=folder/'slots'/f'{i:04}';spec=read(folder/'specs'/f'{i:04}.json');raw=read(slot/'completed.json')
-    trial=slot/raw['attempt'];proof=seal_trial(slot,spec)
+    from full_native_2000 import prove
+    trial=slot/raw['attempt']
+    origin=slot/'native_origin.json';ref=read(origin)['original_reference'] if origin.exists() else False
+    entry=dict(uid='hm3dv1/'+spec['split']+'/'+spec['scene']+'/'+str(spec['row_index']))
+    prove(trial,spec,slot,entry,ref);proof=read(slot/'canonical_completed.json')
     if verify_frozen(trial,spec)!=raw['files'] or spec['step_budget']!=500:raise ValueError('Non-natural evaluation receipt')
     outcome=read(trial/'outcome.json')
     if outcome['truncated_protocol'] or (outcome['steps']<500 and outcome['actions'][-1]!=0):raise ValueError('Unexplained early terminal')
@@ -170,7 +176,8 @@ def fit_evidence(out,digest,expected=None):
 
 def schedule(out,role,path,digest):
     artifact_for(path,digest)
-    if not assert_gate(ORIGINAL):raise ValueError('Native output equivalence test is pending')
+    if file_hash(ORIGINAL/'registry.json')!=BASE_REGISTRY or not (ORIGINAL/'slots/0000/canonical_completed.json').is_file():
+        raise ValueError('Full native baseline initial natural trajectory has not been admitted')
     if role!='fit':release_checked(out,path,digest)
     root=out/role;root.mkdir(exist_ok=True)
     with (root/'scheduler.lock').open('a') as control:
@@ -188,7 +195,7 @@ def schedule(out,role,path,digest):
                         try:
                             for service in SERVICES:resolve_service(service)
                             with socket.create_connection(('127.0.0.1',14181),timeout=5):pass
-                            if shutil.disk_usage(out).free<12*2**30:raise OSError('Low disk')
+                            if shutil.disk_usage(out).free<128*2**30:raise OSError('Low disk')
                             break
                         except (RuntimeError,OSError):time.sleep(60)
                     spec=folder/'specs'/f'{i:04}.json'
