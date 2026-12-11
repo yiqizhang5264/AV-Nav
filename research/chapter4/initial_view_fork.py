@@ -29,13 +29,13 @@ def install(spec,out):
     rgb_hash=None
     if release=="new_positive_review":
         from research.chapter4.live_adapter import _FRAME
-        from vlfm.policy.base_objectnav_policy import parse_vqa_binary_answer
+        from research.chapter4.instance_policy import Cue
         from vlfm.vlm.openai_api import OpenAI_API
         native_review=OpenAI_API.detection_refinement
         def review(client,*args,**kwargs):
             answer=native_review(client,*args,**kwargs)
             frame=_FRAME.get()
-            if frame is not None and parse_vqa_binary_answer(answer)=="yes":
+            if frame is not None and frame.reviews.get(frame.last_box)==Cue.ACCEPT:
                 frame.policy._ch4_fork_accepted_t=int(frame.policy._num_steps)
             return answer
         OpenAI_API.detection_refinement=review
