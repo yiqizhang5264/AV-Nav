@@ -1,4 +1,4 @@
-﻿"""Register historical ordinary exploration by scene JPEGs and actual actions before paired camera measurements."""
+"""Register historical ordinary exploration by scene JPEGs and actual actions before paired camera measurements."""
 import argparse
 import csv
 import fcntl
@@ -59,7 +59,8 @@ def image_binding(camera,images,frames):
         absolute=(e["mae"]<=v.sem.GATES["max_mae"] and e["p95"]<=v.sem.GATES["max_p95"] and meta["used_fraction_below_title"]>=v.sem.GATES["min_image_fraction"])
         def same_pose(u):
             dist=np.linalg.norm(np.subtract(frames[t]["camera_position"],frames[u]["camera_position"]))
-            cos=abs(float(np.dot(frames[t]["camera_rotation"],frames[u]["camera_rotation"])))
+            qa,qb=np.asarray(frames[t]["camera_rotation"]),np.asarray(frames[u]["camera_rotation"])
+            cos=min(1.,abs(float(np.dot(qa,qb)/(np.linalg.norm(qa)*np.linalg.norm(qb)))))
             return dist<=.01 and cos>=np.cos(np.deg2rad(.05)/2)
         verdict="unbound"
         if absolute and wrong:
@@ -86,13 +87,14 @@ def measured_detections(service,image,labels,category,legal,table):
     return records,topmask
 
 
-def source_class(dets,legal,cat,table):
-    top=dets[0];best=max(top["legal"],key=lambda g:g["mask_iou"])
+def source_class(dets,legal,cat,table,complete):
+    top=dets[0];best=max(top["legal"],key=lambda g:g["mask_iou"],default=None)
     exact=sum(g["pixels"] for g in top["legal"])
     target_names={v.sem.name_key(table[n]["category"]) for n in legal}|{v.sem.name_key(cat),v.sem.name_key(v.ALIASES[cat])}
     nonlegal=sum(g["count"] for g in top["source_instances"] if g["id"] not in legal and v.sem.name_key(g["raw"]) in target_names)
     fraction=nonlegal/top["mask_pixels"] if top["mask_pixels"] else 0
-    if best["mask_iou"]>=.5:return ("sufficient_strong" if top["confidence"]>=.8 else "weak_true"),best["instance"],fraction
+    if best is not None and best["mask_iou"]>=.5:return ("sufficient_strong" if top["confidence"]>=.8 else "weak_true"),best["instance"],fraction
+    if not complete:return "incomplete_goal_map_unbound",None,fraction
     if fraction>.5:return "nonlegal_same_raw_category",None,fraction
     if not exact:return "no_legal_pixels",None,fraction
     if any(g["purity"]>.5 for g in top["legal"]):return "partial_legal_mask",None,fraction
@@ -115,7 +117,7 @@ def desired_controls(depth,mask):
     return plans
 
 
-def trial(row,out,gpu,service):
+def trial(row,out,gpu,service,independent):
     seq=mode_actions(row);uid=row["episode_uid"]; n=len(seq)
     lo=next((t for t,(mode,_) in enumerate(seq) if mode=="explore"),None)
     if lo is None:return dict(uid=uid,status="no_ordinary_explore",actions=n)
@@ -139,12 +141,19 @@ def trial(row,out,gpu,service):
     try:
         agent=engine.get_agent(0);v.set_start(agent,ep)
         target=v.sem.goal_mapping(engine.semantic_scene,table,[g for g in goals if g.get("view_points")],cat)
-        if not target["aligned"]:return dict(uid=uid,status="mismatched_legal_instances",map=target)
-        legal=[x["semantic_id"] for x in target["goals"]]
+        legal=[x["semantic_id"] for x in target["goals"] if not x["reasons"]]
+        full_map=target["aligned"]
         distance=geo.distance_query(v.hs,engine.pathfinder,np.concatenate([obj[2] for obj in groups]))
-        poses=[];frames={};pitch=0
+        gold=[json.loads(l) for l in Path(independent["poses_jsonl"]).read_bytes().splitlines()]
+        if sha(Path(independent["poses_jsonl"]))!=independent["poses_sha256"] or len(gold)!=n or independent["action_bytes_sha256"]!=v.sha(bytes(cmd for _,cmd in seq)):raise ValueError("Different independent pose/action source")
+        poses=[];frames={};pitch=0;max_translation=0.;max_rotation_deg=0.;max_tilt_delta=0.
         for t,(_,cmd) in enumerate(seq):
             st=agent.get_state();poses.append(st.position.copy())
+            rr=gold[t];qa=v.np.asarray(v.sem.q_wxyz(st.rotation));qb=v.np.roll(v.np.asarray(rr["rotation_xyzw"]),1)
+            cosine=min(1.,abs(float(np.dot(qa,qb)/(np.linalg.norm(qa)*np.linalg.norm(qb)))))
+            max_rotation_deg=max(max_rotation_deg,float(np.rad2deg(2*np.arccos(cosine))))
+            max_translation=max(max_translation,float(np.linalg.norm(st.position-np.asarray(rr["xyz"]))))
+            max_tilt_delta=max(max_tilt_delta,abs(pitch-rr["camera_tilt_degrees_from_source_actions"]))
             if t in wanted:
                 raw=engine.get_sensor_observations()
                 fr=st.sensor_states["rgb"]
@@ -157,9 +166,11 @@ def trial(row,out,gpu,service):
         metrics=json.loads(row["metrics_json"]);observed=[distance(poses[-2]),distance(poses[-1])]
         expected=[float(metrics["distance_to_goal"])+float(metrics["distance_to_goal_reward"]),float(metrics["distance_to_goal"])]
         height=float(np.ptp(np.asarray(poses)[:,1]))
-        geo_ok=all(x is not None and abs(x-y)<=.01 for x,y in zip(observed,expected)) and bool(metrics["traveled_stairs"])==(height>.9)
+        geo_ok=(max_translation<=.01 and max_rotation_deg<=.05 and max_tilt_delta<.001) and all(x is not None and abs(x-y)<=.01 for x,y in zip(observed,expected)) and bool(metrics["traveled_stairs"])==(height>.9)
         summary=dict(uid=uid,dataset_row_sha=row["dataset_row_sha256"],category=cat,prefix_start=lo,prefix_end_inclusive=hi,
                      first_segment_total=end-lo,examined_actions=hi-lo+1,action_sha=v.sha(bytes(a for _,a in seq)),
+                     source_goals=dict(all_exact=full_map,usable_ids=legal,unresolved=[x for x in target["goals"] if x["reasons"]]),
+                     native_pose_crosscheck=dict(xyz_max_error_m=max_translation,rotation_max_error_deg=max_rotation_deg,tilt_max_error_deg=max_tilt_delta),
                      terminal_geometry=dict(expected_pre_post=expected,replayed=observed,height_span=height,passed=geo_ok))
         photos={t:Path(row["image_dir"])/(str(t)+".jpg") for t in wanted}
         if any(not path.is_file() for path in photos.values()):
@@ -175,7 +186,7 @@ def trial(row,out,gpu,service):
         summary["tested"]=tested
         if cue is None:return dict(**summary,status="no_cue_in_bound_prefix")
         fr=frames[cue];dets,mask=measured_detections(service,fr["rgb"],fr["sem"],cat,legal,table)
-        role,sid,nonlegal=source_class(dets,legal,cat,table)
+        role,sid,nonlegal=source_class(dets,legal,cat,table,full_map)
         v.snapshot(out,"source",fr["rgb"],fr["depth"],mask)
         summary.update(cue_t=cue,cue_action=seq[cue][1],source_role=role,source_instance=sid,source_detections=dets,source_same_category_nonlegal_fraction=nonlegal,
                        source_pose=dict(position=fr["camera_position"],rotation=fr["camera_rotation"],pitch=fr["pitch"]),ordinary=[],branches={})
@@ -210,12 +221,15 @@ def run(a):
     seal=read(a.registration)
     if sha(a.registration)!=a.registration_sha or sha(a.master)!=seal["master_sha256"]:raise ValueError("Master/selection SHA mismatch")
     rows={r["episode_uid"]:r for r in csv.DictReader(a.master.open(encoding="utf-8-sig"))}
+    ident=read(a.independent)
+    if sha(a.independent)!=a.independent_sha or ident["registration_sha256"]!=a.registration_sha:raise ValueError("Independent sensorless trajectory reference mismatch")
+    reference={r["uid"]:r for r in ident["entries"]}
     selected=seal["chosen"][a.offset:a.offset+a.count]
     for i in selected:
         r=rows[i["uid"]]
         if r["scene_id"]!=i["scene"] or r["dataset_row_sha256"]!=i["source_identity_sha256"]:raise ValueError("UID mismatch")
     a.out.mkdir(parents=True,exist_ok=False);service=v.Services(a)
-    v.dump(a.out/"protocol.json",dict(registration_sha=a.registration_sha,uids=[r["uid"] for r in selected],rule="First contiguous ordinary explore segment, max 24 logged actions. Stop source search at first missing/unbound observation. Qwen never called. Source proposals use deployed YOLO; original JPEG colors are approximately bound, not encoded tensor checksums. Each old-route step bound independently. Horizontal direct or +/-60 degrees followed by one 25cm translation, then yaw back to the measured source. Include diagnostic nonlegal/mixed labels; conditional detection only.",photo_gates=v.sem.GATES))
+    v.dump(a.out/"protocol.json",dict(registration_sha=a.registration_sha,independent_pose_sha=a.independent_sha,uids=[r["uid"] for r in selected],rule="First contiguous ordinary explore segment, max 24 logged actions. Stop source search at first missing/unbound observation. Qwen never called. Source proposals use deployed YOLO; original JPEG colors are approximately bound, not encoded tensor checksums. Each old-route step bound independently. Horizontal direct or +/-60 degrees followed by one 25cm translation, then yaw back to the measured source. Include diagnostic nonlegal/mixed labels; conditional detection only.",photo_gates=v.sem.GATES))
     with (a.out/"rows.jsonl").open("x",buffering=1) as f:
         for r in selected:
             out=a.out/r["uid"].replace(":","_");out.mkdir()
@@ -225,7 +239,7 @@ def run(a):
                     with a.renderer_lock.open("a") as lock:
                         fcntl.flock(lock,fcntl.LOCK_EX)
                         if a.renderer_lock.with_suffix(".priority").exists() or v.free_gpu_mib(a.gpu)<6144:continue
-                        item=trial(rows[r["uid"]],out,a.gpu,service)
+                        item=trial(rows[r["uid"]],out,a.gpu,service,reference[r["uid"]])
                     break
             except (OSError,ValueError,KeyError,TypeError,RuntimeError) as error:
                 item=dict(uid=r["uid"],status="error",detail=str(error))
@@ -235,7 +249,8 @@ def run(a):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    for k in ("registration","master","out","renderer-lock"):p.add_argument("--"+k,type=Path,required=True)
+    for k in ("registration","master","out","renderer-lock","independent"):p.add_argument("--"+k,type=Path,required=True)
+    p.add_argument("--independent-sha",required=True)
     p.add_argument("--registration-sha",required=True);p.add_argument("--offset",type=int,default=0);p.add_argument("--count",type=int,default=3)
     p.add_argument("--gpu",type=int,default=2);p.add_argument("--yolo-port",type=int,default=17661);p.add_argument("--sam-port",type=int,default=17662)
     a=p.parse_args()
