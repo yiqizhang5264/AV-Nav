@@ -46,7 +46,11 @@ def main(a):
     with (a.out/'monitor.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         registry=a.baseline/'registry.json'; digest=file_hash(registry)
-        if digest!='abce80ddc3870cea5ed111b7c2b959bb5ed2bf3e445b6a3e6ac9b9019c13170a':raise ValueError('Wrong historical registry')
+        full_native=digest=='ca0da4c8b2f94f15b1e628e9b76854e3a1c6db36c8532af8f3bd07234eb7bd89'
+        if not full_native and digest!='abce80ddc3870cea5ed111b7c2b959bb5ed2bf3e445b6a3e6ac9b9019c13170a':raise ValueError('Wrong historical registry')
+        if full_native:
+            from full_native_2000 import FIRST,REFERENCE,prove
+            ref_rows={r['index']:r for r in read(registry)['queue'] if r['index'] in FIRST}
         deployed=a.renewal_dir/'continue_fit.py'
         services=a.renewal_dir/'services.py'
         source_commit=subprocess.check_output(['git','-C',str(a.renewal_dir),'rev-parse','HEAD'],text=True).strip()
@@ -62,8 +66,18 @@ def main(a):
         attempts={};missing={};last=None
         while True:
             core=a.baseline/'canonical_gate/comparison.json';prior=LIVE.parent/'ch4_baseline_output_20261212_a/fit32_pair_b/comparison.json'
-            active=not (a.baseline/'complete.json').exists() and not (core.exists() and read(core).get('passed') is False)
-            if prior.exists():
+            active=not (a.baseline/'complete.json').exists() and (full_native or not (core.exists() and read(core).get('passed') is False))
+            if full_native:
+                for i,entry in ref_rows.items():
+                    slot=a.baseline/'slots'/f'{i:04d}'
+                    if (slot/'canonical_completed.json').exists():continue
+                    for path in sorted((REFERENCE/f'row_{i:04d}').glob('*/attempt_*/record.json')):
+                        if read(path).get('status')=='complete':
+                            slot.mkdir(exist_ok=True,parents=True)
+                            with (slot/'slot.lock').open('a') as slot_lock:
+                                fcntl.flock(slot_lock,fcntl.LOCK_EX)
+                                if not (slot/'canonical_completed.json').exists():prove(path.parent,read(a.baseline/'specs'/f'{i:04d}.json'),slot,entry,True)
+            elif prior.exists():
                 t=read(prior)
                 active=active and all(t['native'][k]==t['compact'][k] for k in ('action_sha256','action_mode_sha256','metrics','steps','reviews','state_hash'))
             if not active:return
@@ -74,7 +88,7 @@ def main(a):
             models={kind:existing(path) for kind,path in zip(['qwen','vision'],SERVICES)}
             disk=shutil.disk_usage(a.baseline).free
             status=dict(epoch=now,utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),queue=locks,services=models,
-                        free_disk_gib=round(disk/2**30,2),compact32=prior.is_file(),canonical56=core.is_file(),
+                        free_disk_gib=round(disk/2**30,2),native_full_output=full_native,compact32=prior.is_file() and all(read(prior)['native'][k]==read(prior)['compact'][k] for k in ('action_sha256','action_mode_sha256','metrics','steps','reviews','state_hash')),canonical56=core.is_file() and read(core).get('passed',False),
                         passive56=(a.baseline/'passive_gate/comparison.json').is_file(),
                         production_count=len(list((a.baseline/'slots').glob('*/canonical_completed.json'))),
                         passive_count=len(list((a.baseline/'slots').glob('*/passive_completed.json'))),
@@ -85,7 +99,7 @@ def main(a):
             if signature!=last:
                 with (a.out/'transitions.jsonl').open('a') as f:f.write(json.dumps(status)+'\n')
                 last=signature
-            if owners and not status['resource_pause'] and disk>=12*2**30:
+            if owners and not status['resource_pause'] and disk>=(128 if full_native else 12)*2**30:
                 for kind,path in zip(['qwen','vision'],SERVICES):
                     if models[kind]:
                         missing.pop(kind,None);continue
