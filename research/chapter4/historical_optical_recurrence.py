@@ -42,8 +42,9 @@ def work(row,episode,entry,gpu):
         v.set_start(agent,ep)
         samples=[];mismatches=[]
         for t,(mode,c) in enumerate(seq):
+            if t in tracked:raw=engine.get_sensor_observations()
             if t in windows:
-                raw=engine.get_sensor_observations();f=obs[str(t)];sem=raw["semantic"]
+                f=obs[str(t)];sem=raw["semantic"]
                 digests=(v.sha(v.rgb_only(raw).tobytes()),v.sha(raw["depth"].tobytes()),v.sha(sem.tobytes()))
                 bad=[k for k,digest in zip(["rgb_sha","depth_sha","sem_sha"],digests) if digest!=f[k]]
                 if bad:mismatches.append(dict(t=t,sensors=bad))
@@ -108,4 +109,5 @@ if __name__=="__main__":
     v.cv2,v.np,v.hs,v.sem,v.requests,v.wire=cv2,np,hs,sem,requests,wire
     h.np,h.mn,h.geo,h.motion=np,mn,geo,motion
     cv2.setNumThreads(1);main(a)
+
 
