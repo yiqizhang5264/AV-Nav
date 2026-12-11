@@ -28,6 +28,7 @@ def run(out):
     import habitat
     import omegaconf
     from habitat.datasets import make_dataset
+    from habitat.config.default import patch_config
     reg=h.read(CASES);master=v.RESEARCH/'data/episode_master_index.csv'
     rows={r['episode_uid']:r for r in csv.DictReader(master.open(encoding='utf-8-sig'))}
     goals={(r['uid'],r['t']):r for r in h.read(FRAMES/'design.json')['cases']};out.mkdir(exist_ok=False)
@@ -47,6 +48,7 @@ def run(out):
         cfg.habitat.task.measurements={k:x for k,x in cfg.habitat.task.measurements.items() if k in ('distance_to_goal','success','spl','soft_spl','distance_to_goal_reward')}
         edited=set(cfg.habitat.task.measurements)
         if not {'distance_to_goal','success','spl'}<=edited or cfg.habitat.task.measurements.success.success_distance!=.1:raise ValueError('Official success geometry differs')
+        cfg=patch_config(cfg)
         dataset=make_dataset(cfg.habitat.dataset.type,config=cfg.habitat.dataset);ep=dataset.episodes[int(uid.split(':')[1])]
         with gzip.open(r['dataset_file'],'rt') as f:raw_ep=json.load(f)['episodes'][int(uid.split(':')[1])]
         if sha(json.dumps(raw_ep,sort_keys=True).encode())!=r['dataset_row_sha256'] or list(ep.start_position)!=raw_ep['start_position'] or list(ep.start_rotation)!=raw_ep['start_rotation'] or ep.object_category!=r['target_category'] or Path(ep.scene_id).name.split('.')[0]!=scene:raise ValueError('Historical source episode differs')
