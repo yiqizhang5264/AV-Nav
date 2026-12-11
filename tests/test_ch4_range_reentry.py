@@ -10,6 +10,8 @@ from ray_relay_observable import score
 from ray_tail_calibration import distribution, project_depth
 from ray_tail_reanalysis import inspect_rays
 from range_source_identity import equal_area_saturation
+from range_realized_views import end_projection
+from scipy.spatial.transform import Rotation
 
 
 class TestCensoredSurfaces(unittest.TestCase):
@@ -59,3 +61,14 @@ class TestCensoredSurfaces(unittest.TestCase):
                          dict(equal_inside=1, outside=0, paired_pixels=25))
         self.assertEqual(equal_area_saturation(mask, inner, 1.5-near),
                          dict(equal_inside=0, outside=1, paired_pixels=25))
+
+    def test_world_pose_reprojection_respects_native_eye_and_bearing(self):
+        identity=Rotation.identity()
+        args=(np.array([320]),np.array([240]),np.array([5.5]),identity,np.zeros(3))
+        x,y,z,valid=end_projection(*args,identity,np.array([0.,0.,-1.]))
+        self.assertTrue(valid[0])
+        self.assertEqual((x[0],y[0]),(320,240))
+        self.assertAlmostEqual(z[0],4.5)
+        x,_,_,valid=end_projection(*args,Rotation.from_euler("y",-30,degrees=True),np.zeros(3))
+        self.assertTrue(valid[0])
+        self.assertLess(x[0],320)
