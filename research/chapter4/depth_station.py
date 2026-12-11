@@ -58,10 +58,13 @@ def station(grid,K,qa,qb,st,obs_range):
                 intrinsic=t.Tensor(K.astype(np.float64)),extrinsic=t.Tensor(E.astype(np.float64)),width=640,height=480,
                 render_attributes=["depth","color"],depth_scale=1.,depth_min=.5,depth_max=5.,
                 weight_threshold=1.,trunc_voxel_multiplier=1.,range_map_down_factor=8)
-            first=grid.ray_cast(**kwargs)["depth"].numpy().squeeze().copy()
+            # Keep the TensorMap owner alive while copying its CPU view.
+            ray_result=grid.ray_cast(**kwargs)
+            first=ray_result["depth"].numpy().squeeze().copy()
             field=first
             for render_passes in range(2,6):
-                next_field=grid.ray_cast(**kwargs)["depth"].numpy().squeeze().copy()
+                ray_result=grid.ray_cast(**kwargs)
+                next_field=ray_result["depth"].numpy().squeeze().copy()
                 if np.array_equal(field,next_field):
                     field=next_field
                     break
