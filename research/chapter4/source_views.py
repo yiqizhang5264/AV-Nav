@@ -120,6 +120,7 @@ def rgb_only(obs):
 
 
 def plan_pose(sequence):
+    import numpy as np
     yaw, dx, dz = 0., 0., 0.
     for cmd in sequence:
         if cmd == 1:
@@ -131,6 +132,7 @@ def plan_pose(sequence):
 
 
 def view_plans(depth, mask, extended):
+    import numpy as np
     plans = dict(PLANS)
     if not extended:
         return plans
