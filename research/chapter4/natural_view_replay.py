@@ -1,4 +1,4 @@
-﻿"""Bind a normal policy trajectory to real RGB-D before counterfactual camera measurements."""
+"""Bind a normal policy trajectory to real RGB-D before counterfactual camera measurements."""
 import argparse
 import gzip
 import hashlib
@@ -112,8 +112,10 @@ def trial(a, man, attempt):
         ctl.update(hash_rows=audit,first_mismatch=first_error,candidate=candidate)
         v.dump(out/"binding.json",ctl)
         if candidate is None or candidate["pitch"] or candidate["action"] not in (1,2,3):
-            return dict(scene=row["scene"],row_index=row["row_index"],row_sha256=row["row_sha256"],category=row["category"],
+            empty=dict(scene=row["scene"],row_index=row["row_index"],row_sha256=row["row_sha256"],category=row["category"],
                         acquired=False,branches={},prefix=[],status="no_bound_eligible_cue" if candidate is None else "unsupported_gaze_or_action")
+            v.dump(out/"result.json",empty)
+            return empty
         # Replay in exact recorded order, reparsing all four sensor streams again at the selected instant.
         v.set_start(sim.get_agent(0),ep)
         for s in prefix[:candidate["t"]]:
@@ -166,7 +168,10 @@ if __name__=="__main__":
     cv2.setNumThreads(1)
     a.out.mkdir(parents=True,exist_ok=False)
     man=read(a.manifest)
-    v.dump(a.out/"protocol.json",dict(manifest_sha256=v.sha(a.manifest.read_bytes()),folds=["fit"],attempts=list(map(str,a.attempt)),
+    attempts=[read(p/"record.json") for p in a.attempt]
+    samples=[next(r for r in man["pilot"] if r["row_sha256"]==m["row_sha256"] and r["fold"]=="fit") for m in attempts]
+    v.check(len({r["row_sha256"] for r in samples})==len(samples),"Duplicate registered policy starts")
+    v.dump(a.out/"protocol.json",dict(samples=samples,extended=True,manifest_sha256=v.sha(a.manifest.read_bytes()),folds=["fit"],attempts=list(map(str,a.attempt)),
            code=subprocess.check_output(["git","-C",str(Path(__file__).parent),"rev-parse","HEAD"],text=True).strip(),
            criterion="First complete four-sensor-bound non-stair explore mode; XZ displacement >=0.5m, current and all prior Qwen calls absent, target box present; no GT use. Unsupported pitch or next action is a censored cue. Direct uses source-mask median 3D ray, nearest 30deg turn, then 0.25m. Ordinary uses exactly the recorded next action."))
     with (a.out/"outcomes.jsonl").open("x",buffering=1) as f:
