@@ -83,16 +83,28 @@ def assign_test_slots(group_counts, scene_quota, categories, seed):
     cat_slots = [(cat,j) for cat in categories for j in range(n//len(categories))]
     # Any cell can receive at most scene_quota assignments; do not exhaust rare bins.
     absent = 1 << 48
-    cost = [[int(rank(seed,"slot",scene,j,cat,k)[:8],16)
-             if group_counts[scene].get((cat,bucket),0) >= scene_quota else absent
-             for cat,k in cat_slots] for scene,j,bucket in slots]
+    options={}
+    for scene,j,wanted in slots:
+        for cat in categories:
+            feasible=[b for b in range(3) if group_counts[scene].get((cat,b),0)>=scene_quota]
+            if feasible:
+                options[(scene,j,cat)]=min(feasible,key=lambda b:(abs(b-wanted),b))
+    cost=[]
+    for scene,j,wanted in slots:
+        row=[]
+        for cat,k in cat_slots:
+            b=options.get((scene,j,cat))
+            row.append(abs(b-wanted)*(1<<40) + int(rank(seed,"slot",scene,j,cat,k)[:8],16)
+                       if b is not None else absent)
+        cost.append(row)
     rows,cols = linear_sum_assignment(cost)
     if len(rows) != n or any(cost[r][c] == absent for r,c in zip(rows,cols)):
         raise ValueError("Cannot meet the fixed scene/category/distance quotas")
     grouped = defaultdict(list)
     for r,c in zip(rows,cols):
         scene,j,bucket = slots[r]
-        grouped[scene].append((j,cat_slots[c][0],bucket))
+        cat=cat_slots[c][0]
+        grouped[scene].append((j,cat,options[(scene,j,cat)]))
     return grouped
 
 
@@ -166,7 +178,7 @@ def main():
                  code_revision=subprocess.check_output(["git","rev-parse","HEAD"],cwd=Path(__file__).parent,
                                                        text=True).strip(),host=platform.node(), queues={},
                  physical_split="All physical scan IDs are disjoint across queues. Historical discovery is never designated a held-out test. Original policy success or failure was not used by the registrar.",
-                 heldout_design="12 rows per frozen scene by default, categories equally represented overall, four per scene in each of three start-distance strata. Registered before any evaluation outputs. Mesh and semantic compatibility are diagnostics; rows remain in the denominator.")
+                 heldout_design="12 rows per frozen scene by default, equally many of each category overall. Target four per scene per start-distance bin; when infeasible, choose the closest feasible bin while preserving exact category and scene quotas. Registered before any evaluation outputs. Mesh and semantic compatibility are diagnostics; rows remain in the denominator.")
     for role,rows in queues.items():
         summary["queues"][role]=dict(episodes=len(rows),scenes=len(groups[role]),
             categories=Counter(r["category"] for r in rows),
