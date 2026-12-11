@@ -1,0 +1,91 @@
+{
+  "definition": "Additional diagnostic. Unique labeled mask majority at source and original accepted-mask IoU below 0.5. Check all 14 achieved physical camera positions for a >=0.8 box matched to this exact instance at IoU >=0.5. No additional search or threshold adjustment.",
+  "rows": [
+    {
+      "fold": "expanded_fit",
+      "scene": "1UnKg1rAb8A",
+      "index": 24525,
+      "cat": "chair",
+      "sid": 284,
+      "native_source_conf": 0.72607421875,
+      "iou": 0.42988584085874937,
+      "purity": 0.587153828252269,
+      "coverage": 0.6161172161172161,
+      "max_iou": {
+        "action": "right",
+        "cost": 1,
+        "confidence": 0.73583984375,
+        "iou": 0.4761768697764126,
+        "instance_visible_pixels": 7641
+      },
+      "best_same_iou05_conf": null,
+      "any_strong": false
+    },
+    {
+      "fold": "expanded_fit",
+      "scene": "wPLokgvCnuk",
+      "index": 11833,
+      "cat": "plant",
+      "sid": 27,
+      "native_source_conf": 0.428955078125,
+      "iou": 0.2364907819453274,
+      "purity": 0.5478645066273933,
+      "coverage": 0.2938388625592417,
+      "max_iou": {
+        "action": "diagonal_right",
+        "cost": 3,
+        "confidence": 0.402099609375,
+        "iou": 0.36899862825788754,
+        "instance_visible_pixels": 1226
+      },
+      "best_same_iou05_conf": null,
+      "any_strong": false
+    },
+    {
+      "fold": "expanded_fit",
+      "scene": "g7hUFVNac26",
+      "index": 26860,
+      "cat": "plant",
+      "sid": 101,
+      "native_source_conf": 0.490234375,
+      "iou": 0.26700251889168763,
+      "purity": 0.6575682382133995,
+      "coverage": 0.310122878876536,
+      "max_iou": {
+        "action": "ahead2_aim",
+        "cost": 2,
+        "confidence": 0.460693359375,
+        "iou": 0.3197215777262181,
+        "instance_visible_pixels": 1899
+      },
+      "best_same_iou05_conf": null,
+      "any_strong": false
+    },
+    {
+      "fold": "fresh_development",
+      "scene": "5biL7VEkByM",
+      "index": 39055,
+      "cat": "toilet",
+      "sid": 130,
+      "native_source_conf": 0.46240234375,
+      "iou": 0.46458923512747874,
+      "purity": 0.9085872576177285,
+      "coverage": 0.487369985141159,
+      "max_iou": {
+        "action": "right",
+        "cost": 1,
+        "confidence": 0.45556640625,
+        "iou": 0.8737446197991392,
+        "instance_visible_pixels": 640
+      },
+      "best_same_iou05_conf": {
+        "action": "right",
+        "cost": 1,
+        "confidence": 0.45556640625,
+        "iou": 0.8737446197991392,
+        "instance_visible_pixels": 640
+      },
+      "any_strong": false
+    }
+  ]
+}

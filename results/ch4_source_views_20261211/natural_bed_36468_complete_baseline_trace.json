@@ -1,0 +1,2864 @@
+{
+  "uid": "68788d3b09623db1ff010de10d0929047f6b7e4dc2dce06279668258c7668176",
+  "source_scene": "6imZUJGRUq4",
+  "category": "bed",
+  "row_index": 36468,
+  "n": 83,
+  "unique_cameras": 79,
+  "legal": [
+    212,
+    235,
+    492
+  ],
+  "rows": [
+    {
+      "t": 0,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rgb": "854e46ea89e3b4e3ba5dffafc6614a452be06985b2987fe7c497661e39ec9264",
+      "semantic": "8db03f1b4dc399b4cdf4945c9d03a0b2cfbdbe778fe36c9637c01c3efbc2fdf9",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 1511
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              298.99999618530273,
+              245.00000953674316,
+              347.00000762939453,
+              302.00002670288086
+            ],
+            "confidence": 0.296142578125
+          },
+          "mask_sha": "5074ab9d9c1c2510cb0ef41f6265013c7cbb92c4bab4ea47a2d1816016a930cf",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 1511,
+              "mask_iou": 0.5594405594405595,
+              "mask_purity": 0.9341825902335457,
+              "visible_coverage": 0.5823957643944407
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 1,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "109e52b23e38fddf0331abaef1f3bbd710733d5269ae9cb15eebaf256382cf43",
+      "semantic": "9b4838f9f5a4e783d2f3777ee5322a825b17fb1cce4cca14e4ad1d2df645ec2a",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 1406
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              534.0000152587891,
+              246.0000228881836,
+              597.0000076293945,
+              310.0000190734863
+            ],
+            "confidence": 0.29248046875
+          },
+          "mask_sha": "233d2fb6e92a9131a7264f0f52b41d73ba20a9d8515abab87e31282392626aef",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 1406,
+              "mask_iou": 0.4034354688950789,
+              "mask_purity": 0.5374149659863946,
+              "visible_coverage": 0.6180654338549075
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 2,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "ebc773d800a8c9c7275d779367578afb8af1bdcbb7403611fb33c7d8d93bccc2",
+      "semantic": "bb9738b4b00d194766e282223ba1b78378952a2b70d7a6f4aba8ddfcfe1195c2",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 3,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "4d8a6255677583c0da6fd766362404bc21baf8c8a09f0be72c631b9e63b6e00d",
+      "semantic": "6f32b042b83c32b5b66f7d80791ae2ce6e4b6cc35d2c7b26c049476d5e29ccf9",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 4,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "ebfda722e85a873ed1091683a14b933c78e2d8a09bb992a6b50a05bccc10bef4",
+      "semantic": "4689d78ea00f840ebd76b0e471be3757c40b5a9a67eb4f4f2bc9476acabbdccf",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 5,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "8cd3322d27f772229b62d8645b587e47083c80b3575150a6a81115abb3b3a875",
+      "semantic": "8c82445f451bc93526cfab1d64f5f736d955de840c60b5a2e443bc09eddd0a06",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 6,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "a32506b6c12e41fca48c965605e5d44445e62876406da10f51a08a83d04456cc",
+      "semantic": "f181ff8dfb752d51636fdb233592c17eaea05f1f06201207aee9d0be0c5def92",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 7,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "e8f877e25b4d9157b813687b2b809670bfc1cc656fb21678020974caa9d7b6e2",
+      "semantic": "dfe6305bdeefe1045b6ed9420cd087530d83cec6481ce5d9ed93881e440dad73",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 8,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "e5e06dd0458e8e97489a9e14f9da54fa2842e0875503f00b555f4232985a24fc",
+      "semantic": "5ab8f6d02faf08ac0c977e2ecceb1a1ef530908a8f24c46bcab9f430fe9a1c5e",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 9,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "d8c7f7d8bf570b8393748e8949963976523356a8aa9d779253bf5feaccae1189",
+      "semantic": "9c04993409f649e02a9948340911e0dcb4330bbadf0a4d0c069d4b1b9103bc69",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 10,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "fac9af9b15733285cdd17a4f428a2f78d14fadfd0413863d2d161c9189834d11",
+      "semantic": "d06b76371284061cb3feb488ab4485162a12564921164267068034f32d04e106",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 7
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 11,
+      "mode": "initialize",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "c9c514e44a0e41977f9447f3c6d6c08d953c6fa2fd4ba678dca8ab6a8313eab9",
+      "semantic": "86cd8adc8c9b7d9e49417e7ea02628de73402cf533fa8acfba13f8abc162643f",
+      "legal_visible": {
+        "212": 0,
+        "235": 1,
+        "492": 2037
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 12,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "563661b413bba11db1d67d3fdebea9f5200eadc88c409453195105290baf6040",
+      "semantic": "324d65c6348f955b0aa3230e53a988f376546bf9aa85ebf781633e474ca94f75",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 1511
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              298.99999618530273,
+              245.00000953674316,
+              347.00000762939453,
+              302.00002670288086
+            ],
+            "confidence": 0.29736328125
+          },
+          "mask_sha": "f6c1efccbd9b2622909f2ce414135fc8ddd5b25d67b04741d6877f37c8eb8b5b",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 1511,
+              "mask_iou": 0.5590851334180432,
+              "mask_purity": 0.9331919406150583,
+              "visible_coverage": 0.5823957643944407
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 13,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "109e52b23e38fddf0331abaef1f3bbd710733d5269ae9cb15eebaf256382cf43",
+      "semantic": "9b4838f9f5a4e783d2f3777ee5322a825b17fb1cce4cca14e4ad1d2df645ec2a",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 1406
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              534.0000152587891,
+              246.0000228881836,
+              597.0000076293945,
+              310.0000190734863
+            ],
+            "confidence": 0.29248046875
+          },
+          "mask_sha": "233d2fb6e92a9131a7264f0f52b41d73ba20a9d8515abab87e31282392626aef",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 1406,
+              "mask_iou": 0.4034354688950789,
+              "mask_purity": 0.5374149659863946,
+              "visible_coverage": 0.6180654338549075
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 14,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        0.0,
+        -3.5762786865234375e-06,
+        -0.0
+      ],
+      "rgb": "ebc773d800a8c9c7275d779367578afb8af1bdcbb7403611fb33c7d8d93bccc2",
+      "semantic": "bb9738b4b00d194766e282223ba1b78378952a2b70d7a6f4aba8ddfcfe1195c2",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 15,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        -0.21650627255439758,
+        -3.5762786865234375e-06,
+        -0.12499991804361343
+      ],
+      "rgb": "cf1a4a5cb3b30b2eba3c7e770f6eb93a1852c9d5f0d2c2ce5a663ab87aa136fd",
+      "semantic": "a9a1e2e5a33fa0bf46ed6742e472b7824a06fd20b2aa9069eb68bc2d2d89d12a",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              54.000000953674316,
+              248.00002098083496,
+              220.0,
+              294.0000057220459
+            ],
+            "confidence": 0.379150390625
+          },
+          "mask_sha": "3cb4a16f85b8539b322fa43ca8759332cd8874e7faa7bbcacfc7ca55650ad8ce",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 16,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        -0.43301254510879517,
+        -3.5762786865234375e-06,
+        -0.24999983608722687
+      ],
+      "rgb": "25a04847d06b8295735c3154d796a69474bbba3c83882a2de6741b55a267edb1",
+      "semantic": "82c7eb79cf8204c325cc1063aa369575fcdfa2b93046a0fcb213ae301f4727c2",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 17,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        -0.6495188474655151,
+        -3.5762786865234375e-06,
+        -0.3749997615814209
+      ],
+      "rgb": "e8f2d01b8902f959971c3f94c4431c178cdbc4e5ef7da2982ed7dc034fda4429",
+      "semantic": "9b6e1c5b6b5a193bcf5d3badc7a5a22defc82fca3efef6648a30d0d610f4314c",
+      "legal_visible": {
+        "212": 1,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 18,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        -0.8660250902175903,
+        -3.5762786865234375e-06,
+        -0.49999967217445374
+      ],
+      "rgb": "1dd9894d21fc377bb00cc8a31604db7d21fc39920cdf92ec7a3afb4c18066574",
+      "semantic": "5af8a6391e8acb1c35b7103699fc63b288f31fd434c7f5ec764f2e31193ddd60",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 19,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        -0.8660250902175903,
+        -3.5762786865234375e-06,
+        -0.49999967217445374
+      ],
+      "rgb": "e5de0287dd2962cb87628da005fa08292f0c5ed102fa4b0f2a06c17ea2e2eba5",
+      "semantic": "7d030ba777946a496711fb0d6315fad9e25c688948319b8da5a0206fe97bd7ad",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              218.0000114440918,
+              264.0000057220459,
+              412.00000762939453,
+              301.00001335144043
+            ],
+            "confidence": 0.319091796875
+          },
+          "mask_sha": "bb56d61c051d64182b0c1800f79dcc18b68de102404fffe0620a34ae153b9876",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 20,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        -0.8660250902175903,
+        -3.5762786865234375e-06,
+        -0.49999967217445374
+      ],
+      "rgb": "9f2e63a4c9795e33f2a4f5eaac1ecf05072e48ec6a497045fb3e1ae69da81e99",
+      "semantic": "9ede9f17531a3b37c16a4ac50e3ccbcbae2ee964ba5b2f2b00e629ec19f4ae14",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              441.0000228881836,
+              252.0000171661377,
+              640.0,
+              305.00000953674316
+            ],
+            "confidence": 0.427001953125
+          },
+          "mask_sha": "89519b61e598d72dea1c128beda13095238edbf09749167fd8a5749dd167a9b9",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            }
+          ]
+        },
+        {
+          "box": {
+            "xyxy": [
+              442.00000762939453,
+              251.00000381469727,
+              640.0,
+              388.0000305175781
+            ],
+            "confidence": 0.273193359375
+          },
+          "mask_sha": "dbbab3f9a68dde0d82467aafd8de5f60434c096174f6f96d40576fd7dc04f635",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 21,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        -0.8660250902175903,
+        -3.5762786865234375e-06,
+        -0.49999967217445374
+      ],
+      "rgb": "7bfa1d588a77043189b969015401e0c6133be11822d66dee225a24329654cc9e",
+      "semantic": "fc35219a51c7068ce4270e3462a024dbb995d90034bd61aa7f9969aede3472ce",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 22,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        -0.8660250902175903,
+        -3.5762786865234375e-06,
+        -0.49999967217445374
+      ],
+      "rgb": "a4bdc17df33a3fee1a82bcbb0ff19cc36fab2ce98ee8e7557d363164b732d323",
+      "semantic": "557fe5d3f8d11c923eedcc070a306ddc5aa3729f4e5624cd22d43647fc7fb99c",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 23,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        -0.8660250902175903,
+        -3.5762786865234375e-06,
+        -0.49999967217445374
+      ],
+      "rgb": "c3a5db03e968a660eb8d9ae79f7135f28484846193b2b0812c15480b57d75ac4",
+      "semantic": "33975b671fd0c0d5b0701452cbfe2328eaa23647d6a255701cb9d8bdb1188dfd",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              499.00001525878906,
+              344.00001525878906,
+              626.0000228881836,
+              479.00001525878906
+            ],
+            "confidence": 0.52490234375
+          },
+          "mask_sha": "f97e2d23bd34d0d158843c50ead673fab087a4d584ad16bece93fc5da35d0dc1",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 24,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        -0.7410251498222351,
+        -3.5762786865234375e-06,
+        -0.28349339962005615
+      ],
+      "rgb": "c8976de00eb33e66219459b17ac2b8c72e8dfbdb86368b0a19944542d414514f",
+      "semantic": "8cdd80bdf402a7661ac0d72d3c2edd45cdf6fe465324a0c34edbaf666ddba4bf",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              517.0000076293945,
+              355.0000190734863,
+              640.0,
+              479.00001525878906
+            ],
+            "confidence": 0.45361328125
+          },
+          "mask_sha": "b2c0ff76f27fbd09ea030d39319cb9d0d8ba58319fc729aa1a9cce3dd0dc9c79",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 25,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        -0.7410251498222351,
+        -3.5762786865234375e-06,
+        -0.28349339962005615
+      ],
+      "rgb": "1cd6689eb9b1ee41373878cac47119aece1abf436c4c4be436c688de45765eca",
+      "semantic": "144fec77e55d3afb435faab30a032af46c68f12b4ea9300860e61ed728765d80",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 26,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        -0.5245187878608704,
+        -3.5762786865234375e-06,
+        -0.1584935188293457
+      ],
+      "rgb": "b21439512ba44a88da2e129c05f3d11a29a7e068915e2f6eb8183abb04bed43d",
+      "semantic": "fd5368e061a0db3afdfd7ac29539dcb9bc2728754b4e84bfefa80e81c2e10f69",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 27,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        -0.3080124855041504,
+        -3.5762786865234375e-06,
+        -0.03349360078573227
+      ],
+      "rgb": "636cd158c670299eb5c01643ba6e5dee3dca05413cd8fa1c4bf0a4f3e64e8b3a",
+      "semantic": "ba228844ee5bfd4d629cd97e2182c08456ad888bab6b7d3e5386637a33b7156a",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 28,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        -0.3080124855041504,
+        -3.5762786865234375e-06,
+        -0.03349360078573227
+      ],
+      "rgb": "f4477a94a55d2f3eb608a4159306a9c6965a369af62294f2a76334f1bb23ee26",
+      "semantic": "68494cd996bf1f7af47d6c9a5eb04ce6bf25404005632b8740d1e29e2c3c1d9f",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 29,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        -0.058012500405311584,
+        -3.5762786865234375e-06,
+        -0.03349363058805466
+      ],
+      "rgb": "65dbf19efc628bca0c22cdc0e867cb000f515d985ba7c6ec009b4598aa4af6ba",
+      "semantic": "15d65ee8744257b83a118936109ad913e9c2a8a01024d614210a063030ef7615",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 30,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        0.19198748469352722,
+        -3.5762786865234375e-06,
+        -0.033493660390377045
+      ],
+      "rgb": "019c37ed47db5208279f0193c7b63bee36bb94a74e20acdf29d5b62308001d13",
+      "semantic": "8974b02c2799c6c55d62b3cdc96630a3a5ad8224efb5511fcc5fbea07c2125eb",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 31,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        0.4419874846935272,
+        -3.5762786865234375e-06,
+        -0.03349369391798973
+      ],
+      "rgb": "467875f3f3e763ff14b6b0fa014f680df79f3d4722dd865862b49e88b661b309",
+      "semantic": "766d4607f6df0276bccecfbb324f56543b33efcd59ea23494f1c1fc81a2ee0f2",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 32,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        0.6919874548912048,
+        -3.5762786865234375e-06,
+        -0.03349372372031212
+      ],
+      "rgb": "57e97daf68e1a5cba6bba190feb5496eb1ab928ae221b1651ad377813463339a",
+      "semantic": "872263ea60aeb42176a59ab4cb8080e420465f8ee5cf9757ee28ea25a04f5b53",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 33,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        0.9419874548912048,
+        -3.5762786865234375e-06,
+        -0.033493757247924805
+      ],
+      "rgb": "f2dba0560a40c7eee3d64c313e90eecb0cb2f98045f3da24c7d99b09af12593b",
+      "semantic": "51491e250036e4e6948e3e968f9b85c132118432c098d0e88bdf9006f6781825",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 34,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        1.19198739528656,
+        -3.5762786865234375e-06,
+        -0.03349378705024719
+      ],
+      "rgb": "059922a377eea4a0c03593cbe0bbbdbce2f455a321c7f103d5c88c2a448fbea8",
+      "semantic": "a0d7f2b96bc2e9f190924e037c8983514b8632020078c3b45bc10f6aca95906a",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 35,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        1.44198739528656,
+        -3.5762786865234375e-06,
+        -0.03349381685256958
+      ],
+      "rgb": "ee142e3fd2c01a225020001df7320edecf453d8dc6047614f596ec82bbee383f",
+      "semantic": "a88624336543b39ffb5bbffa82b94329c8e7c7c8335defa51005e4ae10a615de",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 36,
+      "mode": "explore",
+      "action": 3,
+      "gps": [
+        1.69198739528656,
+        -3.5762786865234375e-06,
+        -0.033493850380182266
+      ],
+      "rgb": "f7b42111b0757b9b03c81b3a256f4e0423575a9fe17895129ba1222638824648",
+      "semantic": "9012e6087d94521963ce3ad4c0fa9521afd8360de0555c68416c588e32819f91",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 37,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        1.69198739528656,
+        -3.5762786865234375e-06,
+        -0.033493850380182266
+      ],
+      "rgb": "6942570babe436b78949f41979f710a3eaa76a327fff6084d87d07ec2fb63a95",
+      "semantic": "22905b057c2826ec823b07057e41db86351e5b48e4eac2b1fbaf5f49a25c2684",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 38,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        1.69198739528656,
+        -3.5762786865234375e-06,
+        -0.033493850380182266
+      ],
+      "rgb": "f7b42111b0757b9b03c81b3a256f4e0423575a9fe17895129ba1222638824648",
+      "semantic": "9012e6087d94521963ce3ad4c0fa9521afd8360de0555c68416c588e32819f91",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 39,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        1.94198739528656,
+        -3.5762786865234375e-06,
+        -0.033493880182504654
+      ],
+      "rgb": "cd6e13010153b133c20016a02c0ccaa9105b7ebaac1ca7e66c332d4dd3ac8fdd",
+      "semantic": "b8d5156c095b2237438992c6c069b194b6051c85ebe5c4bc2fb1385ad168ee59",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 40,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        2.1919872760772705,
+        -3.5762786865234375e-06,
+        -0.03349390998482704
+      ],
+      "rgb": "65669cfbe8e7d528b2a75a0c954c9c1bc4a783c7c4d4c7e4500b20a7934edbcd",
+      "semantic": "682055f92268495cb685350d3495288c1e3b24d6b50a81c1dcc0ed6b82ba0f8c",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 41,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        2.4419872760772705,
+        -3.5762786865234375e-06,
+        -0.03349394351243973
+      ],
+      "rgb": "503d907e2dcf77fb4d618838efa3f03686c6c94fd7299bce4285b661b1015d35",
+      "semantic": "85f8ea79deb47e14d1f28e669ed81ec79659c4bf76e7a50883cc50f3765e72af",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 42,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        2.4419872760772705,
+        -3.5762786865234375e-06,
+        -0.03349394351243973
+      ],
+      "rgb": "9916476c2b440aba1905eaa7c7df34b0222b962316468e5662ddc59bae041c43",
+      "semantic": "a25bd28c7b3520167ec217c8ea8c461f797be0fc4ace0fd8685a85680c6540f7",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 43,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        2.658493757247925,
+        -3.5762786865234375e-06,
+        -0.1584939807653427
+      ],
+      "rgb": "39aa39416339b789625dac92272754b101e4694d6bde0718b5918f5f534947a1",
+      "semantic": "e7394b9a14d13646a090f74665ac6813ebda00f991b5d5ce230e105e516aa54e",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 44,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        2.875000476837158,
+        -3.5762786865234375e-06,
+        -0.2834939956665039
+      ],
+      "rgb": "fb4571bf8d53151ace59eaf5ae8549f71eedd337c5d15d01635ccb44ab0ba176",
+      "semantic": "14d9eab81881323d334208daf70a46c4ae3174f0760d090139b1bdc7d83d6749",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              0.0,
+              325.0000190734863,
+              27.000000476837158,
+              429.0000343322754
+            ],
+            "confidence": 0.666015625
+          },
+          "mask_sha": "cbb00f4d481d1f2a90a864dffdd2048a2de0f51edf5fd47058b3396186a76041",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 45,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        3.0915069580078125,
+        -3.5762786865234375e-06,
+        -0.4084940254688263
+      ],
+      "rgb": "e341932371685e8cad56a016284fbcc1dca53075962a87ba72a862fd20a0831e",
+      "semantic": "4bdf33e0a96acd664ca22e60f85895fce96c999a140eadeaa0f285bda97a825a",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 46,
+      "mode": "explore",
+      "action": 3,
+      "gps": [
+        3.0915069580078125,
+        -3.5762786865234375e-06,
+        -0.4084940254688263
+      ],
+      "rgb": "83dd4fca09ab9f0068b534f27703d8474141ffcbd421477126a140365fde6663",
+      "semantic": "86b490b19ea35d5099b006d5c6d90cd5e0a4c9aa77a91c27a6df83215d9addf4",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 1119
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              0.0,
+              311.00000381469727,
+              185.0,
+              478.0000305175781
+            ],
+            "confidence": 0.37841796875
+          },
+          "mask_sha": "9f6a7b98870c7b61abdb41b4b12ebabf9cfe9cd63c16d5e34ecea65987412fd6",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 1119,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0.0
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 47,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        3.0915069580078125,
+        -3.5762786865234375e-06,
+        -0.4084940254688263
+      ],
+      "rgb": "2f3506a4173dcdf092682c4c35bdd164a87c974aa0137ca19583fe0efaca8430",
+      "semantic": "4bdf33e0a96acd664ca22e60f85895fce96c999a140eadeaa0f285bda97a825a",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 48,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        3.308013439178467,
+        -3.5762786865234375e-06,
+        -0.5334940552711487
+      ],
+      "rgb": "bec58ceedfa755787a1f21a9ba231d34b3f9084f4bfeac3c1f4c07f2cda70213",
+      "semantic": "3a145c80910f8c12e9c4670203d1e0edfc94cbc2171b42f2e450437fdd415030",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 49,
+      "mode": "explore",
+      "action": 1,
+      "gps": [
+        3.308013439178467,
+        -3.5762786865234375e-06,
+        -0.5334940552711487
+      ],
+      "rgb": "5b0ac1e65a484f46a493a44e901ee9c0b00deb3fe378f6a3c71de214cdeb164c",
+      "semantic": "23c23b250452563b2799d30d7c0079857dbe0584216f57100561a312e788b934",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 50,
+      "mode": "explore",
+      "action": 2,
+      "gps": [
+        3.433013439178467,
+        -3.5762786865234375e-06,
+        -0.7500004172325134
+      ],
+      "rgb": "c8f63e9348674c1c7cdbef230d003f3900fce93bc39171c89e811c684b07a1ca",
+      "semantic": "fc367348822bc435cf50a1bc36ce233cede45c55d167fff2e40e06eef819a23c",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 51,
+      "mode": "navigate",
+      "action": 3,
+      "gps": [
+        3.433013439178467,
+        -3.5762786865234375e-06,
+        -0.7500004172325134
+      ],
+      "rgb": "33ed059d33d3fae927f70df89914f2e0e6082324ebd3f8f9cda39902715ae881",
+      "semantic": "055d0bc319cc516dfd96df122073975fa38d64203fc6dbf5c019e14d2436496d",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 10237
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              39.000000953674316,
+              238.00001621246338,
+              237.00000762939453,
+              316.00001335144043
+            ],
+            "confidence": 0.87646484375
+          },
+          "mask_sha": "b762b0e3df24fc9b3284171cf4f2cecd685b9386721e3596ba85ea8952675985",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 10237,
+              "mask_iou": 0.8697048069205386,
+              "mask_purity": 0.9090231170768084,
+              "visible_coverage": 0.9526228387222819
+            }
+          ],
+          "same_qwen_request": [
+            true
+          ]
+        }
+      ],
+      "qwen": [
+        {
+          "t": 51,
+          "request": "6e8e09e6e5a561ef9d34741332fbb761cf42f4c8d5f4e79ab744f01a1588cf17",
+          "occurrence": 0,
+          "seed": 679910793,
+          "model": "Qwen/Qwen3.5-9B",
+          "answer_sha256": "38739a976137ffb43beeea9f71e21a3e92936cbfe9df84cbdf28b5425368434b",
+          "elapsed_s": 2.211672903969884
+        }
+      ]
+    },
+    {
+      "t": 52,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.433013439178467,
+        -3.5762786865234375e-06,
+        -0.7500004172325134
+      ],
+      "rgb": "74bc6f5bcef7289dffde34be9dfe323a5698ced0a5121f6aa5729b001641e928",
+      "semantic": "fc367348822bc435cf50a1bc36ce233cede45c55d167fff2e40e06eef819a23c",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 53,
+      "mode": "navigate",
+      "action": 3,
+      "gps": [
+        3.434321880340576,
+        -3.5762786865234375e-06,
+        -0.7522662878036499
+      ],
+      "rgb": "4d50054ebd857852cbcf65cda065b2d52e5975ffe371b9798181cb6947685198",
+      "semantic": "6e53aecf525f139294a930e2d565ca4f13f64a24457925ac1ebf90b6db838ac0",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 54,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.434321880340576,
+        -3.5762786865234375e-06,
+        -0.7522662878036499
+      ],
+      "rgb": "70a7836ecaa6755461e85c0cd460a3ab9cd846de518ebb8e6f9574a4bd613494",
+      "semantic": "df2bebab7e8573d0bd3278a23fe2c9a0cf7bc7fdf9c6f7089c1ca5032dbfc79b",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 55,
+      "mode": "navigate",
+      "action": 3,
+      "gps": [
+        3.434321880340576,
+        -3.5762786865234375e-06,
+        -0.7522662878036499
+      ],
+      "rgb": "70a7836ecaa6755461e85c0cd460a3ab9cd846de518ebb8e6f9574a4bd613494",
+      "semantic": "df2bebab7e8573d0bd3278a23fe2c9a0cf7bc7fdf9c6f7089c1ca5032dbfc79b",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 56,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.434321880340576,
+        -3.5762786865234375e-06,
+        -0.7522662878036499
+      ],
+      "rgb": "1d315eddf20edb1b512cd1de7b1c9843779cddddcec5d16bed9c04028a0f5c54",
+      "semantic": "b37a4ba1d93641350d1900a2f7fa6adf676d76c9a9767a15400bb48591ca5159",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 57,
+      "mode": "navigate",
+      "action": 2,
+      "gps": [
+        3.684321641921997,
+        -3.5762786865234375e-06,
+        -0.7522663474082947
+      ],
+      "rgb": "8cf06788392042b222d9c6030fee875110aab022e044e19da342f0c6a43d5dee",
+      "semantic": "8f849707dc655b5c0804a2b4f8dfd11ff9339c5322fc6b3a05b6986b77ba7b24",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 58,
+      "mode": "navigate",
+      "action": 2,
+      "gps": [
+        3.684321641921997,
+        -3.5762786865234375e-06,
+        -0.7522663474082947
+      ],
+      "rgb": "2c161b954b7562cd835e2b31b047ef58e69a0ce5aaeb807a2a295fe808ee74a0",
+      "semantic": "561b292091480ad8918be2dc0882df5bfec4225016375e55c3f1a809f85acd02",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 59,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.684321641921997,
+        -3.5762786865234375e-06,
+        -0.7522663474082947
+      ],
+      "rgb": "36ef80f7b1818b2150a322ed2b01582fa3cb9abc7d42b35f9cacbf4301cdd8c1",
+      "semantic": "49540518c9ccc22d4f0e61b6946a522974aefbf86f7e1052d82048b7ddb26c7f",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 60,
+      "mode": "navigate",
+      "action": 2,
+      "gps": [
+        3.809321880340576,
+        -3.5762786865234375e-06,
+        -0.9687727093696594
+      ],
+      "rgb": "de56e2f95fdbefcd77bf9602a2cb4dfd20939b34f4f0e2ee1f9b99cf958387c6",
+      "semantic": "b497596713225e40cdaad1f652f88c329f9d4d680cec27239ae9163bdf5e1b52",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 0
+      },
+      "detections": [],
+      "qwen": []
+    },
+    {
+      "t": 61,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.809321880340576,
+        -3.5762786865234375e-06,
+        -0.9687727093696594
+      ],
+      "rgb": "5b5ae4b411249c20b54c040daf7f37fa465f3e8ee2d66c04c508c7e3d4606b2c",
+      "semantic": "0d9509ef42485a4263fe559bab817958bd8d88df2f05d683584bd178bcb66dca",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 12302
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              0.0,
+              237.0000171661377,
+              203.0000114440918,
+              323.00002098083496
+            ],
+            "confidence": 0.880859375
+          },
+          "mask_sha": "735a9f1ce80c6f4302d614804f97fc6efc6ac8d4fcacb84c86755ecd0a75f520",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 12302,
+              "mask_iou": 0.8618627597548213,
+              "mask_purity": 0.9146438204029828,
+              "visible_coverage": 0.9372459762640221
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 62,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.809321880340576,
+        -3.5762786865234375e-06,
+        -1.2187726497650146
+      ],
+      "rgb": "76ada98c653fe80e67e20ca626dd80fcb026a0886ca9a6ee5d461543c7083622",
+      "semantic": "6a0786d121c452bdb69ebaf47c9e1b63811a1fdf41d206e779fc3b8108c50776",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 13718
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              0.0,
+              237.0000171661377,
+              197.00000762939453,
+              328.0000305175781
+            ],
+            "confidence": 0.896484375
+          },
+          "mask_sha": "eda053d613e19d49b63b98657bc8b5ba34a479d33fdabb0a7c68b42b6dd9e759",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 13718,
+              "mask_iou": 0.8829166945915153,
+              "mask_purity": 0.916324685261181,
+              "visible_coverage": 0.9603440734800991
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 63,
+      "mode": "navigate",
+      "action": 2,
+      "gps": [
+        3.8093221187591553,
+        -3.5762786865234375e-06,
+        -1.4687727689743042
+      ],
+      "rgb": "de4d3372bcf2183b5c6d1fad811d4d298f72b7b8d28e9adc47c5449d9679279e",
+      "semantic": "bc46581c2481de5c972d5fc809360e12b92b940fd3c1584666d59caaee6d76f9",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 14536
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              0.0,
+              238.00001621246338,
+              190.0,
+              337.00000762939453
+            ],
+            "confidence": 0.89599609375
+          },
+          "mask_sha": "8ccffb04ad0048ae960d746ef26e1c4727bdb11407edc416eb9c8cfcb74e2f15",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 14536,
+              "mask_iou": 0.879909222719536,
+              "mask_purity": 0.9131828590121034,
+              "visible_coverage": 0.9602366538249862
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 64,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.8093221187591553,
+        -3.5762786865234375e-06,
+        -1.4687727689743042
+      ],
+      "rgb": "171c5b7a6a1bf3bb1e2288aef70d3ea5574bd8c695a10678bfae61351beb734e",
+      "semantic": "fa7e5761dc722e2d0f30a6bd0ae93321ef218511392a7050123ad30e8d7177d3",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 10486
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              226.00000381469727,
+              238.00001621246338,
+              412.99999237060547,
+              322.00000762939453
+            ],
+            "confidence": 0.90185546875
+          },
+          "mask_sha": "2bec90d3d4e06e35a25732d7d296515ae8116da69cd106a6be122a33e3abf323",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 10486,
+              "mask_iou": 0.8514454893765239,
+              "mask_purity": 0.9073867854491463,
+              "visible_coverage": 0.9324814037764638
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 65,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.684321880340576,
+        -3.5762786865234375e-06,
+        -1.6852788925170898
+      ],
+      "rgb": "3e32d0841769cdcec3f6051f65f006078bce934b3e0b58813e5a51216b01ae67",
+      "semantic": "7e14c6dc0ac59e577ad936fe5cd1170f83a49a30063c99017b8073ee5733dbc1",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 11715
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              215.0,
+              237.0000171661377,
+              419.00001525878906,
+              327.0000171661377
+            ],
+            "confidence": 0.89208984375
+          },
+          "mask_sha": "6f70cbd0fa4b3fb4a41fd06782fe7b6d1388be6df3ce17e47f73f54b58aba32a",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 11715,
+              "mask_iou": 0.8846063454759107,
+              "mask_purity": 0.9149246475449684,
+              "visible_coverage": 0.9638924455825865
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 66,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.5593221187591553,
+        -3.5762786865234375e-06,
+        -1.9017852544784546
+      ],
+      "rgb": "1bafacddbe38118f0656ed3e6fbaec3f868e0fb1a2bc3d38bc59570af4975fcf",
+      "semantic": "7642399c0e0e149b4694d765cb16d109b17ab5534918597239fc120d1ea217e5",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 13162
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              213.0000114440918,
+              238.00001621246338,
+              425.0,
+              332.00002670288086
+            ],
+            "confidence": 0.9140625
+          },
+          "mask_sha": "fb63a48e7665a87176d1883f968358c30ebadfa1b5f45c0b5a2abaeeb67926a5",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 13162,
+              "mask_iou": 0.8528608445969605,
+              "mask_purity": 0.915983452425724,
+              "visible_coverage": 0.9252393253304969
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 67,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.4343223571777344,
+        -3.5762786865234375e-06,
+        -2.1182916164398193
+      ],
+      "rgb": "d5e2854f63e2966814c6aac73980d5c49dd08b9c9d5b7027fd0fa7ed679b7cc3",
+      "semantic": "6361db21e1a66684b80bb8d4eb18f9393828583df9d7706374967cd8d0bf7456",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 14886
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              210.0,
+              238.00001621246338,
+              431.0000228881836,
+              337.00000762939453
+            ],
+            "confidence": 0.91552734375
+          },
+          "mask_sha": "4c89c76ec4b722eff9c47246ba34ebfd02467e9ab909b172f7a144875d9aa8fd",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 14886,
+              "mask_iou": 0.8991069732091963,
+              "mask_purity": 0.9401947148817803,
+              "visible_coverage": 0.9536477226924627
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 68,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.3093225955963135,
+        -3.5762786865234375e-06,
+        -2.3347978591918945
+      ],
+      "rgb": "df096a548ad4c3049beb5e7e8910d07018ef4378071f43fc407c998ad4b8b9a2",
+      "semantic": "b20abe5e9b72299a5f869778c012a58b905d54684a6247f430b808904fe3fbfa",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 16948
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              203.0000114440918,
+              238.00001621246338,
+              439.00001525878906,
+              344.00001525878906
+            ],
+            "confidence": 0.9169921875
+          },
+          "mask_sha": "5b7a323690dee89f5e0203b715aad3c2dd5e879e42ffc4cd9f4393713c452892",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 16948,
+              "mask_iou": 0.9279765665383952,
+              "mask_purity": 0.9721419975932611,
+              "visible_coverage": 0.9533278262921878
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 69,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.1843225955963135,
+        -3.5762786865234375e-06,
+        -2.551304340362549
+      ],
+      "rgb": "26b0cbb365b6f56132f1dbb85c0cbcaea1c8f9c845be82764b3b617b0c1d3dd8",
+      "semantic": "c17f399553c56094e7851b696acccd8dc649c76e8c45f512edbd47da0f55c2e4",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 19404
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              196.00000381469727,
+              238.00001621246338,
+              447.00000762939453,
+              351.0000228881836
+            ],
+            "confidence": 0.919921875
+          },
+          "mask_sha": "61fdb8c6a508f08c23e925fec60154cbe008a00e6558499eb54c70dc91f43784",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 19404,
+              "mask_iou": 0.940327633133056,
+              "mask_purity": 0.9962459194776931,
+              "visible_coverage": 0.9436714079571222
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 70,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        3.0593228340148926,
+        -3.5762786865234375e-06,
+        -2.767810583114624
+      ],
+      "rgb": "18a566f758c237460b5b1e80d1898b6c11b3b35273a7fe5af0cbd30c314ed9c6",
+      "semantic": "1ee0a39b7867faa1b9e1c6714c26bcc839b0cca4144b6e7ff88e58cd61e6af2e",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 22418
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              188.0000114440918,
+              237.0000171661377,
+              459.00001525878906,
+              362.00002670288086
+            ],
+            "confidence": 0.93017578125
+          },
+          "mask_sha": "75c6c3b0bb6b0591ebd37db43c379154fdfd83eb7b100da87a6308ccd7fae4e7",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 22418,
+              "mask_iou": 0.8887427669647554,
+              "mask_purity": 0.9809367137604026,
+              "visible_coverage": 0.904362565795343
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 71,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        2.9343230724334717,
+        -3.5762786865234375e-06,
+        -2.984316825866699
+      ],
+      "rgb": "d6a40ecf7fd34eac5d55946058ccbf35b1086c4d38aefd5edd2cb25e36e9a529",
+      "semantic": "7b818efdcafb6bcb89cfaa90f772958b6f86d9c82805a090386c3e95e11808af",
+      "legal_visible": {
+        "212": 0,
+        "235": 1,
+        "492": 26235
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              178.0000114440918,
+              237.0000171661377,
+              469.00001525878906,
+              371.00003242492676
+            ],
+            "confidence": 0.92529296875
+          },
+          "mask_sha": "96b2c72f5e6f0b5fda30dba6748e1dc3e90b1f2b7ba3f2021296e276f8bd080d",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 1,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0.0
+            },
+            {
+              "instance": 492,
+              "pixels": 26235,
+              "mask_iou": 0.6658123845776956,
+              "mask_purity": 0.9834112669784012,
+              "visible_coverage": 0.6733752620545074
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 72,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        2.8093230724334717,
+        -3.5762786865234375e-06,
+        -3.2008233070373535
+      ],
+      "rgb": "8a43076c4e4104f45316dd95cfb1a92e91483d5aa6d4beb98155d22337fad8e1",
+      "semantic": "e9d917cef869d342ccbbe3dbcbc9614072f5b795d8c63ead8d9684b5dc7919dc",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 31098
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              165.0,
+              236.000018119812,
+              485.0,
+              385.0000190734863
+            ],
+            "confidence": 0.92236328125
+          },
+          "mask_sha": "85151a7de5d087bfcfb520f6994e27ce8dcc2f76d323c28836cae2c0ce8c249e",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 31098,
+              "mask_iou": 0.6746277223302828,
+              "mask_purity": 0.9877217553688142,
+              "visible_coverage": 0.6803331403948807
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 73,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        2.684323310852051,
+        -3.5762786865234375e-06,
+        -3.417329788208008
+      ],
+      "rgb": "7efa9d0a112917c9275df917d9b43e6c56cebeaf266f7103a2ea4fec9f1dec4c",
+      "semantic": "29597cdb710d6ae144a2eb9a38aa404b02339dae47497718f4c1c82897fa1e76",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 37434
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              150.0,
+              236.000018119812,
+              500.0,
+              402.0000171661377
+            ],
+            "confidence": 0.9228515625
+          },
+          "mask_sha": "1ded4f0f61ac718f8b3451be06075d3be75522fcbf06732d5a2e04eda2db1793",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 37434,
+              "mask_iou": 0.6917640807651435,
+              "mask_purity": 0.9921505868007926,
+              "visible_coverage": 0.6955708714003312
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 74,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        2.559323310852051,
+        -3.5762786865234375e-06,
+        -3.633836269378662
+      ],
+      "rgb": "ad66854ec0678d37df2a7e6a1f52914f769286452cd82249846aa181cdead472",
+      "semantic": "909c6b00429e034d6dafb8f35bfad0182700a79e7003b00bc02972fb1700d0ba",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 45974
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              134.0000057220459,
+              237.0000171661377,
+              520.0,
+              418.0000305175781
+            ],
+            "confidence": 0.92578125
+          },
+          "mask_sha": "04c4f1f51215d26db70136bce60d59304949298f47e5a02223d865b8dce5e16a",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 45974,
+              "mask_iou": 0.9151632395774464,
+              "mask_purity": 0.9992405363711878,
+              "visible_coverage": 0.915800234915387
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 75,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        2.434323310852051,
+        -3.5762786865234375e-06,
+        -3.8503429889678955
+      ],
+      "rgb": "f9ca6fba64fff3bdbb8e9019f9c810d76874eea4562ddfdf9ff99a1f6a6ab97c",
+      "semantic": "57fb6ca3fe9e5936235315d56ef019d173ee148dda4cbf0213206419bed38770",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 57883
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              111.99999809265137,
+              236.000018119812,
+              546.0000228881836,
+              433.0000305175781
+            ],
+            "confidence": 0.94189453125
+          },
+          "mask_sha": "e88fd9357546d0c54a96764dfc153f079bc17e8768dd0f86a6e7cdb488536c56",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 57883,
+              "mask_iou": 0.7064338997099047,
+              "mask_purity": 0.9992916463116757,
+              "visible_coverage": 0.7067878306238446
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 76,
+      "mode": "navigate",
+      "action": 3,
+      "gps": [
+        2.30932354927063,
+        -3.5762786865234375e-06,
+        -4.066849231719971
+      ],
+      "rgb": "abb83e9d6deb6afc43dad4a763d54648bb0a102eadf6aa8854126c9d405a5aa3",
+      "semantic": "62066623c38729a4ece5ec6b08c6fcb00bae4656f7c504a282d349f5d0c5d8fe",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 75138
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              84.0000057220459,
+              235.00001907348633,
+              581.0000228881836,
+              470.00003814697266
+            ],
+            "confidence": 0.916015625
+          },
+          "mask_sha": "3bdeaa74dc8d9c3acd214dfb28c31f66623c298620f23d33008f145c30595311",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 75138,
+              "mask_iou": 0.9105798425119104,
+              "mask_purity": 0.926137005561065,
+              "visible_coverage": 0.9818866618754825
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 77,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        2.30932354927063,
+        -3.5762786865234375e-06,
+        -4.066849231719971
+      ],
+      "rgb": "a56760d0e11dcbe7eec4e2635b6c618df5234d018ac891b260f092fb35830e21",
+      "semantic": "f4a481037c05f29e81560b06a37e4fa1917fa0c55170dabac3d6b82bc6b21c1b",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 62209
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              0.0,
+              235.00001907348633,
+              336.0000228881836,
+              467.00002670288086
+            ],
+            "confidence": 0.88671875
+          },
+          "mask_sha": "90c68769a957830732801ce2fce1474a92c7052f73abfdbbd2eb70de4b164b0a",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 62209,
+              "mask_iou": 0.8857848271734251,
+              "mask_purity": 0.9275909617976119,
+              "visible_coverage": 0.9515825684386504
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 78,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        2.309323310852051,
+        -3.5762786865234375e-06,
+        -4.316849231719971
+      ],
+      "rgb": "c296b70aa25f13b01ea10c40b90d5b41b5afdb67091ef62148bd319447b169fb",
+      "semantic": "ec74b53b3bbbff396cd882cf8ab50ce6a16b6a4a081104651db5b3507284ecc3",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 64228
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              0.0,
+              236.000018119812,
+              337.99999237060547,
+              473.00002098083496
+            ],
+            "confidence": 0.92236328125
+          },
+          "mask_sha": "41cbab2acf58e125a507356c48491f03bf5d4abd2220912027e8f87ec1ca5a85",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 64228,
+              "mask_iou": 0.7109819988294243,
+              "mask_purity": 0.8953224994607032,
+              "visible_coverage": 0.7754406177990908
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 79,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        2.309323310852051,
+        -3.5762786865234375e-06,
+        -4.566849231719971
+      ],
+      "rgb": "1ba79aa489bdf0adb08db78d2c70e29104b2c0a48309dfb57e3f486c2acdcc04",
+      "semantic": "af730e31b96885c8d3ed8024b405bc673d33664b5ad7662d38ce90bc4e961e74",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 62224
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              0.0,
+              237.0000171661377,
+              341.0000228881836,
+              479.00001525878906
+            ],
+            "confidence": 0.93994140625
+          },
+          "mask_sha": "9c1533ff238c541657512de8328012694daa139b9d34b649e395d067189fe857",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 62224,
+              "mask_iou": 0.9395049137771185,
+              "mask_purity": 0.960627557549808,
+              "visible_coverage": 0.9771310105425559
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 80,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        2.309323310852051,
+        -3.5762786865234375e-06,
+        -4.816849231719971
+      ],
+      "rgb": "22c539d8c7d7f1b9797b2c56c7fa2b42595bead1c3e01565666f88ab17df6122",
+      "semantic": "2266d062916e23a9fa81599ce09b6c3fc004cb8742ad5b8870b93c16bdda2ab4",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 59849
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              0.0,
+              237.0000171661377,
+              345.0,
+              478.0000305175781
+            ],
+            "confidence": 0.935546875
+          },
+          "mask_sha": "514cd9380ef4baf38b7280ce53870a5733e74b800d4206a60852f6fbbe05a5d1",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 59849,
+              "mask_iou": 0.9114314345178448,
+              "mask_purity": 0.9217911937133592,
+              "visible_coverage": 0.9878193453524704
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 81,
+      "mode": "navigate",
+      "action": 1,
+      "gps": [
+        2.309323310852051,
+        -3.5762786865234375e-06,
+        -5.066849231719971
+      ],
+      "rgb": "064797e86125d3131780791f6e6bd93fb25dc3792c904d15373e820d136bcbb5",
+      "semantic": "72f611cefcc15a7d542a5d1a9e88da76ac3d11a4f2696297c6ed90968b678372",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 55824
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              0.0,
+              238.00001621246338,
+              341.0000228881836,
+              478.0000305175781
+            ],
+            "confidence": 0.93505859375
+          },
+          "mask_sha": "520432837336e4dac519fe7226f4da41a7d16cd9388c136eeae897f1e372d3c5",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 55824,
+              "mask_iou": 0.8693382538480949,
+              "mask_purity": 0.8790565646578532,
+              "visible_coverage": 0.9874426769848094
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    },
+    {
+      "t": 82,
+      "mode": "navigate",
+      "action": 0,
+      "gps": [
+        2.309323310852051,
+        -3.5762786865234375e-06,
+        -5.316849231719971
+      ],
+      "rgb": "b4256af93cda2a63111293d26b9d5ec8aa875381790404ce86e4c1239f36186d",
+      "semantic": "5220032e022170b5fb3256a7dc6dae36b5e724a9245fb7f887f62a263afe0956",
+      "legal_visible": {
+        "212": 0,
+        "235": 0,
+        "492": 50248
+      },
+      "detections": [
+        {
+          "box": {
+            "xyxy": [
+              0.0,
+              237.0000171661377,
+              316.00000381469727,
+              478.0000305175781
+            ],
+            "confidence": 0.93115234375
+          },
+          "mask_sha": "28347b1674fd1c03ee1423af34e601fc05fcb400494bca7d2318cb4d24ab881c",
+          "legal": [
+            {
+              "instance": 212,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 235,
+              "pixels": 0,
+              "mask_iou": 0.0,
+              "mask_purity": 0.0,
+              "visible_coverage": 0
+            },
+            {
+              "instance": 492,
+              "pixels": 50248,
+              "mask_iou": 0.9622916141052263,
+              "mask_purity": 0.9748540196213358,
+              "visible_coverage": 0.986785543703232
+            }
+          ]
+        }
+      ],
+      "qwen": []
+    }
+  ]
+}
