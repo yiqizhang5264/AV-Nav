@@ -63,7 +63,7 @@ def summarize(root, analysis, dst, replacements=None):
                         raise ValueError("depth/mask binding "+str(key))
                 counts["views"]+=1
                 sets["observed_prefixes"].add(key)
-                result={k:record[k] for k in ("row_sha256","row_index","scene","arm","category","original_endpoint","review")}
+                result={k:record[k] for k in ("fold","row_sha256","row_index","scene","arm","category","original_endpoint","review")}
                 for branch in ("native","without_near_gate"):
                     trials=grouped[key,arm][branch]
                     if set(trials)!={0,1,2}:
