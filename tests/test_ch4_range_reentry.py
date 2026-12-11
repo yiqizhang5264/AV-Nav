@@ -14,6 +14,7 @@ from range_realized_views import end_projection
 from range_owner_predict import kernel
 from range_owner_evaluate import weight_metrics
 from range_action_bound import attainable
+from range_cost_envelope import sweep
 from scipy.spatial.transform import Rotation
 
 
@@ -97,3 +98,11 @@ class TestCensoredSurfaces(unittest.TestCase):
         vertices=[float(np.mean(delta*np.array([1,a,1,2-a]))) for a in (0.,2.)]
         self.assertAlmostEqual(attainable(delta,cens),max(vertices))
         self.assertLessEqual(float(delta.mean()),attainable(delta,cens))
+
+    def test_cost_envelope_recovers_region_between_distinct_price_crossings(self):
+        # Points are v_hold=.25, v_go=.50 or .75. One-step go beats
+        # hold below a price of 1 or 2, respectively.
+        q=sweep([[.25,.25],[.5,.75]],[(),(1,)])
+        self.assertAlmostEqual(q["length_t"],2/3-1/2)
+        self.assertEqual(q["prices"]["0.0"],[[1],[1]])
+        self.assertEqual(q["prices"]["4.0"],[[],[]])
