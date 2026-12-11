@@ -1,4 +1,4 @@
-﻿"""Counterfactual two-frame map readout with one deployed cast removed."""
+"""Counterfactual two-frame map readout with one deployed cast removed."""
 import argparse
 import ast
 import json
@@ -114,7 +114,7 @@ def normalized(x):
     return x/np.maximum(1e-9,np.linalg.norm(x,axis=-1,keepdims=True))
 
 
-def measure(mem,vecs,texts,text_vectors,prior,room_words):
+def measure(mem,vecs,texts,text_vectors,prior,room_vectors):
     pos=sorted(mem)
     ids=np.stack([mem[p][0] for p in pos])
     conf=np.array([mem[p][2] for p in pos])
@@ -126,7 +126,10 @@ def measure(mem,vecs,texts,text_vectors,prior,room_words):
     lo,hi=raw.min()**2,raw.max()**2
     scaled=(raw**2-lo)/(hi-lo) if hi!=lo else raw
     gain=(1-conf)*scaled
-    return pos,ids,conf,groups,raw,gain
+    layer_labels=np.argmax(x@normalized(room_vectors).T,axis=-1)
+    # Deployed S=3 majority with ties resolved by the first scale.
+    room=np.where(layer_labels[:,1]==layer_labels[:,2],layer_labels[:,1],layer_labels[:,0])
+    return pos,ids,conf,groups,raw,gain,room
 
 
 def rank_summary(a,b):
@@ -179,6 +182,11 @@ def evaluate_case(r, a, model):
                   yaw_deg=float(np.rad2deg(yaw)),height=.88,grid=.25,mask_pixels=int(cut.sum()))
         changed=(wi["float"][0]!=wi["native"][0])
         frow["pixel_keys_changed_in_frame"]=changed.sum(axis=(0,1)).tolist()
+        near=(depth>0)&(depth<1)
+        frow["keys_changed_in_submeter_pixels"]=changed[near].sum(axis=0).tolist()
+        frow["keys_changed_in_at_least_1m_pixels"]=changed[~near].sum(axis=0).tolist()
+        frow["confidence_abs_change_by_depth"]={key:float(np.abs(wi["native"][2][sel]-wi["float"][2][sel]).mean()) if sel.any() else None
+            for key,sel in [("submeter",near),("at_least_1m",~near)]}
         frow["pixel_keys_changed_in_current_mask"]=changed[cut].sum(axis=0).tolist()
         frow["original_zero_quality_in_mask"]=(wi["native"][1][cut]==0).sum(axis=0).tolist()
         frow["paired_scaled_quality_abs_delta_in_mask"]=(np.abs(wi["float"][1][cut]-wi["native"][1][cut]).mean(axis=0).tolist() if cut.any() else None)
@@ -188,9 +196,9 @@ def evaluate_case(r, a, model):
             frow[arm],old_wins[arm]=update_memory(m[arm],xyz,ids[v,u]+21*j,q[v,u],confidence[v,u])
         assert set(old_wins["native"])==set(old_wins["float"])
         frow["revisit_winner_decision_changed"]=(np.stack([old_wins["native"][k]!=old_wins["float"][k] for k in old_wins["native"]]).sum(axis=0).tolist() if old_wins["native"] else [0,0,0])
-        qa=measure(m["native"],np.asarray(vecs),model["texts"],model["text_vectors"],prior,model["rooms"])
-        qb=measure(m["float"],np.asarray(vecs),model["texts"],model["text_vectors"],prior,model["rooms"])
-        pos,ids0,c0,g0,s0,gn=qa;pos1,ids1,c1,g1,s1,gf=qb
+        qa=measure(m["native"],np.asarray(vecs),model["texts"],model["text_vectors"],prior,model["room_vectors"])
+        qb=measure(m["float"],np.asarray(vecs),model["texts"],model["text_vectors"],prior,model["room_vectors"])
+        pos,ids0,c0,g0,s0,gn,room0=qa;pos1,ids1,c1,g1,s1,gf,room1=qb
         assert pos==pos1
         roi=np.array([p in first_roi for p in pos])
         frow["retained_keys_changed"]=(ids0!=ids1).sum(axis=0).tolist()
@@ -204,6 +212,10 @@ def evaluate_case(r, a, model):
         # Match the original height gate for top informative voxels; here count all in height range including those below threshold.
         height=np.asarray([p[2]*VOXEL for p in pos])
         hmask=(height>.1)&(height<2.5)
+        native_room_output=(height>.44)&(height<2.)
+        frow["room_labels_changed"]=int((room0[native_room_output]!=room1[native_room_output]).sum())
+        frow["room_label_denominator"]=int(native_room_output.sum())
+        frow["room_labels_changed_in_source_roi"]=int((room0[native_room_output&roi]!=room1[native_room_output&roi]).sum())
         frow["raw_target_prior_rank"]=rank_summary(s0,s1)
         frow["voxel_gain_rank_in_height_range"]=rank_summary(gn[hmask],gf[hmask])
         native_candidates=(gn>.01)&hmask
@@ -228,6 +240,15 @@ def main(a):
     model=dict(texts=z["text"].tolist(),text_vectors=z["features"],priors=literal_priors(path),
                ranges=own_literal(path,"_objects_observation_dict"),rooms=own_literal(path,"room_candidate"))
     a.out.mkdir(parents=True,exist_ok=True)
+    room_path=a.out/"room_vectors.npy"
+    if room_path.is_file():
+        model["room_vectors"]=np.load(room_path)
+    else:
+        from lavis.models import load_model_and_preprocess
+        m,_,tx=load_model_and_preprocess("clip_feature_extractor",model_type="ViT-B-32",is_eval=True,device=torch.device("cpu"))
+        with torch.inference_mode():
+            model["room_vectors"]=m.extract_features({"text_input":tx["eval"](model["rooms"])}).float().numpy()
+        np.save(room_path,model["room_vectors"],allow_pickle=False)
     for r in cases["fit"]+cases["development"]:
         out=a.out/(r["row_sha256"]+".json")
         if out.exists():continue
