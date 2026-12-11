@@ -82,7 +82,7 @@ def worker(dst, arm, cap):
         install(dst/"events.jsonl", f"{ident['scene']}:{ident['row_index']}")
     elif arm != "baseline":
         from research.chapter4.live_adapter import install
-        install(arm, dst, cap)
+        install("baseline" if arm=="sham" else arm, dst, cap)
     options = [f"habitat.dataset.data_path={Path.cwd()}/hm3d_source/{ident['split']}.json.gz",
                f"habitat.dataset.split={ident['split']}", f"habitat_baselines.eval.split={ident['split']}",
                "habitat_baselines.test_episode_count=1",f"habitat.environment.max_episode_steps={cap}",
@@ -159,7 +159,7 @@ if __name__=="__main__":
         p.add_argument("scene")
         p.add_argument("index",type=int)
         p.add_argument("--split",choices=("train","val"),default="train")
-        p.add_argument("--arm",choices=("baseline","passive","shared","evidence","active","fixed"),required=True)
+        p.add_argument("--arm",choices=("baseline","passive","sham","shared","evidence","active","fixed"),required=True)
         p.add_argument("--cap",type=int,default=500)
         p.add_argument("--gpu",type=int,required=True)
         a=p.parse_args()
