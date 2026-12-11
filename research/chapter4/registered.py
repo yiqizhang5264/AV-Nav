@@ -23,6 +23,7 @@ def main():
                    default=("baseline","passive"))
     p.add_argument("--cap",type=int,default=500)
     p.add_argument("--gpu",type=int,required=True)
+    p.add_argument("--vision-lease",type=Path)
     a=p.parse_args()
     a.out.mkdir(parents=True,exist_ok=False)
     if not 1<=a.cap<=500 or a.count<1 or a.offset<0:
@@ -39,8 +40,9 @@ def main():
     pairs=[]
     try:
         until=time.monotonic()+650
-        while not (a.services/"ready.json").exists():
-            if (a.services/"error.json").exists() or time.monotonic()>until:
+        leases=[a.services]+([a.vision_lease] if a.vision_lease else [])
+        while not all((d/"ready.json").exists() for d in leases):
+            if any((d/"error.json").exists() for d in leases) or time.monotonic()>until:
                 raise RuntimeError("Local service readiness failed")
             time.sleep(3)
         os.environ.update(json.loads((a.services/"ready.json").read_text())["env"])
@@ -55,7 +57,7 @@ def main():
                 raise ValueError("Manifest episode row differs")
             claims={}
             for arm in a.arms:
-                if (a.services/"released.json").exists() or shutil.disk_usage(a.out).free<4*1024**3:
+                if any((d/"released.json").exists() for d in leases) or shutil.disk_usage(a.out).free<4*1024**3:
                     raise RuntimeError("Service lease or disk headroom unavailable")
                 dest=a.out/f"{scene}_{index}_{arm}"
                 print(f"START {scene}:{index} {arm}",flush=True)

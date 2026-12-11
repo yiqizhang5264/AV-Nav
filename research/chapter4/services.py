@@ -35,11 +35,14 @@ def run(a):
     ps=[]
     env=dict(os.environ,HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",PYTHONDONTWRITEBYTECODE="1")
     gpu_mem={gpu:free(gpu) for gpu in (a.qgpu,a.vision_gpu)}
-    if a.qgpu==a.vision_gpu or gpu_mem[a.qgpu]<24200 or gpu_mem[a.vision_gpu]<3600:
+    if a.qgpu==a.vision_gpu or (a.kind!="vision" and gpu_mem[a.qgpu]<21500) or (a.kind!="qwen" and gpu_mem[a.vision_gpu]<3600):
         raise RuntimeError(f"Dedicated service headroom unavailable {gpu_mem}")
-    for port in (a.base,a.base+1,a.base+2):
+    targets=[(0,"qwen",a.qgpu)] if a.kind=="qwen" else [(1,"yolov7",a.vision_gpu),(2,"sam",a.vision_gpu)]
+    if a.kind=="all":
+        targets.insert(0,(0,"qwen",a.qgpu))
+    for j,_,_ in targets:
         with socket.socket() as s:
-            s.bind(("127.0.0.1",port))
+            s.bind(("127.0.0.1",a.base+j))
     if not ready(14181,"gdino"):
         raise RuntimeError("Historical DINO service is not ready")
     manifest=json.loads((REF/"source_manifest.json").read_text())
@@ -52,14 +55,17 @@ def run(a):
     previous=REF/"services"
     qref=ROOT/"experiments/ep42_20261210.OUvSiQ/qwen_retry/launch.json"
     try:
-        for j,(name,gpu) in enumerate((("qwen",a.qgpu),("yolov7",a.vision_gpu),("sam",a.vision_gpu))):
+        for j,name,gpu in targets:
             port=a.base+j
             work=out/name
             work.mkdir()
-            child_env=dict(env,CUDA_VISIBLE_DEVICES=str(gpu))
+            uuid=subprocess.check_output(["nvidia-smi","-i",str(gpu),"--query-gpu=uuid",
+                                "--format=csv,noheader"],text=True).strip()
+            child_env=dict(env,CUDA_VISIBLE_DEVICES=uuid)
             if name=="qwen":
                 cmd=json.loads(qref.read_text())["cmd"].copy()
                 cmd[cmd.index("--port")+1]=str(port)
+                cmd[cmd.index("--gpu-memory-utilization")+1]=str(a.memory_fraction)
                 prefix=Path(cmd[0]).parents[1]
                 child_env["LD_LIBRARY_PATH"]=os.pathsep.join(filter(None, (str(prefix/"lib"),
                                                          child_env.get("LD_LIBRARY_PATH"))))
@@ -83,7 +89,7 @@ def run(a):
             ps.append(proc)
             plan["ports"][name]=dict(gpu=gpu,port=port,cmd=cmd,pid=proc.pid,**meta)
         save(out/"plan.json",plan)
-        routes=((a.base,"v1/models"),(a.base+1,"yolov7"),(a.base+2,"mobile_sam"))
+        routes=[(a.base+j,("v1/models","yolov7","mobile_sam")[j]) for j,_,_ in targets]
         while time.time()-start<min(600,a.seconds):
             if any(p.poll() is not None for p in ps):
                 raise RuntimeError(f"Service startup exit: {[p.poll() for p in ps]}")
@@ -122,4 +128,6 @@ if __name__=="__main__":
     p.add_argument("--vision-gpu",type=int,required=True)
     p.add_argument("--base",type=int,required=True)
     p.add_argument("--seconds",type=int,required=True)
+    p.add_argument("--kind",choices=["all","vision","qwen"],default="all")
+    p.add_argument("--memory-fraction",type=float,default=.44)
     run(p.parse_args())
