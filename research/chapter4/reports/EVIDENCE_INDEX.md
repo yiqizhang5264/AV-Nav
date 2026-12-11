@@ -41,3 +41,8 @@
 | 自然普通探索的弱线索 | ch4_live_20261211_a/{natural_transfer40_01/,natural_transfer40_scored01/,natural_distance_audit01/} | 按场景哈希选 40 集，首个弱线索上冻结行动并核查原路线。 |
 | 源掩码内饱和射线归属 | ch4_20261211_split/{range_owner_4836fec/,range_rays_truth_a0e816c/}、本地 runs/ch4_20261211_split/voxel_context_local/RAY_OWNERSHIP_RANKING.md | 像素归属、场景分组、动作不变对照和可改变最优命令的解析界限。 |
 | 动作效用与概率分数审计 | ch4_open_loss_audit_20261212_a/results.json | 复核/移动的固定交换率、合法实例标签和遥测分数的不同评价对象。 |
+| 138 条空云和匹配对照 | ch4_live_20261211_a/handoff_scored01/{episodes.json,summary.json,inputs.json} | 69 对来源、47 次局部导航、6 次条件恢复和 10 次原成功退化，可回溯原始行号与模拟器轨迹。 |
+| 自然路线的 40 次配对 | ch4_live_20261211_a/{natural_transfer40_bound02/,natural_transfer40_scored02/,natural_distance_audit01/} | 原记录与新绑定并存，其中一集用原评估逐步查询距离的顺序修正绑定，选择与机位均保持相同。 |
+| 弱框到物理位置的完整链条 | ch4_live_20261211_a/{weak_cloud01/,weak_cloud_scored01/} | 原位与前进一步的 435 条可测轮廓分开计数，每个轮廓三个采样种子，记录源合法实例、其他表面、无点和未知。 |
+| 首检确认与后一次未复核写云 | ch4_live_20261211_a/{historical_review_reuse01/,review_reuse_cameras01/,review_reuse_verification01/} | 历史全量扫描、事前登记的 40 对、两次掩膜的双向深度重投影及在同一机位追加原生复核。 |
+| 冻结后的独立泛化队列 | ch4_final_protocol_20261212_a/protocol.json | 独立 16 个场景共 192 行，原始身份及评价方案已登记，尚待冻结算法进入终局测试。 |
