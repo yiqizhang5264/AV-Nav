@@ -1,6 +1,5 @@
 ﻿"""Submit two sealed natural frontier ablations behind the shared native-policy GPU lock."""
 import argparse
-import contextlib
 import fcntl
 import hashlib
 import json
@@ -41,7 +40,7 @@ def revision(directory):
 
 
 def summarize(out,job):
-    wave=out/f"fit_{job['offset']:02d}"; baseline=[];rows={}
+    wave=out/f"fit_{job['offset']:02d}"; rows={}
     for arm in ARMS:
         records=list(wave.glob(f'*_{arm}/attempt_*/record.json'))
         valid=[(p,read(p)) for p in records if read(p).get('status')=='complete']
@@ -55,7 +54,7 @@ def summarize(out,job):
         corrections=[x for x in events if x.get('proposed') is not None]; changed=[x for x in events if x['native']!=x['executed']];outcome=read(attempt/'outcome.json')
         if arm=='frontier_shadow' and changed:raise ValueError('Shadow changed a native action')
         if outcome['truncated_protocol'] or len(outcome['actions'])!=record['action_count']:raise ValueError('Invalid terminal result')
-        rows[arm]=dict(record=str(path),record_sha256=digest(path),success=record['success'],spl=record['spl'],n_steps=record['action_count'],natural_failure_label=outcome['metrics'].get('label'),frontier_cycles=len(events),proposed=len(corrections),would_differ=sum(q['native']!=q['proposed'] for q in corrections),actually_changed=len(changed),first_changed=changed[0]['t'] if changed else None,path_length_m=record['path_length_m'],action_sha256=outcome['action_sha256'],runtime_s=record['runtime_s'])
+        rows[arm]=dict(record=str(path),record_sha256=digest(path),success=record['success'],spl=record['spl'],n_steps=record['action_count'],natural_failure_label=outcome['metrics']['failure_reason'],frontier_cycles=len(events),proposed=len(corrections),would_differ=sum(q['native']!=q['proposed'] for q in corrections),actually_changed=len(changed),first_changed=changed[0]['t'] if changed else None,path_length_m=record['path_length_m'],action_sha256=outcome['action_sha256'],runtime_s=record['runtime_s'])
     a,b=[rows[arm] for arm in ARMS]
     return dict(uid=job['uid'],scene=job['scene'],row_sha256=job['row_sha256'],arms=rows,delta_success=b['success']-a['success'],delta_spl=b['spl']-a['spl'],delta_actions=b['n_steps']-a['n_steps'],same_action_sequence=a['action_sha256']==b['action_sha256'])
 
@@ -93,3 +92,4 @@ def main():
 
 
 if __name__=='__main__':main()
+
