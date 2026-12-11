@@ -39,8 +39,15 @@ def main():
             if p.is_file():resources.append(file(p))
     if "-m" in argv:
         name=argv[argv.index("-m")+1]
-        module=cwd/(name.replace(".","/")+".py")
-        if module.is_file():resources.append(file(module))
+        paths=[cwd]
+        for entry in (proc/"environ").read_bytes().split(b"\0"):
+            if entry.startswith(b"PYTHONPATH="):
+                paths.extend(Path(p) for p in entry[11:].decode().split(":") if p)
+        for root in paths:
+            module=root/(name.replace(".","/")+".py")
+            if module.is_file():
+                resources.append(file(module))
+                break
     record=dict(host=socket.gethostname(),worker_python=PYTHON,imports=json.loads(HIST.read_text()),
         historical_source_manifest=file(REF/"source_manifest.json"),gpu=subprocess.check_output(
         ["nvidia-smi","--query-gpu=index,name,uuid,driver_version,memory.total","--format=csv,noheader"],text=True).splitlines(),

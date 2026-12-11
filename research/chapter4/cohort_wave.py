@@ -62,7 +62,7 @@ def summarize(row,dest,arm,elapsed):
     return dict(uid=row["uid"],scene=row["scene"],category=row["category"],row_sha256=row["row_sha256"],
         seed=100,arm=arm,status="complete",success=int(source["success"]),spl=source["spl"],
         action_count=len(prefix),review_calls=len(read_rows(dest/"draws.jsonl")),runtime_s=elapsed,
-        trigger_count=events["option"],shared_handoff_steps=events["shared_handoff"],
+        trigger_count=events["option"],shared_handoff_steps=events["shared_handoff"],common_opportunities=events["common_opportunity"],
         first_changed_decision_opportunity=first,record=str(dest),
         path_length_m=complete_length,pre_action_gps_path_length_m=gps_length,gps_dim=gps_dim,
         unobserved_terminal_forward=prefix[-1]["action"]==1,
@@ -104,7 +104,8 @@ def main():
     p.add_argument("--offset",type=int,required=True)
     p.add_argument("--count",type=int,required=True)
     p.add_argument("--gpu",type=int,required=True)
-    p.add_argument("--arms",nargs="+",choices=("baseline","sham","shared","evidence","direct","fixed","active"),required=True)
+    p.add_argument("--arms",nargs="+",choices=("baseline","sham","shared","evidence","direct","fixed","active",
+                    "one_frontier","one_direct","one_review"),required=True)
     a=p.parse_args()
     if len(set(a.arms))!=len(a.arms) or a.count<1 or a.offset<0:
         raise ValueError("Invalid arm or cohort selection")

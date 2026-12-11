@@ -26,6 +26,7 @@ _INSTALLED = None
 _FWD, _LEFT, _RIGHT = 1, 2, 3
 _MAX_AGE = 12
 _MAX_EXPERIMENTAL_ACTIONS = 16
+FORK_ARMS = ("one_frontier", "one_direct", "one_review")
 
 
 def _wrap(degrees):
@@ -217,6 +218,7 @@ class State:
         self.tracks = {}
         self.plan = None
         self.spent = 0
+        self.fork_consumed = False
 
 
 def _commit(c):
@@ -401,6 +403,24 @@ def _pick(p, arm, budget, step_m, turn_deg):
     return best
 
 
+def _first_fork(p, budget, step_m, turn_deg):
+    """Find a common decision at which both approach and a dedicated review are feasible."""
+    state = p._ch4_state
+    t = int(p._num_steps)
+    eligible = [r for r in state.tracks.values() if r.last_t == t and
+                r.evidence.floor == str(p._cur_floor_index) and r.evidence.anchor() is not None and
+                r.evidence.status() in ("weak", "conflicting")]
+    for row in sorted(eligible, key=lambda r: int(r.evidence.instance_id)):
+        options, sequences = _motion_candidates(p, row, _pose(p), step_m, turn_deg)
+        affordable = [o for o in options if o.steps+o.reserve_steps <= budget-t and
+                      o.steps <= _MAX_EXPERIMENTAL_ACTIONS]
+        approach = next((o for o in affordable if o.action == Action.APPROACH), None)
+        decision = select_option(row.evidence, affordable, budget-t)
+        if approach and decision.option and decision.option.action == Action.REVIEW:
+            return row, approach, decision.option, sequences
+    return None
+
+
 def install(arm, out, step_budget=500, *, step_m=.25, turn_deg=30.):
     """Install once in an isolated evaluator worker. Return the JSONL log path.
 
@@ -409,7 +429,7 @@ def install(arm, out, step_budget=500, *, step_m=.25, turn_deg=30.):
     active (compares prospective approach and view options).
     """
     global _INSTALLED
-    if arm not in {"baseline","shared","evidence","direct","fixed","active"} or step_budget < 1:
+    if arm not in {"baseline","shared","evidence","direct","fixed","active",*FORK_ARMS} or step_budget < 1:
         raise ValueError("invalid arm or budget")
     if not (0 < step_m < math.inf and 0 < turn_deg <= 180):
         raise ValueError("invalid primitive dimensions")
@@ -562,7 +582,7 @@ def install(arm, out, step_budget=500, *, step_m=.25, turn_deg=30.):
                 emit("option_end", p, reason="native_target_takeover", instance=state.plan.target)
                 state.plan = None
             return native
-        if arm == "baseline":
+        if arm == "baseline" or arm in FORK_ARMS:
             return None
         if not p._climb_stair_over or not p._done_initializing or p._pitch_angle:
             return None
@@ -607,7 +627,25 @@ def install(arm, out, step_budget=500, *, step_m=.25, turn_deg=30.):
                 emit("option_end",p,reason=reason,instance=pending.target,
                      reached_pose=[pose.x,pose.y,pose.yaw])
                 state.plan = None
-        if state.plan is None and state.spent < _MAX_EXPERIMENTAL_ACTIONS:
+        if state.plan is None and arm in FORK_ARMS:
+            if state.fork_consumed:
+                return original(p,obs)
+            fork = _first_fork(p,step_budget,step_m,turn_deg)
+            if fork is None:
+                return original(p,obs)
+            row,approach,review,sequences = fork
+            state.fork_consumed = True
+            iid = row.evidence.instance_id
+            emit("common_opportunity",p,instance=iid,approach=approach.key,review=review.key,
+                 approach_sequence=sequences[approach.key],review_sequence=sequences[review.key])
+            if arm == "one_frontier":
+                return original(p,obs)
+            selected = approach if arm == "one_direct" else review
+            seq = sequences[selected.key]
+            state.plan = Plan(iid,floor,seq,t,pose)
+            emit("option",p,key=selected.key,action=selected.action.value,reason=arm,
+                 instance=iid,primitives=list(seq),source_groups=len(row.evidence.representatives()))
+        elif state.plan is None and state.spent < _MAX_EXPERIMENTAL_ACTIONS:
             selected = _pick(p, arm, step_budget, step_m, turn_deg)
             if selected:
                 _, row, groups, selected_option, seq, reason, comparisons = selected

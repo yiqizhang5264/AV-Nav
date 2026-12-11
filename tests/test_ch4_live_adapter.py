@@ -254,6 +254,30 @@ class AdapterTests(unittest.TestCase):
         self.assertEqual(event["action"],"approach")
         self.assertEqual(event["source_groups"],1)
 
+    def test_all_single_fork_arms_share_trigger_and_return_to_native_policy(self):
+        opportunities = []
+        for arm in live.FORK_ARMS:
+            p,path = self.setup_worker(arm)
+            p.score=.4
+            self.ingest(p)
+            from research.chapter4.instance_policy import Decision
+            with patch.object(live, "select_option", side_effect=lambda inst,opts,b:
+                              Decision(next(o for o in opts if o.key=="turn_left"),"fixture",{})):
+                action=p._explore({})
+                p._num_steps+=1
+                self.assertEqual(p._explore({}),99)
+                self.assertIsNone(p._get_target_object_location(np.zeros(2)))
+            rows=[json.loads(s) for s in path.read_text().splitlines()]
+            found=[r for r in rows if r["event"]=="common_opportunity"]
+            self.assertEqual(len(found),1)
+            opportunities.append(found[0])
+            expected={"one_frontier":99,"one_review":found[0]["review_sequence"][0],
+                      "one_direct":found[0]["approach_sequence"][0]}
+            self.assertEqual(action,expected[arm])
+            self.assertEqual(found[0]["approach_sequence"][-1],1)
+        self.assertEqual(opportunities[0],opportunities[1])
+        self.assertEqual(opportunities[0],opportunities[2])
+
 
 if __name__ == "__main__":
     unittest.main()
