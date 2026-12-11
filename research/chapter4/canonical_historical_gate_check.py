@@ -46,6 +46,11 @@ def main(runs,out):
     if not (out/'previous_expected.json').exists():atomic_json(out/'previous_expected.json',witness)
     while not current32.is_file():time.sleep(20)
     new=read(current32)
+    # The older reference registry binds the raw outcome but omits its step count.
+    for ref in old32.values():
+        outcome=Path(ref['path'])/'outcome.json'
+        if file_hash(outcome)!=ref['outcome_sha']:raise ValueError('Archived comparison outcome changed')
+        ref['steps']=read(outcome)['steps']
     report={mode:{name:{k:new[mode][k]==ref[k] for k in ['action_sha256','action_mode_sha256','metrics','steps']}
                   for name,ref in old32.items() if name in ('baseline','sham')} for mode in ['native','compact']}
     if not (out/'compact32.json').exists():atomic_json(out/'compact32.json',dict(checks=report,source=file_hash(current32),previous=file_hash(previous32)))
