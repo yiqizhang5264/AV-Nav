@@ -54,3 +54,5 @@
 | 原生逐图全量基线与最终配对 | ch4_native_2000_20261212_a/registry.json、ch4_final_protocol_20261212_a/full_native_v2/protocol.json | 两份登记 SHA 分别为 ca0da4c8b2f94f15b1e628e9b76854e3a1c6db36c8532af8f3bd07234eb7bd89、77488e8b61425fd8c01386e8549b9cf85de3dd865a93b79a12805360a54e525e。 |
 | 新 180 起点的冻结选位、真复核与弱框代价 | ch4_live_20261211_a/query180_scored01/summary.json、ch4_dev180_source_20261212_a/evidence/view_evidence.jsonl、ch4_attested_fresh180_20261212_a/effects_v2/measured.json | 逐源逐机位证据 SHA 为 80a6f4c4f3aaf832dceb5f6cf7efd16e2485141cacf90ee3325e31a4e373df29，114 个原生请求。 |
 | 椅子原位、地图朝向及同成本原路线 STOP | ch4_historical_frontier_arrival_oracle_stop02/XB4GS9ShBRE_19_149.json | 四条分支含原始 500 步终局和三条真实 STOP，实到 RGB 核验。 |
+| 原 2,000 条路线的七种 STOP 单因素干预 | ch4_live_20261211_a/{historical_stop_census01/,historical_stop_scored01/,original_stop_figure01/} | 逐集、逐策略的首个触发时刻、原 stdout 行、SPL、距离、配对转移、场景重采样。原生普查汇总 SHA 为 3b979e9a7817b0b826245ccbc3dd82660b7563291d47d546a8f23b02764fa9de。 |
+| 未进停车范围的原路线与匹配成功对照 | ch4_live_20261211_a/route_visibility_envelope01/design.json | 分层 64 个失败源；55 个成功对照严格同场景、类别、运行版本，最近相差最多 0.25 m，9 个未匹配失败也保留。 |
