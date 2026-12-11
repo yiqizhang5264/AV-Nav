@@ -31,6 +31,8 @@ def read_jsonl(path):
 
 def identity(rows):
     unique={}
+    hashes=set()
+    source_addresses=set()
     role=None
     for r in rows:
         uid=r["uid"]
@@ -38,6 +40,14 @@ def identity(rows):
             raise ValueError("Duplicate preregistered uid: "+uid)
         if not r.get("scene") or not r.get("row_sha256") or not r.get("cohort"):
             raise ValueError("Incomplete cohort identity")
+        if r["row_sha256"] in hashes:
+            raise ValueError("Duplicate source row hash in registered queue")
+        hashes.add(r["row_sha256"])
+        if "row_index" in r:
+            address=(r["scene"],r["row_index"])
+            if address in source_addresses:
+                raise ValueError("Duplicate source address in registered queue")
+            source_addresses.add(address)
         if role is not None and role!=r["cohort"]:
             raise ValueError("Summary input mixes cohort roles")
         role=r["cohort"]
@@ -180,11 +190,30 @@ def main():
     p.add_argument("--draws",type=int,default=2000)
     p.add_argument("--bootstrap-seed",type=int,default=411)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--seal",type=Path,help="Defaults to a sibling register.json or seal.json")
     args=p.parse_args()
     result=summarize(read_jsonl(args.cohort),(r for f in args.results for r in read_jsonl(f)),
                      args.baseline,args.candidate,args.seed,args.draws,args.bootstrap_seed)
     inputs=[args.cohort,*args.results]
     result["input_sha256"]={str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in inputs}
+    seals=[args.seal] if args.seal else [args.cohort.parent/"register.json",args.cohort.parent/"seal.json"]
+    seal=next((p for p in seals if p.is_file()),None)
+    if seal is not None:
+        document=json.loads(seal.read_text(encoding="utf-8"))
+        if "queues" in document:
+            entry=document["queues"].get(result["cohort"],{})
+            expected=entry.get("file_sha256")
+        else:
+            expected=document.get("file_sha256",{}).get(args.cohort.name)
+        if not expected or expected!=result["input_sha256"][str(args.cohort)]:
+            raise ValueError("Queue contents do not match the frozen registration")
+        result["seal_sha256"]=hashlib.sha256(seal.read_bytes()).hexdigest()
+    else:
+        if args.seal:
+            raise FileNotFoundError(args.seal)
+        result["seal_sha256"]=None
+    result["queue_registration_verified"]=seal is not None
+    result["primary_eligible"]=result["primary_eligible"] and seal is not None
     with args.output.open("x",encoding="utf-8") as f:
         json.dump(result,f,sort_keys=True,indent=2,allow_nan=False)
         f.write("\n")

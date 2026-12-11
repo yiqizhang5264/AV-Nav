@@ -1,5 +1,11 @@
 import unittest
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
 from collections import Counter
+from pathlib import Path
 
 from research.chapter4.paired_metrics import summarize
 
@@ -64,6 +70,34 @@ class TestCh4Metrics(unittest.TestCase):
         r=self.run_pair(rows)
         self.assertEqual(r["metrics"]["triggered"]["n"],2)
         self.assertEqual(r["metrics"]["triggered"]["mean_candidate"],0)
+
+    def test_different_uids_cannot_duplicate_one_source_row(self):
+        src=queue()
+        src[1]["row_sha256"]=src[0]["row_sha256"]
+        with self.assertRaisesRegex(ValueError,"Duplicate source row hash"):
+            summarize(src, [], "b","c",3,10)
+
+    def test_cli_rejects_modified_cohort_under_an_existing_seal(self):
+        entry=Path(__file__).resolve().parents[1]/"research"/"chapter4"/"paired_metrics.py"
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            source=root/"fit.jsonl"
+            source.write_text("".join(json.dumps(r)+"\n" for r in queue()))
+            outputs=root/"results.jsonl"
+            outputs.write_text("".join(json.dumps(r)+"\n" for r in trial()))
+            h=hashlib.sha256(source.read_bytes()).hexdigest()
+            (root/"register.json").write_text(json.dumps({"queues":{"fit":{"file_sha256":h}}}))
+            command=[sys.executable,str(entry),"--cohort",str(source),"--results",str(outputs),
+                     "--baseline","b","--candidate","c","--seed","3","--draws","20","--output"]
+            result=root/"valid.json"
+            subprocess.run([*command,str(result)],capture_output=True,check=True)
+            self.assertTrue(json.loads(result.read_text())["queue_registration_verified"])
+            with source.open("a") as f:
+                f.write("\n")
+            invalid=root/"changed.json"
+            p=subprocess.run([*command,str(invalid)],capture_output=True)
+            self.assertNotEqual(p.returncode,0)
+            self.assertFalse(invalid.exists())
 
 
 class TestCh4Allocation(unittest.TestCase):
