@@ -44,7 +44,7 @@ def first_worker(native_path, dst, arm, cap, mode):
         from vlfm.policy.itm_policy import BaseITMPolicy
         old=BaseITMPolicy._get_policy_info
         from vlfm.vlm.openai_api import OpenAI_API
-        records=[];reviews=[]
+        records=[];reviews=[];readout_pairs=[]
         def bind_review(method,original):
             def traced(client,image,category,*extra,**kwargs):
                 ticket=dict(step=len(records),method=method,contour_rgb_sha256=hash_array(image),
@@ -58,7 +58,12 @@ def first_worker(native_path, dst, arm, cap, mode):
             setattr(OpenAI_API,name_,bind_review(name_,getattr(OpenAI_API,name_)))
         def timed(self,det):
             nested=time.perf_counter()
-            info=old(self,det)
+            if os.environ.get("CH4_IDENTICAL_READOUT")=="1" and mode=="native":
+                from readout_identity import capture
+                info,comparison=capture(old,self,det,output.compact_info)
+                readout_pairs.append(dict(step=len(records),**comparison))
+            else:
+                info=old(self,det)
             elapsed=time.perf_counter()-nested
             positions=self.slam._camera_positions
             obs=self._observations_cache
@@ -88,6 +93,8 @@ def first_worker(native_path, dst, arm, cap, mode):
         @atexit.register
         def done():
             BaseITMPolicy._get_policy_info=old
+            if readout_pairs:
+                save(dst/"same_input_readout.json",readout_pairs)
             save(dst/"output_trace.json",dict(mode=mode,suppressed=restore(),records=records,reviews=reviews))
         return original_run(name,*args,**kwargs)
     runner.runpy.run_module=start
