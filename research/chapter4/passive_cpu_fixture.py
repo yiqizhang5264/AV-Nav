@@ -13,6 +13,7 @@ from passive_native_evidence import install
 def main(root,out):
     run=Path('/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/experiments/aa_wave1_20261203_01')
     runtime=run/'runtime'
+    os.chdir(runtime)
     sys.path[:]=[str(runtime),*filter(None,json.loads((run/'arms/ep83_A0/historical_runtime.json').read_bytes())['paths'])]
     os.environ['CUDA_VISIBLE_DEVICES']=''
     import numpy as np
