@@ -1,11 +1,10 @@
-﻿"""Does the raw score rank regulated same-instance source cues? Conditions on the originating scan."""
+"""Does the raw score rank regulated same-instance source cues? Conditions on the originating scan."""
 import argparse
 from collections import Counter
 import json
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import rankdata
 
 
 def analyze(rows,scene_ids):
