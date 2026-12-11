@@ -108,7 +108,39 @@ def rgb_only(obs):
     return np.ascontiguousarray(obs["rgb"][:,:,:3])
 
 
-def projected_scores(depth, mask):
+def plan_pose(sequence):
+    yaw, dx, dz = 0., 0., 0.
+    for cmd in sequence:
+        if cmd == 1:
+            dx += .25*np.sin(yaw)
+            dz += .25*np.cos(yaw)
+        else:
+            yaw += np.deg2rad(-30 if cmd == 2 else 30)
+    return yaw, dx, dz
+
+
+def view_plans(depth, mask, extended):
+    plans = dict(PLANS)
+    if not extended:
+        return plans
+    y,x = np.where(mask & np.isfinite(depth) & (depth>=.5) & (depth<=5))
+    focal = 320/np.tan(np.deg2rad(79/2))
+    anchor = None
+    if len(x):
+        z = depth[y,x]
+        anchor = np.median((x-320)*z/focal), np.median(z)
+    for direction, orientation in (("ahead",[]), ("retreat",[3]*6), ("side_left",[2]*3), ("side_right",[3]*3)):
+        for steps in (2,4):
+            moves = orientation+[1]*steps
+            yaw, dx, dz = plan_pose(moves)
+            desired = 0 if anchor is None else np.rad2deg(np.arctan2(anchor[0]-dx, anchor[1]-dz))
+            diff = ((desired - np.rad2deg(yaw) + 180) % 360) - 180
+            quant = int(np.rint(diff/30))
+            plans[f"{direction}{steps}_aim"] = moves + [2 if quant<0 else 3]*abs(quant)
+    return plans
+
+
+def projected_scores(depth, mask, plans):
     """Use only the source segmented surface, nominal commands and camera model."""
     valid = np.isfinite(depth) & (depth >= .5) & (depth <= 5)
     y, x = np.where(valid)
@@ -117,14 +149,8 @@ def projected_scores(depth, mask):
     pts = np.column_stack(((x-320)*z/f, (y-240)*z/f, z))
     source_mask = mask[y,x]
     scores = {}
-    for name, sequence in PLANS.items():
-        yaw, dx, dz = 0., 0., 0.
-        for cmd in sequence:
-            if cmd == 1:
-                dx += .25*np.sin(yaw)
-                dz += .25*np.cos(yaw)
-            else:
-                yaw += np.deg2rad(-30 if cmd == 2 else 30)
+    for name, sequence in plans.items():
+        yaw, dx, dz = plan_pose(sequence)
         px, py, pz = (pts - [dx,0,dz]).T
         new_z = px*np.sin(yaw) + pz*np.cos(yaw)
         ix = np.where((new_z >= .5) & (new_z <= 5))[0]
@@ -156,7 +182,7 @@ def snapshot(out, name, rgb, depth, mask):
     np.savez_compressed(out/(name+".npz"), depth=depth, predicted_mask=mask)
 
 
-def run_trial(sim, ep, row, detector, out, legal):
+def run_trial(sim, ep, row, detector, out, legal, extended):
     agent = sim.get_agent(0)
     set_start(agent, ep)
     category = row["category"]
@@ -182,13 +208,14 @@ def run_trial(sim, ep, row, detector, out, legal):
     base_rgb = sha(rgb.tobytes())
     depth = obs["depth"].squeeze()
     mask = detector.mask(enc, boxes[0], depth.shape)
-    scores = projected_scores(depth, mask)
-    selected = min(PLANS, key=lambda k: (-scores[k], len(PLANS[k]), k))
+    plans = view_plans(depth, mask, extended)
+    scores = projected_scores(depth, mask, plans)
+    selected = min(plans, key=lambda k: (-scores[k], len(plans[k]), k))
     trial["source_mask_pixels"] = int(mask.sum())
     trial["frozen_ranks"] = dict(scores=scores, chosen=selected)
     dump(directory/"before_branches.json", dict(uid=row["row_sha256"], prefix=trial["prefix"],
         source_rgb_sha256=base_rgb, source_mask_sha256=sha(mask.tobytes()), frozen_ranks=trial["frozen_ranks"]))
-    for name, commands in PLANS.items():
+    for name, commands in plans.items():
         agent.set_state(base, True)
         check(sha(rgb_only(sim.get_sensor_observations()).tobytes()) == base_rgb, "RGB prefix restoration failed")
         motions = []
@@ -232,7 +259,7 @@ def main(args):
         commit=subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(), helper_wire_sha256=sha(Path(wire.__file__).read_bytes()),
         semantic_helper_sha256=sha(Path(sem.__file__).read_bytes()), native_version=hs.__version__, native_origin=hs.__file__,
         python=sys.executable,gpu_id=args.gpu,cuda_visible=os.environ.get("CUDA_VISIBLE_DEVICES"),
-        aliases=ALIASES, plans=PLANS, cutoff="first target box delivered by YOLO service, choose highest in frame",
+        aliases=ALIASES, plans=PLANS, extended=args.extended, cutoff="first target box delivered by YOLO service, choose highest in frame",
         score="unique first-depth returns of the source MobileSAM mask projected at the planned pose",
         actuator="0.25m,30deg; native mesh, border 2cm on achieved forward length; native movements in all branches",
         controls="No Qwen/STOP/controller. GT evaluated only after frozen rankings."))
@@ -255,7 +282,7 @@ def main(args):
                     goals=[g for g in dataset["goals_by_category"][key] if g.get("view_points")]
                     mapping=sem.goal_mapping(sim.semantic_scene,labels,goals,r["category"])
                     check(mapping["aligned"], "Runtime legal-instance mapping mismatch")
-                    result=run_trial(sim,ep,r,service,args.out,[g["semantic_id"] for g in mapping["goals"]])
+                    result=run_trial(sim,ep,r,service,args.out,[g["semantic_id"] for g in mapping["goals"]],args.extended)
                     records.write(json.dumps(result,allow_nan=False)+"\n")
                     print(scene,r["row_index"],r["category"],"trigger" if result["acquired"] else "zero",flush=True)
             finally:
@@ -270,6 +297,7 @@ if __name__=="__main__":
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--gpu",type=int,default=3)
     parser.add_argument("--fold",choices=("fit","development"),default="fit")
+    parser.add_argument("--extended",action="store_true",help="Also record the eight predeclared longer translations aimed at the source mask.")
     parser.add_argument("--per-category",type=int,default=1,help="0 selects all sealed fit pilot rows.")
     parser.add_argument("--yolo-port",type=int,default=17661)
     parser.add_argument("--sam-port",type=int,default=17662)

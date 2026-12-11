@@ -57,14 +57,17 @@ def summarize(records, label):
     triggered = [r for r in records if r["acquired"]]
     evaluated = [r for r in triggered if r["source_instance"] is not None] if label=="same_legal" else triggered
     strategies = dict()
-    for k in ("stay","left","right","forward","diagonal_left","diagonal_right","selected"):
+    for k in (next(iter(triggered))["actions"] if triggered else ()):
         strategies[k] = dict(n=len(evaluated), achieved=sum(r["achieved"][k] for r in evaluated),
             hit=sum(r[label][k] for r in evaluated), gains_over_stay=sum(not r[label]["stay"] and r[label][k] for r in evaluated),
             losses_vs_stay=sum(r[label]["stay"] and not r[label][k] for r in evaluated),
             suffix_actions=sum(r["actions"][k] for r in evaluated))
+    basic=("stay","left","right","forward","diagonal_left","diagonal_right")
     return dict(episodes=len(records), triggers=len(triggered), verifiable_top_source_instances=sum(
         r["source_instance"] is not None for r in triggered), oracle_gain_over_stay=sum(
-        not r[label]["stay"] and any(r[label].values()) for r in evaluated),strategies=strategies)
+        not r[label]["stay"] and any(r[label].values()) for r in evaluated),
+        oracle_gain_beyond_original_pool=sum(not any(r[label][k] for k in basic) and any(r[label].values()) for r in evaluated),
+        strategies=strategies)
 
 
 def main(args):
