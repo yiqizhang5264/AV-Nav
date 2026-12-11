@@ -105,7 +105,7 @@ def main():
     p.add_argument("--count",type=int,required=True)
     p.add_argument("--gpu",type=int,required=True)
     p.add_argument("--arms",nargs="+",choices=("baseline","sham","shared","evidence","direct","fixed","active","history_active",
-                    "one_frontier","one_direct","one_review"),required=True)
+                    "one_frontier","one_direct","one_review","write_shadow","write_attested"),required=True)
     a=p.parse_args()
     if len(set(a.arms))!=len(a.arms) or a.count<1 or a.offset<0:
         raise ValueError("Invalid arm or cohort selection")

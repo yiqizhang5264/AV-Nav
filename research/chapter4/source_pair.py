@@ -77,7 +77,10 @@ def worker(dst, arm, cap):
         raise RuntimeError("Wrong policy import")
     ident = json.loads((dst/"identity.json").read_text())
     verify_active_dataset(Path.cwd(), ident, dst)
-    if arm == "passive":
+    if arm in ("write_shadow", "write_attested"):
+        from research.chapter4.attested_write import install
+        install(dst, arm == "write_attested")
+    elif arm == "passive":
         from aa_observer import install
         install(dst/"events.jsonl", f"{ident['scene']}:{ident['row_index']}")
     elif arm != "baseline":
@@ -177,7 +180,7 @@ if __name__=="__main__":
         p.add_argument("index",type=int)
         p.add_argument("--split",choices=("train","val"),default="train")
         p.add_argument("--arm",choices=("baseline","passive","sham","shared","evidence","direct","active","fixed","history_active",
-                       "one_frontier","one_direct","one_review"),required=True)
+                       "one_frontier","one_direct","one_review","write_shadow","write_attested"),required=True)
         p.add_argument("--cap",type=int,default=500)
         p.add_argument("--gpu",type=int,required=True)
         a=p.parse_args()
