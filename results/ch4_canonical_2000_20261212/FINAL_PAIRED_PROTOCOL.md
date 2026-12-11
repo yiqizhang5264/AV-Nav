@@ -1,10 +1,10 @@
-﻿# 第四章独立测试与历史 2,000 集配对协议
+# 第四章独立测试与历史 2,000 集配对协议
 
 2026-12-12 登记的研究对象是两种自然导航策略在相同起点的配对结果。历史 HM3Dv1 验证集的 2,000 个起点已经参与问题发现；16 个独立物理场景的 192 个已选起点用于最终泛化检验。登记时尚无最终候选算法工件。
 
 ## 预登记证据
 
-服务器目录 `/home/zyq/AV-Nav/runs/ch4_final_protocol_20261212_a/`。`protocol.json` 的 SHA-256 为 `12bbee576836a9122ea199f31cceda39d3d3a6762fd117c9cf6e0893a9613716`。`blind_registration_check.json` 保留 Python 文件访问审查与两项提前解锁的拒绝记录。注册期间访问的唯一队列资料为 `cohorts_v1/register.json`，未打开独立起点行和终局。独立队列的预公布 SHA-256 为 `ecdd20f0e882b1d2178b5ef334dbbe820d259b5f82e10f84aa003db1a38a83f1`，历史队列为 `3834ee81c7e0597bf0ce7d52e8839569a13a190234396619df10305a50dc0be5`。完整基线仍在 `/home/zyq/AV-Nav/runs/ch4_canonical_2000_20261212/`。
+服务器目录 `/home/zyq/AV-Nav/runs/ch4_final_protocol_20261212_a/full_native_v2/`。`protocol.json` 的 SHA-256 为 `77488e8b61425fd8c01386e8549b9cf85de3dd865a93b79a12805360a54e525e`。`blind_registration_check.json` 保留 Python 文件访问审查与两项提前解锁的拒绝记录。注册期间访问的唯一队列资料为 `cohorts_v1/register.json`，未打开独立起点行和终局。独立队列的预公布 SHA-256 为 `ecdd20f0e882b1d2178b5ef334dbbe820d259b5f82e10f84aa003db1a38a83f1`，历史队列为 `3834ee81c7e0597bf0ce7d52e8839569a13a190234396619df10305a50dc0be5`。完整基线仍在 `/home/zyq/AV-Nav/runs/ch4_native_2000_20261212_a/`。
 
 通过自然环境终局定义每集结局。环境步数上限固定 500，提前 STOP 的轨迹保存完整动作、原始指标及最后状态。2,000 条原始历史轨迹中小于 500 步而末动作为非 STOP 的数量是 0。最终报告分别提供两数据集的失败转成功、成功转失败、SR 净百分点、SPL、步数、GPS 观测轨迹长度、Qwen 请求次数及每集耗时。置信区间按物理场景整组重采样 3,000 次。每个完整起点配对后再汇总效应；处理中只给配对进度。历史基线复用原签名和证据；独立测试原版与候选轮换先后顺序，各臂每集分别取得并释放共享 GPU 锁。末次动作后的未观测位移不计入基于 GPS 的路长。
 
@@ -23,11 +23,11 @@
 | `development_evidence` | 对固定前训练/开发材料逐项关联 `role`、`path`、`sha256` |
 | `used_privileged_online_inputs` | 在线算法使用的观测须符合零样本 ObjectNav 约束。用 `false` 明确登记，并在代码审查中核实 |
 
-独立入口须导出 `install(*, config, models, output_dir)`。该函数将方法接入已载入的 BeliefMapNav 原生进程。宿主按原路线执行 RGB-D 观测、零样本导航、配对模型请求与 Habitat 评估，真实运行进程写入 `candidate_runtime.json`。工件指纹及真实自然终局一并写入单集 `candidate_completed.json`。离线判别结果、GP/视角探针、截断轨迹或只修改臂名都无法产生有效最终配对签名。
+独立入口须导出 `install(*, config, models, output_dir)`。该函数将方法接入已载入的 BeliefMapNav 原生进程。入口可采用独立模块，其他内部实现使用已固定工作树内唯一命名的绝对包名，以便与已载入的原生模块区分。宿主按原路线执行 RGB-D 观测、零样本导航、配对模型请求与 Habitat 评估，真实运行进程写入 `candidate_runtime.json`。工件指纹及真实自然终局一并写入单集 `candidate_completed.json`。离线判别结果、GP/视角探针、截断轨迹或只修改臂名都无法产生有效最终配对签名。
 
 ## 冻结后的运行入口
 
-固定脚本为 `/home/zyq/AV-Nav/runs/worktrees/ch4-canonical-782d1f0/research/chapter4/frozen_pair_protocol.py`，解释器为 `/home/zyq/miniconda3/envs/vlfm/bin/python`。以下命令使用实际完成并验证过的工件文件。`fit-check` 在预登记训练队列的首个源起点同时运行原版和候选，自然终局完成后才能生成发布证据。该配对只作工程集成核验。
+固定脚本为 `/home/zyq/AV-Nav/runs/worktrees/ch4-canonical-a26e0e4/research/chapter4/frozen_pair_protocol.py`，解释器为 `/home/zyq/miniconda3/envs/vlfm/bin/python`。以下命令使用实际完成并验证过的工件文件。`fit-check` 在预登记训练队列的首个源起点同时运行原版和候选，自然终局完成后才能生成发布证据。该配对只作工程集成核验。
 
 ```bash
 python "$ENTRY" fit-check "$PROTOCOL" --artifact "$ARTIFACT" --artifact-sha256 "$DIGEST"

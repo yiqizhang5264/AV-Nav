@@ -1,4 +1,11 @@
-﻿# 完整 2,000 集配对评估的原生基线
+# 完整 2,000 集配对评估的原生基线
+
+## 全原图生产运行
+
+2026-12-12，生产基线已切换到完整的原生写图路径。新注册文件 `/home/zyq/AV-Nav/runs/ch4_native_2000_20261212_a/registry.json` 的 SHA-256 为 `ca0da4c8b2f94f15b1e628e9b76854e3a1c6db36c8532af8f3bd07234eb7bd89`。每个起点的集合、出发位姿、种子、自然 500 步协议和决策代码都保持可核对。一条真实训练起点的 32 步标准/压缩对照中，动作、状态模式、指标、Python/NumPy/Torch 随机状态一致。房间坐标和类别的原始数组散列从 t12 到 t31 不同，五个时刻的候选前沿收益散列也有差异，压缩方案未通过内部状态一致性检验。此下方的初次登记与输出优化试验供复核历史证据。
+
+生产采用 `ad9ae20`，服务器固定执行器 `/home/zyq/AV-Nav/runs/worktrees/ch4-canonical-ad9ae20/research/chapter4/full_native_2000.py`，与原始决策保持相同的可视化副作用。共享磁盘保留 128 GiB 余量。根据 20 个场景 4,247 张有记录的原图实测均值，按 420,559 步估算约 213 GiB。首例 `TEEsavR23oF:0` 的原生动作、传感器、500 张 JPEG、终局指标、配置和服务标识均已核准。完整写图基线 `/home/zyq/AV-Nav/runs/ch4_native_2000_20261212_a/resource_guard/state.json` 记录实测进度 `production_count`，`slots/*/native_frames.json` 保存逐图散列，`dispatch_logs/` 和 `supervisor.jsonl` 记录新增任务。另一调度器使用完全相同的单集锁，提前处理三条已有历史配对控制 `XB4GS9ShBRE:75`、`mv2HUxq3B53:19` 和 `zt1RVoi7PcG:31`。基线各来源的自然终局可在同一位置直接计数。
+
 
 ## 已登记的实验
 
