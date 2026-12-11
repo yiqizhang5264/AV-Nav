@@ -41,6 +41,33 @@ def compare(shadow,align):
     return dict(shadow=s,align=a,first_actual_action_difference=first,first_observation_difference=first_input,first_intervention=ct,action_difference_equals_intervention=first is not None and first==ct,all_observations_equal_through_divergent_action=first_input is None or first_input>cut,all_request_draws_equal_through_divergent_action=qkey(qs)==qkey(qa),horizon_shorter=T)
 
 
+
+def watch(queue):
+    import fcntl
+    import os
+    import time
+    spec=json.loads((queue/'schedule.json').read_text())
+    with (queue/'compliance.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        for j in spec['scheduled_rows']:
+            folder=queue/f"fit_{j['offset']:02d}";dest=queue/f"compliance_{j['offset']:02d}.json"
+            while not (folder/'completed.json').is_file():
+                if list(queue.glob('failure_*.json')):raise RuntimeError('A native wave requires inspection')
+                time.sleep(45)
+            if dest.is_file():continue
+            dirs=[]
+            for role in ('shadow','align'):
+                cases=[p.parent for p in folder.glob(f'*_frontier_{role}/attempt_*/record.json') if json.loads(p.read_text())['status']=='complete']
+                if len(cases)!=1:raise ValueError('Expected a single completed arm');
+                dirs.append(cases[0])
+            data=compare(*dirs);data.update(uid=j['uid'],schedule_sha256=hashlib.sha256((queue/'schedule.json').read_bytes()).hexdigest())
+            tmp=dest.with_name(dest.name+f'.{os.getpid()}_{time.time_ns()}.tmp');tmp.write_text(json.dumps(data,indent=2,allow_nan=False));os.link(tmp,dest);tmp.unlink()
+
+
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('shadow',type=Path);ap.add_argument('align',type=Path);ap.add_argument('out',type=Path);a=ap.parse_args()
-    with a.out.open('x') as f:json.dump(compare(a.shadow,a.align),f,indent=2)
+    import sys
+    if sys.argv[1:2]==['watch']:
+        ap=argparse.ArgumentParser();ap.add_argument('queue',type=Path);args=ap.parse_args(sys.argv[2:]);watch(args.queue)
+    else:
+        ap=argparse.ArgumentParser();ap.add_argument('shadow',type=Path);ap.add_argument('align',type=Path);ap.add_argument('out',type=Path);a=ap.parse_args()
+        with a.out.open('x') as f:json.dump(compare(a.shadow,a.align),f,indent=2)
