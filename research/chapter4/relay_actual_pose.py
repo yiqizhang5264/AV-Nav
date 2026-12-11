@@ -53,7 +53,7 @@ def run(base,nav,out):
             physical["nominal_miss_collision"]+=not nominal and collision
             physical["nominal_miss_but_xy"]+=not nominal and xy
             physical["nominal_miss_but_xy_and_no_collision"]+=not nominal and xy and not collision
-            physical["nominal_miss_but_xy_elevation_gt_10cm"]+=not nominal and xy and abs(vec[1])>.1
+            physical["nominal_miss_but_xy_elevation_gt_10cm"]+=not nominal and xy and abs(float(vec[1]))>.1
             physical["nominal_hit_but_xy_miss"]+=nominal and not xy
             d=v["detections"][0] if v["detections"] else None
             matches=[g["instance"] for g in d["gt"] if g["mask_iou"]>=.5] if d else []
