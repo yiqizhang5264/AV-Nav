@@ -52,7 +52,7 @@ def compact_info(base, policy, detections, sink):
         coords, policy.room_coords, policy.room_categories = result[0], result[5], result[6]
         if len(coords.shape) < 2:
             return info
-        if not len(coords) or not len(policy.room_coords):
+        if not len(coords):
             # Upstream draw_points uses min/max of the completed projection.
             # Do not turn invalid geometry into a completed evaluation step.
             raise ValueError("Empty native visualization geometry")
