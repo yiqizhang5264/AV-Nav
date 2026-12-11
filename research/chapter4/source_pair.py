@@ -83,6 +83,9 @@ def worker(dst, arm, cap):
     elif arm != "baseline":
         from research.chapter4.live_adapter import install
         install("baseline" if arm=="sham" else arm, dst, cap)
+    if os.environ.get("CH4_NATIVE_VOXEL_MEMORY")!="1":
+        from research.chapter4.voxel_memory import install
+        install(dst)
     options = [f"habitat.dataset.data_path={Path.cwd()}/hm3d_source/{ident['split']}.json.gz",
                f"habitat.dataset.split={ident['split']}", f"habitat_baselines.eval.split={ident['split']}",
                "habitat_baselines.test_episode_count=1",f"habitat.environment.max_episode_steps={cap}",

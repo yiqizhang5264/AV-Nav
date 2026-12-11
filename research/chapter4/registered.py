@@ -16,7 +16,7 @@ def main():
     p.add_argument("manifest",type=Path)
     p.add_argument("services",type=Path)
     p.add_argument("out",type=Path)
-    p.add_argument("--fold",choices=("fit","dev"),required=True)
+    p.add_argument("--fold",choices=("fit","development"),required=True)
     p.add_argument("--offset",type=int,default=0)
     p.add_argument("--count",type=int,default=1)
     p.add_argument("--arms",nargs="+",choices=("baseline","passive","sham","shared","evidence","active","fixed"),

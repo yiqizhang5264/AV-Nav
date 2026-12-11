@@ -148,7 +148,7 @@ def main():
              counts=fit(rows),source_code=sha(Path(__file__))))
     else:
         model=json.loads(a.model.read_text())
-        rows=observations(a.observations,a.manifest,"dev")
+        rows=observations(a.observations,a.manifest,"development")
         if set(model["train_scenes"]) & {r["scene"] for r in rows} or model["source_code"]!=sha(Path(__file__)):
             raise ValueError("Fold or frozen scoring implementation mismatch")
         if model["manifest_sha256"]!=sha(a.manifest): raise ValueError("Manifest changed")
