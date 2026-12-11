@@ -21,3 +21,11 @@
 | 新起点预测登记 | ch4_source_views_20261211_h407/、ch4_blind_qwen_h407_20261212_a/、ch4_live_20261211_a/prospective40701/ | 407 新起点、源端公开和动作锁定后真实机位解封，代码 d45b9d4。 |
 | Zhu 几何与真实相机 | ch4_live_20261211_a/gp_geometry_panel01.json、gp_geometry01/ | 七个现场的源 SHA、16 个后验场/网格、相机坐标、14 机位分数及数值一致性，代码 295c2d4。 |
 | 原生前沿对准的闭环 | ch4_20261211_split/frontier_natural_ccc090e/ | 训练偏移 4 与 8，反序运行 shadow 和 align，500 步，核对前沿 真正到站与方向改变。 |
+
+| 407 解封与动作池上限 | ch4_live_20261211_a/prospective40701/{choice_lock,evaluation}.json；{fit288,dev60,prospective407}_motion_ceiling.json | 判定同一目标、实际复核与动作成本；选择 SHA d4e751602ab82118fcee6569e13b1c242e00cbb048d38c19682097cabce0c442。 |
+| 多视图后验与机器人部署 | ch4_live_20261211_a/instance_value01/{407_locked,407_measured_value}.json；{fit288,fresh60,new407}_geometry_transfer.json；linked_transfer01/ | 冻结模型 c1db6bf7e7c4efaa4488424aae7d4d9615e9cdbc2826a5291a9fc2b2c1f7e351。 |
+| 252 条三种子机位状态 | ch4_special407_seed_cost_20261212_a/analysis/ALL_VIEWS.md | 6 个前缀、原轮廓提示、49 个已达有框机位和无框/未到达状态；代码 0d1e6ca。 |
+| 历史原路线及检查 | ch4_historical_longitudinal_20a/；ch4_historical_longitudinal_{events,partial,weak_repeat,stats,replication}.json；ch4_historical_native_task_11/native_events.json | Nfvxx8J5NCo:56 原日志 448277–448283 及 t72 终局。 |
+| 三尺度深度量化 | ch4_20261211_split/depth_dtype_assoc430dc62.json；dtype_station_stable0eef66f/ | 按合法、部分、零重叠来源核验范围。 |
+| 目标点云空图准入 | ch4_live_20261211_a/cloud_handoff_{fit288,dev60,new407}/；research/chapter4/cloud_handoff.py | 真实 RGB-D、已测强框、三个共享种子、原点及单一近距规则消融。 |
+| 版本条件 | ch4_live_20261211_a/version_agreement_terminal/row_0000.json、version_agreement_prefix/ep0_map_readout.json、route_probe01/ | t67 首个动作分歧。 |
