@@ -1,0 +1,4615 @@
+{
+  "uid": "p53SfW6mjZe:42",
+  "data_hash": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+  "actions_sha256": "89e51b91e6e2524e455d6a2e3668ec92b93642c136d8e5270ed9a86e1424cc5a",
+  "source_navmesh_path": "/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b/data/scene_datasets/hm3d/val/00814-p53SfW6mjZe/p53SfW6mjZe.basis.navmesh",
+  "source_navmesh_hash": "c4add2431282979fc5d3001849b7101d338c9e5d6ea27969cdaf3329cb847aa5",
+  "requested_navmesh": {
+    "agent_height": 0.8799999952316284,
+    "agent_radius": 0.18000000715255737,
+    "agent_max_climb": 0.20000000298023224,
+    "agent_max_slope": 45.0,
+    "cell_size": 0.05000000074505806,
+    "cell_height": 0.20000000298023224,
+    "region_min_size": 20.0,
+    "region_merge_size": 20.0,
+    "edge_max_len": 12.0,
+    "edge_max_error": 1.2999999523162842,
+    "verts_per_poly": 6.0,
+    "detail_sample_dist": 6.0,
+    "detail_sample_max_error": 1.0,
+    "filter_low_hanging_obstacles": true,
+    "filter_ledge_spans": true,
+    "filter_walkable_low_height_spans": true,
+    "include_static_objects": false
+  },
+  "effective_navmesh": {
+    "agent_height": 0.8799999952316284,
+    "agent_radius": 0.18000000715255737,
+    "agent_max_climb": 0.20000000298023224,
+    "agent_max_slope": 45.0,
+    "cell_size": 0.05000000074505806,
+    "cell_height": 0.20000000298023224,
+    "region_min_size": 20.0,
+    "region_merge_size": 20.0,
+    "edge_max_len": 12.0,
+    "edge_max_error": 1.2999999523162842,
+    "verts_per_poly": 6.0,
+    "detail_sample_dist": 6.0,
+    "detail_sample_max_error": 1.0,
+    "filter_low_hanging_obstacles": true,
+    "filter_ledge_spans": true,
+    "filter_walkable_low_height_spans": true,
+    "include_static_objects": false
+  },
+  "habitat": "0.2.5",
+  "native_movement": {
+    "forward_m": 0.25,
+    "turn_deg": 30,
+    "allow_sliding": false,
+    "scenes_dir": "data/scene_datasets",
+    "mesh_options": {
+      "habitat.simulator.default_agent_navmesh": true,
+      "habitat.simulator.navmesh_include_static_objects": false
+    },
+    "config": {
+      "path": "/home/zyq/BeliefMapNav-repro/c9800d0/outputs/hm3dv1_full_threeworker_dino_qwen35_novideo_resume_idx9_vqa_parser_20261109/worker_gpu2_v2_idx218/shards/0650_0850/attempt_001/stderr.log",
+      "first_line": 8,
+      "last_line": 394,
+      "extracted_block_sha256": "1c204ca52a82d1456be7ed9ebea23510a58e23b6bf83cf677a797ed5ea90430a"
+    }
+  },
+  "tilt_deg": 30.0,
+  "anchor_body_error_m": 0.0,
+  "ground_replay": [
+    {
+      "name": "left30",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [],
+      "measured_minus_nominal_m": 0.0
+    },
+    {
+      "name": "left60",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [],
+      "measured_minus_nominal_m": 0.0
+    },
+    {
+      "name": "right30",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [],
+      "measured_minus_nominal_m": 0.0
+    },
+    {
+      "name": "right60",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [],
+      "measured_minus_nominal_m": 0.0
+    },
+    {
+      "name": "original_forward",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [
+        [
+          1,
+          0.2500000596046448
+        ]
+      ],
+      "measured_minus_nominal_m": 3.032265557494824e-07
+    },
+    {
+      "name": "retreat1_same",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [
+        [
+          7,
+          0.2500000596046448
+        ]
+      ],
+      "measured_minus_nominal_m": 3.032265557494824e-07
+    },
+    {
+      "name": "retreat1_left",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [
+        [
+          7,
+          0.2500000596046448
+        ]
+      ],
+      "measured_minus_nominal_m": 3.032265557494824e-07
+    },
+    {
+      "name": "retreat2_same",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [
+        [
+          7,
+          0.2500000596046448
+        ],
+        [
+          8,
+          0.2500000596046448
+        ]
+      ],
+      "measured_minus_nominal_m": 6.064531114989648e-07
+    },
+    {
+      "name": "retreat2_left",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [
+        [
+          7,
+          0.2500000596046448
+        ],
+        [
+          8,
+          0.2500000596046448
+        ]
+      ],
+      "measured_minus_nominal_m": 6.064531114989648e-07
+    },
+    {
+      "name": "retreat4_same",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [
+        [
+          7,
+          0.2500000596046448
+        ],
+        [
+          8,
+          0.2500000596046448
+        ],
+        [
+          9,
+          0.2500000596046448
+        ],
+        [
+          10,
+          0.2500000596046448
+        ]
+      ],
+      "measured_minus_nominal_m": 1.2129062229979295e-06
+    },
+    {
+      "name": "retreat4_left",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [
+        [
+          7,
+          0.2500000596046448
+        ],
+        [
+          8,
+          0.2500000596046448
+        ],
+        [
+          9,
+          0.2500000596046448
+        ],
+        [
+          10,
+          0.2500000596046448
+        ]
+      ],
+      "measured_minus_nominal_m": 1.2129062229979295e-06
+    },
+    {
+      "name": "side_left1",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [
+        [
+          4,
+          0.24999988079071045
+        ]
+      ],
+      "measured_minus_nominal_m": 1.1056137777088847e-07
+    },
+    {
+      "name": "side_left2",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [
+        [
+          4,
+          0.24999988079071045
+        ],
+        [
+          5,
+          0.059112198650836945
+        ]
+      ],
+      "measured_minus_nominal_m": 0.19088790933906993
+    },
+    {
+      "name": "side_right1",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [
+        [
+          4,
+          0.24999988079071045
+        ]
+      ],
+      "measured_minus_nominal_m": 1.1056137777598627e-07
+    },
+    {
+      "name": "side_right2",
+      "independent_suffix_position_error_m": 0.0,
+      "forwards_actual_travel_m": [
+        [
+          4,
+          0.24999988079071045
+        ],
+        [
+          5,
+          0.24999988079071045
+        ]
+      ],
+      "measured_minus_nominal_m": 2.2112275555197254e-07
+    }
+  ],
+  "eyes_source": "NumPy reproduction of unrotated 120-sample Fibonacci lattice, normalized radius 2.5",
+  "transform": {
+    "center_world_m": [
+      0.19026568075465433,
+      3.811715035801008,
+      7.738031981471684
+    ],
+    "scale_per_m": 2.1911580399911728,
+    "original_camera_world_m": [
+      -0.9388664960861206,
+      4.284812927246094,
+      8.567577362060547
+    ],
+    "original_camera_wxyz": [
+      -0.7600199580192566,
+      0.0,
+      0.6498996615409851,
+      0.0
+    ],
+    "n": 2754,
+    "native_resolution": [
+      640,
+      480
+    ],
+    "hfov": 79,
+    "stride": 4,
+    "extent_world_m": [
+      1.140949194157657,
+      0.8547861937782071,
+      0.5529667541570014
+    ],
+    "point_cloud_frame": "right-handed Habitat world axes; Y-up, standardized by the observed AABB only",
+    "normalization": "observed midrange, largest visible AABB edge spans 2.5 upstream units",
+    "clipping": "3x3 mask erosion; exclude >6cm depth jumps across centered two-pixel normal stencil",
+    "depth_sha256": "b3ee9c8c6e4972c75033f33cfa546527c8b41983c61f752ec9852bc291403889",
+    "mask_png_sha256": "5184701e44cb841669af5b4a22f1e118adbeebf5d5e93305cca46e6da1ffa1cf",
+    "input_file_sha256": "057cd053e7bfbf4ae6b7400f16636e102e81a22d9d88bfad9d16b46f9e0303ea"
+  },
+  "strict_sphere_checks": [
+    {
+      "index": 0,
+      "normalized_eye": [
+        0.32207542657852173,
+        0.0,
+        2.4791667461395264
+      ],
+      "desired_camera_world_m": [
+        0.3372543557529377,
+        3.811715035801008,
+        8.86947333622327
+      ],
+      "desired_body_world_m": [
+        0.3372543557529377,
+        2.931715159778669,
+        8.86947333622327
+      ],
+      "look_direction_world": [
+        -0.1288301646709442,
+        -0.0,
+        -0.9916666746139526
+      ],
+      "requested_world_heading_deg": -7.401996612548828,
+      "requested_pitch_deg": -0.0,
+      "nearest_grid_yaw_error_deg": 1.5299243918566532,
+      "nearest_grid_pitch_error_deg": 0.0,
+      "navmesh_nearest_foot": [
+        0.3372543454170227,
+        3.404813051223755,
+        8.869473457336426
+      ],
+      "closest_footplanar_error_m": 1.2155339348554843e-07,
+      "closest_footheight_error_m": 0.47309789144508585,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 1,
+      "normalized_eye": [
+        -0.4096170961856842,
+        -0.37524282932281494,
+        2.4375
+      ],
+      "desired_camera_world_m": [
+        0.003324757421486302,
+        3.6404618314553048,
+        8.850457427981999
+      ],
+      "desired_body_world_m": [
+        0.003324757421486302,
+        2.760461955432966,
+        8.850457427981999
+      ],
+      "look_direction_world": [
+        0.16384683549404144,
+        0.15009713172912598,
+        -0.9750000238418579
+      ],
+      "requested_world_heading_deg": 9.539312362670898,
+      "requested_pitch_deg": 8.63255500793457,
+      "nearest_grid_yaw_error_deg": 11.52876663292362,
+      "nearest_grid_pitch_error_deg": 8.63255500793457,
+      "navmesh_nearest_foot": [
+        0.00332475733011961,
+        3.404813051223755,
+        8.850457191467285
+      ],
+      "closest_footplanar_error_m": 2.3651473123955354e-07,
+      "closest_footheight_error_m": 0.644351095790789,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 2,
+      "normalized_eye": [
+        0.06243337690830231,
+        0.7113965749740601,
+        2.3958332538604736
+      ],
+      "desired_camera_world_m": [
+        0.21875900504934065,
+        4.1363819829273965,
+        8.831441638950016
+      ],
+      "desired_body_world_m": [
+        0.21875900504934065,
+        3.2563821069050576,
+        8.831441638950016
+      ],
+      "look_direction_world": [
+        -0.024973351508378983,
+        -0.28455862402915955,
+        -0.9583333134651184
+      ],
+      "requested_world_heading_deg": -1.4927414655685425,
+      "requested_pitch_deg": -16.532466888427734,
+      "nearest_grid_yaw_error_deg": 7.439179538836939,
+      "nearest_grid_pitch_error_deg": 13.467533111572266,
+      "navmesh_nearest_foot": [
+        0.21875900030136108,
+        3.404813051223755,
+        8.831441879272461
+      ],
+      "closest_footplanar_error_m": 2.4036934225037613e-07,
+      "closest_footheight_error_m": 0.1484309443186973,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 3,
+      "normalized_eye": [
+        0.5119205117225647,
+        -0.6677101850509644,
+        2.3541667461395264
+      ],
+      "desired_camera_world_m": [
+        0.4238958015088963,
+        3.5069856933403756,
+        8.812425849918034
+      ],
+      "desired_body_world_m": [
+        0.4238958015088963,
+        2.6269858173180367,
+        8.812425849918034
+      ],
+      "look_direction_world": [
+        -0.20476821064949036,
+        0.2670840620994568,
+        -0.9416667222976685
+      ],
+      "requested_world_heading_deg": -12.268146514892578,
+      "requested_pitch_deg": 15.490823745727539,
+      "nearest_grid_yaw_error_deg": 3.336225510487097,
+      "nearest_grid_pitch_error_deg": 14.509176254272461,
+      "navmesh_nearest_foot": [
+        0.42389580607414246,
+        3.404813051223755,
+        8.81242561340332
+      ],
+      "closest_footplanar_error_m": 2.3655876905779624e-07,
+      "closest_footheight_error_m": 0.7778272339057182,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 4,
+      "normalized_eye": [
+        -0.935396671295166,
+        0.16545841097831726,
+        2.3125
+      ],
+      "desired_camera_world_m": [
+        -0.2366303549165798,
+        3.887226893668249,
+        8.793409941676762
+      ],
+      "desired_body_world_m": [
+        -0.2366303549165798,
+        3.00722701764591,
+        8.793409941676762
+      ],
+      "look_direction_world": [
+        0.37415868043899536,
+        -0.06618336588144302,
+        -0.925000011920929
+      ],
+      "requested_world_heading_deg": 22.02312660217285,
+      "requested_pitch_deg": -3.7948012351989746,
+      "nearest_grid_yaw_error_deg": 0.9550476065783329,
+      "nearest_grid_pitch_error_deg": 3.7948012351989746,
+      "navmesh_nearest_foot": [
+        -0.23663035035133362,
+        3.404813051223755,
+        8.793410301208496
+      ],
+      "closest_footplanar_error_m": 3.595607171845288e-07,
+      "closest_footheight_error_m": 0.39758603357784494,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 5,
+      "normalized_eye": [
+        0.8822451829910278,
+        0.5612128973007202,
+        2.2708332538604736
+      ],
+      "desired_camera_world_m": [
+        0.5929044439439701,
+        4.0678412011910225,
+        8.77439415264478
+      ],
+      "desired_body_world_m": [
+        0.5929044439439701,
+        3.1878413251686837,
+        8.77439415264478
+      ],
+      "look_direction_world": [
+        -0.3528980612754822,
+        -0.22448515892028809,
+        -0.9083333015441895
+      ],
+      "requested_world_heading_deg": -21.231727600097656,
+      "requested_pitch_deg": -12.972604751586914,
+      "nearest_grid_yaw_error_deg": 12.299806595692175,
+      "nearest_grid_pitch_error_deg": 12.972604751586914,
+      "navmesh_nearest_foot": [
+        0.5929044485092163,
+        3.404813051223755,
+        8.774394035339355
+      ],
+      "closest_footplanar_error_m": 1.1739422465417258e-07,
+      "closest_footheight_error_m": 0.2169717260550712,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 6,
+      "normalized_eye": [
+        -0.29380327463150024,
+        -1.0929299592971802,
+        2.2291665077209473
+      ],
+      "desired_camera_world_m": [
+        0.05617983182715647,
+        3.3129240266133095,
+        8.755378244403508
+      ],
+      "desired_body_world_m": [
+        0.05617983182715647,
+        2.4329241505909707,
+        8.755378244403508
+      ],
+      "look_direction_world": [
+        0.11752130836248398,
+        0.437171995639801,
+        -0.89166659116745
+      ],
+      "requested_world_heading_deg": 7.508285045623779,
+      "requested_pitch_deg": 25.923580169677734,
+      "nearest_grid_yaw_error_deg": 13.55979394997074,
+      "nearest_grid_pitch_error_deg": 4.076419830322266,
+      "navmesh_nearest_foot": [
+        0.05617983266711235,
+        3.404813051223755,
+        8.755377769470215
+      ],
+      "closest_footplanar_error_m": 4.7493403545599204e-07,
+      "closest_footheight_error_m": 0.9718889006327842,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 7,
+      "normalized_eye": [
+        -0.557840883731842,
+        1.0740844011306763,
+        2.1875
+      ],
+      "desired_camera_world_m": [
+        -0.0643215523119045,
+        4.3019053331661965,
+        8.73636251497617
+      ],
+      "desired_body_world_m": [
+        -0.0643215523119045,
+        3.4219054571438576,
+        8.73636251497617
+      ],
+      "look_direction_world": [
+        0.22313635051250458,
+        -0.429633766412735,
+        -0.875
+      ],
+      "requested_world_heading_deg": 14.306246757507324,
+      "requested_pitch_deg": -25.444318771362305,
+      "nearest_grid_yaw_error_deg": 6.7618322380871945,
+      "nearest_grid_pitch_error_deg": 4.555681228637695,
+      "navmesh_nearest_foot": [
+        -0.06432155519723892,
+        3.404813051223755,
+        8.73636245727539
+      ],
+      "closest_footplanar_error_m": 5.777287497226016e-08,
+      "closest_footheight_error_m": 0.01709240592010275,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 8,
+      "normalized_eye": [
+        1.2048966884613037,
+        -0.44002607464790344,
+        2.1458334922790527
+      ],
+      "desired_camera_world_m": [
+        0.7401560201291966,
+        3.610896079902723,
+        8.717346785548832
+      ],
+      "desired_body_world_m": [
+        0.7401560201291966,
+        2.730896203880384,
+        8.717346785548832
+      ],
+      "look_direction_world": [
+        -0.48195868730545044,
+        0.17601042985916138,
+        -0.85833340883255
+      ],
+      "requested_world_heading_deg": -29.314435958862305,
+      "requested_pitch_deg": 10.137463569641113,
+      "nearest_grid_yaw_error_deg": 9.617485045543177,
+      "nearest_grid_pitch_error_deg": 10.137463569641113,
+      "navmesh_nearest_foot": [
+        0.7401559948921204,
+        3.404813051223755,
+        8.717347145080566
+      ],
+      "closest_footplanar_error_m": 3.6041639513903484e-07,
+      "closest_footheight_error_m": 0.6739168473433708,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 9,
+      "normalized_eye": [
+        -1.2478611469268799,
+        -0.5150971412658691,
+        2.1041667461395264
+      ],
+      "desired_camera_world_m": [
+        -0.37923279861164816,
+        3.5766351661730553,
+        8.698330936912205
+      ],
+      "desired_body_world_m": [
+        -0.37923279861164816,
+        2.6966352901507165,
+        8.698330936912205
+      ],
+      "look_direction_world": [
+        0.49914446473121643,
+        0.20603886246681213,
+        -0.8416666984558105
+      ],
+      "requested_world_heading_deg": 30.669757843017578,
+      "requested_pitch_deg": 11.890318870544434,
+      "nearest_grid_yaw_error_deg": 9.601678847423045,
+      "nearest_grid_pitch_error_deg": 11.890318870544434,
+      "navmesh_nearest_foot": [
+        -0.379232794046402,
+        3.404813051223755,
+        8.698330879211426
+      ],
+      "closest_footplanar_error_m": 5.788109709191014e-08,
+      "closest_footheight_error_m": 0.7081777610730384,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 10,
+      "normalized_eye": [
+        0.5988215208053589,
+        1.2796509265899658,
+        2.0625
+      ],
+      "desired_camera_world_m": [
+        0.46355565925883524,
+        4.395721702938154,
+        8.679315088275578
+      ],
+      "desired_body_world_m": [
+        0.46355565925883524,
+        3.515721826915815,
+        8.679315088275578
+      ],
+      "look_direction_world": [
+        -0.2395286113023758,
+        -0.5118603706359863,
+        -0.824999988079071
+      ],
+      "requested_world_heading_deg": -16.190006256103516,
+      "requested_pitch_deg": -30.787826538085938,
+      "nearest_grid_yaw_error_deg": 7.258085251698034,
+      "nearest_grid_pitch_error_deg": 0.7878265380859375,
+      "navmesh_nearest_foot": [
+        0.4635556638240814,
+        3.404813051223755,
+        8.679314613342285
+      ],
+      "closest_footplanar_error_m": 4.7495523366031314e-07,
+      "closest_footheight_error_m": 0.11090877569206015,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 11,
+      "normalized_eye": [
+        0.4404948353767395,
+        -1.4043490886688232,
+        2.0208332538604736
+      ],
+      "desired_camera_world_m": [
+        0.3912985726241993,
+        3.170798628692701,
+        8.660299180034306
+      ],
+      "desired_body_world_m": [
+        0.3912985726241993,
+        2.290798752670362,
+        8.660299180034306
+      ],
+      "look_direction_world": [
+        -0.17619794607162476,
+        0.5617396831512451,
+        -0.8083333969116211
+      ],
+      "requested_world_heading_deg": -12.296804428100586,
+      "requested_pitch_deg": 34.17619323730469,
+      "nearest_grid_yaw_error_deg": 3.3648834236951046,
+      "nearest_grid_pitch_error_deg": 4.1761932373046875,
+      "navmesh_nearest_foot": [
+        0.3912985622882843,
+        3.404813051223755,
+        8.660299301147461
+      ],
+      "closest_footplanar_error_m": 1.2155339348554843e-07,
+      "closest_footheight_error_m": 1.1140142985533927,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 12,
+      "normalized_eye": [
+        -1.3215076923370361,
+        0.7658436298370361,
+        1.9791667461395264
+      ],
+      "desired_camera_world_m": [
+        -0.41284355977726706,
+        4.161230503683164,
+        8.641283450606968
+      ],
+      "desired_body_world_m": [
+        -0.41284355977726706,
+        3.2812306276608254,
+        8.641283450606968
+      ],
+      "look_direction_world": [
+        0.5286030769348145,
+        -0.30633744597435,
+        -0.7916666865348816
+      ],
+      "requested_world_heading_deg": 33.73139190673828,
+      "requested_pitch_deg": -17.83864402770996,
+      "nearest_grid_yaw_error_deg": 12.663312911143748,
+      "nearest_grid_pitch_error_deg": 12.161355972290039,
+      "navmesh_nearest_foot": [
+        -0.4128435552120209,
+        3.404813051223755,
+        8.64128303527832
+      ],
+      "closest_footplanar_error_m": 4.153537374986837e-07,
+      "closest_footheight_error_m": 0.12358242356292948,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 13,
+      "normalized_eye": [
+        1.5430527925491333,
+        0.33923712372779846,
+        1.9375
+      ],
+      "desired_camera_world_m": [
+        0.8944835915212559,
+        3.9665359697390343,
+        8.622267601970341
+      ],
+      "desired_body_world_m": [
+        0.8944835915212559,
+        3.0865360937166955,
+        8.622267601970341
+      ],
+      "look_direction_world": [
+        -0.6172211170196533,
+        -0.13569484651088715,
+        -0.7749999761581421
+      ],
+      "requested_world_heading_deg": -38.53432083129883,
+      "requested_pitch_deg": -7.798800945281982,
+      "nearest_grid_yaw_error_deg": 0.3976001731066532,
+      "nearest_grid_pitch_error_deg": 7.798800945281982,
+      "navmesh_nearest_foot": [
+        0.8944835662841797,
+        3.404813051223755,
+        8.622267723083496
+      ],
+      "closest_footplanar_error_m": 1.2371461653402034e-07,
+      "closest_footheight_error_m": 0.3182769575070594,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 14,
+      "normalized_eye": [
+        -0.9372653961181641,
+        -1.3331727981567383,
+        1.8958332538604736
+      ],
+      "desired_camera_world_m": [
+        -0.23748320797634848,
+        3.203282087211683,
+        8.603251753333714
+      ],
+      "desired_body_world_m": [
+        -0.23748320797634848,
+        2.323282211189344,
+        8.603251753333714
+      ],
+      "look_direction_world": [
+        0.37490615248680115,
+        0.5332691073417664,
+        -0.7583333253860474
+      ],
+      "requested_world_heading_deg": 26.306949615478516,
+      "requested_pitch_deg": 32.226600646972656,
+      "nearest_grid_yaw_error_deg": 5.238870619883997,
+      "nearest_grid_pitch_error_deg": 2.2266006469726562,
+      "navmesh_nearest_foot": [
+        -0.2374832034111023,
+        3.404813051223755,
+        8.603251457214355
+      ],
+      "closest_footplanar_error_m": 2.961545472764752e-07,
+      "closest_footheight_error_m": 1.0815308400344108,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 15,
+      "normalized_eye": [
+        -0.21549902856349945,
+        1.6630171537399292,
+        1.8541667461395264
+      ],
+      "desired_camera_world_m": [
+        0.09191630324172251,
+        4.5706822565842415,
+        8.584236023906376
+      ],
+      "desired_body_world_m": [
+        0.09191630324172251,
+        3.6906823805619027,
+        8.584236023906376
+      ],
+      "look_direction_world": [
+        0.08619961142539978,
+        -0.6652068495750427,
+        -0.7416666746139526
+      ],
+      "requested_world_heading_deg": 6.6294121742248535,
+      "requested_pitch_deg": -41.69820022583008,
+      "nearest_grid_yaw_error_deg": 14.438666821369665,
+      "nearest_grid_pitch_error_deg": 11.698200225830078,
+      "navmesh_nearest_foot": [
+        0.09191630035638809,
+        3.404813051223755,
+        8.584236145019531
+      ],
+      "closest_footplanar_error_m": 1.211475195098636e-07,
+      "closest_footheight_error_m": 0.2858693293381478,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 16,
+      "normalized_eye": [
+        1.316628336906433,
+        -1.1096547842025757,
+        1.8125
+      ],
+      "desired_camera_world_m": [
+        0.7911480917577671,
+        3.30529114521034,
+        8.565220115665104
+      ],
+      "desired_body_world_m": [
+        0.7911480917577671,
+        2.4252912691880013,
+        8.565220115665104
+      ],
+      "look_direction_world": [
+        -0.5266513228416443,
+        0.4438619017601013,
+        -0.7250000238418579
+      ],
+      "requested_world_heading_deg": -35.995243072509766,
+      "requested_pitch_deg": 26.35054588317871,
+      "nearest_grid_yaw_error_deg": 2.9366779318957157,
+      "nearest_grid_pitch_error_deg": 3.649454116821289,
+      "navmesh_nearest_foot": [
+        0.7911480665206909,
+        3.404813051223755,
+        8.56521987915039
+      ],
+      "closest_footplanar_error_m": 2.3785735170665625e-07,
+      "closest_footheight_error_m": 0.9795217820357536,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 17,
+      "normalized_eye": [
+        -1.7631878852844238,
+        -0.07291834056377411,
+        1.7708334922790527
+      ],
+      "desired_camera_world_m": [
+        -0.6144174085016323,
+        3.778436585431173,
+        8.546204386237767
+      ],
+      "desired_body_world_m": [
+        -0.6144174085016323,
+        2.898436709408834,
+        8.546204386237767
+      ],
+      "look_direction_world": [
+        0.7052751779556274,
+        0.029167335480451584,
+        -0.7083333730697632
+      ],
+      "requested_world_heading_deg": 44.87604522705078,
+      "requested_pitch_deg": 1.6714022159576416,
+      "nearest_grid_yaw_error_deg": 6.192033768543752,
+      "nearest_grid_pitch_error_deg": 1.6714022159576416,
+      "navmesh_nearest_foot": [
+        -0.6144174337387085,
+        3.404813051223755,
+        8.546204566955566
+      ],
+      "closest_footplanar_error_m": 1.8247145857084747e-07,
+      "closest_footheight_error_m": 0.5063763418149207,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 18,
+      "normalized_eye": [
+        1.2798244953155518,
+        1.2735902070999146,
+        1.7291666269302368
+      ],
+      "desired_camera_world_m": [
+        0.7743515624647068,
+        4.392955749397352,
+        8.527188477996495
+      ],
+      "desired_body_world_m": [
+        0.7743515624647068,
+        3.512955873375013,
+        8.527188477996495
+      ],
+      "look_direction_world": [
+        -0.5119298100471497,
+        -0.5094360709190369,
+        -0.6916666626930237
+      ],
+      "requested_world_heading_deg": -36.50659942626953,
+      "requested_pitch_deg": -30.626272201538086,
+      "nearest_grid_yaw_error_deg": 2.42532157813595,
+      "nearest_grid_pitch_error_deg": 0.6262722015380859,
+      "navmesh_nearest_foot": [
+        0.7743515372276306,
+        3.404813051223755,
+        8.527188301086426
+      ],
+      "closest_footplanar_error_m": 1.787010981054978e-07,
+      "closest_footheight_error_m": 0.10814282215125814,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 19,
+      "normalized_eye": [
+        -0.08520215004682541,
+        -1.8425753116607666,
+        1.6875
+      ],
+      "desired_camera_world_m": [
+        0.15138115277337305,
+        2.9708011440087105,
+        8.508172688964512
+      ],
+      "desired_body_world_m": [
+        0.15138115277337305,
+        2.0908012679863717,
+        8.508172688964512
+      ],
+      "look_direction_world": [
+        0.034080859273672104,
+        0.7370301485061646,
+        -0.675000011920929
+      ],
+      "requested_world_heading_deg": 2.890418529510498,
+      "requested_pitch_deg": 47.47903823852539,
+      "nearest_grid_yaw_error_deg": 11.82233953391598,
+      "nearest_grid_pitch_error_deg": 12.52096176147461,
+      "navmesh_nearest_foot": [
+        0.15138114988803864,
+        3.404813051223755,
+        8.508172988891602
+      ],
+      "closest_footplanar_error_m": 2.9994096769636885e-07,
+      "closest_footheight_error_m": 1.3140117832373832,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 20,
+      "normalized_eye": [
+        -1.2057005167007446,
+        1.4448250532150269,
+        1.6458332538604736
+      ],
+      "desired_camera_world_m": [
+        -0.35999152520848043,
+        4.47110381639488,
+        8.489156840327885
+      ],
+      "desired_body_world_m": [
+        -0.35999152520848043,
+        3.591103940372541,
+        8.489156840327885
+      ],
+      "look_direction_world": [
+        0.4822801947593689,
+        -0.5779300332069397,
+        -0.6583333015441895
+      ],
+      "requested_world_heading_deg": 36.22566604614258,
+      "requested_pitch_deg": -35.305084228515625,
+      "nearest_grid_yaw_error_deg": 14.842412949451955,
+      "nearest_grid_pitch_error_deg": 5.305084228515625,
+      "navmesh_nearest_foot": [
+        -0.35999152064323425,
+        3.404813051223755,
+        8.489156723022461
+      ],
+      "closest_footplanar_error_m": 1.1739422465417258e-07,
+      "closest_footheight_error_m": 0.18629088914878622,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 21,
+      "normalized_eye": [
+        1.9003362655639648,
+        -0.2556782066822052,
+        1.6041666269302368
+      ],
+      "desired_camera_world_m": [
+        1.0575405015592503,
+        3.69502869910486,
+        8.470141051295903
+      ],
+      "desired_body_world_m": [
+        1.0575405015592503,
+        2.815028823082521,
+        8.470141051295903
+      ],
+      "look_direction_world": [
+        -0.7601345181465149,
+        0.10227128118276596,
+        -0.6416666507720947
+      ],
+      "requested_world_heading_deg": -49.83065414428711,
+      "requested_pitch_deg": 5.869975566864014,
+      "nearest_grid_yaw_error_deg": 10.898733139881642,
+      "nearest_grid_pitch_error_deg": 5.869975566864014,
+      "navmesh_nearest_foot": [
+        1.0575405359268188,
+        3.404813051223755,
+        8.470141410827637
+      ],
+      "closest_footplanar_error_m": 3.611705935411807e-07,
+      "closest_footheight_error_m": 0.5897842281412338,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 22,
+      "normalized_eye": [
+        -1.6019476652145386,
+        -1.1146106719970703,
+        1.5625
+      ],
+      "desired_camera_world_m": [
+        -0.5408306465501858,
+        3.303029387359693,
+        8.451125202659275
+      ],
+      "desired_body_world_m": [
+        -0.5408306465501858,
+        2.4230295113373543,
+        8.451125202659275
+      ],
+      "look_direction_world": [
+        0.6407790780067444,
+        0.44584426283836365,
+        -0.625
+      ],
+      "requested_world_heading_deg": 45.714202880859375,
+      "requested_pitch_deg": 26.477365493774414,
+      "nearest_grid_yaw_error_deg": 5.353876114735158,
+      "nearest_grid_pitch_error_deg": 3.522634506225586,
+      "navmesh_nearest_foot": [
+        -0.540830671787262,
+        3.404813051223755,
+        8.451125144958496
+      ],
+      "closest_footplanar_error_m": 6.297848794094161e-08,
+      "closest_footheight_error_m": 0.9817835398864005,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 23,
+      "normalized_eye": [
+        0.4355067014694214,
+        1.9358201026916504,
+        1.5208333730697632
+      ],
+      "desired_camera_world_m": [
+        0.3890220924262928,
+        4.695183961753919,
+        8.432109413627293
+      ],
+      "desired_body_world_m": [
+        0.3890220924262928,
+        3.8151840857315804,
+        8.432109413627293
+      ],
+      "look_direction_world": [
+        -0.17420268058776855,
+        -0.7743280529975891,
+        -0.6083333492279053
+      ],
+      "requested_world_heading_deg": -15.979622840881348,
+      "requested_pitch_deg": -50.74414825439453,
+      "nearest_grid_yaw_error_deg": 7.047701836475866,
+      "nearest_grid_pitch_error_deg": 9.255851745605469,
+      "navmesh_nearest_foot": [
+        0.3890220820903778,
+        3.404813051223755,
+        8.432109832763672
+      ],
+      "closest_footplanar_error_m": 4.192638015473391e-07,
+      "closest_footheight_error_m": 0.4103710345078255,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 24,
+      "normalized_eye": [
+        1.0020408630371094,
+        -1.748707890510559,
+        1.4791667461395264
+      ],
+      "desired_camera_world_m": [
+        0.6475767745618748,
+        3.013640313510969,
+        8.41309362459531
+      ],
+      "desired_body_world_m": [
+        0.6475767745618748,
+        2.13364043748863,
+        8.41309362459531
+      ],
+      "look_direction_world": [
+        -0.4008163511753082,
+        0.6994831562042236,
+        -0.5916666984558105
+      ],
+      "requested_world_heading_deg": -34.11512756347656,
+      "requested_pitch_deg": 44.38555145263672,
+      "nearest_grid_yaw_error_deg": 4.816793440928919,
+      "nearest_grid_pitch_error_deg": 14.385551452636719,
+      "navmesh_nearest_foot": [
+        0.6475767493247986,
+        3.404813051223755,
+        8.413093566894531
+      ],
+      "closest_footplanar_error_m": 6.297848794094161e-08,
+      "closest_footheight_error_m": 1.271172613735125,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 25,
+      "normalized_eye": [
+        -1.948621392250061,
+        0.6216651201248169,
+        1.4375
+      ],
+      "desired_camera_world_m": [
+        -0.6990455136652065,
+        4.095430373315885,
+        8.394077775958683
+      ],
+      "desired_body_world_m": [
+        -0.6990455136652065,
+        3.2154304972935464,
+        8.394077775958683
+      ],
+      "look_direction_world": [
+        0.7794486284255981,
+        -0.24866607785224915,
+        -0.5750000476837158
+      ],
+      "requested_world_heading_deg": 53.583763122558594,
+      "requested_pitch_deg": -14.398591041564941,
+      "nearest_grid_yaw_error_deg": 2.515684126964061,
+      "nearest_grid_pitch_error_deg": 14.398591041564941,
+      "navmesh_nearest_foot": [
+        -0.6990455389022827,
+        3.404813051223755,
+        8.39407730102539
+      ],
+      "closest_footplanar_error_m": 4.756033457873135e-07,
+      "closest_footheight_error_m": 0.18938255393020853,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 26,
+      "normalized_eye": [
+        1.8827953338623047,
+        0.8699029088020325,
+        1.3958333730697632
+      ],
+      "desired_camera_world_m": [
+        1.049535180533402,
+        4.20872104084976,
+        8.375061986926701
+      ],
+      "desired_body_world_m": [
+        1.049535180533402,
+        3.328721164827421,
+        8.375061986926701
+      ],
+      "look_direction_world": [
+        -0.7531181573867798,
+        -0.3479611575603485,
+        -0.5583333373069763
+      ],
+      "requested_world_heading_deg": -53.44815444946289,
+      "requested_pitch_deg": -20.362661361694336,
+      "nearest_grid_yaw_error_deg": 14.516233445057424,
+      "nearest_grid_pitch_error_deg": 9.637338638305664,
+      "navmesh_nearest_foot": [
+        1.0495351552963257,
+        3.404813051223755,
+        8.375061988830566
+      ],
+      "closest_footplanar_error_m": 2.5308787393652765e-08,
+      "closest_footheight_error_m": 0.07609188639633402,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 27,
+      "normalized_eye": [
+        -0.8112931847572327,
+        -1.9385653734207153,
+        1.3541665077209473
+      ],
+      "desired_camera_world_m": [
+        -0.17999202469540365,
+        2.926993220214918,
+        8.356046078685429
+      ],
+      "desired_body_world_m": [
+        -0.17999202469540365,
+        2.046993344192579,
+        8.356046078685429
+      ],
+      "look_direction_world": [
+        0.32451730966567993,
+        0.7754262089729309,
+        -0.5416666269302368
+      ],
+      "requested_world_heading_deg": 30.92620086669922,
+      "requested_pitch_deg": 50.84368896484375,
+      "nearest_grid_yaw_error_deg": 9.858121871104686,
+      "nearest_grid_pitch_error_deg": 9.15631103515625,
+      "navmesh_nearest_foot": [
+        -0.17999202013015747,
+        3.404813051223755,
+        8.356045722961426
+      ],
+      "closest_footplanar_error_m": 3.5575329637900646e-07,
+      "closest_footheight_error_m": 1.357819707031176,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 28,
+      "normalized_eye": [
+        -0.7201565504074097,
+        2.002178430557251,
+        1.3125
+      ],
+      "desired_camera_world_m": [
+        -0.138399128710754,
+        4.725468604927137,
+        8.337030289653447
+      ],
+      "desired_body_world_m": [
+        -0.138399128710754,
+        3.845468728904798,
+        8.337030289653447
+      ],
+      "look_direction_world": [
+        0.2880626320838928,
+        -0.8008713722229004,
+        -0.5249999761581421
+      ],
+      "requested_world_heading_deg": 28.7531681060791,
+      "requested_pitch_deg": -53.21339416503906,
+      "nearest_grid_yaw_error_deg": 7.685089110484583,
+      "nearest_grid_pitch_error_deg": 6.7866058349609375,
+      "navmesh_nearest_foot": [
+        -0.1383991241455078,
+        3.404813051223755,
+        8.337030410766602
+      ],
+      "closest_footplanar_error_m": 1.2119916584447066e-07,
+      "closest_footheight_error_m": 0.4406556776810433,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 29,
+      "normalized_eye": [
+        1.905726432800293,
+        -1.0015933513641357,
+        1.2708332538604736
+      ],
+      "desired_camera_world_m": [
+        1.0600005044584202,
+        3.3546081773091103,
+        8.31801444101682
+      ],
+      "desired_body_world_m": [
+        1.0600005044584202,
+        2.4746083012867715,
+        8.31801444101682
+      ],
+      "look_direction_world": [
+        -0.7622905969619751,
+        0.40063732862472534,
+        -0.5083333253860474
+      ],
+      "requested_world_heading_deg": -56.30266571044922,
+      "requested_pitch_deg": 23.618026733398438,
+      "nearest_grid_yaw_error_deg": 12.629255293956248,
+      "nearest_grid_pitch_error_deg": 6.3819732666015625,
+      "navmesh_nearest_foot": [
+        1.0600005388259888,
+        3.404813051223755,
+        8.318014144897461
+      ],
+      "closest_footplanar_error_m": 2.9810703475290557e-07,
+      "closest_footheight_error_m": 0.9302047499369834,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 30,
+      "normalized_eye": [
+        -2.105056047439575,
+        -0.5548770427703857,
+        1.2291667461395264
+      ],
+      "desired_camera_world_m": [
+        -0.7704391227121425,
+        3.5584804407406594,
+        8.298998711589482
+      ],
+      "desired_body_world_m": [
+        -0.7704391227121425,
+        2.6784805647183205,
+        8.298998711589482
+      ],
+      "look_direction_world": [
+        0.8420224189758301,
+        0.22195081412792206,
+        -0.491666704416275
+      ],
+      "requested_world_heading_deg": 59.718849182128906,
+      "requested_pitch_deg": 12.823638916015625,
+      "nearest_grid_yaw_error_deg": 8.650770186534373,
+      "nearest_grid_pitch_error_deg": 12.823638916015625,
+      "navmesh_nearest_foot": [
+        -0.7704391479492188,
+        3.404813051223755,
+        8.298998832702637
+      ],
+      "closest_footplanar_error_m": 1.2371461653402034e-07,
+      "closest_footheight_error_m": 0.7263324865054344,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 31,
+      "normalized_eye": [
+        1.1898267269134521,
+        1.850447416305542,
+        1.1875
+      ],
+      "desired_camera_world_m": [
+        0.7332784189824986,
+        4.656221597557142,
+        8.279982862952854
+      ],
+      "desired_body_world_m": [
+        0.7332784189824986,
+        3.776221721534803,
+        8.279982862952854
+      ],
+      "look_direction_world": [
+        -0.47593069076538086,
+        -0.7401789426803589,
+        -0.4749999940395355
+      ],
+      "requested_world_heading_deg": -45.05607986450195,
+      "requested_pitch_deg": -47.74666213989258,
+      "nearest_grid_yaw_error_deg": 6.124158860096472,
+      "nearest_grid_pitch_error_deg": 12.253337860107422,
+      "navmesh_nearest_foot": [
+        0.7332783937454224,
+        3.404813051223755,
+        8.279982566833496
+      ],
+      "closest_footplanar_error_m": 2.9719284045094055e-07,
+      "closest_footheight_error_m": 0.3714086703110482,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 32,
+      "normalized_eye": [
+        0.3763473629951477,
+        -2.189846992492676,
+        1.1458332538604736
+      ],
+      "desired_camera_world_m": [
+        0.36202296158122294,
+        2.812313406829908,
+        8.260967014316227
+      ],
+      "desired_body_world_m": [
+        0.36202296158122294,
+        1.9323135308075692,
+        8.260967014316227
+      ],
+      "look_direction_world": [
+        -0.15053893625736237,
+        0.8759387135505676,
+        -0.45833325386047363
+      ],
+      "requested_world_heading_deg": -18.182695388793945,
+      "requested_pitch_deg": 61.15626907348633,
+      "nearest_grid_yaw_error_deg": 9.250774384388464,
+      "nearest_grid_pitch_error_deg": 1.1562690734863281,
+      "navmesh_nearest_foot": [
+        0.3620229661464691,
+        3.404813051223755,
+        8.260967254638672
+      ],
+      "closest_footplanar_error_m": 2.403658021778932e-07,
+      "closest_footheight_error_m": 1.4724995204161857,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 33,
+      "normalized_eye": [
+        -1.7733311653137207,
+        1.3733582496643066,
+        1.1041666269302368
+      ],
+      "desired_camera_world_m": [
+        -0.619046603238113,
+        4.438487797145918,
+        8.2419511656796
+      ],
+      "desired_body_world_m": [
+        -0.619046603238113,
+        3.5584879211235787,
+        8.2419511656796
+      ],
+      "look_direction_world": [
+        0.7093324661254883,
+        -0.5493432879447937,
+        -0.4416666626930237
+      ],
+      "requested_world_heading_deg": 58.09149169921875,
+      "requested_pitch_deg": -33.32197189331055,
+      "nearest_grid_yaw_error_deg": 7.023412703624217,
+      "nearest_grid_pitch_error_deg": 3.321971893310547,
+      "navmesh_nearest_foot": [
+        -0.6190466284751892,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.020262541290630494,
+      "closest_footheight_error_m": 0.15367486989982382,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 34,
+      "normalized_eye": [
+        2.255255699157715,
+        0.18685615062713623,
+        1.0625
+      ],
+      "desired_camera_world_m": [
+        1.21951856752681,
+        3.896992384557798,
+        8.222935376647618
+      ],
+      "desired_body_world_m": [
+        1.21951856752681,
+        3.016992508535459,
+        8.222935376647618
+      ],
+      "look_direction_world": [
+        -0.9021022915840149,
+        -0.07474245876073837,
+        -0.42500001192092896
+      ],
+      "requested_world_heading_deg": -64.77384948730469,
+      "requested_pitch_deg": -4.28642463684082,
+      "nearest_grid_yaw_error_deg": 4.15807151710078,
+      "nearest_grid_pitch_error_deg": 4.28642463684082,
+      "navmesh_nearest_foot": [
+        1.2195185422897339,
+        3.404813051223755,
+        8.222935676574707
+      ],
+      "closest_footplanar_error_m": 3.0098699135245214e-07,
+      "closest_footheight_error_m": 0.3878205426882957,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 35,
+      "normalized_eye": [
+        -1.549701452255249,
+        -1.6752088069915771,
+        1.0208333730697632
+      ],
+      "desired_camera_world_m": [
+        -0.5169865832681728,
+        3.0471837810326363,
+        8.203919587615635
+      ],
+      "desired_body_world_m": [
+        -0.5169865832681728,
+        2.1671839050102975,
+        8.203919587615635
+      ],
+      "look_direction_world": [
+        0.6198805570602417,
+        0.6700835227966309,
+        -0.40833336114883423
+      ],
+      "requested_world_heading_deg": 56.62594223022461,
+      "requested_pitch_deg": 42.07351303100586,
+      "nearest_grid_yaw_error_deg": 5.5578632346300765,
+      "nearest_grid_pitch_error_deg": 12.07351303100586,
+      "navmesh_nearest_foot": [
+        -0.516986608505249,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.05829411935458508,
+      "closest_footheight_error_m": 1.2376291462134574,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 36,
+      "normalized_eye": [
+        0.01123238168656826,
+        2.3002405166625977,
+        0.9791666269302368
+      ],
+      "desired_camera_world_m": [
+        0.19539191163899772,
+        4.86149802721031,
+        8.184903738979008
+      ],
+      "desired_body_world_m": [
+        0.19539191163899772,
+        3.981498151187971,
+        8.184903738979008
+      ],
+      "look_direction_world": [
+        -0.004492952488362789,
+        -0.920096218585968,
+        -0.3916666507720947
+      ],
+      "requested_world_heading_deg": -0.6572321653366089,
+      "requested_pitch_deg": -66.94015502929688,
+      "nearest_grid_yaw_error_deg": 8.274688839068872,
+      "nearest_grid_pitch_error_deg": 6.940155029296875,
+      "navmesh_nearest_foot": [
+        0.20379629731178284,
+        3.404813051223755,
+        8.260541915893555
+      ],
+      "closest_footplanar_error_m": 0.07610366289143497,
+      "closest_footheight_error_m": 0.5766850999642159,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 37,
+      "normalized_eye": [
+        1.5571314096450806,
+        -1.7165182828903198,
+        0.9375
+      ],
+      "desired_camera_world_m": [
+        0.9009087934141087,
+        3.0283310107041146,
+        8.165887920144703
+      ],
+      "desired_body_world_m": [
+        0.9009087934141087,
+        2.1483311346817757,
+        8.165887920144703
+      ],
+      "look_direction_world": [
+        -0.6228525638580322,
+        0.686607301235199,
+        -0.375
+      ],
+      "requested_world_heading_deg": -58.94917297363281,
+      "requested_pitch_deg": 43.362144470214844,
+      "nearest_grid_yaw_error_deg": 9.982748030772655,
+      "nearest_grid_pitch_error_deg": 13.362144470214844,
+      "navmesh_nearest_foot": [
+        0.9009087681770325,
+        3.404813051223755,
+        8.165887832641602
+      ],
+      "closest_footplanar_error_m": 9.106976893801152e-08,
+      "closest_footheight_error_m": 1.2564819165419792,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 38,
+      "normalized_eye": [
+        -2.3240244388580322,
+        0.21539001166820526,
+        0.8958333730697632
+      ],
+      "desired_camera_world_m": [
+        -0.8703717933054043,
+        3.9100146583367135,
+        8.14687213111272
+      ],
+      "desired_body_world_m": [
+        -0.8703717933054043,
+        3.0300147823143746,
+        8.14687213111272
+      ],
+      "look_direction_world": [
+        0.9296097755432129,
+        -0.08615600317716599,
+        -0.3583333492279053
+      ],
+      "requested_world_heading_deg": 68.9200210571289,
+      "requested_pitch_deg": -4.942502498626709,
+      "nearest_grid_yaw_error_deg": 12.148057938465627,
+      "nearest_grid_pitch_error_deg": 4.942502498626709,
+      "navmesh_nearest_foot": [
+        -0.87037193775177,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.11534157585758449,
+      "closest_footheight_error_m": 0.3747982689093803,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 39,
+      "normalized_eye": [
+        1.8715550899505615,
+        1.4204508066177368,
+        0.8541666269302368
+      ],
+      "desired_camera_world_m": [
+        1.0444053663854527,
+        4.459979920749738,
+        8.127856282476094
+      ],
+      "desired_body_world_m": [
+        1.0444053663854527,
+        3.5799800447273995,
+        8.127856282476094
+      ],
+      "look_direction_world": [
+        -0.7486220598220825,
+        -0.5681803226470947,
+        -0.34166663885116577
+      ],
+      "requested_world_heading_deg": -65.46832275390625,
+      "requested_pitch_deg": -34.623435974121094,
+      "nearest_grid_yaw_error_deg": 3.463598250499217,
+      "nearest_grid_pitch_error_deg": 4.623435974121094,
+      "navmesh_nearest_foot": [
+        1.0444053411483765,
+        3.404813051223755,
+        8.127856254577637
+      ],
+      "closest_footplanar_error_m": 3.761959478293323e-08,
+      "closest_footheight_error_m": 0.17516699350364462,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 40,
+      "normalized_eye": [
+        -0.4231569766998291,
+        -2.326108932495117,
+        0.8125
+      ],
+      "desired_camera_world_m": [
+        -0.002854560410506801,
+        2.7501261524010445,
+        8.108840463641789
+      ],
+      "desired_body_world_m": [
+        -0.002854560410506801,
+        1.8701262763787057,
+        8.108840463641789
+      ],
+      "look_direction_world": [
+        0.16926278173923492,
+        0.9304434657096863,
+        -0.32499995827674866
+      ],
+      "requested_world_heading_deg": 27.510889053344727,
+      "requested_pitch_deg": 68.5040512084961,
+      "nearest_grid_yaw_error_deg": 6.442810057750208,
+      "nearest_grid_pitch_error_deg": 8.504051208496094,
+      "navmesh_nearest_foot": [
+        -0.002854570746421814,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.15337324332842642,
+      "closest_footheight_error_m": 1.5346867748450492,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 41,
+      "normalized_eye": [
+        -1.2666243314743042,
+        2.0128285884857178,
+        0.7708333730697632
+      ],
+      "desired_camera_world_m": [
+        -0.38779589990330465,
+        4.730329065685346,
+        8.089824674609806
+      ],
+      "desired_body_world_m": [
+        -0.38779589990330465,
+        3.8503291896630074,
+        8.089824674609806
+      ],
+      "look_direction_world": [
+        0.5066497325897217,
+        -0.8051314353942871,
+        -0.3083333373069763
+      ],
+      "requested_world_heading_deg": 58.67643737792969,
+      "requested_pitch_deg": -53.62295150756836,
+      "nearest_grid_yaw_error_deg": 7.608358382335155,
+      "nearest_grid_pitch_error_deg": 6.377048492431641,
+      "navmesh_nearest_foot": [
+        -0.38779592514038086,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.17238903236041034,
+      "closest_footheight_error_m": 0.44551613843925253,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 42,
+      "normalized_eye": [
+        2.306264638900757,
+        -0.6320275068283081,
+        0.7291667461395264
+      ],
+      "desired_camera_world_m": [
+        1.2427979960088658,
+        3.523270516758039,
+        8.070808855775502
+      ],
+      "desired_body_world_m": [
+        1.2427979960088658,
+        2.6432706407357003,
+        8.070808855775502
+      ],
+      "look_direction_world": [
+        -0.9225058555603027,
+        0.2528110146522522,
+        -0.2916666865348816
+      ],
+      "requested_world_heading_deg": -72.45471954345703,
+      "requested_pitch_deg": 14.643914222717285,
+      "nearest_grid_yaw_error_deg": 3.522798539051564,
+      "nearest_grid_pitch_error_deg": 14.643914222717285,
+      "navmesh_nearest_foot": [
+        1.2427979707717896,
+        3.404813051223755,
+        8.070808410644531
+      ],
+      "closest_footplanar_error_m": 4.4584581498628886e-07,
+      "closest_footheight_error_m": 0.7615424104880546,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 43,
+      "normalized_eye": [
+        -2.138462781906128,
+        -1.0974152088165283,
+        0.6874999403953552
+      ],
+      "desired_camera_world_m": [
+        -0.7856852755899502,
+        3.3108770541001107,
+        8.051792977336552
+      ],
+      "desired_body_world_m": [
+        -0.7856852755899502,
+        2.430877178077772,
+        8.051792977336552
+      ],
+      "look_direction_world": [
+        0.8553851842880249,
+        0.43896612524986267,
+        -0.2750000059604645
+      ],
+      "requested_world_heading_deg": 72.17778015136719,
+      "requested_pitch_deg": 26.037933349609375,
+      "nearest_grid_yaw_error_deg": 8.890298844227345,
+      "nearest_grid_pitch_error_deg": 3.962066650390625,
+      "navmesh_nearest_foot": [
+        -0.7856853008270264,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.2104207296336644,
+      "closest_footheight_error_m": 0.9739358731459831,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 44,
+      "normalized_eye": [
+        0.8395103216171265,
+        2.264535665512085,
+        0.6458333134651184
+      ],
+      "desired_camera_world_m": [
+        0.5734011187200474,
+        4.845203071003034,
+        8.03277718830457
+      ],
+      "desired_body_world_m": [
+        0.5734011187200474,
+        3.9652031949806954,
+        8.03277718830457
+      ],
+      "look_direction_world": [
+        -0.33580413460731506,
+        -0.9058142900466919,
+        -0.25833332538604736
+      ],
+      "requested_world_heading_deg": -52.42899703979492,
+      "requested_pitch_deg": -64.93317413330078,
+      "nearest_grid_yaw_error_deg": 13.497076035389455,
+      "nearest_grid_pitch_error_deg": 4.933174133300781,
+      "navmesh_nearest_foot": [
+        0.6957931518554688,
+        3.404813051223755,
+        8.155170440673828
+      ],
+      "closest_footplanar_error_m": 0.17308933531719134,
+      "closest_footheight_error_m": 0.5603901437569405,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 45,
+      "normalized_eye": [
+        0.9146708250045776,
+        -2.2468554973602295,
+        0.6041666865348816
+      ],
+      "desired_camera_world_m": [
+        0.607702846730225,
+        2.7862958005715157,
+        8.013761369470265
+      ],
+      "desired_body_world_m": [
+        0.607702846730225,
+        1.9062959245491768,
+        8.013761369470265
+      ],
+      "look_direction_world": [
+        -0.36586833000183105,
+        0.8987421989440918,
+        -0.24166667461395264
+      ],
+      "requested_world_heading_deg": -56.554080963134766,
+      "requested_pitch_deg": 63.993228912353516,
+      "nearest_grid_yaw_error_deg": 12.377840041270701,
+      "nearest_grid_pitch_error_deg": 3.9932289123535156,
+      "navmesh_nearest_foot": [
+        0.7224518060684204,
+        3.404813051223755,
+        8.128511428833008
+      ],
+      "closest_footplanar_error_m": 0.16228031240095603,
+      "closest_footheight_error_m": 1.498517126674578,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 46,
+      "normalized_eye": [
+        -2.2012007236480713,
+        1.0432202816009521,
+        0.5625000596046448
+      ],
+      "desired_camera_world_m": [
+        -0.8143175588007046,
+        4.287819563512876,
+        7.994745580438282
+      ],
+      "desired_body_world_m": [
+        -0.8143175588007046,
+        3.4078196874905373,
+        7.994745580438282
+      ],
+      "look_direction_world": [
+        0.8804802894592285,
+        -0.4172881245613098,
+        -0.2250000238418579
+      ],
+      "requested_world_heading_deg": 75.66526794433594,
+      "requested_pitch_deg": -24.66349220275879,
+      "nearest_grid_yaw_error_deg": 5.402811051258595,
+      "nearest_grid_pitch_error_deg": 5.336507797241211,
+      "navmesh_nearest_foot": [
+        -0.8143177032470703,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.26746812653197155,
+      "closest_footheight_error_m": 0.0030066362667824365,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 47,
+      "normalized_eye": [
+        2.336606740951538,
+        0.7204173803329468,
+        0.5208332538604736
+      ],
+      "desired_camera_world_m": [
+        1.256645466292374,
+        4.140498875742033,
+        7.9757296870981715
+      ],
+      "desired_body_world_m": [
+        1.256645466292374,
+        3.260498999719694,
+        7.9757296870981715
+      ],
+      "look_direction_world": [
+        -0.9346426725387573,
+        -0.28816694021224976,
+        -0.20833329856395721
+      ],
+      "requested_world_heading_deg": -77.4341049194336,
+      "requested_pitch_deg": -16.748245239257812,
+      "nearest_grid_yaw_error_deg": 8.502183915028127,
+      "nearest_grid_pitch_error_deg": 13.251754760742188,
+      "navmesh_nearest_foot": [
+        1.2566454410552979,
+        3.404813051223755,
+        7.975729465484619
+      ],
+      "closest_footplanar_error_m": 2.2304590698313783e-07,
+      "closest_footheight_error_m": 0.14431405150406107,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 48,
+      "normalized_eye": [
+        -1.2406339645385742,
+        -2.1168909072875977,
+        0.4791666567325592
+      ],
+      "desired_camera_world_m": [
+        -0.37593445638371237,
+        2.8456090382385995,
+        7.956713898066189
+      ],
+      "desired_body_world_m": [
+        -0.37593445638371237,
+        1.9656091622162606,
+        7.956713898066189
+      ],
+      "look_direction_world": [
+        0.4962535798549652,
+        0.8467563390731812,
+        -0.19166666269302368
+      ],
+      "requested_world_heading_deg": 68.882080078125,
+      "requested_pitch_deg": 57.8606071472168,
+      "nearest_grid_yaw_error_deg": 12.185998917469533,
+      "nearest_grid_pitch_error_deg": 2.139392852783203,
+      "navmesh_nearest_foot": [
+        -0.37593454122543335,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.3054998089040375,
+      "closest_footheight_error_m": 1.4392038890074943,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 49,
+      "normalized_eye": [
+        -0.5168083310127258,
+        2.4065539836883545,
+        0.4375000298023224
+      ],
+      "desired_camera_world_m": [
+        -0.045595143830306606,
+        4.910017400150373,
+        7.937698109034207
+      ],
+      "desired_body_world_m": [
+        -0.045595143830306606,
+        4.030017524128034,
+        7.937698109034207
+      ],
+      "look_direction_world": [
+        0.20672334730625153,
+        -0.9626216888427734,
+        -0.17500002682209015
+      ],
+      "requested_world_heading_deg": 49.75068283081055,
+      "requested_pitch_deg": -74.28517150878906,
+      "nearest_grid_yaw_error_deg": 1.317396164783986,
+      "nearest_grid_pitch_error_deg": 14.285171508789062,
+      "navmesh_nearest_foot": [
+        -0.04559514299035072,
+        4.397855758666992,
+        7.412213325500488
+      ],
+      "closest_footplanar_error_m": 0.5254847835337184,
+      "closest_footheight_error_m": 0.3678382345389579,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 50,
+      "normalized_eye": [
+        2.0124058723449707,
+        -1.4295237064361572,
+        0.39583340287208557
+      ],
+      "desired_camera_world_m": [
+        1.1086868300084995,
+        3.159309475784376,
+        7.918682305101063
+      ],
+      "desired_body_world_m": [
+        1.1086868300084995,
+        2.279309599762037,
+        7.918682305101063
+      ],
+      "look_direction_world": [
+        -0.8049623370170593,
+        0.5718094706535339,
+        -0.15833336114883423
+      ],
+      "requested_world_heading_deg": -78.8721694946289,
+      "requested_pitch_deg": 34.876502990722656,
+      "nearest_grid_yaw_error_deg": 9.94024849022344,
+      "nearest_grid_pitch_error_deg": 4.876502990722656,
+      "navmesh_nearest_foot": [
+        1.1086868047714233,
+        3.404813051223755,
+        7.918682098388672
+      ],
+      "closest_footplanar_error_m": 2.082472633501032e-07,
+      "closest_footheight_error_m": 1.125503451461718,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 51,
+      "normalized_eye": [
+        -2.455782651901245,
+        -0.3060995936393738,
+        0.3541666269302368
+      ],
+      "desired_camera_world_m": [
+        -0.9305035815591884,
+        3.672017409567907,
+        7.8996664266621135
+      ],
+      "desired_body_world_m": [
+        -0.9305035815591884,
+        2.792017533545568,
+        7.8996664266621135
+      ],
+      "look_direction_world": [
+        0.9823130369186401,
+        0.12243983894586563,
+        -0.14166665077209473
+      ],
+      "requested_world_heading_deg": 81.79353332519531,
+      "requested_pitch_deg": 7.032933235168457,
+      "nearest_grid_yaw_error_deg": 0.7254543296007796,
+      "nearest_grid_pitch_error_deg": 7.032933235168457,
+      "navmesh_nearest_foot": [
+        -0.9305036067962646,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.36254728030810224,
+      "closest_footheight_error_m": 0.6127955176781867,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 52,
+      "normalized_eye": [
+        1.607708215713501,
+        1.8888139724731445,
+        0.3125
+      ],
+      "desired_camera_world_m": [
+        0.9239910497312473,
+        4.673731356029585,
+        7.88065062272897
+      ],
+      "desired_body_world_m": [
+        0.9239910497312473,
+        3.7937314800072457,
+        7.88065062272897
+      ],
+      "look_direction_world": [
+        -0.6430832743644714,
+        -0.7555255889892578,
+        -0.125
+      ],
+      "requested_world_heading_deg": -79.00022888183594,
+      "requested_pitch_deg": -49.07131576538086,
+      "nearest_grid_yaw_error_deg": 10.06830787743047,
+      "nearest_grid_pitch_error_deg": 10.92868423461914,
+      "navmesh_nearest_foot": [
+        0.9239910244941711,
+        3.404813051223755,
+        7.880650520324707
+      ],
+      "closest_footplanar_error_m": 1.0546820878703517e-07,
+      "closest_footheight_error_m": 0.3889184287834908,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 53,
+      "normalized_eye": [
+        0.09054799377918243,
+        -2.4836366176605225,
+        0.2708333730697632
+      ],
+      "desired_camera_world_m": [
+        0.2315899460558819,
+        2.678233771686628,
+        7.861634826246407
+      ],
+      "desired_body_world_m": [
+        0.2315899460558819,
+        1.7982338956642892,
+        7.861634826246407
+      ],
+      "look_direction_world": [
+        -0.03621919825673103,
+        0.99345463514328,
+        -0.10833334922790527
+      ],
+      "requested_world_heading_deg": -18.486379623413086,
+      "requested_pitch_deg": 83.44093322753906,
+      "nearest_grid_yaw_error_deg": 9.554458619007605,
+      "nearest_grid_pitch_error_deg": 6.5590667724609375,
+      "navmesh_nearest_foot": [
+        0.23158994317054749,
+        0.20481324195861816,
+        7.762213706970215
+      ],
+      "closest_footplanar_error_m": 0.09942111927619206,
+      "closest_footheight_error_m": 1.593420653705671,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 54,
+      "normalized_eye": [
+        -1.7474104166030884,
+        1.7731438875198364,
+        0.22916659712791443
+      ],
+      "desired_camera_world_m": [
+        -0.607216928994186,
+        4.620941846733167,
+        7.842618955258038
+      ],
+      "desired_body_world_m": [
+        -0.607216928994186,
+        3.7409419707108285,
+        7.842618955258038
+      ],
+      "look_direction_world": [
+        0.6989641785621643,
+        -0.7092575430870056,
+        -0.09166663885116577
+      ],
+      "requested_world_heading_deg": 82.52850341796875,
+      "requested_pitch_deg": -45.174537658691406,
+      "nearest_grid_yaw_error_deg": 1.460424422374217,
+      "nearest_grid_pitch_error_deg": 14.825462341308594,
+      "navmesh_nearest_foot": [
+        -0.6072169542312622,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.41959475171217775,
+      "closest_footheight_error_m": 0.3361289194870736,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 55,
+      "normalized_eye": [
+        2.489705801010132,
+        -0.12731227278709412,
+        0.1874999701976776
+      ],
+      "desired_camera_world_m": [
+        1.3265167727117466,
+        3.753612301414087,
+        7.823603158775475
+      ],
+      "desired_body_world_m": [
+        1.3265167727117466,
+        2.873612425391748,
+        7.823603158775475
+      ],
+      "look_direction_world": [
+        -0.9958823323249817,
+        0.05092490836977959,
+        -0.07499998807907104
+      ],
+      "requested_world_heading_deg": -85.69317626953125,
+      "requested_pitch_deg": 2.9190447330474854,
+      "nearest_grid_yaw_error_deg": 13.238744734874217,
+      "nearest_grid_pitch_error_deg": 2.9190447330474854,
+      "navmesh_nearest_foot": [
+        1.3265167474746704,
+        3.404813051223755,
+        7.82360315322876
+      ],
+      "closest_footplanar_error_m": 2.5839428471177312e-08,
+      "closest_footheight_error_m": 0.5312006258320068,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 56,
+      "normalized_eye": [
+        -1.9239479303359985,
+        -1.5897034406661987,
+        0.1458333432674408
+      ],
+      "desired_camera_world_m": [
+        -0.6877850637788845,
+        3.0862067035485055,
+        7.804587354842331
+      ],
+      "desired_body_world_m": [
+        -0.6877850637788845,
+        2.2062068275261666,
+        7.804587354842331
+      ],
+      "look_direction_world": [
+        0.7695791721343994,
+        0.6358813643455505,
+        -0.05833333730697632
+      ],
+      "requested_world_heading_deg": 85.66532135009766,
+      "requested_pitch_deg": 39.485382080078125,
+      "nearest_grid_yaw_error_deg": 4.597242354503123,
+      "nearest_grid_pitch_error_deg": 9.485382080078125,
+      "navmesh_nearest_foot": [
+        -0.6877851486206055,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.4576263521278915,
+      "closest_footheight_error_m": 1.1986062236975883,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 57,
+      "normalized_eye": [
+        0.3451502025127411,
+        2.473867416381836,
+        0.10416671633720398
+      ],
+      "desired_camera_world_m": [
+        0.34778521498488657,
+        4.940737872486189,
+        7.785571554634478
+      ],
+      "desired_body_world_m": [
+        0.34778521498488657,
+        4.06073799646385,
+        7.785571554634478
+      ],
+      "look_direction_world": [
+        -0.1380600929260254,
+        -0.989547073841095,
+        -0.04166669026017189
+      ],
+      "requested_world_heading_deg": -73.20613098144531,
+      "requested_pitch_deg": -81.70845031738281,
+      "nearest_grid_yaw_error_deg": 4.274209977039845,
+      "nearest_grid_pitch_error_deg": 8.291549682617188,
+      "navmesh_nearest_foot": [
+        0.34778517484664917,
+        4.223019599914551,
+        7.412213325500488
+      ],
+      "closest_footplanar_error_m": 0.3733582291339918,
+      "closest_footheight_error_m": 0.16228160345070108,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 58,
+      "normalized_eye": [
+        1.4173636436462402,
+        -2.0584397315979004,
+        0.062499940395355225
+      ],
+      "desired_camera_world_m": [
+        0.8371216311101841,
+        2.872284977798536,
+        7.766555683646109
+      ],
+      "desired_body_world_m": [
+        0.8371216311101841,
+        1.992285101776197,
+        7.766555683646109
+      ],
+      "look_direction_world": [
+        -0.5669454336166382,
+        0.8233758807182312,
+        -0.02499997615814209
+      ],
+      "requested_world_heading_deg": -87.4751205444336,
+      "requested_pitch_deg": 55.424171447753906,
+      "nearest_grid_yaw_error_deg": 11.456800459971873,
+      "nearest_grid_pitch_error_deg": 4.575828552246094,
+      "navmesh_nearest_foot": [
+        0.8387508392333984,
+        3.404813051223755,
+        7.7665557861328125
+      ],
+      "closest_footplanar_error_m": 0.0016292081264378268,
+      "closest_footheight_error_m": 1.4125279494475578,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 59,
+      "normalized_eye": [
+        -2.4362540245056152,
+        0.5605639219284058,
+        0.020833313465118408
+      ],
+      "desired_camera_world_m": [
+        -0.9215911374445034,
+        4.067545025711134,
+        7.747539882506933
+      ],
+      "desired_body_world_m": [
+        -0.9215911374445034,
+        3.1875451496887948,
+        7.747539882506933
+      ],
+      "look_direction_world": [
+        0.9745016098022461,
+        -0.22422556579113007,
+        -0.008333325386047363
+      ],
+      "requested_world_heading_deg": 89.51005554199219,
+      "requested_pitch_deg": -12.957342147827148,
+      "nearest_grid_yaw_error_deg": 8.441976546397655,
+      "nearest_grid_pitch_error_deg": 12.957342147827148,
+      "navmesh_nearest_foot": [
+        -1.383102297782898,
+        3.404813051223755,
+        7.793691158294678
+      ],
+      "closest_footplanar_error_m": 0.46381299181213953,
+      "closest_footheight_error_m": 0.21726790153496012,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 60,
+      "normalized_eye": [
+        2.1750893592834473,
+        1.2322957515716553,
+        -0.020833313465118408
+      ],
+      "desired_camera_world_m": [
+        1.182932282889359,
+        4.374109773998335,
+        7.728524080436435
+      ],
+      "desired_body_world_m": [
+        1.182932282889359,
+        3.4941098979759957,
+        7.728524080436435
+      ],
+      "look_direction_world": [
+        -0.8700357675552368,
+        -0.49291831254959106,
+        0.008333325386047363
+      ],
+      "requested_world_heading_deg": -90.54876708984375,
+      "requested_pitch_deg": -29.532575607299805,
+      "nearest_grid_yaw_error_deg": 8.383153914561717,
+      "nearest_grid_pitch_error_deg": 0.4674243927001953,
+      "navmesh_nearest_foot": [
+        1.1829322576522827,
+        3.404813051223755,
+        7.728524208068848
+      ],
+      "closest_footplanar_error_m": 1.3010358521113563e-07,
+      "closest_footheight_error_m": 0.08929684675224081,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 61,
+      "normalized_eye": [
+        -0.7711830735206604,
+        -2.377261161804199,
+        -0.062499940395355225
+      ],
+      "desired_camera_world_m": [
+        -0.16168660381985434,
+        2.726781397228315,
+        7.709508279297259
+      ],
+      "desired_body_world_m": [
+        -0.16168660381985434,
+        1.8467815212059762,
+        7.709508279297259
+      ],
+      "look_direction_world": [
+        0.30847322940826416,
+        0.9509044885635376,
+        0.02499997615814209
+      ],
+      "requested_world_heading_deg": 94.63336181640625,
+      "requested_pitch_deg": 71.97183227539062,
+      "nearest_grid_yaw_error_deg": 13.565282820811717,
+      "nearest_grid_pitch_error_deg": 11.971832275390625,
+      "navmesh_nearest_foot": [
+        -0.16168659925460815,
+        0.09940304607152939,
+        7.709508419036865
+      ],
+      "closest_footplanar_error_m": 1.3981415919791423e-07,
+      "closest_footheight_error_m": 1.7473784751344468,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 62,
+      "normalized_eye": [
+        -1.0365644693374634,
+        2.2725939750671387,
+        -0.10416656732559204
+      ],
+      "desired_camera_world_m": [
+        -0.2828012750501705,
+        4.848880677585676,
+        7.690492479089405
+      ],
+      "desired_body_world_m": [
+        -0.2828012750501705,
+        3.968880801563337,
+        7.690492479089405
+      ],
+      "look_direction_world": [
+        0.41462579369544983,
+        -0.9090375900268555,
+        0.041666626930236816
+      ],
+      "requested_world_heading_deg": 95.7385025024414,
+      "requested_pitch_deg": -65.37269592285156,
+      "nearest_grid_yaw_error_deg": 14.670423506846873,
+      "nearest_grid_pitch_error_deg": 5.3726959228515625,
+      "navmesh_nearest_foot": [
+        -0.3269721269607544,
+        4.204813003540039,
+        7.248785972595215
+      ],
+      "closest_footplanar_error_m": 0.44390956515692376,
+      "closest_footheight_error_m": 0.23593220197670206,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 63,
+      "normalized_eye": [
+        2.2975423336029053,
+        -0.9746954441070557,
+        -0.14583319425582886
+      ],
+      "desired_camera_world_m": [
+        1.238817359412186,
+        3.366883843307569,
+        7.671476675156262
+      ],
+      "desired_body_world_m": [
+        1.238817359412186,
+        2.4868839672852303,
+        7.671476675156262
+      ],
+      "look_direction_world": [
+        -0.91901695728302,
+        0.38987818360328674,
+        0.05833327770233154
+      ],
+      "requested_world_heading_deg": -93.63188934326172,
+      "requested_pitch_deg": 22.946918487548828,
+      "nearest_grid_yaw_error_deg": 5.300031661143748,
+      "nearest_grid_pitch_error_deg": 7.053081512451172,
+      "navmesh_nearest_foot": [
+        1.2388173341751099,
+        3.404813051223755,
+        7.6714768409729
+      ],
+      "closest_footplanar_error_m": 1.6772616869765493e-07,
+      "closest_footheight_error_m": 0.9179290839385246,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 64,
+      "normalized_eye": [
+        -2.3499200344085693,
+        -0.8322978019714355,
+        -0.18750011920928955
+      ],
+      "desired_camera_world_m": [
+        -0.8821900830621792,
+        3.4318712345410134,
+        7.652460737112667
+      ],
+      "desired_body_world_m": [
+        -0.8821900830621792,
+        2.5518713585186745,
+        7.652460737112667
+      ],
+      "look_direction_world": [
+        0.9399679899215698,
+        0.3329191207885742,
+        0.07500004768371582
+      ],
+      "requested_world_heading_deg": 94.56196594238281,
+      "requested_pitch_deg": 19.446048736572266,
+      "nearest_grid_yaw_error_deg": 13.49388694678828,
+      "nearest_grid_pitch_error_deg": 10.553951263427734,
+      "navmesh_nearest_foot": [
+        -1.3921259641647339,
+        3.404813051223755,
+        7.703454494476318
+      ],
+      "closest_footplanar_error_m": 0.5124792348241065,
+      "closest_footheight_error_m": 0.8529416927050804,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 65,
+      "normalized_eye": [
+        1.1689074039459229,
+        2.1979851722717285,
+        -0.22916674613952637
+      ],
+      "desired_camera_world_m": [
+        0.7237312450056004,
+        4.814830809001997,
+        7.633444933179524
+      ],
+      "desired_body_world_m": [
+        0.7237312450056004,
+        3.934830932979658,
+        7.633444933179524
+      ],
+      "look_direction_world": [
+        -0.4675629734992981,
+        -0.8791940808296204,
+        0.09166669845581055
+      ],
+      "requested_world_heading_deg": -101.0922622680664,
+      "requested_pitch_deg": -61.5452995300293,
+      "nearest_grid_yaw_error_deg": 2.160341263660939,
+      "nearest_grid_pitch_error_deg": 1.5452995300292969,
+      "navmesh_nearest_foot": [
+        0.3887500762939453,
+        4.204813003540039,
+        7.412213325500488
+      ],
+      "closest_footplanar_error_m": 0.4014421597536524,
+      "closest_footheight_error_m": 0.26998207056038126,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 66,
+      "normalized_eye": [
+        0.6217596530914307,
+        -2.4062552452087402,
+        -0.2708333730697632
+      ],
+      "desired_camera_world_m": [
+        0.47402414223002665,
+        2.7135490468788888,
+        7.614429136696961
+      ],
+      "desired_body_world_m": [
+        0.47402414223002665,
+        1.83354917085655,
+        7.614429136696961
+      ],
+      "look_direction_world": [
+        -0.24870386719703674,
+        0.962502121925354,
+        0.10833334922790527
+      ],
+      "requested_world_heading_deg": -113.53753662109375,
+      "requested_pitch_deg": 74.25990295410156,
+      "nearest_grid_yaw_error_deg": 14.605615616688283,
+      "nearest_grid_pitch_error_deg": 14.259902954101562,
+      "navmesh_nearest_foot": [
+        0.4740241467952728,
+        0.20136818289756775,
+        7.614428997039795
+      ],
+      "closest_footplanar_error_m": 1.3973176246252158e-07,
+      "closest_footheight_error_m": 1.6321809879589821,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 67,
+      "normalized_eye": [
+        -2.079746961593628,
+        1.3516643047332764,
+        -0.3125
+      ],
+      "desired_camera_world_m": [
+        -0.7588885770196987,
+        4.428587167625501,
+        7.595413340214398
+      ],
+      "desired_body_world_m": [
+        -0.7588885770196987,
+        3.5485872916031624,
+        7.595413340214398
+      ],
+      "look_direction_world": [
+        0.8318988084793091,
+        -0.5406657457351685,
+        0.125
+      ],
+      "requested_world_heading_deg": 98.54524993896484,
+      "requested_pitch_deg": -32.728965759277344,
+      "nearest_grid_yaw_error_deg": 12.52282905662969,
+      "nearest_grid_pitch_error_deg": 2.7289657592773438,
+      "navmesh_nearest_foot": [
+        -1.39655339717865,
+        3.404813051223755,
+        7.659180164337158
+      ],
+      "closest_footplanar_error_m": 0.6408452470971838,
+      "closest_footheight_error_m": 0.14377424037940756,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 68,
+      "normalized_eye": [
+        2.441040277481079,
+        0.4072940945625305,
+        -0.3541666269302368
+      ],
+      "desired_camera_world_m": [
+        1.3043068899755406,
+        3.9975957862187173,
+        7.576397536281254
+      ],
+      "desired_body_world_m": [
+        1.3043068899755406,
+        3.1175959101963784,
+        7.576397536281254
+      ],
+      "look_direction_world": [
+        -0.9764161109924316,
+        -0.16291764378547668,
+        0.14166665077209473
+      ],
+      "requested_world_heading_deg": -98.2553482055664,
+      "requested_pitch_deg": -9.376286506652832,
+      "nearest_grid_yaw_error_deg": 0.6765727988390609,
+      "nearest_grid_pitch_error_deg": 9.376286506652832,
+      "navmesh_nearest_foot": [
+        1.3043068647384644,
+        3.404813051223755,
+        7.57639741897583
+      ],
+      "closest_footplanar_error_m": 1.1998946839168236e-07,
+      "closest_footheight_error_m": 0.2872171410273765,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 69,
+      "normalized_eye": [
+        -1.520953893661499,
+        -1.9442261457443237,
+        -0.39583325386047363
+      ],
+      "desired_camera_world_m": [
+        -0.5038667664880825,
+        2.9244097164917733,
+        7.5573817323481105
+      ],
+      "desired_body_world_m": [
+        -0.5038667664880825,
+        2.0444098404694344,
+        7.5573817323481105
+      ],
+      "look_direction_world": [
+        0.6083815693855286,
+        0.7776904702186584,
+        0.15833330154418945
+      ],
+      "requested_world_heading_deg": 104.58780670166016,
+      "requested_pitch_deg": 51.049598693847656,
+      "nearest_grid_yaw_error_deg": 6.480272293934377,
+      "nearest_grid_pitch_error_deg": 8.950401306152344,
+      "navmesh_nearest_foot": [
+        -0.5038667917251587,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.7048319746221048,
+      "closest_footheight_error_m": 1.3604032107543205,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 70,
+      "normalized_eye": [
+        -0.19129803776741028,
+        2.4539761543273926,
+        -0.43749988079071045
+      ],
+      "desired_camera_world_m": [
+        0.10296114822673075,
+        4.9316598466683175,
+        7.538365928414967
+      ],
+      "desired_body_world_m": [
+        0.10296114822673075,
+        4.051659970645979,
+        7.538365928414967
+      ],
+      "look_direction_world": [
+        0.07651921361684799,
+        -0.9815904498100281,
+        0.17499995231628418
+      ],
+      "requested_world_heading_deg": 156.38250732421875,
+      "requested_pitch_deg": -78.98897552490234,
+      "nearest_grid_yaw_error_deg": 14.685571671375783,
+      "nearest_grid_pitch_error_deg": 11.011024475097656,
+      "navmesh_nearest_foot": [
+        0.10296116769313812,
+        4.3318305015563965,
+        7.412213325500488
+      ],
+      "closest_footplanar_error_m": 0.1261526029144801,
+      "closest_footheight_error_m": 0.2801705309104179,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 71,
+      "normalized_eye": [
+        1.7929941415786743,
+        -1.6749839782714844,
+        -0.47916680574417114
+      ],
+      "desired_camera_world_m": [
+        1.0085517420415806,
+        3.0472864202309395,
+        7.5193499903713725
+      ],
+      "desired_body_world_m": [
+        1.0085517420415806,
+        2.1672865442086007,
+        7.5193499903713725
+      ],
+      "look_direction_world": [
+        -0.7171976566314697,
+        0.6699935793876648,
+        0.19166672229766846
+      ],
+      "requested_world_heading_deg": -104.96228790283203,
+      "requested_pitch_deg": 42.06657028198242,
+      "nearest_grid_yaw_error_deg": 6.030366898426564,
+      "nearest_grid_pitch_error_deg": 12.066570281982422,
+      "navmesh_nearest_foot": [
+        1.0085517168045044,
+        3.404813051223755,
+        7.519350051879883
+      ],
+      "closest_footplanar_error_m": 6.648463621730894e-08,
+      "closest_footheight_error_m": 1.2375265070151542,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 72,
+      "normalized_eye": [
+        -2.445028066635132,
+        0.023879364132881165,
+        -0.520833432674408
+      ],
+      "desired_camera_world_m": [
+        -0.9255953774805141,
+        3.8226130922410633,
+        7.500334186438229
+      ],
+      "desired_body_world_m": [
+        -0.9255953774805141,
+        2.9426132162187244,
+        7.500334186438229
+      ],
+      "look_direction_world": [
+        0.9780112504959106,
+        -0.00955174583941698,
+        0.20833337306976318
+      ],
+      "requested_world_heading_deg": 102.02525329589844,
+      "requested_pitch_deg": -0.5472829937934875,
+      "nearest_grid_yaw_error_deg": 9.042825699696095,
+      "nearest_grid_pitch_error_deg": 0.5472829937934875,
+      "navmesh_nearest_foot": [
+        -1.4076178073883057,
+        3.404813051223755,
+        7.548536777496338
+      ],
+      "closest_footplanar_error_m": 0.4844265813504943,
+      "closest_footheight_error_m": 0.4621998350050305,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 73,
+      "normalized_eye": [
+        1.812109351158142,
+        1.6278369426727295,
+        -0.5625000596046448
+      ],
+      "desired_camera_world_m": [
+        1.0172755374555515,
+        4.554626732235029,
+        7.481318382505085
+      ],
+      "desired_body_world_m": [
+        1.0172755374555515,
+        3.67462685621269,
+        7.481318382505085
+      ],
+      "look_direction_world": [
+        -0.7248437404632568,
+        -0.6511347889900208,
+        0.2250000238418579
+      ],
+      "requested_world_heading_deg": -107.24495697021484,
+      "requested_pitch_deg": -40.62721633911133,
+      "nearest_grid_yaw_error_deg": 8.313035965809377,
+      "nearest_grid_pitch_error_deg": 10.627216339111328,
+      "navmesh_nearest_foot": [
+        1.0172755718231201,
+        3.404813051223755,
+        7.481318473815918
+      ],
+      "closest_footplanar_error_m": 9.756432715252809e-08,
+      "closest_footheight_error_m": 0.26981380498893515,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 74,
+      "normalized_eye": [
+        -0.23566484451293945,
+        -2.414424180984497,
+        -0.6041666865348816
+      ],
+      "desired_camera_world_m": [
+        0.08271303316401712,
+        2.7098208955574776,
+        7.462302593473103
+      ],
+      "desired_body_world_m": [
+        0.08271303316401712,
+        1.8298210195351388,
+        7.462302593473103
+      ],
+      "look_direction_world": [
+        0.09426594525575638,
+        0.9657697677612305,
+        0.24166670441627502
+      ],
+      "requested_world_heading_deg": 158.69093322753906,
+      "requested_pitch_deg": 74.96549224853516,
+      "nearest_grid_yaw_error_deg": 12.37714576805547,
+      "nearest_grid_pitch_error_deg": 14.965492248535156,
+      "navmesh_nearest_foot": [
+        0.08271303027868271,
+        0.03218035399913788,
+        7.4623026847839355
+      ],
+      "closest_footplanar_error_m": 9.135640819387963e-08,
+      "closest_footheight_error_m": 1.7976406655360009,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 75,
+      "normalized_eye": [
+        -1.450719952583313,
+        1.9308834075927734,
+        -0.6458333134651184
+      ],
+      "desired_camera_world_m": [
+        -0.47181341508579977,
+        4.692930965786054,
+        7.443286774638798
+      ],
+      "desired_body_world_m": [
+        -0.47181341508579977,
+        3.8129310897637154,
+        7.443286774638798
+      ],
+      "look_direction_world": [
+        0.5802879929542542,
+        -0.7723533511161804,
+        0.25833332538604736
+      ],
+      "requested_world_heading_deg": 113.99772644042969,
+      "requested_pitch_deg": -50.56568908691406,
+      "nearest_grid_yaw_error_deg": 2.9296474448351546,
+      "nearest_grid_pitch_error_deg": 9.434310913085938,
+      "navmesh_nearest_foot": [
+        -0.46125030517578125,
+        4.204813003540039,
+        7.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.18138091169106646,
+      "closest_footheight_error_m": 0.39188191377632364,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 76,
+      "normalized_eye": [
+        2.362670421600342,
+        -0.4417377710342407,
+        -0.6874999403953552
+      ],
+      "desired_camera_world_m": [
+        1.2685404076223301,
+        3.6101149014282967,
+        7.424270985606816
+      ],
+      "desired_body_world_m": [
+        1.2685404076223301,
+        2.730115025405958,
+        7.424270985606816
+      ],
+      "look_direction_world": [
+        -0.9450681805610657,
+        0.1766951084136963,
+        0.2749999761581421
+      ],
+      "requested_world_heading_deg": -106.22415924072266,
+      "requested_pitch_deg": 10.17731761932373,
+      "nearest_grid_yaw_error_deg": 7.292238236317189,
+      "nearest_grid_pitch_error_deg": 10.17731761932373,
+      "navmesh_nearest_foot": [
+        1.268540382385254,
+        3.404813051223755,
+        7.424271106719971
+      ],
+      "closest_footplanar_error_m": 1.2371461653402034e-07,
+      "closest_footheight_error_m": 0.674698025817797,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 77,
+      "normalized_eye": [
+        -2.0301146507263184,
+        -1.2637053728103638,
+        -0.729166567325592
+      ],
+      "desired_camera_world_m": [
+        -0.7362373814935756,
+        3.234985618953779,
+        7.405255166772511
+      ],
+      "desired_body_world_m": [
+        -0.7362373814935756,
+        2.35498574293144,
+        7.405255166772511
+      ],
+      "look_direction_world": [
+        0.8120458722114563,
+        0.5054821372032166,
+        0.2916666269302368
+      ],
+      "requested_world_heading_deg": 109.75701904296875,
+      "requested_pitch_deg": 30.363357543945312,
+      "nearest_grid_yaw_error_deg": 1.311059952625783,
+      "nearest_grid_pitch_error_deg": 0.3633575439453125,
+      "navmesh_nearest_foot": [
+        -1.411250114440918,
+        3.404813051223755,
+        7.512213706970215
+      ],
+      "closest_footplanar_error_m": 0.6834342096809787,
+      "closest_footheight_error_m": 1.0498273082923149,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 78,
+      "normalized_eye": [
+        0.6397566199302673,
+        2.29052996635437,
+        -0.7708331942558289
+      ],
+      "desired_camera_world_m": [
+        0.4822376026754307,
+        4.85706630266197,
+        7.386239377740528
+      ],
+      "desired_body_world_m": [
+        0.4822376026754307,
+        3.977066426639631,
+        7.386239377740528
+      ],
+      "look_direction_world": [
+        -0.25590264797210693,
+        -0.9162119626998901,
+        0.30833327770233154
+      ],
+      "requested_world_heading_deg": -140.30885314941406,
+      "requested_pitch_deg": -66.37843322753906,
+      "nearest_grid_yaw_error_deg": 11.376932145008595,
+      "nearest_grid_pitch_error_deg": 6.3784332275390625,
+      "navmesh_nearest_foot": [
+        0.3887500762939453,
+        4.204813003540039,
+        7.386239528656006
+      ],
+      "closest_footplanar_error_m": 0.09348752638160719,
+      "closest_footheight_error_m": 0.22774657690040812,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 79,
+      "normalized_eye": [
+        1.0691760778427124,
+        -2.1087214946746826,
+        -0.8125001192092896
+      ],
+      "desired_camera_world_m": [
+        0.6782159163598942,
+        2.8493374279785897,
+        7.367223439696934
+      ],
+      "desired_body_world_m": [
+        0.6782159163598942,
+        1.9693375519562508,
+        7.367223439696934
+      ],
+      "look_direction_world": [
+        -0.427670419216156,
+        0.8434885740280151,
+        0.3250000476837158
+      ],
+      "requested_world_heading_deg": -127.2323226928711,
+      "requested_pitch_deg": 57.510353088378906,
+      "nearest_grid_yaw_error_deg": 1.6995983115343734,
+      "nearest_grid_pitch_error_deg": 2.4896469116210938,
+      "navmesh_nearest_foot": [
+        0.8387508392333984,
+        3.404813051223755,
+        7.512213706970215
+      ],
+      "closest_footplanar_error_m": 0.2163183743142948,
+      "closest_footheight_error_m": 1.435475499267504,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 80,
+      "normalized_eye": [
+        -2.1990246772766113,
+        0.8274601697921753,
+        -0.8541667461395264
+      ],
+      "desired_camera_world_m": [
+        -0.813324426209457,
+        4.1893510512161996,
+        7.348207650664952
+      ],
+      "desired_body_world_m": [
+        -0.813324426209457,
+        3.3093511751938607,
+        7.348207650664952
+      ],
+      "look_direction_world": [
+        0.8796097636222839,
+        -0.3309840261936188,
+        0.34166666865348816
+      ],
+      "requested_world_heading_deg": 111.22765350341797,
+      "requested_pitch_deg": -19.32851219177246,
+      "nearest_grid_yaw_error_deg": 0.15957450782343585,
+      "nearest_grid_pitch_error_deg": 10.671487808227539,
+      "navmesh_nearest_foot": [
+        -1.411250114440918,
+        3.404813051223755,
+        7.512213706970215
+      ],
+      "closest_footplanar_error_m": 0.6200105766451661,
+      "closest_footheight_error_m": 0.0954618760298942,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 81,
+      "normalized_eye": [
+        2.165996551513672,
+        0.8694487810134888,
+        -0.8958333730697632
+      ],
+      "desired_camera_world_m": [
+        1.1787824883108067,
+        4.208513795499876,
+        7.329191831830647
+      ],
+      "desired_body_world_m": [
+        1.1787824883108067,
+        3.328513919477537,
+        7.329191831830647
+      ],
+      "look_direction_world": [
+        -0.8663986325263977,
+        -0.3477795124053955,
+        0.3583333492279053
+      ],
+      "requested_world_heading_deg": -112.46946716308594,
+      "requested_pitch_deg": -20.351558685302734,
+      "nearest_grid_yaw_error_deg": 13.53754615868047,
+      "nearest_grid_pitch_error_deg": 9.648441314697266,
+      "navmesh_nearest_foot": [
+        1.1787824630737305,
+        3.404813051223755,
+        7.3291916847229
+      ],
+      "closest_footplanar_error_m": 1.4925682254025952e-07,
+      "closest_footheight_error_m": 0.07629913174621805,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 82,
+      "normalized_eye": [
+        -1.0027557611465454,
+        -2.089395761489868,
+        -0.9375
+      ],
+      "desired_camera_world_m": [
+        -0.26737165907574423,
+        2.8581573060799386,
+        7.310176042798664
+      ],
+      "desired_body_world_m": [
+        -0.26737165907574423,
+        1.9781574300575997,
+        7.310176042798664
+      ],
+      "look_direction_world": [
+        0.40110230445861816,
+        0.8357583284378052,
+        0.375
+      ],
+      "requested_world_heading_deg": 133.07371520996094,
+      "requested_pitch_deg": 56.69488525390625,
+      "nearest_grid_yaw_error_deg": 7.994363785633595,
+      "nearest_grid_pitch_error_deg": 3.30511474609375,
+      "navmesh_nearest_foot": [
+        -0.26737162470817566,
+        3.404813051223755,
+        8.262213706970215
+      ],
+      "closest_footplanar_error_m": 0.9520376641715511,
+      "closest_footheight_error_m": 1.4266556211661552,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 83,
+      "normalized_eye": [
+        -0.6669902205467224,
+        2.201444149017334,
+        -0.9791666269302368
+      ],
+      "desired_camera_world_m": [
+        -0.11413509110165365,
+        4.816409378414228,
+        7.29116022396436
+      ],
+      "desired_body_world_m": [
+        -0.11413509110165365,
+        3.9364095023918892,
+        7.29116022396436
+      ],
+      "look_direction_world": [
+        0.2667960822582245,
+        -0.8805776834487915,
+        0.3916666507720947
+      ],
+      "requested_world_heading_deg": 145.738037109375,
+      "requested_pitch_deg": -61.712127685546875,
+      "nearest_grid_yaw_error_deg": 4.669958113780467,
+      "nearest_grid_pitch_error_deg": 1.712127685546875,
+      "navmesh_nearest_foot": [
+        -0.11413509398698807,
+        4.27182149887085,
+        7.2911601066589355
+      ],
+      "closest_footplanar_error_m": 1.1734090362764221e-07,
+      "closest_footheight_error_m": 0.33541199647896036,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 84,
+      "normalized_eye": [
+        1.9632480144500732,
+        -1.1634247303009033,
+        -1.0208332538604736
+      ],
+      "desired_camera_world_m": [
+        1.0862521781568455,
+        3.280751614933088,
+        7.272144434932377
+      ],
+      "desired_body_world_m": [
+        1.0862521781568455,
+        2.400751738910749,
+        7.272144434932377
+      ],
+      "look_direction_world": [
+        -0.7852991819381714,
+        0.4653698801994324,
+        0.40833330154418945
+      ],
+      "requested_world_heading_deg": -117.47315216064453,
+      "requested_pitch_deg": 27.734161376953125,
+      "nearest_grid_yaw_error_deg": 11.458768843760936,
+      "nearest_grid_pitch_error_deg": 2.265838623046875,
+      "navmesh_nearest_foot": [
+        1.0923430919647217,
+        3.404813051223755,
+        7.272697925567627
+      ],
+      "closest_footplanar_error_m": 0.0061160103742788074,
+      "closest_footheight_error_m": 1.0040613123130058,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 85,
+      "normalized_eye": [
+        -2.2148478031158447,
+        -0.46426647901535034,
+        -1.0624998807907104
+      ],
+      "desired_camera_world_m": [
+        -0.8205458865518642,
+        3.5998332492161538,
+        7.253128645900395
+      ],
+      "desired_body_world_m": [
+        -0.8205458865518642,
+        2.719833373193815,
+        7.253128645900395
+      ],
+      "look_direction_world": [
+        0.8859391212463379,
+        0.18570658564567566,
+        0.4249999523162842
+      ],
+      "requested_world_heading_deg": 115.62781524658203,
+      "requested_pitch_deg": 10.702330589294434,
+      "nearest_grid_yaw_error_deg": 4.559736250987498,
+      "nearest_grid_pitch_error_deg": 10.702330589294434,
+      "navmesh_nearest_foot": [
+        -1.411250114440918,
+        3.404813051223755,
+        7.512213706970215
+      ],
+      "closest_footplanar_error_m": 0.645024459780833,
+      "closest_footheight_error_m": 0.68497967802994,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 86,
+      "normalized_eye": [
+        1.3078374862670898,
+        1.8221901655197144,
+        -1.1041667461395264
+      ],
+      "desired_camera_world_m": [
+        0.7871361031179356,
+        4.643325596218183,
+        7.234112737659123
+      ],
+      "desired_body_world_m": [
+        0.7871361031179356,
+        3.7633257201958443,
+        7.234112737659123
+      ],
+      "look_direction_world": [
+        -0.5231350064277649,
+        -0.7288760542869568,
+        0.44166669249534607
+      ],
+      "requested_world_heading_deg": -130.17337036132812,
+      "requested_pitch_deg": -46.79225158691406,
+      "nearest_grid_yaw_error_deg": 1.241449356922658,
+      "nearest_grid_pitch_error_deg": 13.207748413085938,
+      "navmesh_nearest_foot": [
+        0.9429376125335693,
+        3.404813051223755,
+        7.428864002227783
+      ],
+      "closest_footplanar_error_m": 0.24940361943500777,
+      "closest_footheight_error_m": 0.35851266897208944,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 87,
+      "normalized_eye": [
+        0.2640571892261505,
+        -2.206204652786255,
+        -1.1458334922790527
+      ],
+      "desired_camera_world_m": [
+        0.3107760130410122,
+        2.8048481038857247,
+        7.215096889022496
+      ],
+      "desired_body_world_m": [
+        0.3107760130410122,
+        1.9248482278633858,
+        7.215096889022496
+      ],
+      "look_direction_world": [
+        -0.10562287271022797,
+        0.8824818730354309,
+        0.45833340287208557
+      ],
+      "requested_world_heading_deg": -167.02276611328125,
+      "requested_pitch_deg": 61.943214416503906,
+      "nearest_grid_yaw_error_deg": 8.090845108875783,
+      "nearest_grid_pitch_error_deg": 1.9432144165039062,
+      "navmesh_nearest_foot": [
+        0.8387508392333984,
+        3.404813051223755,
+        7.512213706970215
+      ],
+      "closest_footplanar_error_m": 0.6058348129649357,
+      "closest_footheight_error_m": 1.479964823360369,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 88,
+      "normalized_eye": [
+        -1.6683298349380493,
+        1.4340568780899048,
+        -1.1875
+      ],
+      "desired_camera_world_m": [
+        -0.5711261377687527,
+        4.466189473037794,
+        7.196081099990513
+      ],
+      "desired_body_world_m": [
+        -0.5711261377687527,
+        3.586189597015455,
+        7.196081099990513
+      ],
+      "look_direction_world": [
+        0.6673319339752197,
+        -0.5736227631568909,
+        0.4749999940395355
+      ],
+      "requested_world_heading_deg": 125.44286346435547,
+      "requested_pitch_deg": -35.00324249267578,
+      "nearest_grid_yaw_error_deg": 14.374784468760936,
+      "nearest_grid_pitch_error_deg": 5.003242492675781,
+      "navmesh_nearest_foot": [
+        -0.5711261630058289,
+        4.204813003540039,
+        7.196081161499023
+      ],
+      "closest_footplanar_error_m": 6.648463621730894e-08,
+      "closest_footheight_error_m": 0.6186234065245841,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 89,
+      "normalized_eye": [
+        2.175874710083008,
+        0.06869035214185715,
+        -1.2291667461395264
+      ],
+      "desired_camera_world_m": [
+        1.1832906856183933,
+        3.8430639161814,
+        7.177065251353886
+      ],
+      "desired_body_world_m": [
+        1.1832906856183933,
+        2.963064040159061,
+        7.177065251353886
+      ],
+      "look_direction_world": [
+        -0.8703498840332031,
+        -0.02747614122927189,
+        0.491666704416275
+      ],
+      "requested_world_heading_deg": -119.46240997314453,
+      "requested_pitch_deg": -1.574465036392212,
+      "nearest_grid_yaw_error_deg": 9.469511031260936,
+      "nearest_grid_pitch_error_deg": 1.574465036392212,
+      "navmesh_nearest_foot": [
+        1.183290719985962,
+        3.404813051223755,
+        7.177065372467041
+      ],
+      "closest_footplanar_error_m": 1.2589490100092042e-07,
+      "closest_footheight_error_m": 0.4417490110646938,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 90,
+      "normalized_eye": [
+        -1.5407781600952148,
+        -1.5036572217941284,
+        -1.2708332538604736
+      ],
+      "desired_camera_world_m": [
+        -0.512914155518539,
+        3.1254764488983895,
+        7.158049521926548
+      ],
+      "desired_body_world_m": [
+        -0.512914155518539,
+        2.2454765728760506,
+        7.158049521926548
+      ],
+      "look_direction_world": [
+        0.616311252117157,
+        0.6014629006385803,
+        0.5083333253860474
+      ],
+      "requested_world_heading_deg": 129.51580810546875,
+      "requested_pitch_deg": 36.97474670410156,
+      "nearest_grid_yaw_error_deg": 11.552270890125783,
+      "nearest_grid_pitch_error_deg": 6.9747467041015625,
+      "navmesh_nearest_foot": [
+        -1.411250114440918,
+        3.404813051223755,
+        7.512213706970215
+      ],
+      "closest_footplanar_error_m": 0.9656292068183494,
+      "closest_footheight_error_m": 1.1593364783477043,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 91,
+      "normalized_eye": [
+        0.11897212266921997,
+        2.12442684173584,
+        -1.3125
+      ],
+      "desired_camera_world_m": [
+        0.24456214075731508,
+        4.781260280971601,
+        7.139033673289921
+      ],
+      "desired_body_world_m": [
+        0.24456214075731508,
+        3.9012604049492623,
+        7.139033673289921
+      ],
+      "look_direction_world": [
+        -0.04758884757757187,
+        -0.849770724773407,
+        0.5249999761581421
+      ],
+      "requested_world_heading_deg": -174.820556640625,
+      "requested_pitch_deg": -58.18674087524414,
+      "nearest_grid_yaw_error_deg": 14.111364363780467,
+      "nearest_grid_pitch_error_deg": 1.8132591247558594,
+      "navmesh_nearest_foot": [
+        0.24456213414669037,
+        4.204813003540039,
+        7.139033794403076
+      ],
+      "closest_footplanar_error_m": 1.2129343217097477e-07,
+      "closest_footheight_error_m": 0.30355259859077677,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 92,
+      "normalized_eye": [
+        1.3305972814559937,
+        -1.6265742778778076,
+        -1.3541665077209473
+      ],
+      "desired_camera_world_m": [
+        0.7975232257490086,
+        3.0693795970726754,
+        7.120017884257939
+      ],
+      "desired_body_world_m": [
+        0.7975232257490086,
+        2.1893797210503365,
+        7.120017884257939
+      ],
+      "look_direction_world": [
+        -0.5322389006614685,
+        0.6506296992301941,
+        0.5416666269302368
+      ],
+      "requested_world_heading_deg": -135.5029754638672,
+      "requested_pitch_deg": 40.58909606933594,
+      "nearest_grid_yaw_error_deg": 6.57105445946172,
+      "nearest_grid_pitch_error_deg": 10.589096069335938,
+      "navmesh_nearest_foot": [
+        1.103692650794983,
+        3.404813051223755,
+        7.14785099029541
+      ],
+      "closest_footplanar_error_m": 0.30743194145156033,
+      "closest_footheight_error_m": 1.2154333301734184,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 93,
+      "normalized_eye": [
+        -2.0527217388153076,
+        0.29661837220191956,
+        -1.3958332538604736
+      ],
+      "desired_camera_world_m": [
+        -0.7465548262949062,
+        3.947085633044317,
+        7.1010020356213115
+      ],
+      "desired_body_world_m": [
+        -0.7465548262949062,
+        3.067085757021978,
+        7.1010020356213115
+      ],
+      "look_direction_world": [
+        0.8210886716842651,
+        -0.11864735186100006,
+        0.5583332777023315
+      ],
+      "requested_world_heading_deg": 124.2153549194336,
+      "requested_pitch_deg": -6.8140435218811035,
+      "nearest_grid_yaw_error_deg": 13.14727592383906,
+      "nearest_grid_pitch_error_deg": 6.8140435218811035,
+      "navmesh_nearest_foot": [
+        -1.411250114440918,
+        3.404813051223755,
+        7.512213706970215
+      ],
+      "closest_footplanar_error_m": 0.7816104302893278,
+      "closest_footheight_error_m": 0.33772729420177683,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 94,
+      "normalized_eye": [
+        1.690272569656372,
+        1.1517690420150757,
+        -1.4375001192092896
+      ],
+      "desired_camera_world_m": [
+        0.9616717352514195,
+        4.337359040145948,
+        7.0819861273800395
+      ],
+      "desired_body_world_m": [
+        0.9616717352514195,
+        3.457359164123609,
+        7.0819861273800395
+      ],
+      "look_direction_world": [
+        -0.6761090159416199,
+        -0.4607076048851013,
+        0.5750000476837158
+      ],
+      "requested_world_heading_deg": -130.379638671875,
+      "requested_pitch_deg": -27.432775497436523,
+      "nearest_grid_yaw_error_deg": 1.447717667469533,
+      "nearest_grid_pitch_error_deg": 2.5672245025634766,
+      "navmesh_nearest_foot": [
+        1.1084671020507812,
+        3.404813051223755,
+        7.095330715179443
+      ],
+      "closest_footplanar_error_m": 0.14740067074913588,
+      "closest_footheight_error_m": 0.052546112899854336,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 95,
+      "normalized_eye": [
+        -0.46145838499069214,
+        -1.9619178771972656,
+        -1.4791667461395264
+      ],
+      "desired_camera_world_m": [
+        -0.02033454636288412,
+        2.916335611705854,
+        7.062970338348057
+      ],
+      "desired_body_world_m": [
+        -0.02033454636288412,
+        2.0363357356835152,
+        7.062970338348057
+      ],
+      "look_direction_world": [
+        0.18458335101604462,
+        0.7847671508789062,
+        0.5916666984558105
+      ],
+      "requested_world_heading_deg": 162.6735382080078,
+      "requested_pitch_deg": 51.69914627075195,
+      "nearest_grid_yaw_error_deg": 8.39454078758672,
+      "nearest_grid_pitch_error_deg": 8.300853729248047,
+      "navmesh_nearest_foot": [
+        0.8387508392333984,
+        3.404813051223755,
+        7.512213706970215
+      ],
+      "closest_footplanar_error_m": 0.96945722133372,
+      "closest_footheight_error_m": 1.3684773155402397,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 96,
+      "normalized_eye": [
+        -0.969642698764801,
+        1.7311437129974365,
+        -1.5208333730697632
+      ],
+      "desired_camera_world_m": [
+        -0.2522595272417141,
+        4.6017738274384286,
+        7.043954549316075
+      ],
+      "desired_body_world_m": [
+        -0.2522595272417141,
+        3.7217739514160897,
+        7.043954549316075
+      ],
+      "look_direction_world": [
+        0.3878570795059204,
+        -0.6924574971199036,
+        0.6083333492279053
+      ],
+      "requested_world_heading_deg": 147.4794921875,
+      "requested_pitch_deg": -43.82495880126953,
+      "nearest_grid_yaw_error_deg": 6.411413191905467,
+      "nearest_grid_pitch_error_deg": 13.824958801269531,
+      "navmesh_nearest_foot": [
+        -0.2522595226764679,
+        4.204813003540039,
+        7.043954372406006
+      ],
+      "closest_footplanar_error_m": 1.7696896315836446e-07,
+      "closest_footheight_error_m": 0.4830390521239494,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 97,
+      "normalized_eye": [
+        1.8533663749694824,
+        -0.6112502217292786,
+        -1.5625
+      ],
+      "desired_camera_world_m": [
+        1.0361044063215183,
+        3.532752870683744,
+        7.024938760284092
+      ],
+      "desired_body_world_m": [
+        1.0361044063215183,
+        2.6527529946614052,
+        7.024938760284092
+      ],
+      "look_direction_world": [
+        -0.741346538066864,
+        0.2445000857114792,
+        0.625
+      ],
+      "requested_world_heading_deg": -130.13290405273438,
+      "requested_pitch_deg": 14.152291297912598,
+      "nearest_grid_yaw_error_deg": 1.200983048328908,
+      "nearest_grid_pitch_error_deg": 14.152291297912598,
+      "navmesh_nearest_foot": [
+        1.1142207384109497,
+        3.404813051223755,
+        7.032040119171143
+      ],
+      "closest_footplanar_error_m": 0.0784384512668947,
+      "closest_footheight_error_m": 0.7520600565623496,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 98,
+      "normalized_eye": [
+        -1.7483980655670166,
+        -0.7872441411018372,
+        -1.6041666269302368
+      ],
+      "desired_camera_world_m": [
+        -0.6076676593179775,
+        3.452432810430601,
+        7.005922911647465
+      ],
+      "desired_body_world_m": [
+        -0.6076676593179775,
+        2.572432934408262,
+        7.005922911647465
+      ],
+      "look_direction_world": [
+        0.6993592381477356,
+        0.31489765644073486,
+        0.6416666507720947
+      ],
+      "requested_world_heading_deg": 132.53659057617188,
+      "requested_pitch_deg": 18.35463523864746,
+      "nearest_grid_yaw_error_deg": 8.531488419422658,
+      "nearest_grid_pitch_error_deg": 11.645364761352539,
+      "navmesh_nearest_foot": [
+        -1.411250114440918,
+        3.404813051223755,
+        7.512213706970215
+      ],
+      "closest_footplanar_error_m": 0.949776358733968,
+      "closest_footheight_error_m": 0.832380116815493,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 99,
+      "normalized_eye": [
+        0.743433952331543,
+        1.7287391424179077,
+        -1.6458332538604736
+      ],
+      "desired_camera_world_m": [
+        0.5295538260583805,
+        4.600676446323469,
+        6.986907122615483
+      ],
+      "desired_body_world_m": [
+        0.5295538260583805,
+        3.72067657030113,
+        6.986907122615483
+      ],
+      "look_direction_world": [
+        -0.29737359285354614,
+        -0.6914956569671631,
+        0.6583333015441895
+      ],
+      "requested_world_heading_deg": -155.69097900390625,
+      "requested_pitch_deg": -43.748619079589844,
+      "nearest_grid_yaw_error_deg": 3.240942000499217,
+      "nearest_grid_pitch_error_deg": 13.748619079589844,
+      "navmesh_nearest_foot": [
+        0.5295538306236267,
+        4.204813003540039,
+        6.986907005310059
+      ],
+      "closest_footplanar_error_m": 1.1739422465417258e-07,
+      "closest_footheight_error_m": 0.4841364332389091,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 100,
+      "normalized_eye": [
+        0.6073209047317505,
+        -1.7416961193084717,
+        -1.6874998807907104
+      ],
+      "desired_camera_world_m": [
+        0.4674346103315281,
+        3.0168403080750252,
+        6.9678913335835
+      ],
+      "desired_body_world_m": [
+        0.4674346103315281,
+        2.1368404320526864,
+        6.9678913335835
+      ],
+      "look_direction_world": [
+        -0.24292835593223572,
+        0.6966784596443176,
+        0.6749999523162842
+      ],
+      "requested_world_heading_deg": -160.2064971923828,
+      "requested_pitch_deg": 44.16111755371094,
+      "nearest_grid_yaw_error_deg": 1.2745761879773454,
+      "nearest_grid_pitch_error_deg": 14.161117553710938,
+      "navmesh_nearest_foot": [
+        1.1147031784057617,
+        3.404813051223755,
+        7.026732921600342
+      ],
+      "closest_footplanar_error_m": 0.6499376367754159,
+      "closest_footheight_error_m": 1.2679726191710685,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 101,
+      "normalized_eye": [
+        -1.5899877548217773,
+        0.8555238842964172,
+        -1.7291667461395264
+      ],
+      "desired_camera_world_m": [
+        -0.5353724108095241,
+        4.2021587482739235,
+        6.948875425342228
+      ],
+      "desired_body_world_m": [
+        -0.5353724108095241,
+        3.3221588722515847,
+        6.948875425342228
+      ],
+      "look_direction_world": [
+        0.635995090007782,
+        -0.3422095477581024,
+        0.6916667222976685
+      ],
+      "requested_world_heading_deg": 137.401123046875,
+      "requested_pitch_deg": -20.01154899597168,
+      "nearest_grid_yaw_error_deg": 3.666955948719533,
+      "nearest_grid_pitch_error_deg": 9.98845100402832,
+      "navmesh_nearest_foot": [
+        -0.5353724360466003,
+        4.204813003540039,
+        6.948875427246094
+      ],
+      "closest_footplanar_error_m": 2.5308787393652765e-08,
+      "closest_footheight_error_m": 0.8826541312884544,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 102,
+      "normalized_eye": [
+        1.7107007503509521,
+        0.43318867683410645,
+        -1.7708334922790527
+      ],
+      "desired_camera_world_m": [
+        0.9709947361593174,
+        4.009413539533689,
+        6.929859576705601
+      ],
+      "desired_body_world_m": [
+        0.9709947361593174,
+        3.1294136635113503,
+        6.929859576705601
+      ],
+      "look_direction_world": [
+        -0.684280276298523,
+        -0.17327547073364258,
+        0.7083333730697632
+      ],
+      "requested_world_heading_deg": -135.98951721191406,
+      "requested_pitch_deg": -9.978316307067871,
+      "nearest_grid_yaw_error_deg": 7.057596207508595,
+      "nearest_grid_pitch_error_deg": 9.978316307067871,
+      "navmesh_nearest_foot": [
+        1.1222596168518066,
+        3.404813051223755,
+        6.943610668182373
+      ],
+      "closest_footplanar_error_m": 0.15188863238476916,
+      "closest_footheight_error_m": 0.2753993877124046,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 103,
+      "normalized_eye": [
+        -0.9453555345535278,
+        -1.439147710800171,
+        -1.8125
+      ],
+      "desired_camera_world_m": [
+        -0.24117535809231527,
+        3.154917269115522,
+        6.910843847278263
+      ],
+      "desired_body_world_m": [
+        -0.24117535809231527,
+        2.274917393093183,
+        6.910843847278263
+      ],
+      "look_direction_world": [
+        0.37814220786094666,
+        0.5756590962409973,
+        0.7250000238418579
+      ],
+      "requested_world_heading_deg": 152.45455932617188,
+      "requested_pitch_deg": 35.14580535888672,
+      "nearest_grid_yaw_error_deg": 11.386480330577342,
+      "nearest_grid_pitch_error_deg": 5.145805358886719,
+      "navmesh_nearest_foot": [
+        0.8387508392333984,
+        3.404813051223755,
+        7.512213706970215
+      ],
+      "closest_footplanar_error_m": 1.2360769797291324,
+      "closest_footheight_error_m": 1.1298956581305717,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 104,
+      "normalized_eye": [
+        -0.2679033875465393,
+        1.6553832292556763,
+        -1.8541667461395264
+      ],
+      "desired_camera_world_m": [
+        0.06800002148198359,
+        4.567198305492475,
+        6.891827939036991
+      ],
+      "desired_body_world_m": [
+        0.06800002148198359,
+        3.6871984294701363,
+        6.891827939036991
+      ],
+      "look_direction_world": [
+        0.10716135799884796,
+        -0.6621533036231995,
+        0.7416666746139526
+      ],
+      "requested_world_heading_deg": 171.77838134765625,
+      "requested_pitch_deg": -41.46430206298828,
+      "nearest_grid_yaw_error_deg": 0.7103023520617171,
+      "nearest_grid_pitch_error_deg": 11.464302062988281,
+      "navmesh_nearest_foot": [
+        0.06800001859664917,
+        4.204813003540039,
+        6.8918280601501465
+      ],
+      "closest_footplanar_error_m": 1.211475195098636e-07,
+      "closest_footheight_error_m": 0.5176145740699027,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 105,
+      "normalized_eye": [
+        1.278680443763733,
+        -1.0103425979614258,
+        -1.8958332538604736
+      ],
+      "desired_camera_world_m": [
+        0.7738294257764744,
+        3.350615202550962,
+        6.872812209609654
+      ],
+      "desired_body_world_m": [
+        0.7738294257764744,
+        2.4706153265286233,
+        6.872812209609654
+      ],
+      "look_direction_world": [
+        -0.5114721655845642,
+        0.4041370451450348,
+        0.7583333253860474
+      ],
+      "requested_world_heading_deg": -146.00157165527344,
+      "requested_pitch_deg": 23.837060928344727,
+      "nearest_grid_yaw_error_deg": 12.93034934913203,
+      "nearest_grid_pitch_error_deg": 6.162939071655273,
+      "navmesh_nearest_foot": [
+        1.1257871389389038,
+        3.404813051223755,
+        6.904808044433594
+      ],
+      "closest_footplanar_error_m": 0.3534090622785553,
+      "closest_footheight_error_m": 0.9341977246951316,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 106,
+      "normalized_eye": [
+        -1.5757086277008057,
+        -0.11504675447940826,
+        -1.9375
+      ],
+      "desired_camera_world_m": [
+        -0.5288557157869411,
+        3.759210034375265,
+        6.853796360973027
+      ],
+      "desired_body_world_m": [
+        -0.5288557157869411,
+        2.879210158352926,
+        6.853796360973027
+      ],
+      "look_direction_world": [
+        0.6302834749221802,
+        0.046018701046705246,
+        0.7749999761581421
+      ],
+      "requested_world_heading_deg": 140.87960815429688,
+      "requested_pitch_deg": 2.637608766555786,
+      "nearest_grid_yaw_error_deg": 0.1884708412976579,
+      "nearest_grid_pitch_error_deg": 2.637608766555786,
+      "navmesh_nearest_foot": [
+        -0.5288557410240173,
+        4.204813003540039,
+        6.853796482086182
+      ],
+      "closest_footplanar_error_m": 1.2371461653402034e-07,
+      "closest_footheight_error_m": 1.3256028451871131,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 107,
+      "normalized_eye": [
+        1.0481057167053223,
+        1.1110239028930664,
+        -1.9791665077209473
+      ],
+      "desired_camera_world_m": [
+        0.6685998394136357,
+        4.318763761882856,
+        6.834780631545689
+      ],
+      "desired_body_world_m": [
+        0.6685998394136357,
+        3.438763885860517,
+        6.834780631545689
+      ],
+      "look_direction_world": [
+        -0.4192422926425934,
+        -0.4444095492362976,
+        0.7916666269302368
+      ],
+      "requested_world_heading_deg": -152.09568786621094,
+      "requested_pitch_deg": -26.38556671142578,
+      "nearest_grid_yaw_error_deg": 6.83623313819453,
+      "nearest_grid_pitch_error_deg": 3.6144332885742188,
+      "navmesh_nearest_foot": [
+        1.1283537149429321,
+        3.404813051223755,
+        6.876575946807861
+      ],
+      "closest_footplanar_error_m": 0.4616497313354273,
+      "closest_footheight_error_m": 0.033950834636762295,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 108,
+      "normalized_eye": [
+        -0.021515320986509323,
+        -1.4716554880142212,
+        -2.0208332538604736
+      ],
+      "desired_camera_world_m": [
+        0.18044652519571058,
+        3.1400813750077035,
+        6.815764782909062
+      ],
+      "desired_body_world_m": [
+        0.18044652519571058,
+        2.2600814989853646,
+        6.815764782909062
+      ],
+      "look_direction_world": [
+        0.00860612839460373,
+        0.5886622071266174,
+        0.8083332777023315
+      ],
+      "requested_world_heading_deg": 179.38999938964844,
+      "requested_pitch_deg": 36.062129974365234,
+      "nearest_grid_yaw_error_deg": 8.321920394053905,
+      "nearest_grid_pitch_error_deg": 6.062129974365234,
+      "navmesh_nearest_foot": [
+        1.126067042350769,
+        3.404813051223755,
+        6.901729106903076
+      ],
+      "closest_footplanar_error_m": 0.9495198931377626,
+      "closest_footheight_error_m": 1.1447315522383903,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 109,
+      "normalized_eye": [
+        -0.9390095472335815,
+        1.055629849433899,
+        -2.0625
+      ],
+      "desired_camera_world_m": [
+        -0.23827919820500143,
+        4.293483047847822,
+        6.79674887466779
+      ],
+      "desired_body_world_m": [
+        -0.23827919820500143,
+        3.413483171825483,
+        6.79674887466779
+      ],
+      "look_direction_world": [
+        0.3756038248538971,
+        -0.42225193977355957,
+        0.824999988079071
+      ],
+      "requested_world_heading_deg": 155.52130126953125,
+      "requested_pitch_deg": -24.976842880249023,
+      "nearest_grid_yaw_error_deg": 14.453222273936717,
+      "nearest_grid_pitch_error_deg": 5.023157119750977,
+      "navmesh_nearest_foot": [
+        -0.23827919363975525,
+        4.204813003540039,
+        6.796748638153076
+      ],
+      "closest_footplanar_error_m": 2.3655876905779624e-07,
+      "closest_footheight_error_m": 0.7913298317145561,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 110,
+      "normalized_eye": [
+        1.342951774597168,
+        -0.1377050280570984,
+        -2.1041667461395264
+      ],
+      "desired_camera_world_m": [
+        0.8031615867261814,
+        3.7488692618060853,
+        6.777733026031163
+      ],
+      "desired_body_world_m": [
+        0.8031615867261814,
+        2.8688693857837464,
+        6.777733026031163
+      ],
+      "look_direction_world": [
+        -0.5371807217597961,
+        0.055082011967897415,
+        0.8416666984558105
+      ],
+      "requested_world_heading_deg": -147.45257568359375,
+      "requested_pitch_deg": 3.157564640045166,
+      "nearest_grid_yaw_error_deg": 11.479345320811717,
+      "nearest_grid_pitch_error_deg": 3.157564640045166,
+      "navmesh_nearest_foot": [
+        1.1346001625061035,
+        3.404813051223755,
+        6.807863235473633
+      ],
+      "closest_footplanar_error_m": 0.33280528697133144,
+      "closest_footheight_error_m": 0.5359436654400085,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 111,
+      "normalized_eye": [
+        -1.029282808303833,
+        -0.7654907703399658,
+        -2.1458334922790527
+      ],
+      "desired_camera_world_m": [
+        -0.27947807768536337,
+        3.4623606196690346,
+        6.758717177394535
+      ],
+      "desired_body_world_m": [
+        -0.27947807768536337,
+        2.5823607436466958,
+        6.758717177394535
+      ],
+      "look_direction_world": [
+        0.4117131233215332,
+        0.30619630217552185,
+        0.85833340883255
+      ],
+      "requested_world_heading_deg": 154.3745574951172,
+      "requested_pitch_deg": 17.830150604248047,
+      "nearest_grid_yaw_error_deg": 13.306478499522655,
+      "nearest_grid_pitch_error_deg": 12.169849395751953,
+      "navmesh_nearest_foot": [
+        -0.2794780731201172,
+        4.204813003540039,
+        6.758717060089111
+      ],
+      "closest_footplanar_error_m": 1.1739422465417258e-07,
+      "closest_footheight_error_m": 1.6224522598933433,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 112,
+      "normalized_eye": [
+        0.22820182144641876,
+        1.1885989904403687,
+        -2.1875
+      ],
+      "desired_camera_world_m": [
+        0.2944123550300526,
+        4.354167430763319,
+        6.739701447967198
+      ],
+      "desired_body_world_m": [
+        0.2944123550300526,
+        3.47416755474098,
+        6.739701447967198
+      ],
+      "look_direction_world": [
+        -0.0912807285785675,
+        -0.4754396080970764,
+        0.875
+      ],
+      "requested_world_heading_deg": -174.04440307617188,
+      "requested_pitch_deg": -28.387975692749023,
+      "nearest_grid_yaw_error_deg": 14.887517928233592,
+      "nearest_grid_pitch_error_deg": 1.6120243072509766,
+      "navmesh_nearest_foot": [
+        0.2944123446941376,
+        4.204813003540039,
+        6.739701271057129
+      ],
+      "closest_footplanar_error_m": 1.7721174788315707e-07,
+      "closest_footheight_error_m": 0.7306454487990592,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 113,
+      "normalized_eye": [
+        0.5933756828308105,
+        -0.9637020826339722,
+        -2.2291665077209473
+      ],
+      "desired_camera_world_m": [
+        0.4610702945833134,
+        3.371901004676893,
+        6.72068571853986
+      ],
+      "desired_body_world_m": [
+        0.4610702945833134,
+        2.491901128654554,
+        6.72068571853986
+      ],
+      "look_direction_world": [
+        -0.23735027015209198,
+        0.3854808211326599,
+        0.89166659116745
+      ],
+      "requested_world_heading_deg": -165.09422302246094,
+      "requested_pitch_deg": 22.67359161376953,
+      "nearest_grid_yaw_error_deg": 6.16230201805547,
+      "nearest_grid_pitch_error_deg": 7.326408386230469,
+      "navmesh_nearest_foot": [
+        1.127928614616394,
+        3.404813051223755,
+        6.653999328613281
+      ],
+      "closest_footplanar_error_m": 0.6701843728398793,
+      "closest_footheight_error_m": 0.9129119225692008,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 114,
+      "normalized_eye": [
+        -1.0056883096694946,
+        0.2861950397491455,
+        -2.2708332538604736
+      ],
+      "desired_camera_world_m": [
+        -0.26871002176953085,
+        3.9423286310482766,
+        6.701669810298588
+      ],
+      "desired_body_world_m": [
+        -0.26871002176953085,
+        3.0623287550259377,
+        6.701669810298588
+      ],
+      "look_direction_world": [
+        0.40227532386779785,
+        -0.11447801440954208,
+        0.9083333015441895
+      ],
+      "requested_world_heading_deg": 156.11279296875,
+      "requested_pitch_deg": -6.5735182762146,
+      "nearest_grid_yaw_error_deg": 14.955286026844533,
+      "nearest_grid_pitch_error_deg": 6.5735182762146,
+      "navmesh_nearest_foot": [
+        -0.26871001720428467,
+        4.204813003540039,
+        6.701669692993164
+      ],
+      "closest_footplanar_error_m": 1.1739422465417258e-07,
+      "closest_footheight_error_m": 1.1424842485141014,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 115,
+      "normalized_eye": [
+        0.8493126630783081,
+        0.4254552721977234,
+        -2.3125
+      ],
+      "desired_camera_world_m": [
+        0.577874715531342,
+        4.005884169702604,
+        6.682654021266606
+      ],
+      "desired_body_world_m": [
+        0.577874715531342,
+        3.125884293680265,
+        6.682654021266606
+      ],
+      "look_direction_world": [
+        -0.3397250771522522,
+        -0.17018210887908936,
+        0.925000011920929
+      ],
+      "requested_world_heading_deg": -159.8332061767578,
+      "requested_pitch_deg": -9.798406600952148,
+      "nearest_grid_yaw_error_deg": 0.9012851723523454,
+      "nearest_grid_pitch_error_deg": 9.798406600952148,
+      "navmesh_nearest_foot": [
+        1.1253196001052856,
+        3.404813051223755,
+        6.627909183502197
+      ],
+      "closest_footplanar_error_m": 0.5501753346961584,
+      "closest_footheight_error_m": 0.2789287575434898,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 116,
+      "normalized_eye": [
+        -0.30015242099761963,
+        -0.7860071063041687,
+        -2.3541667461395264
+      ],
+      "desired_camera_world_m": [
+        0.05328221162604563,
+        3.452997355823591,
+        6.663638113025334
+      ],
+      "desired_body_world_m": [
+        0.05328221162604563,
+        2.572997479801252,
+        6.663638113025334
+      ],
+      "look_direction_world": [
+        0.12006096541881561,
+        0.31440284848213196,
+        0.9416667222976685
+      ],
+      "requested_world_heading_deg": 172.7340850830078,
+      "requested_pitch_deg": 18.324766159057617,
+      "nearest_grid_yaw_error_deg": 1.6660060874132796,
+      "nearest_grid_pitch_error_deg": 11.675233840942383,
+      "navmesh_nearest_foot": [
+        1.1182427406311035,
+        3.404813051223755,
+        6.5571417808532715
+      ],
+      "closest_footplanar_error_m": 1.0702721135789883,
+      "closest_footheight_error_m": 0.8318155714225028,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 117,
+      "normalized_eye": [
+        -0.2627863883972168,
+        0.6640222668647766,
+        -2.3958334922790527
+      ],
+      "desired_camera_world_m": [
+        0.0703353165631222,
+        4.114761292104795,
+        6.644622323993351
+      ],
+      "desired_body_world_m": [
+        0.0703353165631222,
+        3.2347614160824563,
+        6.644622323993351
+      ],
+      "look_direction_world": [
+        0.10511455684900284,
+        -0.26560890674591064,
+        0.9583333730697632
+      ],
+      "requested_world_heading_deg": 173.7405548095703,
+      "requested_pitch_deg": -15.403136253356934,
+      "nearest_grid_yaw_error_deg": 2.6724758139757796,
+      "nearest_grid_pitch_error_deg": 14.596863746643066,
+      "navmesh_nearest_foot": [
+        0.07033531367778778,
+        4.204813003540039,
+        6.644622325897217
+      ],
+      "closest_footplanar_error_m": 3.456856747132306e-09,
+      "closest_footheight_error_m": 0.9700515874575828,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 118,
+      "normalized_eye": [
+        0.4996488690376282,
+        -0.24278461933135986,
+        -2.4375
+      ],
+      "desired_camera_world_m": [
+        0.4182952745799946,
+        3.7009130708027627,
+        6.625606534961369
+      ],
+      "desired_body_world_m": [
+        0.4182952745799946,
+        2.820913194780424,
+        6.625606534961369
+      ],
+      "look_direction_world": [
+        -0.19985954463481903,
+        0.09711384773254395,
+        0.9750000238418579
+      ],
+      "requested_world_heading_deg": -168.41574096679688,
+      "requested_pitch_deg": 5.572997093200684,
+      "nearest_grid_yaw_error_deg": 9.483819962391408,
+      "nearest_grid_pitch_error_deg": 5.572997093200684,
+      "navmesh_nearest_foot": [
+        1.118091344833374,
+        3.404813051223755,
+        6.55562686920166
+      ],
+      "closest_footplanar_error_m": 0.7032863524638547,
+      "closest_footheight_error_m": 0.5838998564433311,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    },
+    {
+      "index": 119,
+      "normalized_eye": [
+        -0.3086880147457123,
+        -0.0918927788734436,
+        -2.4791667461395264
+      ],
+      "desired_camera_world_m": [
+        0.049386750066749974,
+        3.7697770400989796,
+        6.606590626720097
+      ],
+      "desired_body_world_m": [
+        0.049386750066749974,
+        2.8897771640766408,
+        6.606590626720097
+      ],
+      "look_direction_world": [
+        0.12347520887851715,
+        0.03675711154937744,
+        0.9916666746139526
+      ],
+      "requested_world_heading_deg": 172.9024658203125,
+      "requested_pitch_deg": 2.106501817703247,
+      "nearest_grid_yaw_error_deg": 1.834386824717967,
+      "nearest_grid_pitch_error_deg": 2.106501817703247,
+      "navmesh_nearest_foot": [
+        0.049386750906705856,
+        4.204813003540039,
+        6.606590747833252
+      ],
+      "closest_footplanar_error_m": 1.2111606769783406e-07,
+      "closest_footheight_error_m": 1.3150358394633983,
+      "same_level_geodesic_m": null,
+      "passes_necessary_samefloor_pose_conditions": false
+    }
+  ],
+  "strict_pitch_yaw_tolerance_deg": 0.02,
+  "strict_foot_envelope_m": 0.001,
+  "same_floor_path_delta_y_m": 0.05,
+  "caution": "A positive result checks necessary constraints only. Achieved pose requires a verified discrete actuation path. The spherical scan is not teleported."
+}
