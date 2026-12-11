@@ -1,4 +1,4 @@
-"""Outcome-blind first-cue RGB-D view experiment on sealed HM3D fit scenes.
+"""Outcome-blind first-cue RGB-D view experiment on a sealed HM3D source fold.
 
 This diagnostic uses the deployed YOLO/MobileSAM services. It has no Qwen calls
 and never executes the navigation policy or issues an episode STOP.
@@ -222,20 +222,20 @@ def main(args):
     count=collections.Counter()
     trials=[]
     for row in man["pilot"]:
-        if row["fold"]=="fit" and (args.per_category==0 or count[row["category"]]<args.per_category):
+        if row["fold"]==args.fold and (args.per_category==0 or count[row["category"]]<args.per_category):
             trials.append(row)
             count[row["category"]]+=1
     check(set(count)==set(ALIASES), "Preselected sample missing categories")
-    inventory={r["scene"]:r for r in man["inventory"] if r["fold"]=="fit"}
+    inventory={r["scene"]:r for r in man["inventory"] if r["fold"]==args.fold}
     args.out.mkdir(parents=True, exist_ok=False)
-    dump(args.out/"protocol.json", dict(manifest_sha256=sha(args.manifest.read_bytes()), samples=trials, folds=["fit"],
+    dump(args.out/"protocol.json", dict(manifest_sha256=sha(args.manifest.read_bytes()), samples=trials, folds=[args.fold],
         commit=subprocess.check_output(["git","rev-parse","HEAD"], text=True).strip(), helper_wire_sha256=sha(Path(wire.__file__).read_bytes()),
         semantic_helper_sha256=sha(Path(sem.__file__).read_bytes()), native_version=hs.__version__, native_origin=hs.__file__,
         python=sys.executable,gpu_id=args.gpu,cuda_visible=os.environ.get("CUDA_VISIBLE_DEVICES"),
         aliases=ALIASES, plans=PLANS, cutoff="first target box delivered by YOLO service, choose highest in frame",
         score="unique first-depth returns of the source MobileSAM mask projected at the planned pose",
         actuator="0.25m,30deg; native mesh, border 2cm on achieved forward length; native movements in all branches",
-        controls="No Qwen/STOP/controller. GT evaluated only after frozen rankings; source output is fit data."))
+        controls="No Qwen/STOP/controller. GT evaluated only after frozen rankings."))
     service=Services(args)
     with (args.out/"outcomes.jsonl").open("x",buffering=1) as records:
         for scene in dict.fromkeys(row["scene"] for row in trials):
@@ -269,6 +269,7 @@ if __name__=="__main__":
     parser.add_argument("--manifest",type=Path,required=True)
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--gpu",type=int,default=3)
+    parser.add_argument("--fold",choices=("fit","development"),default="fit")
     parser.add_argument("--per-category",type=int,default=1,help="0 selects all sealed fit pilot rows.")
     parser.add_argument("--yolo-port",type=int,default=17661)
     parser.add_argument("--sam-port",type=int,default=17662)
