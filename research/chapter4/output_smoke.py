@@ -37,6 +37,7 @@ def hash_array(x):
 def first_worker(native_path, dst, arm, cap, mode):
     runner=load(native_path,"frozen_pair_benchmark")
     output=load(Path(__file__).with_name("diagnostic_output.py"),"frozen_diag_output")
+    identity=load(Path(__file__).with_name("readout_identity.py"),"same_readout_identity")
     original_run=runner.runpy.run_module
     def start(name,*args,**kwargs):
         if name!="vlfm.run":return original_run(name,*args,**kwargs)
@@ -59,8 +60,7 @@ def first_worker(native_path, dst, arm, cap, mode):
         def timed(self,det):
             nested=time.perf_counter()
             if os.environ.get("CH4_IDENTICAL_READOUT")=="1" and mode=="native":
-                from readout_identity import capture
-                info,comparison=capture(old,self,det,output.compact_info)
+                info,comparison=identity.capture(old,self,det,output.compact_info)
                 readout_pairs.append(dict(step=len(records),**comparison))
             else:
                 info=old(self,det)
