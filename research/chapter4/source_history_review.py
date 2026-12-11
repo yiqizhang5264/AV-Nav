@@ -20,8 +20,9 @@ from source_views_review import MODEL, REVISION, CORE, native, sha, record
 
 
 def suffix():
-    return ("Two full-size images from the same scene follow. The red contours mark the two proposals. "
-            "Judge the red-outlined object in the LAST image. Use information from the first image "
+    return ("A single canvas contains two full-size images from the same scene side by side. "
+            "The red contours mark the two proposals. Judge the red-outlined object in the RIGHT image. "
+            "Use information from the LEFT image "
             "only if both proposals are the same physical object. Keep the category criteria of the "
             "preceding question. If identity or category cannot be established from these observations "
             "use uncertain. For this measurement, reply with exactly two lines and no explanation:\n"
@@ -118,7 +119,7 @@ def annotated_image(root,row,branch,reference,reviewer):
     jpeg=reviewer.encode_image_from_array(image)
     if sha(base64.b64decode(jpeg))!=reference["jpeg_sha256"]:
         raise ValueError("JPEG differs from native encoding")
-    return jpeg
+    return jpeg,image
 
 
 def ask(http,endpoint,outdir,prompt,images,arm,native_defaults):
@@ -216,11 +217,16 @@ def main():
         p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--fold",choices=["fit","development"],required=True)
     p.add_argument("--fit-audit",type=Path)
+    p.add_argument("--same-pair-registration",type=Path,help="Assert identical episode pairing if the transport changed")
     p.add_argument("--port",type=int,default=17660)
     a=p.parse_args()
     if a.fold=="development" and (not a.fit_audit or not a.fit_audit.is_file()):
         raise ValueError("Complete the frozen fit audit before the development run")
     pairs,den,aliases=freeze_pairs(a.observations,a.manifest,a.fold)
+    if a.same_pair_registration:
+        old=json.loads(a.same_pair_registration.read_text())
+        if old["pairs"]!=pairs or old["denominator"]!=den:
+            raise ValueError("Registered input pairs changed")
     a.out.mkdir(exist_ok=False)
     cache=a.out/"requests"
     cache.mkdir()
@@ -230,6 +236,7 @@ def main():
         code=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
         manifest_sha256=sha(a.manifest.read_bytes()),observation_sha256=sha((a.observations/"outcomes.jsonl").read_bytes()),
         single_sha256=sha((a.single/"reviews.jsonl").read_bytes()),fixed_suffix=suffix(),
+        wire="Source and endpoint RGB contours concatenated as 1280x480 without resizing prior to native JPEG encoding; separate image messages were rejected by the shared one-image server limit.",
         fit_audit_sha256=sha(a.fit_audit.read_bytes()) if a.fit_audit else None))
     refs={(r["row_sha256"],r["branch"]):r for r in read_jsonl(a.single/"reviews.jsonl")
           if r["fold"]==a.fold and r["study"]=="complete_six_plans" and r["status"]=="reviewed"}
@@ -247,14 +254,16 @@ def main():
             first,last=refs[(uid,"stay")],refs[(uid,row["branch"])]
             original=json.loads(Path(last["raw_record"]).read_text())
             prompt=original["prompt"]
-            image_a=annotated_image(a.observations,row,"stay",first,reviewer)
-            image_b=annotated_image(a.observations,row,row["branch"],last,reviewer)
+            _,rgb_a=annotated_image(a.observations,row,"stay",first,reviewer)
+            image_b,rgb_b=annotated_image(a.observations,row,row["branch"],last,reviewer)
+            real=reviewer.encode_image_from_array(np.concatenate((rgb_a,rgb_b),axis=1))
+            duplicate=reviewer.encode_image_from_array(np.concatenate((rgb_b,rgb_b),axis=1))
             pair=dict(row,native_single=dict(target=last["parsed"],same="unmeasured",usage=original["usage"]),
                 native_two_single_unanimity=dict(target="yes" if first["parsed"]==last["parsed"]=="yes"
                       else "no" if first["parsed"]==last["parsed"]=="no" else "uncertain",same="unmeasured"))
             arms=[("native_repeat",prompt,[image_b],True),
-                  ("repeat_endpoint",prompt+"\n\n"+suffix(),[image_b,image_b],False),
-                  ("real_history",prompt+"\n\n"+suffix(),[image_a,image_b],False)]
+                  ("repeat_endpoint",prompt+"\n\n"+suffix(),[duplicate],False),
+                  ("real_history",prompt+"\n\n"+suffix(),[real],False)]
             if int(uid[:2],16)%2:
                 arms[1],arms[2]=arms[2],arms[1]
             for arm,q,images,is_native in arms:
