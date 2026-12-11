@@ -77,6 +77,21 @@ def importance(rgb,norm,mask):
     return inter,coords,weights/weights.mean(axis=1,keepdims=True)
 
 
+def action_support(norm,yy,xx,sequence):
+    if not len(yy):
+        return np.empty(0,dtype=float)
+    d=norm[yy,xx,None]
+    z=np.where(d==1,INVERSE_DEPTH[None,:],.5+4.5*d)
+    yaw,tx,tz=nominal(sequence)
+    x=(xx[:,None]-320)*z/FOCAL-tx
+    y=(yy[:,None]-240)*z/FOCAL
+    rz=x*np.sin(yaw)+(z-tz)*np.cos(yaw)
+    rx=x*np.cos(yaw)-(z-tz)*np.sin(yaw)
+    with np.errstate(divide="ignore",invalid="ignore"):
+        u=320+FOCAL*rx/rz;v=240+FOCAL*y/rz
+    return ((d>0)&(rz>.5)&(rz<=4.75)&(u>=0)&(u<640)&(v>=0)&(v<480)).mean(axis=1)/(1.+len(sequence))
+
+
 def rankings(norm,mask,inter,coords,weights,plan_sets):
     yy,xx=np.nonzero(inter)
     take=np.linspace(0,len(xx)-1,min(1024,len(xx)),dtype=int)
@@ -100,17 +115,8 @@ def rankings(norm,mask,inter,coords,weights,plan_sets):
             if not len(yy):
                 cache[key]=(safe,np.zeros(len(ARMS)))
                 continue
-            d=norm[yy,xx,None]
-            z=np.where(d==1,INVERSE_DEPTH[None,:],.5+4.5*d)
-            yaw,tx,tz=nominal(seq)
-            x=(xx[:,None]-320)*z/FOCAL-tx
-            y=(yy[:,None]-240)*z/FOCAL
-            rz=x*np.sin(yaw)+(z-tz)*np.cos(yaw)
-            rx=x*np.cos(yaw)-(z-tz)*np.sin(yaw)
-            with np.errstate(divide="ignore",invalid="ignore"):
-                u=320+FOCAL*rx/rz;v=240+FOCAL*y/rz
-            returned=((d>0)&(rz>.5)&(rz<=4.75)&(u>=0)&(u<640)&(v>=0)&(v<480)).mean(axis=1)
-            value=(all_weights @ returned)/all_weights.sum(axis=1)/(1.+len(seq))
+            returned=action_support(norm,yy,xx,seq)
+            value=(all_weights @ returned)/all_weights.sum(axis=1)
             cache[key]=(safe,value)
     chosen={}
     for pool,plans in plan_sets.items():

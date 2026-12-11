@@ -13,6 +13,7 @@ from range_source_identity import equal_area_saturation
 from range_realized_views import end_projection
 from range_owner_predict import kernel
 from range_owner_evaluate import weight_metrics
+from range_action_bound import attainable
 from scipy.spatial.transform import Rotation
 
 
@@ -89,3 +90,10 @@ class TestCensoredSurfaces(unittest.TestCase):
         self.assertAlmostEqual(vals["known_precision"],1/3)
         self.assertAlmostEqual(vals["known_mass"],.3)
         self.assertAlmostEqual(vals["positive_mass"],.1)
+
+    def test_arbitrary_weight_bound_equals_simplex_vertices(self):
+        delta=np.array([-.4,.2,-.7,.35])
+        cens=np.array([False,True,False,True])
+        vertices=[float(np.mean(delta*np.array([1,a,1,2-a]))) for a in (0.,2.)]
+        self.assertAlmostEqual(attainable(delta,cens),max(vertices))
+        self.assertLessEqual(float(delta.mean()),attainable(delta,cens))
