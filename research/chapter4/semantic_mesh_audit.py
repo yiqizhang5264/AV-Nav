@@ -33,6 +33,11 @@ class SemanticScene:
         d=self.doc
         for node in d["nodes"]:
             if any(k in node for k in ("matrix","scale","rotation","translation","children")):raise ValueError("Unsupported node transform")
+            if "mesh" not in node:
+                # HM3D contains named empty leaf nodes. They contribute no surfaces.
+                if set(node) - {"name", "extras"}:
+                    raise ValueError("Unsupported non-mesh scene node")
+                continue
             for pr in d["meshes"][node["mesh"]]["primitives"]:
                 xyz=self.array(pr["attributes"]["POSITION"])
                 # hm3d_annotated_basis default stage is Z-up, +Y forward.

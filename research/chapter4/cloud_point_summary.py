@@ -1,4 +1,4 @@
-﻿"""Summarize point identity and eligibility per camera without counting seeds as independent views."""
+"""Summarize point identity and eligibility per camera without counting seeds as independent views."""
 
 import argparse
 from collections import Counter, defaultdict
@@ -29,7 +29,7 @@ def label(value):
                 sensor_m=value.get("sensor_z_m"),nearby=value.get("homogeneous_pixels"))
 
 
-def summarize(root, analysis, dst):
+def summarize(root, analysis, dst, replacements=None):
     dst.mkdir(exist_ok=False)
     report={}
     with (dst/"audited_cameras.jsonl").open("x",encoding="utf8") as output:
@@ -39,7 +39,7 @@ def summarize(root, analysis, dst):
             seal=json.loads((base/"completed.json").read_bytes())
             if digest(table.read_bytes())!=seal["output_sha"]:
                 raise ValueError("native table seal "+fold)
-            measurements=analysis/fold
+            measurements=(replacements or {}).get(fold,analysis/fold)
             meta=json.loads((measurements/"protocol.json").read_bytes())
             if seal["output_sha"]!=meta["endpoint_sha256"]:
                 raise ValueError("mismatched evaluator table "+fold)
@@ -115,4 +115,10 @@ def summarize(root, analysis, dst):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path); p.add_argument("mesh_results",type=Path); p.add_argument("dst",type=Path)
-    a=p.parse_args(); summarize(a.root,a.mesh_results,a.dst)
+    p.add_argument("--replacement", action="append", default=[], metavar="FOLD=DIR",
+                   help="Explicit alternate result for a retained incomplete attempt")
+    a=p.parse_args()
+    replacements={name:Path(path) for name,path in (arg.split("=",1) for arg in a.replacement)}
+    if set(replacements)-set(PANELS):
+        raise ValueError("unknown replacement fold")
+    summarize(a.root,a.mesh_results,a.dst,replacements)
