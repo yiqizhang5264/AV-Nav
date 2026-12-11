@@ -1,0 +1,2491 @@
+{
+  "aggregates": {
+    "all": {
+      "n": 99,
+      "strict_majority": {
+        "legal_goal": 17,
+        "other_informative_raw": 65,
+        "unannotated_or_generic": 6,
+        "mixed": 11
+      },
+      "strict_top_instance_iou_05": {
+        "legal_goal": 14,
+        "other_informative_raw": 47,
+        "unannotated_or_generic": 4,
+        "iou_below_half": 34
+      },
+      "informative_other_also_used_as_this_target_in_other_scene": 0,
+      "raw_pairs": [
+        {
+          "target": "sofa",
+          "raw": "chair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 5
+        },
+        {
+          "target": "plant",
+          "raw": "decorative plant",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 5
+        },
+        {
+          "target": "plant",
+          "raw": "plant",
+          "majority": "legal_goal",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 5
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "tv",
+          "majority": "legal_goal",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 4
+        },
+        {
+          "target": "chair",
+          "raw": "couch",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 3
+        },
+        {
+          "target": "sofa",
+          "raw": "armchair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 3
+        },
+        {
+          "target": "bed",
+          "raw": "chair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 3
+        },
+        {
+          "target": "bed",
+          "raw": "table",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 3
+        },
+        {
+          "target": "chair",
+          "raw": "chair",
+          "majority": "legal_goal",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 2
+        },
+        {
+          "target": "chair",
+          "raw": "unknown",
+          "majority": "unannotated_or_generic",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 2
+        },
+        {
+          "target": "bed",
+          "raw": "couch",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 2
+        },
+        {
+          "target": "plant",
+          "raw": "wall",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 2
+        },
+        {
+          "target": "bed",
+          "raw": "table",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 2
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "",
+          "majority": "unannotated_or_generic",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 2
+        },
+        {
+          "target": "toilet",
+          "raw": "unknown",
+          "majority": "unannotated_or_generic",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "blinds",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "shelf",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "toilet",
+          "raw": "bench",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "toilet",
+          "raw": "bidet",
+          "majority": "legal_goal",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "window",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "wall",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "sofa set",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "chair",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "wall tv",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "cabinet",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "armchair",
+          "majority": "legal_goal",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "",
+          "majority": "unannotated_or_generic",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "sofa",
+          "raw": "dining chair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "massage bed",
+          "majority": "legal_goal",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 1
+        },
+        {
+          "target": "toilet",
+          "raw": "chair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "laptop",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "picture",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "toilet",
+          "raw": "seat",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "sofa",
+          "raw": "sofa",
+          "majority": "legal_goal",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "stairs",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "speaker",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "bouquet",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "sofa",
+          "raw": "table",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "sofa",
+          "raw": "coach",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "wall",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "painting",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "window",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "screen",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "desk chair",
+          "majority": "legal_goal",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 1
+        },
+        {
+          "target": "sofa",
+          "raw": "unknown",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "window",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "window",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "curtain",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "dining chair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "sofa",
+          "raw": "bench",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "flower",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "bouquet",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "sliding glass door",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "wall",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "l-shaped sofa",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "coffee table",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "toilet",
+          "raw": "dresser",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "stairs railing",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "dining table",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "laundry",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "armchair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "blanket",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "blanket",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "footrest",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "cup",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "storage space",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "bed",
+          "majority": "legal_goal",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "plant",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "seat",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "sofa",
+          "raw": "rocking chair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        }
+      ]
+    },
+    "zero_legal_pixels": {
+      "n": 65,
+      "strict_majority": {
+        "other_informative_raw": 52,
+        "unannotated_or_generic": 6,
+        "mixed": 7
+      },
+      "strict_top_instance_iou_05": {
+        "other_informative_raw": 38,
+        "unannotated_or_generic": 4,
+        "iou_below_half": 23
+      },
+      "informative_other_also_used_as_this_target_in_other_scene": 0,
+      "raw_pairs": [
+        {
+          "target": "sofa",
+          "raw": "chair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 4
+        },
+        {
+          "target": "plant",
+          "raw": "decorative plant",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 4
+        },
+        {
+          "target": "sofa",
+          "raw": "armchair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 3
+        },
+        {
+          "target": "bed",
+          "raw": "chair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 3
+        },
+        {
+          "target": "bed",
+          "raw": "table",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 3
+        },
+        {
+          "target": "chair",
+          "raw": "couch",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 2
+        },
+        {
+          "target": "chair",
+          "raw": "unknown",
+          "majority": "unannotated_or_generic",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 2
+        },
+        {
+          "target": "bed",
+          "raw": "couch",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 2
+        },
+        {
+          "target": "bed",
+          "raw": "table",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 2
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "",
+          "majority": "unannotated_or_generic",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 2
+        },
+        {
+          "target": "toilet",
+          "raw": "unknown",
+          "majority": "unannotated_or_generic",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "shelf",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "toilet",
+          "raw": "bench",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "window",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "sofa set",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "chair",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": true,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "wall tv",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "",
+          "majority": "unannotated_or_generic",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "toilet",
+          "raw": "chair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "laptop",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "picture",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "stairs",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "speaker",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "bouquet",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "wall",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "painting",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "window",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "screen",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "sofa",
+          "raw": "unknown",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "window",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "dining chair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "sofa",
+          "raw": "bench",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "flower",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "sliding glass door",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "wall",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "coffee table",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "toilet",
+          "raw": "dresser",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "stairs railing",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "dining table",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "laundry",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "armchair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "blanket",
+          "majority": "mixed",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "blanket",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "bed",
+          "raw": "footrest",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "plant",
+          "raw": "cup",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "tv_monitor",
+          "raw": "storage space",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "chair",
+          "raw": "seat",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        },
+        {
+          "target": "sofa",
+          "raw": "rocking chair",
+          "majority": "other_informative_raw",
+          "same_raw_used_as_legal_elsewhere": false,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "rows": [
+    {
+      "uid": "de5be8e8088e902e565e61643ab43a9af63e0e96e1782b746886dcdf7eeaa0a5",
+      "target": "chair",
+      "raw": "chair",
+      "scene": "6imZUJGRUq4",
+      "source_row": 257,
+      "score": 0.59375,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.8192488262910798,
+      "raw_name_authorized_elsewhere": [
+        [
+          "u9rPN5cHWBg",
+          99
+        ],
+        [
+          "u9rPN5cHWBg",
+          100
+        ],
+        [
+          "u9rPN5cHWBg",
+          170
+        ]
+      ],
+      "masked_legal_fraction": 0.9166666666666666
+    },
+    {
+      "uid": "0d40f492ca1a52883328e4d885d48ee42c1bb7f94d2d6cef4df4fd746be0d49b",
+      "target": "chair",
+      "raw": "couch",
+      "scene": "6imZUJGRUq4",
+      "source_row": 3360,
+      "score": 0.71728515625,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9998741505159828,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "50f1e8caa15097453d703fbf3fdb86620cf17c731115c3bf86066edfadd3bd0d",
+      "target": "toilet",
+      "raw": "unknown",
+      "scene": "6imZUJGRUq4",
+      "source_row": 45637,
+      "score": 0.490966796875,
+      "no_legal_pixels": true,
+      "majority": "unannotated_or_generic",
+      "iou": "unannotated_or_generic",
+      "shares": 0.9320832380516808,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "bf5a5a9e1a808a94cce70d05934ee4f447ab8ca0c1247159af3715fb36195939",
+      "target": "tv_monitor",
+      "raw": "blinds",
+      "scene": "oEPjPNSPmzL",
+      "source_row": 13698,
+      "score": 0.833984375,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9569280780170663,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "05d17c46be18ae421c7ac4c47fcc7ffbfe4eb8e4c29f600e59d543095b24be2b",
+      "target": "plant",
+      "raw": "shelf",
+      "scene": "u9rPN5cHWBg",
+      "source_row": 9011,
+      "score": 0.75341796875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.850253807106599,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "16af156f6c5e9976bc05efc5fffea43d1320b8be8daa3138fbca23d13fb08200",
+      "target": "toilet",
+      "raw": "bench",
+      "scene": "u9rPN5cHWBg",
+      "source_row": 32640,
+      "score": 0.307373046875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9965163730466806,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "58e0358610d4118919819c0ba5904aef530f33f1f97a0888c2f3eeb87a6c3cc9",
+      "target": "toilet",
+      "raw": "bidet",
+      "scene": "j6fHrce9pHR",
+      "source_row": 39944,
+      "score": 0.79150390625,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.9273318872017353,
+      "raw_name_authorized_elsewhere": [
+        [
+          "GGBvSFddQgs",
+          735
+        ],
+        [
+          "yHLr6bvWsVm",
+          121
+        ],
+        [
+          "yHLr6bvWsVm",
+          277
+        ]
+      ],
+      "masked_legal_fraction": 0.9273318872017353
+    },
+    {
+      "uid": "5d825a3c3c9a79a46f0d24b1c0bf7d2aaf1836e675d31f8b6b6453f5b52ccfbd",
+      "target": "chair",
+      "raw": "window",
+      "scene": "j6fHrce9pHR",
+      "source_row": 8735,
+      "score": 0.5419921875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 1.0,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "5f8fd8c360be0847a80f09feaa56f45bce766660af1d2170009386f9c174a5e4",
+      "target": "chair",
+      "raw": "chair",
+      "scene": "j6fHrce9pHR",
+      "source_row": 11210,
+      "score": 0.8994140625,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.8540440037186241,
+      "raw_name_authorized_elsewhere": [
+        [
+          "6imZUJGRUq4",
+          130
+        ],
+        [
+          "6imZUJGRUq4",
+          138
+        ],
+        [
+          "6imZUJGRUq4",
+          163
+        ]
+      ],
+      "masked_legal_fraction": 0.8816237991942981
+    },
+    {
+      "uid": "7334bd18dfe268d1df6fc9cf2e6198e8ded9317f916a991b00374111e3431030",
+      "target": "chair",
+      "raw": "wall",
+      "scene": "j6fHrce9pHR",
+      "source_row": 5079,
+      "score": 0.48828125,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 1.0,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "58cc5119af59811c639e67cebc78ce3610f0b536d4fb8d497090123a862d9d39",
+      "target": "sofa",
+      "raw": "chair",
+      "scene": "PPTLa8SkUfo",
+      "source_row": 47021,
+      "score": 0.29052734375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9953775038520801,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "9d7069129d11394ae509183d1a9fa95cc065a1bee8b50cccac8b5a15dc6a136d",
+      "target": "bed",
+      "raw": "sofa set",
+      "scene": "GGBvSFddQgs",
+      "source_row": 30026,
+      "score": 0.67333984375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.6308959321187921,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "023f3c40b22c465de90be274f6d5922c59c362787fedc53a3f700cf94b72021a",
+      "target": "chair",
+      "raw": "chair",
+      "scene": "GGBvSFddQgs",
+      "source_row": 4259,
+      "score": 0.68701171875,
+      "no_legal_pixels": true,
+      "majority": "mixed",
+      "iou": "iou_below_half",
+      "shares": 0.34089787863838183,
+      "raw_name_authorized_elsewhere": [
+        [
+          "6imZUJGRUq4",
+          130
+        ],
+        [
+          "6imZUJGRUq4",
+          138
+        ],
+        [
+          "6imZUJGRUq4",
+          163
+        ]
+      ],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "dd9615970d3f7fb2b8e5815e5bade8b5e33204ad94054b5ebeacc5e8c411bc07",
+      "target": "tv_monitor",
+      "raw": "wall tv",
+      "scene": "8wJuSPJ9FXG",
+      "source_row": 39119,
+      "score": 0.50732421875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 1.0,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "8d2cf22f2b4f7d07f45a647f8d584dc687c588f46a2ef6455323417917c34a02",
+      "target": "plant",
+      "raw": "decorative plant",
+      "scene": "8wJuSPJ9FXG",
+      "source_row": 1002,
+      "score": 0.70263671875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.6538705583756346,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "5f915d9cdfebff063f2f11869ccbde01b19da0754c64aa156028bcc93da028bb",
+      "target": "tv_monitor",
+      "raw": "cabinet",
+      "scene": "1UnKg1rAb8A",
+      "source_row": 18387,
+      "score": 0.358154296875,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.7681159420289855,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "a3264009e588f6179ad80881e81c397702de06b016e4ddd46fcaca6bbc8deb60",
+      "target": "chair",
+      "raw": "armchair",
+      "scene": "1UnKg1rAb8A",
+      "source_row": 24525,
+      "score": 0.72607421875,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "iou_below_half",
+      "shares": 0.587153828252269,
+      "raw_name_authorized_elsewhere": [
+        [
+          "6imZUJGRUq4",
+          20
+        ],
+        [
+          "6imZUJGRUq4",
+          126
+        ],
+        [
+          "6imZUJGRUq4",
+          137
+        ]
+      ],
+      "masked_legal_fraction": 0.587153828252269
+    },
+    {
+      "uid": "eea757bcb6b4714f3a72cb31397f264b3f6ac97a6a3e5a30311f0ff3eaa7e4e2",
+      "target": "bed",
+      "raw": "",
+      "scene": "g8Xrdbe9fir",
+      "source_row": 4358,
+      "score": 0.330078125,
+      "no_legal_pixels": true,
+      "majority": "unannotated_or_generic",
+      "iou": "unannotated_or_generic",
+      "shares": 0.7764779105819435,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "e6b0b9dea641ea3b291e944037e47accb03c9cca3b48ae4d93227c6192fb6608",
+      "target": "chair",
+      "raw": "unknown",
+      "scene": "wsAYBFtQaL7",
+      "source_row": 2644,
+      "score": 0.269287109375,
+      "no_legal_pixels": true,
+      "majority": "unannotated_or_generic",
+      "iou": "unannotated_or_generic",
+      "shares": 1.0,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "db69c1dc5b0088b02d243362e457f40241d22921f5b7709ef263ab41562a5b77",
+      "target": "chair",
+      "raw": "unknown",
+      "scene": "wsAYBFtQaL7",
+      "source_row": 3790,
+      "score": 0.412353515625,
+      "no_legal_pixels": true,
+      "majority": "unannotated_or_generic",
+      "iou": "iou_below_half",
+      "shares": 0.9851079672375279,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "220ff521e6fb5a3cc8df71d46a01fdaecf40e94f638979638da2dd7741476a25",
+      "target": "bed",
+      "raw": "couch",
+      "scene": "ACZZiU6BXLz",
+      "source_row": 15011,
+      "score": 0.6865234375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9493305041340455,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "fb306e158e04eecc2a05bab7784ecd2634ec4b024153946783df4cbef482208c",
+      "target": "plant",
+      "raw": "decorative plant",
+      "scene": "ACZZiU6BXLz",
+      "source_row": 30,
+      "score": 0.84326171875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9748538011695906,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "be8802f716c809b8b14b3250e36d5b15a7c498179f625b870c8b59ef5e1b5ca3",
+      "target": "plant",
+      "raw": "plant",
+      "scene": "ACZZiU6BXLz",
+      "source_row": 7336,
+      "score": 0.60498046875,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.6026272577996716,
+      "raw_name_authorized_elsewhere": [
+        [
+          "u9rPN5cHWBg",
+          57
+        ],
+        [
+          "u9rPN5cHWBg",
+          81
+        ],
+        [
+          "u9rPN5cHWBg",
+          93
+        ]
+      ],
+      "masked_legal_fraction": 0.6026272577996716
+    },
+    {
+      "uid": "82fba196f16dedd3a2fbd34687a1966097d6828cb98c1121d7b055316ff26ba6",
+      "target": "sofa",
+      "raw": "dining chair",
+      "scene": "ACZZiU6BXLz",
+      "source_row": 31503,
+      "score": 0.5029296875,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9299028328999589,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "d8491ce49a076c61b26f39c14800b535d9c94f717b2e9f2af458b6811610894d",
+      "target": "sofa",
+      "raw": "armchair",
+      "scene": "LcAd9dhvVwh",
+      "source_row": 20788,
+      "score": 0.771484375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.5368297978954402,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "4c888bf19b087dd8a7e9036ea7743eedf783ce3446741f56dc629a7896428c9f",
+      "target": "bed",
+      "raw": "massage bed",
+      "scene": "NEVASPhcrxR",
+      "source_row": 21953,
+      "score": 0.5263671875,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.8134840532902705,
+      "raw_name_authorized_elsewhere": [
+        [
+          "XiJhRLvpKpX",
+          966
+        ]
+      ],
+      "masked_legal_fraction": 0.9555914412595883
+    },
+    {
+      "uid": "cc9c282714e6a147263f17850582e8c3612e6eeb12be03d7b4fd561866a10ed9",
+      "target": "toilet",
+      "raw": "chair",
+      "scene": "NEVASPhcrxR",
+      "source_row": 37684,
+      "score": 0.62890625,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.6947291361639825,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "0d51920bfb51c996c88aa20bc582d250eb073c0222aa20ff261629651614943d",
+      "target": "chair",
+      "raw": "laptop",
+      "scene": "NEVASPhcrxR",
+      "source_row": 6440,
+      "score": 0.449462890625,
+      "no_legal_pixels": true,
+      "majority": "mixed",
+      "iou": "iou_below_half",
+      "shares": 0.3575757575757576,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "0dca22afffd8b7a458c4dcfec76da5615c4f7e8d252ca7f553ed215d0f4b2af3",
+      "target": "tv_monitor",
+      "raw": "picture",
+      "scene": "NEVASPhcrxR",
+      "source_row": 35795,
+      "score": 0.260986328125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9996273523383641,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "0213b8e0dd811aa295dfa0f9c1cd3c10f980bcb77d5654a6b7ec1646fc80c895",
+      "target": "toilet",
+      "raw": "seat",
+      "scene": "HfMobPm86Xn",
+      "source_row": 25450,
+      "score": 0.424072265625,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.6220053238686779,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0.009760425909494233
+    },
+    {
+      "uid": "07b6fd6c89b0cd83b57974db5cf811fe6cfbd3e43871142f53c4294e9245c71b",
+      "target": "sofa",
+      "raw": "sofa",
+      "scene": "HfMobPm86Xn",
+      "source_row": 7446,
+      "score": 0.79345703125,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.9711736444749485,
+      "raw_name_authorized_elsewhere": [
+        [
+          "77mMEyxhs44",
+          424
+        ],
+        [
+          "77mMEyxhs44",
+          467
+        ],
+        [
+          "77mMEyxhs44",
+          785
+        ]
+      ],
+      "masked_legal_fraction": 0.9711736444749485
+    },
+    {
+      "uid": "f22b8db74afd153973118d1972bf051b90bf1a8349aef91554672cc458df15a7",
+      "target": "chair",
+      "raw": "stairs",
+      "scene": "XiJhRLvpKpX",
+      "source_row": 3421,
+      "score": 0.43359375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.7602135085198112,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "1162d5d3de61bb4e9a9e97bc10ca2b898a729801e2682b2ab75dc6992822deed",
+      "target": "tv_monitor",
+      "raw": "speaker",
+      "scene": "XiJhRLvpKpX",
+      "source_row": 13867,
+      "score": 0.7412109375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9997709573980761,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "208cb907e34a151fe3f8ee7c325990b88a4543fbaedb72a945eb3e61427b171c",
+      "target": "plant",
+      "raw": "bouquet",
+      "scene": "yHLr6bvWsVm",
+      "source_row": 47025,
+      "score": 0.371826171875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9886290839205637,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "6b52f818ca11f46956fa0ad157a4e1966116cc833a84481b8ea28aed549dac94",
+      "target": "sofa",
+      "raw": "table",
+      "scene": "URjpCob8MGw",
+      "source_row": 42974,
+      "score": 0.27783203125,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.7833935018050542,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0.20866425992779783
+    },
+    {
+      "uid": "3b5c35f0e1211ecc7acd7937cd5f12a07d8fd7420bdef94ec091419cd2eb8f72",
+      "target": "sofa",
+      "raw": "coach",
+      "scene": "URjpCob8MGw",
+      "source_row": 45729,
+      "score": 0.8984375,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9638447971781305,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "336f0ad9629e7701cf621ead9e5fdd089305c1c761849a02ccd275689ec25f86",
+      "target": "tv_monitor",
+      "raw": "wall",
+      "scene": "gjhYih4upQ9",
+      "source_row": 13106,
+      "score": 0.5673828125,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.9342265529841657,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0.06455542021924482
+    },
+    {
+      "uid": "fcde891d8a92e119057f5151319cb0ce729eebe2d5dcd2b4d05f8ef14ad54c2d",
+      "target": "bed",
+      "raw": "chair",
+      "scene": "gjhYih4upQ9",
+      "source_row": 33950,
+      "score": 0.263916015625,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9948669391009668,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "8b864a38143b10b1433fdda3e16e5ea5ebc0f178cd442c0a4bc95c3295d5df7a",
+      "target": "plant",
+      "raw": "wall",
+      "scene": "FRQ75PjD278",
+      "source_row": 36862,
+      "score": 0.269287109375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.9934065934065934,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "2c363b548d8a15bc73daf6ec06a7baac4610d3881e4b27610b97d0765b9b1c21",
+      "target": "tv_monitor",
+      "raw": "painting",
+      "scene": "FRQ75PjD278",
+      "source_row": 9549,
+      "score": 0.80419921875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9444712699179141,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "b79022a8e44ad5e2b20327b19230ad6dc21064f8176bb3994d2fbf9de6f8aaa4",
+      "target": "tv_monitor",
+      "raw": "window",
+      "scene": "gmuS7Wgsbrx",
+      "source_row": 40165,
+      "score": 0.3837890625,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 1.0,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "457edf16af3b9ecf53ad4ff2bd9f1ccb0e37105b4b63ca642f8d2c19ebbfbb02",
+      "target": "tv_monitor",
+      "raw": "screen",
+      "scene": "gmuS7Wgsbrx",
+      "source_row": 39617,
+      "score": 0.58935546875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9707408175970118,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "bb4b129fd1104805f596f7711e3ee7b8455c87c24d993ec4fa826e7342fcc170",
+      "target": "chair",
+      "raw": "desk chair",
+      "scene": "gmuS7Wgsbrx",
+      "source_row": 37140,
+      "score": 0.86865234375,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.7536231884057971,
+      "raw_name_authorized_elsewhere": [
+        [
+          "oEPjPNSPmzL",
+          294
+        ],
+        [
+          "GGBvSFddQgs",
+          489
+        ],
+        [
+          "URjpCob8MGw",
+          240
+        ]
+      ],
+      "masked_legal_fraction": 0.7536231884057971
+    },
+    {
+      "uid": "57c6ed9da2991fac69c42578379a087f12da20226e0973438155ce7e14f26671",
+      "target": "sofa",
+      "raw": "unknown",
+      "scene": "xWvSkKiWQpC",
+      "source_row": 33751,
+      "score": 0.28173828125,
+      "no_legal_pixels": true,
+      "majority": "mixed",
+      "iou": "iou_below_half",
+      "shares": 0.3668390044487195,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "7d13aaf0177ac968bd324438813d8d0e2b398fad956c1537cd4464e62de33609",
+      "target": "plant",
+      "raw": "decorative plant",
+      "scene": "xWvSkKiWQpC",
+      "source_row": 27079,
+      "score": 0.83349609375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9430853719420869,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "ed946b4ec4daaa6a4139e4016833e8da2545b07207d01db11eb5c9a37ee5d64d",
+      "target": "plant",
+      "raw": "window",
+      "scene": "xWvSkKiWQpC",
+      "source_row": 26173,
+      "score": 0.495849609375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 1.0,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "25649d875eeb5138164c0148929700ccef5ca8148d3ddaed28f1aa894dda5ff9",
+      "target": "plant",
+      "raw": "window",
+      "scene": "wPLokgvCnuk",
+      "source_row": 13982,
+      "score": 0.288330078125,
+      "no_legal_pixels": false,
+      "majority": "mixed",
+      "iou": "iou_below_half",
+      "shares": 0.29907002188183807,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0.11477024070021882
+    },
+    {
+      "uid": "422da9e964eddb69498bb9f92d7604cb1be36c6d0a1e8a67d9bfd87bcf98d727",
+      "target": "plant",
+      "raw": "curtain",
+      "scene": "wPLokgvCnuk",
+      "source_row": 13692,
+      "score": 0.849609375,
+      "no_legal_pixels": false,
+      "majority": "mixed",
+      "iou": "iou_below_half",
+      "shares": 0.3081051701881921,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0.3077654731979075
+    },
+    {
+      "uid": "779c2bb74f3b27a34a0751bc856d16a48008e4cb0e6accddfda8803c65474fe3",
+      "target": "plant",
+      "raw": "plant",
+      "scene": "wPLokgvCnuk",
+      "source_row": 11833,
+      "score": 0.428955078125,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "iou_below_half",
+      "shares": 0.5478645066273933,
+      "raw_name_authorized_elsewhere": [
+        [
+          "u9rPN5cHWBg",
+          57
+        ],
+        [
+          "u9rPN5cHWBg",
+          81
+        ],
+        [
+          "u9rPN5cHWBg",
+          93
+        ]
+      ],
+      "masked_legal_fraction": 0.5478645066273933
+    },
+    {
+      "uid": "ceebe33f042fff64abac0ab8eb5b5843a6dc172c999d3777a3e21c3fd2dd379c",
+      "target": "bed",
+      "raw": "dining chair",
+      "scene": "xgLmjqzoAzF",
+      "source_row": 6030,
+      "score": 0.32373046875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.967663836906036,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "0f4c2e1039dee0884756b33bd92a7b4b0a7027db450e5e590b0e1db6643718c3",
+      "target": "sofa",
+      "raw": "chair",
+      "scene": "GTV2Y73Sn5t",
+      "source_row": 41863,
+      "score": 0.62548828125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9286853118979606,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "7cd29e7d436a914fea2dd2a1e35581b3a7a7ee4aa3fe4f1cdfb838916829a2db",
+      "target": "sofa",
+      "raw": "bench",
+      "scene": "GTV2Y73Sn5t",
+      "source_row": 46692,
+      "score": 0.59423828125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.8600038637388112,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "2d9a9106ed9d1314dd14d6529038a60d2f8d56e94c4800f7e4896e30d01678f0",
+      "target": "plant",
+      "raw": "plant",
+      "scene": "CQWES1bawee",
+      "source_row": 29871,
+      "score": 0.34228515625,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.5092828962636342,
+      "raw_name_authorized_elsewhere": [
+        [
+          "u9rPN5cHWBg",
+          57
+        ],
+        [
+          "u9rPN5cHWBg",
+          81
+        ],
+        [
+          "u9rPN5cHWBg",
+          93
+        ]
+      ],
+      "masked_legal_fraction": 0.5343467161754467
+    },
+    {
+      "uid": "88c072667c68757f3ad93f49cb68ab264381e22ba83fd5ee32106b6db22cefc9",
+      "target": "plant",
+      "raw": "flower",
+      "scene": "CQWES1bawee",
+      "source_row": 27658,
+      "score": 0.60693359375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.7012061403508771,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "7fa3e55e2d96f536d27aec5997283fd9fd20d256287b4d4c8972c3c30c046b78",
+      "target": "plant",
+      "raw": "bouquet",
+      "scene": "HxmXPBbFCkH",
+      "source_row": 49213,
+      "score": 0.494384765625,
+      "no_legal_pixels": false,
+      "majority": "mixed",
+      "iou": "iou_below_half",
+      "shares": 0.36314363143631434,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0.27371273712737126
+    },
+    {
+      "uid": "b715e78d57040724af0ca63a0617473df6f49721ec50d2094f031ff33f1ebb10",
+      "target": "plant",
+      "raw": "sliding glass door",
+      "scene": "HxmXPBbFCkH",
+      "source_row": 41403,
+      "score": 0.460693359375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.8507462686567164,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "c9d1a073802e92f0f2f8b1c8b45ec1b7108269a0738a4e0df1cd17b6a5f84016",
+      "target": "plant",
+      "raw": "wall",
+      "scene": "HxmXPBbFCkH",
+      "source_row": 48906,
+      "score": 0.4013671875,
+      "no_legal_pixels": true,
+      "majority": "mixed",
+      "iou": "iou_below_half",
+      "shares": 0.4632703131765045,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "773ca3e48c644965109b060551c3b23b8b9cdb74f175395350ca24ef496786fa",
+      "target": "bed",
+      "raw": "l-shaped sofa",
+      "scene": "HxmXPBbFCkH",
+      "source_row": 21578,
+      "score": 0.67236328125,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9992532359774311,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "fa93fd38feb0e627103c3d241ff108baa192613b8cf1b9695e679e19bb8c0f9a",
+      "target": "bed",
+      "raw": "coffee table",
+      "scene": "NGyoyh91xXJ",
+      "source_row": 39875,
+      "score": 0.4248046875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.5070079373053351,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "75c2ced8194c1afae1b40a93c6a545a42d9a72ba97b8f333daa23b9f8f826def",
+      "target": "toilet",
+      "raw": "dresser",
+      "scene": "DoSbsoo4EAg",
+      "source_row": 4707,
+      "score": 0.5048828125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 1.0,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "e966398b3e2ea43c7395041ceb39210218d7d5bb358bb1c9dbd790c11c8e1ef8",
+      "target": "chair",
+      "raw": "stairs railing",
+      "scene": "nS8T59Aw3sf",
+      "source_row": 15782,
+      "score": 0.259033203125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.7909090909090909,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "b9a144ee7ec80c6841a12f9a408250d7ba78a9c77d3e9d10f5778b841c27cd8d",
+      "target": "sofa",
+      "raw": "armchair",
+      "scene": "nS8T59Aw3sf",
+      "source_row": 49085,
+      "score": 0.361328125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9844110854503464,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "f15319c1d925f0f7d9c1ed423d3f7c8d80884246e641f8f2dd89f500adfa5558",
+      "target": "bed",
+      "raw": "dining table",
+      "scene": "nS8T59Aw3sf",
+      "source_row": 4467,
+      "score": 0.751953125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9094554541756262,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "cb72c9defe50b1cbdc50b2d8861da5115acc5999895e903604f5c54947b8e2b8",
+      "target": "bed",
+      "raw": "chair",
+      "scene": "YHmAkqgwe2p",
+      "source_row": 6622,
+      "score": 0.6025390625,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.9997918256887101,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "d78fb53813de7b0ee1d428fffe11bf6789fc0b907773df0a2009f65047dbc86d",
+      "target": "bed",
+      "raw": "couch",
+      "scene": "YHmAkqgwe2p",
+      "source_row": 3017,
+      "score": 0.6923828125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9996131843074981,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "a1598faf58d85979454977dc0c95e3379ebd31a48888750c256e85a81f77fda0",
+      "target": "bed",
+      "raw": "table",
+      "scene": "YHmAkqgwe2p",
+      "source_row": 7875,
+      "score": 0.54296875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.7769330081767322,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "bcd983ab5b1514870cec3bdd8ee343f658dd3748f5d875b2fc824f2c4eb050b6",
+      "target": "bed",
+      "raw": "table",
+      "scene": "YHmAkqgwe2p",
+      "source_row": 9097,
+      "score": 0.494873046875,
+      "no_legal_pixels": true,
+      "majority": "mixed",
+      "iou": "iou_below_half",
+      "shares": 0.47337797782413,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "8ec7cc7d9ba71d3cd4bae226e7172e275e915c9f038789cb4098d51833fbbb47",
+      "target": "sofa",
+      "raw": "chair",
+      "scene": "FnDDfrBZPhh",
+      "source_row": 43362,
+      "score": 0.765625,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9117835928720501,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "a8a3865a84d4e6070cfa2179a5953ab7b49d03a095eb40400619d3bf396a2608",
+      "target": "bed",
+      "raw": "laundry",
+      "scene": "FnDDfrBZPhh",
+      "source_row": 19192,
+      "score": 0.428955078125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.6391984971822167,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "a9e609f90fb1b9fd85c4b50a0a5b70791944dd6768193c0259fe40bb0edb41db",
+      "target": "sofa",
+      "raw": "chair",
+      "scene": "FnDDfrBZPhh",
+      "source_row": 40552,
+      "score": 0.5,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9418938307030129,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "0e40b572ac99accffd35803e6b95e0e550a8c8eb2d069c0f9abb35b309d1c946",
+      "target": "bed",
+      "raw": "armchair",
+      "scene": "Wo6kuutE9i7",
+      "source_row": 3334,
+      "score": 0.54736328125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.8622754491017964,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "768e8bd48ae8a0b19224c4e741e923a4a1b2cc521e952f7db7c77128b1cd1e9d",
+      "target": "tv_monitor",
+      "raw": "tv",
+      "scene": "Wo6kuutE9i7",
+      "source_row": 15984,
+      "score": 0.63037109375,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.978981406628941,
+      "raw_name_authorized_elsewhere": [
+        [
+          "6imZUJGRUq4",
+          128
+        ],
+        [
+          "6imZUJGRUq4",
+          246
+        ],
+        [
+          "6imZUJGRUq4",
+          485
+        ]
+      ],
+      "masked_legal_fraction": 0.978981406628941
+    },
+    {
+      "uid": "6c1f8e562be14347302b59c4550c390917f8bdf5955656cb92190dea3adb2eab",
+      "target": "bed",
+      "raw": "blanket",
+      "scene": "3XYAD64HpDr",
+      "source_row": 28712,
+      "score": 0.250732421875,
+      "no_legal_pixels": true,
+      "majority": "mixed",
+      "iou": "iou_below_half",
+      "shares": 0.3582045739599178,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "b444e69f964e3e3e3a348b29e1b5c400c432afaf2df7d0ebc8b23cf1b427c575",
+      "target": "bed",
+      "raw": "blanket",
+      "scene": "3XYAD64HpDr",
+      "source_row": 32421,
+      "score": 0.84521484375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9714184585434917,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "7f66e9b2d8d1f021d1208b848ed544ff0d84c8be6988c05887f27fd886da7315",
+      "target": "bed",
+      "raw": "table",
+      "scene": "DNWbUAJYsPy",
+      "source_row": 43254,
+      "score": 0.2744140625,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9979723640732953,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "496dc33c3ddff131b6a241a83131814a2a285c2868650899c7699f0e943e7353",
+      "target": "bed",
+      "raw": "table",
+      "scene": "DNWbUAJYsPy",
+      "source_row": 45008,
+      "score": 0.806640625,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9872916624373211,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "f12db89357ff9127937d3f8a6b26c910bd78b7a525ecdd9100d0acb30c321fbb",
+      "target": "sofa",
+      "raw": "armchair",
+      "scene": "DNWbUAJYsPy",
+      "source_row": 29416,
+      "score": 0.55908203125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9865196078431373,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "f1cd9be880c3e5cf801bc55d18d92df558f8d25c15b4edf767e0f5a846cb0285",
+      "target": "bed",
+      "raw": "chair",
+      "scene": "nACV8wLu1u5",
+      "source_row": 29746,
+      "score": 0.51171875,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.7172200453701795,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "85a1c77c0801adbfebe8fc4063c44113799420264140e3acb814de91b744ff6f",
+      "target": "sofa",
+      "raw": "chair",
+      "scene": "nACV8wLu1u5",
+      "source_row": 7575,
+      "score": 0.53076171875,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9951606658923732,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "e26a8fe65a2db14ce8d31b10300b89c35e22d50d630cc829af88d36dc8068b38",
+      "target": "plant",
+      "raw": "plant",
+      "scene": "v7DzfFFEpsD",
+      "source_row": 44768,
+      "score": 0.59521484375,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.7580225498699046,
+      "raw_name_authorized_elsewhere": [
+        [
+          "u9rPN5cHWBg",
+          57
+        ],
+        [
+          "u9rPN5cHWBg",
+          81
+        ],
+        [
+          "u9rPN5cHWBg",
+          93
+        ]
+      ],
+      "masked_legal_fraction": 0.7580225498699046
+    },
+    {
+      "uid": "9b0e8576dd28e009d5c49f0636757632cc31ea1be1b34d17a49dce2768fbbbab",
+      "target": "bed",
+      "raw": "footrest",
+      "scene": "v7DzfFFEpsD",
+      "source_row": 29275,
+      "score": 0.52392578125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9975134408602151,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "cf7f3eb00d12f486207686524cbaf15f9cbeabf531b6296b157b8049479a7785",
+      "target": "plant",
+      "raw": "cup",
+      "scene": "v7DzfFFEpsD",
+      "source_row": 44457,
+      "score": 0.30322265625,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.8986301369863013,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "b4aa721133947f925dd5a8e49a01ec234bdcdb1914287d6655531b9f890237d7",
+      "target": "plant",
+      "raw": "wall",
+      "scene": "v7DzfFFEpsD",
+      "source_row": 43279,
+      "score": 0.335205078125,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.9738717339667459,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0.007125890736342043
+    },
+    {
+      "uid": "5cfb2f040d37feb02ea0d07d299573bcd1a2dc84f4e3ae83a141e3be9ca8a553",
+      "target": "tv_monitor",
+      "raw": "storage space",
+      "scene": "v7DzfFFEpsD",
+      "source_row": 23978,
+      "score": 0.416015625,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "iou_below_half",
+      "shares": 0.9743589743589743,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "56a97a75b02e07bfd5c8129206bf085b1e0a19bdccb126ab4ddb58e65fd1c453",
+      "target": "bed",
+      "raw": "bed",
+      "scene": "g7hUFVNac26",
+      "source_row": 36127,
+      "score": 0.89208984375,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.9476845572563457,
+      "raw_name_authorized_elsewhere": [
+        [
+          "6imZUJGRUq4",
+          212
+        ],
+        [
+          "6imZUJGRUq4",
+          235
+        ],
+        [
+          "6imZUJGRUq4",
+          492
+        ]
+      ],
+      "masked_legal_fraction": 0.9476845572563457
+    },
+    {
+      "uid": "7198cdc1d13d8706ebe636a7be8ed5f7767d1c5fc2d9a6e1e53133506aa9db58",
+      "target": "plant",
+      "raw": "plant",
+      "scene": "g7hUFVNac26",
+      "source_row": 31756,
+      "score": 0.352783203125,
+      "no_legal_pixels": false,
+      "majority": "mixed",
+      "iou": "iou_below_half",
+      "shares": 0.31957857769973663,
+      "raw_name_authorized_elsewhere": [
+        [
+          "u9rPN5cHWBg",
+          57
+        ],
+        [
+          "u9rPN5cHWBg",
+          81
+        ],
+        [
+          "u9rPN5cHWBg",
+          93
+        ]
+      ],
+      "masked_legal_fraction": 0.31957857769973663
+    },
+    {
+      "uid": "ad3388234330ca737515c664e887357ecda34e86bc7656e14ced2d5fda3d508f",
+      "target": "plant",
+      "raw": "plant",
+      "scene": "g7hUFVNac26",
+      "source_row": 26860,
+      "score": 0.490234375,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "iou_below_half",
+      "shares": 0.6575682382133995,
+      "raw_name_authorized_elsewhere": [
+        [
+          "u9rPN5cHWBg",
+          57
+        ],
+        [
+          "u9rPN5cHWBg",
+          81
+        ],
+        [
+          "u9rPN5cHWBg",
+          93
+        ]
+      ],
+      "masked_legal_fraction": 0.6575682382133995
+    },
+    {
+      "uid": "5e838c72bb605687d6a6ce773fd6d3df562623c986abf54794ba1022bb8d2407",
+      "target": "chair",
+      "raw": "couch",
+      "scene": "g7hUFVNac26",
+      "source_row": 19922,
+      "score": 0.7490234375,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9575696202531646,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "712a4cc869e12aa899199b04ac68d927d193d03ed9e1f307dc9abf2c2b68938b",
+      "target": "chair",
+      "raw": "seat",
+      "scene": "CthA7sQNTPK",
+      "source_row": 39404,
+      "score": 0.343017578125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9352808988764045,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "709e4f426f5078961ea4cbfe8ed2fb5ad86f2219f37ac06347e6dd317a374823",
+      "target": "plant",
+      "raw": "decorative plant",
+      "scene": "NtnvZSMK3en",
+      "source_row": 25000,
+      "score": 0.378173828125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9683350357507661,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "3f12f2e274a3983d914b8294cac9ee86a071953b247a686e34aabd27c24edfde",
+      "target": "plant",
+      "raw": "decorative plant",
+      "scene": "NtnvZSMK3en",
+      "source_row": 28712,
+      "score": 0.69384765625,
+      "no_legal_pixels": false,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.9245810055865922,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "e3f37493cc41f72991ba7e19cdc8ccb85ed21cf85d7a77dac282f675c2e5285e",
+      "target": "tv_monitor",
+      "raw": "tv",
+      "scene": "TYDavTf8oyy",
+      "source_row": 27329,
+      "score": 0.828125,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.988978430907798,
+      "raw_name_authorized_elsewhere": [
+        [
+          "6imZUJGRUq4",
+          128
+        ],
+        [
+          "6imZUJGRUq4",
+          246
+        ],
+        [
+          "6imZUJGRUq4",
+          485
+        ]
+      ],
+      "masked_legal_fraction": 0.988978430907798
+    },
+    {
+      "uid": "d0481025988f3011fa1f3c505f175dba2fb0c0ce473f39b69dcc5f36af78704e",
+      "target": "chair",
+      "raw": "couch",
+      "scene": "vDfkYo5VqEQ",
+      "source_row": 28560,
+      "score": 0.358642578125,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.999171686746988,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "3a14ecc2741bedc117904f65f7970d22ada4065ddfcc4f0197edc2cfa3e08a4c",
+      "target": "tv_monitor",
+      "raw": "tv",
+      "scene": "vDfkYo5VqEQ",
+      "source_row": 4640,
+      "score": 0.85986328125,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 0.9984350547730829,
+      "raw_name_authorized_elsewhere": [
+        [
+          "6imZUJGRUq4",
+          128
+        ],
+        [
+          "6imZUJGRUq4",
+          246
+        ],
+        [
+          "6imZUJGRUq4",
+          485
+        ]
+      ],
+      "masked_legal_fraction": 0.9984350547730829
+    },
+    {
+      "uid": "095406e4946220de99987be5e182643d4e8d6e98743c88f1429410c9ab97e3ae",
+      "target": "bed",
+      "raw": "table",
+      "scene": "vDfkYo5VqEQ",
+      "source_row": 39373,
+      "score": 0.319580078125,
+      "no_legal_pixels": true,
+      "majority": "mixed",
+      "iou": "iou_below_half",
+      "shares": 0.4669421487603306,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "c11414c73bc0538133b1c48df7954d7c6e4bcce4733dc43dc39f3dadbef00365",
+      "target": "tv_monitor",
+      "raw": "tv",
+      "scene": "vDfkYo5VqEQ",
+      "source_row": 8747,
+      "score": 0.8076171875,
+      "no_legal_pixels": false,
+      "majority": "legal_goal",
+      "iou": "legal_goal",
+      "shares": 1.0,
+      "raw_name_authorized_elsewhere": [
+        [
+          "6imZUJGRUq4",
+          128
+        ],
+        [
+          "6imZUJGRUq4",
+          246
+        ],
+        [
+          "6imZUJGRUq4",
+          485
+        ]
+      ],
+      "masked_legal_fraction": 1.0
+    },
+    {
+      "uid": "f04dc19cbb5427cadc4fff4e419f157593872733d9064a06a46708914ef43a06",
+      "target": "tv_monitor",
+      "raw": "",
+      "scene": "iigzG1rtanx",
+      "source_row": 6065,
+      "score": 0.63330078125,
+      "no_legal_pixels": true,
+      "majority": "unannotated_or_generic",
+      "iou": "iou_below_half",
+      "shares": 1.0,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "cf0c76a0e6158bc30e44f50cdc55535061984dae5b2e65db3f4912c3f4023e6f",
+      "target": "sofa",
+      "raw": "rocking chair",
+      "scene": "QVAA6zecMHu",
+      "source_row": 18558,
+      "score": 0.31005859375,
+      "no_legal_pixels": true,
+      "majority": "other_informative_raw",
+      "iou": "other_informative_raw",
+      "shares": 0.7033739073605098,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    },
+    {
+      "uid": "3c92fa3c87d79946b4c302881af3f05b2d59e32488073d961f8e59c50bfe9568",
+      "target": "tv_monitor",
+      "raw": "",
+      "scene": "hWDDQnSDMXb",
+      "source_row": 27494,
+      "score": 0.771484375,
+      "no_legal_pixels": true,
+      "majority": "unannotated_or_generic",
+      "iou": "unannotated_or_generic",
+      "shares": 1.0,
+      "raw_name_authorized_elsewhere": [],
+      "masked_legal_fraction": 0
+    }
+  ]
+}
