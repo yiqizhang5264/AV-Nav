@@ -83,6 +83,9 @@ def worker(dst, arm, cap):
     elif arm in ("frontier_shadow","frontier_align"):
         from research.chapter4.frontier_alignment import install
         install(arm.removeprefix("frontier_"),dst/"ch4_frontier.jsonl",step_budget=cap)
+    elif arm=="route_shadow":
+        from research.chapter4.route_inputs import install
+        install(dst/"ch4_route.jsonl")
     elif arm != "baseline":
         from research.chapter4.live_adapter import install
         install("baseline" if arm=="sham" else arm, dst, cap)
@@ -180,7 +183,7 @@ if __name__=="__main__":
         p.add_argument("index",type=int)
         p.add_argument("--split",choices=("train","val"),default="train")
         p.add_argument("--arm",choices=("baseline","passive","sham","shared","evidence","direct","active","fixed","history_active",
-                       "one_frontier","one_direct","one_review","frontier_shadow","frontier_align"),required=True)
+                       "one_frontier","one_direct","one_review","frontier_shadow","frontier_align","route_shadow"),required=True)
         p.add_argument("--cap",type=int,default=500)
         p.add_argument("--gpu",type=int,required=True)
         a=p.parse_args()
