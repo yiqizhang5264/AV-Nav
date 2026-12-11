@@ -4,7 +4,6 @@ import importlib.util
 import json
 from pathlib import Path
 
-import cv2
 import numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt,minimum_filter
@@ -47,6 +46,7 @@ def kernel(query, anchors, lab, sigma, norm=None):
 
 
 def importance(rgb,norm,mask):
+    import cv2
     inter=minimum_filter(mask.astype(np.uint8),size=11,mode="constant",cval=1)>0
     capped=inter&(norm==1.)
     coords=np.argwhere(capped)
@@ -127,6 +127,8 @@ def main(a):
     verified(a.collector,COLLECTOR)
     spec=importlib.util.spec_from_file_location("camera_source",a.collector)
     source=importlib.util.module_from_spec(spec);spec.loader.exec_module(source)
+    # The fixed collector sets numpy in its CLI entry point after parsing.
+    source.np=np
     a.out.mkdir(exist_ok=False,parents=True)
     put(a.out/"protocol.json",RULES)
     rows=[]

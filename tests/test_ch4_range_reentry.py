@@ -11,6 +11,8 @@ from ray_tail_calibration import distribution, project_depth
 from ray_tail_reanalysis import inspect_rays
 from range_source_identity import equal_area_saturation
 from range_realized_views import end_projection
+from range_owner_predict import kernel
+from range_owner_evaluate import weight_metrics
 from scipy.spatial.transform import Rotation
 
 
@@ -72,3 +74,18 @@ class TestCensoredSurfaces(unittest.TestCase):
         x,_,_,valid=end_projection(*args,Rotation.from_euler("y",-30,degrees=True),np.zeros(3))
         self.assertTrue(valid[0])
         self.assertLess(x[0],320)
+
+    def test_color_anchor_must_be_distinct_from_query(self):
+        lab=np.zeros((3,3,3),dtype=float)
+        q=np.array([[1,1]])
+        self.assertEqual(kernel(q,q,lab,2.)[0],0.)
+        neighbor=np.array([[1,2]])
+        self.assertGreater(kernel(q,neighbor,lab,2.)[0],.1)
+
+    def test_untrusted_rays_are_retained_outside_precision_denominator(self):
+        pos=np.array([True,False,True])
+        known=np.array([True,True,False])
+        vals=weight_metrics(np.array([1.,2.,7.]),pos,known)
+        self.assertAlmostEqual(vals["known_precision"],1/3)
+        self.assertAlmostEqual(vals["known_mass"],.3)
+        self.assertAlmostEqual(vals["positive_mass"],.1)
