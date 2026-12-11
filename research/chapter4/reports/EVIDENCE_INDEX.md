@@ -29,3 +29,7 @@
 | 三尺度深度量化 | ch4_20261211_split/depth_dtype_assoc430dc62.json；dtype_station_stable0eef66f/ | 按合法、部分、零重叠来源核验范围。 |
 | 目标点云空图准入 | ch4_live_20261211_a/cloud_handoff_{fit288,dev60,new407}/；research/chapter4/cloud_handoff.py | 真实 RGB-D、已测强框、三个共享种子、原点及单一近距规则消融。 |
 | 版本条件 | ch4_live_20261211_a/version_agreement_terminal/row_0000.json、version_agreement_prefix/ep0_map_readout.json、route_probe01/ | t67 首个动作分歧。 |
+| 返回点真实表面归属 | ch4_native_point_mesh_20261212_a/paired_v2/audited_cameras.jsonl、range_opportunity/；ch4_20261211_split/depth_ceiling_e512859/measurements.json | 三组 379 个实到机位按种子、深度一致性及独立场景正对照核验。 |
+| 空点云原轨迹与局部决策 | ch4_live_20261211_a/historical_handoff01/{episodes.jsonl,summary.json}、landmark_replay01/、conditional_near01/ | 原全 2,000 的源事件、动作、Qwen 日志行、后续原生导航，以及 69 对空云与非空云的控制复放。 |
+| 原位复核或移动的训练与前瞻选择 | ch4_live_20261211_a/source_weak_review01/、query_motion01/、prospective_query180_01/；ch4_dev180_source_20261212_a/registration/ | 训练冻结模型 SHA 3ceb2a9d30587d358f2181032d6b90f1a36a20539879856dd91978057a7a2388，新队列 SHA 55e20ae585ded3d9c4c85245c252f801f42f21b1d14ebe8345944ad537091d37。 |
+| 批量原生基线 | ch4_canonical_2000_20261212/ | 原 20 场景、2,000 唯一原始行，登记 SHA abce80ddc3870cea5ed111b7c2b959bb5ed2bf3e445b6a3e6ac9b9019c13170a。 |
