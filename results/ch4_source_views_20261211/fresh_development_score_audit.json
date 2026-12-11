@@ -1,0 +1,63 @@
+{
+  "episodes_with_cue": 23,
+  "scene_clusters": 12,
+  "scored_after_resolving": [
+    6,
+    14
+  ],
+  "bands": {
+    "low": {
+      "other_informative_raw": 5,
+      "unannotated_or_generic": 1,
+      "mixed": 1,
+      "legal_goal": 1
+    },
+    "mid": {
+      "other_informative_raw": 5,
+      "mixed": 1,
+      "legal_goal": 3
+    },
+    "high": {
+      "other_informative_raw": 4,
+      "legal_goal": 2
+    }
+  },
+  "thresholds": {
+    "0.4": {
+      "proposals": 15,
+      "counts": {
+        "other_informative_raw": 9,
+        "mixed": 1,
+        "legal_goal": 5
+      },
+      "all_legally_dominated": 6,
+      "legal_recall_inside_triggered_cues": 0.8333333333333334
+    },
+    "0.6": {
+      "proposals": 9,
+      "counts": {
+        "mixed": 1,
+        "other_informative_raw": 5,
+        "legal_goal": 3
+      },
+      "all_legally_dominated": 6,
+      "legal_recall_inside_triggered_cues": 0.5
+    },
+    "0.8": {
+      "proposals": 6,
+      "counts": {
+        "other_informative_raw": 4,
+        "legal_goal": 2
+      },
+      "all_legally_dominated": 6,
+      "legal_recall_inside_triggered_cues": 0.3333333333333333
+    }
+  },
+  "auc": 0.5476190476190477,
+  "scene_bootstrap_ci": [
+    0.2,
+    0.8879251700680273
+  ],
+  "valid_bootstraps": 2995,
+  "caveat": "AUC distinguishes a strict majority in an official legal instance from a majority in an informatively named nonlegal instance. Conditions on a model-delivered target cue and resolvable majority. No global detector FPR. Unknown or mixed masks are retained separately in threshold tables."
+}
