@@ -31,8 +31,23 @@ def resolve_service(expected):
         verified=True
         for rec in ports.values():
             pid,port=int(rec["pid"]),int(rec["port"])
-            if not Path(f"/proc/{pid}/cmdline").exists() or not any(
-                re.search(r":"+str(port)+r"\s",s) and f"pid={pid}," in s for s in sockets):
+            listeners=[int(q) for s in sockets if re.search(r":"+str(port)+r"\s",s) for q in re.findall(r"pid=(\d+),",s)]
+            if not Path(f"/proc/{pid}/cmdline").exists() or not any(is_descendant(listener,pid) for listener in listeners):
                 verified=False;break
         if verified:return folder
     raise RuntimeError("No live generation matches pinned service settings in "+str(expected))
+
+
+def is_descendant(process,parent):
+    # The lease PID can be the service supervisor. Require the actual
+    # listening process to be that PID or one of its living children.
+    seen=set()
+    while process>1 and process not in seen:
+        if process==parent:return True
+        seen.add(process)
+        try:status=Path(f"/proc/{process}/status").read_text()
+        except FileNotFoundError:return False
+        match=re.search(r"^PPid:\s*(\d+)",status,re.MULTILINE)
+        if not match:return False
+        process=int(match[1])
+    return False
