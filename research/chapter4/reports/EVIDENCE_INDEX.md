@@ -46,3 +46,9 @@
 | 弱框到物理位置的完整链条 | ch4_live_20261211_a/{weak_cloud01/,weak_cloud_scored01/} | 原位与前进一步的 435 条可测轮廓分开计数，每个轮廓三个采样种子，记录源合法实例、其他表面、无点和未知。 |
 | 首检确认与后一次未复核写云 | ch4_live_20261211_a/{historical_review_reuse01/,review_reuse_cameras01/,review_reuse_verification01/} | 历史全量扫描、事前登记的 40 对、两次掩膜的双向深度重投影及在同一机位追加原生复核。 |
 | 冻结后的独立泛化队列 | ch4_final_protocol_20261212_a/protocol.json | 独立 16 个场景共 192 行，原始身份及评价方案已登记，尚待冻结算法进入终局测试。 |
+| 从看清到可以停车 | ch4_live_20261211_a/{oracle_stop_observation02/,stop_information_factors01/,near_view_local_navigation01/,couch_stop_figure01/} | 在实到位置用原 Habitat 动作、成功与 SPL 计量；将补看和原生局部导航单列。 |
+| 自然弱线索对应的空间点 | ch4_live_20261211_a/{natural_weak_surfaces01/,natural_surface_summary01/} | 由原始动作恢复姿态，逐位核验真实深度和掩膜，区分不全的实例清单。 |
+| 三维支持的两帧证据及真实写云 | ch4_live_20261211_a/{review_reuse_verification01/,reuse_surface_comparison01/,review_reuse_extension01/}、ch4_attested_boundary_20261212_b/ | 比较两种关联失效再复核以及全部复核；三集实际策略的写云入口控制。 |
+| 零合法覆盖的实际语义 | ch4_zero_legal_semantics_20261212_a/results/audit.json、ch4_weak_source_semantics_20261212_a/results/audit.json | 高分和低分分开，只有通过校准且有明确像素多数的掩膜有语义结论。 |
+| 前沿相机与 DINO 故障 | ch4_historical_frontier_arrival_review01/、ch4_historical_frontier_arrival_dino_cpu01/、ch4_historical_frontier_arrival_dino_validation01/、ch4_historical_frontier_arrival_dino_handoff01/ | 11 段真实转向、原路线、隔离同权重检测器、点云准入；保留工程修正的代价。 |
+| 原生逐图全量基线与最终配对 | ch4_native_2000_20261212_a/registry.json、ch4_final_protocol_20261212_a/full_native_v2/protocol.json | 两份登记 SHA 分别为 ca0da4c8b2f94f15b1e628e9b76854e3a1c6db36c8532af8f3bd07234eb7bd89、77488e8b61425fd8c01386e8549b9cf85de3dd865a93b79a12805360a54e525e。 |
