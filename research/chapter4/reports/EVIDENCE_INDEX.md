@@ -71,3 +71,4 @@
 | 短时视觉证据与后续进入接近 | ch4_online_memory_pilot_20261212_a/{first_pair_bed_plate01,followthrough_semantic_direct,natural_pair_paths_000_01}/ | t16 回看组重新看见床 492，对照无合法像素。首次确认并接近发生在 t91 和 t204。 |
 | 沙发同向消费的可辨识备选动作 | ch4_online_memory_pilot_20261212_a/consumed_opportunity_008_01/audit.json | 原路线 t18 消耗机会但动作一致，t20 是最早可以产生实际分叉的位置；剩余时间步共用同一线索。 |
 | 找沙发的弱线索实例身份 | ch4_online_memory_pilot_20261212_a/sofa_source_geometry_008_01/{sofa_source_geometry.json,command.json} | 掩膜三维点距相机 1.690 m，扩框后距最近合法实例边界仍至少 7.843 m，框及表面都可排除为本集合法沙发。 |
+| 找沙发 t20 同机位左右各转一步 | ch4_online_memory_pilot_20261212_a/consumed_view_008_03/views.json | 五个原生机位的 RGB、深度均绑定。t17 全幅无合法沙发，重算掩膜 5512/6598 为凳子。t20 左转和右转后的目标像素及框数均为零。 |
