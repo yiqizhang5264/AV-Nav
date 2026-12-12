@@ -86,6 +86,9 @@ def worker(dst, arm, cap):
     elif arm=="route_shadow":
         from research.chapter4.route_inputs import install
         install(dst/"ch4_route.jsonl")
+    elif arm in ("memory_pilot_shadow", "memory_pilot_latest", "memory_pilot_spatial"):
+        from research.chapter4.online_surface_pilot import install
+        install(arm, dst, cap)
     elif arm.startswith("linked_"):
         from research.chapter4.linked_policy import install
         install(arm,dst,cap)
@@ -95,6 +98,9 @@ def worker(dst, arm, cap):
     if os.environ.get("CH4_NATIVE_VOXEL_MEMORY")!="1":
         from research.chapter4.voxel_memory import install
         install(dst)
+    if arm.startswith("memory_pilot_") and os.environ.get("CH4_PILOT_QWEN_CACHE"):
+        from research.chapter4.pilot_common_qwen import install
+        install(os.environ["CH4_PILOT_QWEN_CACHE"], dst)
     if os.environ.get("CH4_PAIRED_TRACE")=="1":
         from research.chapter4.paired_trace import install
         install(dst,ident["episode_sha256"])
@@ -187,7 +193,8 @@ if __name__=="__main__":
         p.add_argument("--split",choices=("train","val"),default="train")
         p.add_argument("--arm",choices=("baseline","passive","sham","shared","evidence","direct","active","fixed","history_active",
                        "one_frontier","one_direct","one_review","frontier_shadow","frontier_align","route_shadow",
-                       "linked_shadow","linked_memory","linked_forward","linked_active"),required=True)
+                       "linked_shadow","linked_memory","linked_forward","linked_active",
+                       "memory_pilot_shadow","memory_pilot_latest","memory_pilot_spatial"),required=True)
         p.add_argument("--cap",type=int,default=500)
         p.add_argument("--gpu",type=int,required=True)
         a=p.parse_args()
