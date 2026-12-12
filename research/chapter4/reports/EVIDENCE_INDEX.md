@@ -56,3 +56,7 @@
 | 椅子原位、地图朝向及同成本原路线 STOP | ch4_historical_frontier_arrival_oracle_stop02/XB4GS9ShBRE_19_149.json | 四条分支含原始 500 步终局和三条真实 STOP，实到 RGB 核验。 |
 | 原 2,000 条路线的七种 STOP 单因素干预 | ch4_live_20261211_a/{historical_stop_census01/,historical_stop_scored01/,original_stop_figure01/} | 逐集、逐策略的首个触发时刻、原 stdout 行、SPL、距离、配对转移、场景重采样。原生普查汇总 SHA 为 3b979e9a7817b0b826245ccbc3dd82660b7563291d47d546a8f23b02764fa9de。 |
 | 未进停车范围的原路线与匹配成功对照 | ch4_live_20261211_a/route_visibility_envelope01/design.json | 分层 64 个失败源；55 个成功对照严格同场景、类别、运行版本，最近相差最多 0.25 m，9 个未匹配失败也保留。 |
+| 写云复核全组、原始深度与实际高度 | ch4_live_20261211_a/{review_transfer_census01,depth_provenance01}/summary.json | 双帧 342 对；冻结空间关联在原始深度与补洞深度间变化 1 对。 |
+| 25 cm 单元覆盖真实掩膜的空间精度 | ch4_live_20261211_a/voxel_contour_footprint01/{design,rows,summary}.json | 3 档分辨率、8 个网格相位、原图投影逐点自检，保存每张图的掩膜身份、样本数及视野外比例。 |
+| STOP 模型的自然迁移与真实配对 | ch4_20261211_split/{stop_feature_check53a105a,stop_transfer_score56655f8,stop_same_position5555e0c}/，ch4_live_20261211_a/stop_readout_interventions02/ | 预测文件在原位置真值解封前冻结；追加的 STOP 干预逐集保留原始与替代终局。 |
+| 固定位置实转及相同行动预算的原路线 | ch4_live_20261211_a/{route_visibility_scored01,yaw_budget01}/summary.json | 实测可见性、源图、前缀与等额行动，另列原路线先结束和实例清单不全。 |
