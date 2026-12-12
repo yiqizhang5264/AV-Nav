@@ -74,6 +74,7 @@ def metrics(dest, row, arm, elapsed):
                 path_length_m=length, runtime_s=elapsed, record=str(dest), prefix_sha=digest(dest / "prefix.jsonl"),
                 trace_sha=digest(dest / "ch4_surface_memory.jsonl"),
                 decisions=len(commands), triggers=sum(bool(q.get("triggered")) for q in commands),
+                extra_sam_calls=sum(int(q.get("extra_sam",0)) for q in decisions if q["event"]=="surface"),
                 changed_actions=len(changed), first_changed_step=changed[0]["t"] if changed else None,
                 native_console_differences=sum(a != b for a, b in zip(printed["actions"], actual)),
                 events=dict(collections.Counter(q["event"] for q in decisions)))
@@ -151,6 +152,16 @@ def report_pair(control_path, test_path):
     first=t["first_changed_step"]
     if not pre["predecision_inputs_equal"] or pre["first_changed_action"]!=first or (first is None and not pre["all_actions_equal"]):
         raise ValueError("Mismatch before first actual intervention: " + json.dumps(pre))
+    if first is not None:
+        control_events=read_rows(base/"ch4_surface_memory.jsonl")
+        active_events=read_rows(variant/"ch4_surface_memory.jsonl")
+        def decision_at(events):
+            return next((e for e in events if e["event"]=="decision" and e["t"]==first),None)
+        a,b=decision_at(control_events),decision_at(active_events)
+        if not a or not b or (a["native"],a["proposed"])!=(b["native"],b["proposed"]):
+            raise ValueError("Pre-intervention native action or observation proposal differed")
+        if pre["diverging_actions"] != [a["native"], b["proposed"]]:
+            raise ValueError("First divergence was not caused by executing the stored proposal")
     if first is None and (c["success"]!=t["success"] or not math.isclose(c["spl"],t["spl"],abs_tol=1e-7)):
         raise ValueError("Matched complete actions gave different terminal outcomes")
     def delta(k):
@@ -160,6 +171,7 @@ def report_pair(control_path, test_path):
                 original_success=c["success"],candidate_success=t["success"],recovered=int(not c["success"] and t["success"]),
                 regressed=int(c["success"] and not t["success"]),delta_spl=delta("spl"),delta_actions=delta("action_count"),
                 delta_reviews=delta("review_calls"),delta_path_m=delta("path_length_m"),delta_runtime_s=delta("runtime_s"),
+                delta_extra_sam_calls=delta("extra_sam_calls"),
                 triggers=t["triggers"],changed_actions=t["changed_actions"],first_changed_step=first)
 
 
