@@ -60,3 +60,7 @@
 | 25 cm 单元覆盖真实掩膜的空间精度 | ch4_live_20261211_a/voxel_contour_footprint01/{design,rows,summary}.json | 3 档分辨率、8 个网格相位、原图投影逐点自检，保存每张图的掩膜身份、样本数及视野外比例。 |
 | STOP 模型的自然迁移与真实配对 | ch4_20261211_split/{stop_feature_check53a105a,stop_transfer_score56655f8,stop_same_position5555e0c}/，ch4_live_20261211_a/stop_readout_interventions02/ | 预测文件在原位置真值解封前冻结；追加的 STOP 干预逐集保留原始与替代终局。 |
 | 固定位置实转及相同行动预算的原路线 | ch4_live_20261211_a/{route_visibility_scored01,yaw_budget01}/summary.json | 实测可见性、源图、前缀与等额行动，另列原路线先结束和实例清单不全。 |
+| A 帧原始表面的跨视角传递 | ch4_live_20261211_a/crossview_voxel_refinement01/{design,rows,summary}.json | 全部 342 对中 324 对有 A 帧原始有效深度。四种表示共用 A 帧采样点与 B 帧掩膜、量程和遮挡判定，保存逐对的错误接受与错误丢失。 |
+| 当前框与历史表面的相机决定 | ch4_live_20261211_a/{route_memory_yaw01,route_memory_scored01,route_memory_controls01}/ | 119 个登记时刻、118 个可绑定；逐集记录近期表面时间、三个方案的实际动作、普通等成本动作、实例可见性、IoU 及不完整项。 |
+| 找沙发时恢复已失去的视野 | ch4_live_20261211_a/route_memory_figure01/evidence.json | XB4GS9ShBRE:98，t=37。三张图重新渲染，RGB 与深度各自的 SHA 都与评分时相同。[实拍对照](figures/route_memory_observation.png) |
+| 对象写云争议后的下一次自然观测 | ch4_live_20261211_a/{pending_review_followup01,pending_review_scored01}/ | 全部 121 项有入组清单；两处补回的合法匹配均为 wcojb4TFT35 场景实例 340，另两处零重叠表面被再次肯定。 |
