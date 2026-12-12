@@ -146,7 +146,10 @@ def run(args):
             continue
         with device.lock.open("a") as lock:
             try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                # After every protected natural endpoint is saved, queue behind existing
+                # policy users. Polling an exclusive lock can starve behind their queue.
+                flags = fcntl.LOCK_EX if receipts else fcntl.LOCK_EX | fcntl.LOCK_NB
+                fcntl.flock(lock, flags)
             except BlockingIOError:
                 time.sleep(5)
                 continue
