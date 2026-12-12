@@ -1,5 +1,6 @@
 """Bind a consumed online cue to legal instance labels; execute its frozen one-turn alternative."""
 import argparse
+from copy import copy
 import fcntl
 import gzip
 import json
@@ -88,10 +89,27 @@ def fork(arm, case, source_t, fork_t, native_render, args, modules):
                  np.allclose(top["xyxy"], live["box"], rtol=0, atol=.001) and top["mask_area"] == live["mask_pixels"])
     labels = [k for k, v in top["legal_iou"].items() if v >= .5] if bound else []
     return dict(status="bound_cameras", official_goal_count=len(group), goals_with_viewpoints=len(supported),
-                goal_mapping=mapped, semantic_to_official=official, t17_or_source_live=live, measured_cameras=captures,
+                goal_mapping=mapped, semantic_to_official=official, source_live=live, measured_cameras=captures,
                 bound_source_box_score_area=bound, original_mask_sha_logged="mask_sha" in live,
                 unique_legal_replay_match=labels[0] if len(labels) == 1 else None,
                 alternative= dict(action=case["latest"]["action"], pre_t=fork_t, post_t=fork_t + 1, view=reached))
+
+
+def completed_receipts(study, direction):
+    if not study:
+        return None
+    receipts = []
+    for offset in read(study / "protocol.json")["fit_offsets"]:
+        key = f"{offset:03d}"
+        choices = (study / key / "comparison.json", study / "direct_receipt_view" / key / "comparison.json")
+        receipt = next((p for p in choices if p.is_file()), None)
+        if not receipt:
+            return None
+        receipts.append(receipt)
+    receipt = direction / "comparison.json"
+    if not receipt.is_file():
+        return None
+    return [*receipts, receipt]
 
 
 def run(args):
@@ -114,20 +132,34 @@ def run(args):
         reference_action=reference_action, scope="Freeze the one-action fork from the existing RGB-D-only audit. "
         "Ground truth is used only for measuring reached views. No rollout beyond that action."))
     modules = common(args)
-    priority = args.lock.with_suffix(".priority")
+    get_memory = modules[0].v.free_gpu_mib
     while True:
-        if priority.exists() or modules[0].v.free_gpu_mib(args.gpu) < 6144:
+        receipts = None
+        device = copy(args)
+        if get_memory(args.gpu) < 6144:
+            receipts = completed_receipts(args.completed_pilot, args.completed_direction)
+            if receipts:
+                device.gpu, device.lock = 3, args.post_terminal_lock
+        priority = device.lock.with_suffix(".priority")
+        if priority.exists() or get_memory(device.gpu) < 6144:
             time.sleep(5)
             continue
-        with args.lock.open("a") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
-            if priority.exists() or modules[0].v.free_gpu_mib(args.gpu) < 6144:
+        with device.lock.open("a") as lock:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                time.sleep(5)
                 continue
-            native = physical(arm, set(times), args, modules)
+            free = get_memory(device.gpu)
+            if priority.exists() or free < 6144:
+                continue
+            write_once(args.out / "device.json", dict(physical_gpu=device.gpu, lock=str(device.lock),
+                       free_mib_at_admission=free, prerequisite_receipts={str(p): sha(p) for p in receipts or []}))
+            native = physical(arm, set(times), device, modules)
             for t in times:
                 native["frames"][str(t)]["reference_sha256"] = {k: arm["prefix"][t]["pre"][k] for k in ("rgb", "depth")}
             bound = all(frame["rgb_bound"] and frame["depth_bound"] for frame in native["frames"].values())
-            probe = fork(arm, case, source_t, fork_t, native, args, modules) if bound else dict(status="unbound_native_frames")
+            probe = fork(arm, case, source_t, fork_t, native, device, modules) if bound else dict(status="unbound_native_frames")
         break
     write_once(args.out / "views.json", dict(native=native, probe=probe, input_sha256=arm["provenance"]))
 
@@ -137,4 +169,9 @@ if __name__ == "__main__":
     for name in ("record", "audit", "manifest", "library", "lock", "out"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--gpu", type=int, default=2)
-    run(parser.parse_args())
+    for name in ("completed-pilot", "completed-direction", "post-terminal-lock"):
+        parser.add_argument("--" + name, type=Path)
+    args = parser.parse_args()
+    if not (bool(args.completed_pilot) == bool(args.completed_direction) == bool(args.post_terminal_lock)):
+        parser.error("All three post-terminal fallback arguments must be supplied together")
+    run(args)
