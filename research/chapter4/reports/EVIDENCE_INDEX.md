@@ -67,3 +67,6 @@
 | 四组新的自然终局配对 | ch4_online_memory_pilot_20261212_a/ | 登记行、两套新轨迹、逐帧动作和请求、首次实际分叉、原生 STOP 和终局按场景可复算。每个 offset 有独立记录；队列提交不进入完成数。 |
 | 第一组是否到达同一个床实例 | ch4_online_memory_pilot_20261212_a/terminal_instances01/terminal/000.json | 两臂在自然 STOP 时均只满足实例 492 的官方观测位置距离条件。早期掩膜只与 492 部分重叠。 |
 | 第一组反向单步对照 | ch4_online_memory_direction_20261212_a/ | 首个结果出现后登记的单一方向对照，独立保存，排除在四个预定配对的统计之外。 |
+| 自然终局效果与同等转向成本对照 | ch4_online_memory_pilot_20261212_a/readout_direct/results.json；ch4_online_memory_direction_20261212_a/comparison.json | 4 对完成。首对 t14 前向／右向／左向均成功，分别 217／114／241 步。 |
+| 短时视觉证据与后续进入接近 | ch4_online_memory_pilot_20261212_a/{first_pair_bed_plate01,followthrough_semantic_direct,natural_pair_paths_000_01}/ | t16 回看组重新看见床 492，对照无合法像素。首次确认并接近发生在 t91 和 t204。 |
+| 沙发同向消费的可辨识备选动作 | ch4_online_memory_pilot_20261212_a/consumed_opportunity_008_01/audit.json | 原路线 t18 消耗机会但动作一致，t20 是最早可以产生实际分叉的位置；剩余时间步共用同一线索。 |
