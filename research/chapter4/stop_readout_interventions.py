@@ -39,7 +39,7 @@ def run(forecasts,out):
         pred=case["views"].get("stay",{}).get("forecast") or {}
         stop=None
         if pred:
-            calc=measure(master[uid],seq[uid],dict(source_t=t),None,mods)
+            calc=measure(master[uid],seq[uid],dict(source_t=t),{},mods)
             if not calc["original_registration"]:
                 raise ValueError("Original trajectory failed registration: "+uid)
             stop=calc["stops"]["source_stop"]
