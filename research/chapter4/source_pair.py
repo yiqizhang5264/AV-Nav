@@ -86,7 +86,7 @@ def worker(dst, arm, cap):
     elif arm=="route_shadow":
         from research.chapter4.route_inputs import install
         install(dst/"ch4_route.jsonl")
-    elif arm in ("memory_pilot_shadow", "memory_pilot_latest", "memory_pilot_spatial"):
+    elif arm in ("memory_pilot_shadow", "memory_pilot_latest", "memory_pilot_spatial", "memory_pilot_opposite_one"):
         from research.chapter4.online_surface_pilot import install
         install(arm, dst, cap)
     elif arm.startswith("linked_"):
@@ -194,7 +194,7 @@ if __name__=="__main__":
         p.add_argument("--arm",choices=("baseline","passive","sham","shared","evidence","direct","active","fixed","history_active",
                        "one_frontier","one_direct","one_review","frontier_shadow","frontier_align","route_shadow",
                        "linked_shadow","linked_memory","linked_forward","linked_active",
-                       "memory_pilot_shadow","memory_pilot_latest","memory_pilot_spatial"),required=True)
+                       "memory_pilot_shadow","memory_pilot_latest","memory_pilot_spatial","memory_pilot_opposite_one"),required=True)
         p.add_argument("--cap",type=int,default=500)
         p.add_argument("--gpu",type=int,required=True)
         a=p.parse_args()

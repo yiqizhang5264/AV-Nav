@@ -11,7 +11,7 @@ import sys
 import numpy as np
 
 
-ARMS = ("memory_pilot_shadow", "memory_pilot_latest", "memory_pilot_spatial")
+ARMS = ("memory_pilot_shadow", "memory_pilot_latest", "memory_pilot_spatial", "memory_pilot_opposite_one")
 WINDOW = 12
 TURN = 30.0
 MAX_TURNS = 3
@@ -95,7 +95,7 @@ def install(arm, dst, cap):
         with trace.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(dict(event=event, t=t, **values), allow_nan=False) + "\n")
 
-    emit("install", -1, arm=arm, budget=cap, max_age=WINDOW, max_turns=MAX_TURNS,
+    emit("install", -1, arm=arm, budget=cap, max_age=WINDOW, max_turns=1 if arm=="memory_pilot_opposite_one" else MAX_TURNS,
          opportunity="first nonzero reorientation at a normal frontier with no current target box",
          physical_turn_degrees=TURN)
 
@@ -244,7 +244,7 @@ def install(arm, dst, cap):
             if selected:
                 trigger = True
                 s.used = True
-                s.remaining = selected
+                s.remaining = -int(math.copysign(1, selected)) if arm=="memory_pilot_opposite_one" else selected
                 reason = "lost_target_reorient"
             else:
                 reason = "no_bearing_change"
