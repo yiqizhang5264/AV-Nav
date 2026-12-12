@@ -64,3 +64,6 @@
 | 当前框与历史表面的相机决定 | ch4_live_20261211_a/{route_memory_yaw01,route_memory_scored01,route_memory_controls01}/ | 119 个登记时刻、118 个可绑定；逐集记录近期表面时间、三个方案的实际动作、普通等成本动作、实例可见性、IoU 及不完整项。 |
 | 找沙发时恢复已失去的视野 | ch4_live_20261211_a/route_memory_figure01/evidence.json | XB4GS9ShBRE:98，t=37。三张图重新渲染，RGB 与深度各自的 SHA 都与评分时相同。[实拍对照](figures/route_memory_observation.png) |
 | 对象写云争议后的下一次自然观测 | ch4_live_20261211_a/{pending_review_followup01,pending_review_scored01}/ | 全部 121 项有入组清单；两处补回的合法匹配均为 wcojb4TFT35 场景实例 340，另两处零重叠表面被再次肯定。 |
+| 四组新的自然终局配对 | ch4_online_memory_pilot_20261212_a/ | 登记行、两套新轨迹、逐帧动作和请求、首次实际分叉、原生 STOP 和终局按场景可复算。每个 offset 有独立记录；队列提交不进入完成数。 |
+| 第一组是否到达同一个床实例 | ch4_online_memory_pilot_20261212_a/terminal_instances01/terminal/000.json | 两臂在自然 STOP 时均只满足实例 492 的官方观测位置距离条件。早期掩膜只与 492 部分重叠。 |
+| 第一组反向单步对照 | ch4_online_memory_direction_20261212_a/ | 首个结果出现后登记的单一方向对照，独立保存，排除在四个预定配对的统计之外。 |
