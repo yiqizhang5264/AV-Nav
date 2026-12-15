@@ -107,8 +107,10 @@ def main(a):
                  room_vectors=np.load(previous / "room_vectors.npy"))
     config = SimpleNamespace(cache=cache, station=intervention(station))
     rows = []
-    for split, samples in read(cases).items():
-        for sample in samples:
+    cohorts = read(cases)
+    # Match the archive's case order, including its Open3D range-buffer warmup.
+    for split in ("fit", "development"):
+        for sample in cohorts[split]:
             key = sample["row_sha256"]
             reference = previous / (key + ".json")
             history = read(reference)
