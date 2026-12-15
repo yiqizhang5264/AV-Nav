@@ -36,6 +36,23 @@ def room_update(positions, scores):
     return result
 
 
+def map_comparison(native, alternative):
+    positions, _, confidence, _, _, native_gain, _ = native
+    raw = alternative[4]
+    lo, hi = raw.min() ** 2, raw.max() ** 2
+    scaled = (raw ** 2 - lo) / (hi - lo) if hi != lo else raw
+    after_gain = (1 - confidence) * scaled
+    z = np.asarray(positions)[:, 2] * 0.25
+    considered = (z > 0.1) & (z < 2.5)
+    before = (native_gain > 0.01) & considered
+    after = (after_gain > 0.01) & considered
+    return dict(before_count=int(before.sum()), after_count=int(after.sum()),
+                in_height=int(considered.sum()),
+                enter=int((after & ~before).sum()), leave=int((before & ~after).sum()),
+                absolute_delta_sum=float(np.abs(after_gain - native_gain)[considered].sum()),
+                nontrivial_change=int(((np.abs(after_gain-native_gain) > 1e-6) & considered).sum()))
+
+
 def intervention(station_function):
     def evaluate(grid, intrinsic, native, _unused, state, obs_range):
         positions, _, _, groups, raw, _, _ = native
@@ -45,14 +62,18 @@ def intervention(station_function):
         # The legacy station evaluator reads the full sum at index 4 and applies
         # view-specific normalization. It calls the second input "float".
         alternative[4] = raw + (smoothed - room)
+        summary = dict(mapped_cells=len(room),
+                       room_cells_changed=int((np.abs(smoothed - room) > 1e-7).sum()),
+                       gain=map_comparison(native, alternative))
+        if station_function is None:
+            return summary
         station = station_function(grid, intrinsic, native, alternative, state, obs_range)
         for candidate in station["choices"]:
             for scores in candidate["scores"].values():
                 scores["smoothed"] = scores.pop("float")
         for rule in station["best"].values():
             rule["smoothed"] = rule.pop("float")
-        station["room_cells_changed"] = int((np.abs(smoothed - room) > 1e-7).sum())
-        station["mapped_cells"] = len(room)
+        station.update(summary)
         return station
     return evaluate
 
@@ -92,6 +113,9 @@ def main(a):
                     scope="Two-frame cold start at the actual station; four hypothetical headings. No frontier set, movement, semantic truth or STOP.",
                     rule="One synchronous step, half self and half equal-weight observed six-neighbor mean on target-conditioned room contribution only. No new cells.",
                     primary="After the second RGB-D frame, compare unique winning headings; retain ties. Reproduce archived native scores within 1e-4.")
+    if a.map_only:
+        protocol.update(scope="Two-view cold-start map readout before any camera rendering. No heading, frontier or task outcome.",
+                        primary="Verify both frames against existing map summaries. Score second frame only. Report absolute change and crossings at the original global map display gate (gain > 0.01).")
     (a.out / "design.json").write_text(json.dumps(protocol, indent=2))
     os.chdir(replay.POLICY)
     sys.path[:]=[str(replay.POLICY), *filter(None, read(replay.HISTORICAL)["paths"]), str(library)]
@@ -105,7 +129,7 @@ def main(a):
                  priors=replay.literal_priors(source),
                  ranges=replay.own_literal(source, "_objects_observation_dict"),
                  room_vectors=np.load(previous / "room_vectors.npy"))
-    config = SimpleNamespace(cache=cache, station=intervention(station))
+    config = SimpleNamespace(cache=cache, station=intervention(None if a.map_only else station))
     rows = []
     cohorts = read(cases)
     # Match the archive's case order, including its Open3D range-buffer warmup.
@@ -119,18 +143,26 @@ def main(a):
                 raise ValueError("Different source identity")
             actual = trial["frames"][-1]["station"]
             old = history["frames"][-1]["station"]
-            comparisons = {rule: compare(actual, old, rule) for rule in ("nearest", "farthest")}
+            checks = ["n_mapped_cells", "mask_pixels", "projected_cells", "native",
+                      "semantic_gain_gate", "retained_keys_changed", "room_label_denominator"]
+            verified = all(frame[key] == archived[key] for key in checks
+                           for frame, archived in zip(trial["frames"], history["frames"]))
+            comparisons = dict(verified_map_summary=verified)
+            if not a.map_only:
+                for rule in ("nearest", "farthest"):
+                    comparisons[rule] = compare(actual, old, rule)
             row = dict(scene=trial["scene"], category=trial["category"], split=split,
                        row=sample["row_index"], uid=key, archive_sha=sha(reference),
                        comparisons=comparisons, station=actual)
             rows.append(row)
             (a.out / (key + ".json")).write_text(json.dumps(row, indent=2))
-            print(split, trial["scene"], comparisons["nearest"], flush=True)
+            print(split, trial["scene"], comparisons, flush=True)
     (a.out / "results.json").write_text(json.dumps(dict(protocol=protocol, rows=rows), indent=2))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--map-only", action="store_true")
     for name in ("base", "library", "out"):
         parser.add_argument(name, type=Path)
     main(parser.parse_args())
