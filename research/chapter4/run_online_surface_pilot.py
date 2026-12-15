@@ -80,7 +80,7 @@ def metrics(dest, row, arm, elapsed):
                 events=dict(collections.Counter(q["event"] for q in decisions)))
 
 
-def run_natural(a, row, arm, split):
+def run_natural(a, row, arm, split, *, colocate=False):
     folder = a.out / f"{row['offset']:03d}" / arm
     folder.mkdir(parents=True, exist_ok=True)
     good = list(folder.glob("attempt_*/record.json"))
@@ -88,7 +88,7 @@ def run_natural(a, row, arm, split):
         raise ValueError("Duplicate completed arm")
     if good:
         return good[0]
-    if free(3) < 14000 or free(2) < 1024:
+    if free(3) < (17000 if colocate else 14000) or (not colocate and free(2) < 1024):
         return None
     q = lease(a.services, a.out, HERE / "services.py", "qwen", a.services / "qwen04")
     v = lease(a.services, a.out, HERE / "services.py", "vision", a.services / "vision03")
@@ -98,9 +98,13 @@ def run_natural(a, row, arm, split):
         raise OSError("Less than 8 GiB remain for native evaluation artifacts")
     service = identities(q, v)
     locked_plan(a.out / "service_identity.json", service)
-    os.environ.update(read(q / "ready.json")["env"], CH4_PAIRED_TRACE="1", CH4_RENDER_PHYSICAL_GPU="2",
+    os.environ.update(read(q / "ready.json")["env"], CH4_PAIRED_TRACE="1",
                       CH4_PILOT_QWEN_CACHE=str((folder.parent/"qwen_common").resolve()),
                       OPENAI_API_KEY="local", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    if colocate:
+        os.environ.pop("CH4_RENDER_PHYSICAL_GPU", None)
+    else:
+        os.environ["CH4_RENDER_PHYSICAL_GPU"] = "2"
     for name in ("CH4_NATIVE_VOXEL_MEMORY", "CH4_INITIAL_FORK"):
         os.environ.pop(name, None)
     dest = folder / f"attempt_{time.time_ns()}"
@@ -114,6 +118,15 @@ def run_natural(a, row, arm, split):
             save(dest / "failed_run.json", dict(error=repr(exc), elapsed_s=time.monotonic()-start))
         if any((d / "released.json").exists() for d in (q, v)):
             return None
+        if colocate and (dest / "worker.log").exists():
+            tail = (dest / "worker.log").read_text(errors="replace")[-8192:].lower()
+            if any(k in tail for k in ("cuda out of memory", "cuda_error_out_of_memory",
+                                       "cuda error: out of memory", "cudaerrormemoryallocation",
+                                       "connection refused", "connection reset by peer")):
+                save(dest / "resource_interruption.json", dict(reason="resource or connection", time=time.time()))
+                if len(list(folder.glob("attempt_*/resource_interruption.json"))) <= 2:
+                    print("RETRY_RESOURCE", row["uid"], arm, dest, flush=True)
+                    return None
         raise
     save(dest / "pilot_services.json", dict(identity=service, qwen=str(q), vision=str(v)))
     save(dest / "record.json", result)
@@ -179,23 +192,35 @@ def run(a):
     a.out.mkdir(parents=True, exist_ok=True)
     lock=(a.out/"run.lock").open("a")
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    dev = getattr(a, "development_cohorts", None) is not None
+    if dev:
+        from p02_development import plan
+        if a.registry.resolve() != (a.out / "registration.json").resolve():
+            raise ValueError("Development registration must be local to its own run")
+        locked_plan(a.registry, plan(a.development_cohorts))
     spec=read(a.registry)
     rows=spec["rows"]
-    if [q["offset"] for q in rows] != [0,4,8,12] or len({q["scene"] for q in rows}) != 4:
+    if not dev and ([q["offset"] for q in rows] != [0,4,8,12] or len({q["scene"] for q in rows}) != 4):
         raise ValueError("Expected four frozen fit-scene rows")
     sha=subprocess.check_output(["git","-C",str(HERE),"rev-parse","HEAD"],text=True).strip()
-    locked_plan(a.out/"protocol.json",dict(registry=str(a.registry),registry_sha=digest(a.registry),commit=sha,
+    protocol=dict(registry=str(a.registry),registry_sha=digest(a.registry),commit=sha,
         policy_sha=digest(HERE/"online_surface_pilot.py"),arm=ACTIVE,reference=CONTROL,
         arm_sequence="Even pair positions: latest then passive; odd: passive then latest. Both freshly run.",
         request_coupling="Share Qwen answer only for identical episode, request, occurrence and seed; preserve source and timings.",
         scheduling="Shared policy GPU3 lease held for at most the two arms of one row; release between rows.",
         cap=500,seed=100,fit_offsets=[0,4,8,12],endpoints=["recovered","regressed","delta_spl","delta_actions","delta_reviews","delta_path_m","delta_runtime_s"],
-        scope="Feasibility signal on four fit scenes, including zero-trigger rows. No formal heldout or population-effect estimate."))
+        scope="Feasibility signal on four fit scenes, including zero-trigger rows. No formal heldout or population-effect estimate.")
+    if dev:
+        del protocol["fit_offsets"]
+        protocol.update(development_offsets=spec["offsets"], scope=spec["scope"], policy_gpu=3, render_gpu=3,
+                        minimum_free_mib=17000, request_coupling="Per-episode exact seeded Qwen payload cache.",
+                        retry="Keep partial attempts. Retry lease expiry and at most two other GPU or transport failures per arm.")
+    locked_plan(a.out/"protocol.json",protocol)
     completed=[]
     for index,row in enumerate(rows):
         split=check_row(row)
         if split!="train":
-            raise ValueError("This pilot is registered on fit rows from the training split")
+            raise ValueError("This pilot requires rows from the training split")
         folder=a.out/f"{row['offset']:03d}"
         pair_path=folder/"comparison.json"
         if not pair_path.exists():
@@ -207,7 +232,7 @@ def run(a):
                     fcntl.flock(slot,fcntl.LOCK_EX)
                     for arm in arms:
                         if arm not in artifacts:
-                            record = run_natural(a,row,arm,split)
+                            record = run_natural(a,row,arm,split,colocate=dev)
                             if record is None:
                                 break
                             artifacts[arm] = record
@@ -230,6 +255,8 @@ def run(a):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--development-cohorts", type=Path,
+                        help="Use the SHA-locked development block and co-locate policy and renderer on GPU3.")
     for name in ("registry","services","out"):
         parser.add_argument(name,type=Path)
     run(parser.parse_args())
