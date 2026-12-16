@@ -59,6 +59,22 @@ def startup_failure(attempt):
             and "Step:" not in text and not (attempt / "record.json").exists())
 
 
+def open3d_init_oom(attempt):
+    prefix = attempt / "prefix.jsonl"
+    log = attempt / "worker.log"
+    if not log.is_file() or not prefix.is_file() or prefix.stat().st_size or (attempt / "record.json").exists():
+        return False
+    text = log.read_text(errors="replace")
+    return ("Step:" not in text and "[Open3D Error]" in text
+            and "CUDA runtime error: out of memory" in text
+            and "MemoryManagerCUDA.cpp" in text and "openfusion/state.py" in text)
+
+
+def resource_failures(folder):
+    return sum((p / "resource_interruption.json").exists() or open3d_init_oom(p)
+               for p in folder.glob("attempt_*"))
+
+
 def resume(folder, prior=None):
     from p02_service_retry import validate, read, startup_oom
     out = folder.parent
@@ -68,6 +84,14 @@ def resume(folder, prior=None):
     argv = session["argv"]
     gpu = 2 if prior else 3
     src = Path(__file__).resolve().parent if prior else Path(argv[2]).parent
+    if prior and (out / "protocol.json").exists():
+        # Keep the registered controller, worker and all navigation code byte-pinned.
+        deployed = read(out / "launch_supervisor.json")
+        src = Path(deployed["cwd"]) / "research/chapter4"
+        rev = subprocess.check_output(["git", "-C", str(src), "rev-parse", "HEAD"], text=True).strip()
+        if (rev != deployed["commit"] or rev != read(out / "protocol.json")["commit"]
+                or subprocess.check_output(["git", "-C", str(src), "status", "--porcelain"])):
+            raise RuntimeError("Frozen GPU2 runner has changed")
     sys.path.insert(0, str(src))
     import run_online_surface_pilot as pilot
     from continue_fit import lease_running
@@ -90,6 +114,7 @@ def resume(folder, prior=None):
     leases = {}
     cooldown = 0.
     failures = {"service": 0, "egl": 0}
+    available_since = None
 
     def event(name, **values):
         obj = dict(event=name, time=time.time(), policy_gpu=gpu, **values)
@@ -132,7 +157,7 @@ def resume(folder, prior=None):
         return arm(dest, *args, **kwargs)
 
     def guarded(a, row, which, split, **kwargs):
-        nonlocal cooldown
+        nonlocal cooldown, available_since
         if (out / "pause.request").exists():
             event("paused")
             raise SystemExit(0)
@@ -143,12 +168,22 @@ def resume(folder, prior=None):
             return None
         mem = pilot.free(gpu)
         if mem < minimum:
+            available_since = None
             event(f"waiting_for_gpu{gpu}", uid=row["uid"], arm=which, free_mib=mem, minimum_mib=minimum)
             return None
+        if available_since is None:
+            available_since = time.monotonic()
+            event("confirming_free_memory", uid=row["uid"], arm=which, free_mib=mem)
+            return None
+        if time.monotonic() - available_since < 14:
+            return None
+        if resource_failures(where) > 2:
+            raise RuntimeError("GPU or transport retries exhausted for " + str(where))
         before = set(where.glob("attempt_*"))
         leases.clear()
         try:
             record = natural(a, row, which, split, **kwargs)
+            available_since = None
             if record is not None:
                 event("completed_arm", record=str(record))
             elif not all(leases.get(k) for k in ("qwen", "vision")):
@@ -164,6 +199,15 @@ def resume(folder, prior=None):
             kind = "egl"
         except subprocess.CalledProcessError:
             new = set(where.glob("attempt_*")) - before
+            if len(new) == 1 and open3d_init_oom(next(iter(new))):
+                count = resource_failures(where)
+                event("open3d_init_oom", attempt=str(next(iter(new))), failures=count,
+                      free_mib=pilot.free(gpu))
+                if count > 2:
+                    raise
+                available_since = None
+                cooldown = time.monotonic() + 60 * count
+                return None
             if len(new) != 1 or not startup_failure(next(iter(new))):
                 raise
             kind, reason = "egl", "lost_context_before_first_action"
