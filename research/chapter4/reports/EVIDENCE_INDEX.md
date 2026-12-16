@@ -76,3 +76,4 @@
 | 原版队列停机 | ch4_p0_control_20261215_231759/{stop_native_2000,baseline_stop_audit}.json | 303 个唯一完成记录，另有用户中止的 39 步轨迹。 |
 | P0-1 首轮 | ch4_p01_surface_20261215_a/evidence/{plan.json,rows.jsonl,model.json,summary.json} | 24 对弱框可三维关联，其中 17 对两帧与合法实例均零重叠。 |
 | P0-2 启动核验 | ch4_p02_dev16_20261215_a/{protocol,registration,service_identity}.json 与 ch4_p0_control_20261215_231759/{p02_startup_trace,p02_environment}.json | 第一集主动臂 t2 与 t14 相同的传感器输入，t12 与 t13 实际左转。终局对照另计。 |
+| P0-2 共卡续跑 | ch4_p02_dev16_gpu2_20261216_a/{launch_supervisor,transfer,protocol}.json 及 resume_gpu2_20261216_a/{verified_prior,matched_prefix_024}.json | 前两组比较通过复算。第三组匹配的前 24 步观测摘要与返回动作一致。GPU 3 旧中断记录只供技术核对。 |
