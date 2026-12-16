@@ -59,34 +59,40 @@ def startup_failure(attempt):
             and "Step:" not in text and not (attempt / "record.json").exists())
 
 
-def resume(folder):
+def resume(folder, prior=None):
     from p02_service_retry import validate, read, startup_oom
     out = folder.parent
-    session = read(out / "launch_supervisor.json")
-    validate(out, session)
+    origin = prior or out
+    session = read(origin / "launch_supervisor.json")
+    validate(origin, session)
     argv = session["argv"]
-    src = Path(argv[2]).parent
+    gpu = 2 if prior else 3
+    src = Path(__file__).resolve().parent if prior else Path(argv[2]).parent
     sys.path.insert(0, str(src))
     import run_online_surface_pilot as pilot
     from continue_fit import lease_running
     from services import ready
-    if Path(pilot.__file__).resolve() != Path(argv[2]) or Path.cwd() != Path(session["cwd"]):
+    if Path(pilot.__file__).resolve() != src / "run_online_surface_pilot.py" or Path.cwd() != src.parents[1]:
         raise RuntimeError("Expected registered runner and worktree")
-    if pilot.digest(src / "online_surface_pilot.py") != read(out / "protocol.json")["policy_sha"]:
+    if pilot.digest(src / "online_surface_pilot.py") != read(origin / "protocol.json")["policy_sha"]:
         raise RuntimeError("Policy changed")
-    opts = SimpleNamespace(registry=Path(argv[3]), services=Path(argv[4]), out=out,
+    if prior:
+        from p02_device_transfer import prepare
+        # Retain this file descriptor while the continuation owns the original queue.
+        original_lock = prepare(prior, out, pilot, ensure_pairs)
+    opts = SimpleNamespace(registry=out / "registration.json", services=Path(argv[4]), out=out, policy_gpu=gpu,
                            development_cohorts=Path(argv[7]))
     proofs = ensure_pairs(out, pilot)
     pilot.save(folder / "verified_prior.json", proofs)
     print("PRIOR_PAIRS", len(proofs), flush=True)
     natural, arm, lease = pilot.run_natural, pilot.run_arm, pilot.lease
-    minimum = read(out / "protocol.json")["minimum_free_mib"]
+    minimum = read(origin / "protocol.json")["minimum_free_mib"]
     leases = {}
     cooldown = 0.
     failures = {"service": 0, "egl": 0}
 
     def event(name, **values):
-        obj = dict(event=name, time=time.time(), **values)
+        obj = dict(event=name, time=time.time(), policy_gpu=gpu, **values)
         pilot.replace_json(folder / "state.json", obj)
         with (folder / "events.jsonl").open("a") as stream:
             stream.write(json.dumps(obj) + "\n")
@@ -96,18 +102,20 @@ def resume(folder):
         return leases[kind]
 
     def render_then_run(dest, *args, **kwargs):
-        mem = pilot.free(3)
+        if args[-1] != gpu or os.environ.get("CH4_RENDER_PHYSICAL_GPU") is not None:
+            raise RuntimeError("Dispatch and colocated renderer disagree")
+        mem = pilot.free(gpu)
         if mem < minimum:
             raise NotReady("gpu_after_lease")
         ttl = {}
         for k, path in leases.items():
             spec = read(path / "plan.json")
             ttl[k] = int(spec["start"] + spec["lease_s"] - time.time())
-            if ttl[k] < 120 or not lease_running(path, k):
+            if ttl[k] < (2100 if prior else 120) or not lease_running(path, k):
                 raise NotReady("service_expiring_" + k)
         if not ready(14181, "gdino"):
             raise NotReady("dino")
-        env = dict(os.environ, CUDA_VISIBLE_DEVICES="3", CUDA_DEVICE_ORDER="PCI_BUS_ID")
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu), CUDA_DEVICE_ORDER="PCI_BUS_ID")
         log = folder / f"render_{time.time_ns()}.log"
         event("preflight", free_mib=mem, lease_remaining_s=ttl, log=log.name)
         try:
@@ -118,7 +126,7 @@ def resume(folder):
             raise NotReady("render_timeout")
         if proc.returncode or "RENDER_OK" not in log.read_text(errors="replace"):
             raise NotReady("render_failed")
-        if pilot.free(3) < minimum:
+        if pilot.free(gpu) < minimum:
             raise NotReady("gpu_after_render")
         event("running", attempt=str(dest), lease_remaining_s=ttl)
         return arm(dest, *args, **kwargs)
@@ -133,9 +141,9 @@ def resume(folder):
             return natural(a, row, which, split, **kwargs)
         if time.monotonic() < cooldown:
             return None
-        mem = pilot.free(3)
+        mem = pilot.free(gpu)
         if mem < minimum:
-            event("waiting_for_gpu3", uid=row["uid"], arm=which, free_mib=mem, minimum_mib=minimum)
+            event(f"waiting_for_gpu{gpu}", uid=row["uid"], arm=which, free_mib=mem, minimum_mib=minimum)
             return None
         before = set(where.glob("attempt_*"))
         leases.clear()
@@ -186,8 +194,9 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--smoke", action="store_true")
     group.add_argument("--resume", type=Path)
+    parser.add_argument("--gpu2-from", type=Path)
     args = parser.parse_args()
     if args.smoke:
         smoke()
     else:
-        resume(args.resume.resolve())
+        resume(args.resume.resolve(), args.gpu2_from.resolve() if args.gpu2_from else None)

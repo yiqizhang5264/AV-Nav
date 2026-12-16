@@ -88,7 +88,8 @@ def run_natural(a, row, arm, split, *, colocate=False):
         raise ValueError("Duplicate completed arm")
     if good:
         return good[0]
-    if free(3) < (17000 if colocate else 14000) or (not colocate and free(2) < 1024):
+    gpu = getattr(a, "policy_gpu", 3)
+    if free(gpu) < (17000 if colocate else 14000) or (not colocate and free(2) < 1024):
         return None
     q = lease(a.services, a.out, HERE / "services.py", "qwen", a.services / "qwen04")
     v = lease(a.services, a.out, HERE / "services.py", "vision", a.services / "vision03")
@@ -111,7 +112,7 @@ def run_natural(a, row, arm, split, *, colocate=False):
     start = time.monotonic()
     print("RUN", row["uid"], arm, str(dest), flush=True)
     try:
-        run_arm(dest, row["scene"], row["row_index"], split, arm, 500, 3)
+        run_arm(dest, row["scene"], row["row_index"], split, arm, 500, gpu)
         result = metrics(dest, row, arm, time.monotonic() - start)
     except Exception as exc:
         if dest.exists():
@@ -193,6 +194,9 @@ def run(a):
     lock=(a.out/"run.lock").open("a")
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     dev = getattr(a, "development_cohorts", None) is not None
+    gpu = getattr(a, "policy_gpu", 3)
+    if gpu != 3 and not (dev and gpu == 2 and (a.out / "transfer.json").is_file()):
+        raise ValueError("Device change requires a registered development transfer")
     if dev:
         from p02_development import plan
         if a.registry.resolve() != (a.out / "registration.json").resolve():
@@ -207,14 +211,18 @@ def run(a):
         policy_sha=digest(HERE/"online_surface_pilot.py"),arm=ACTIVE,reference=CONTROL,
         arm_sequence="Even pair positions: latest then passive; odd: passive then latest. Both freshly run.",
         request_coupling="Share Qwen answer only for identical episode, request, occurrence and seed; preserve source and timings.",
-        scheduling="Shared policy GPU3 lease held for at most the two arms of one row; release between rows.",
+        scheduling=f"Shared policy GPU{gpu} lease held for at most the two arms of one row; release between rows.",
         cap=500,seed=100,fit_offsets=[0,4,8,12],endpoints=["recovered","regressed","delta_spl","delta_actions","delta_reviews","delta_path_m","delta_runtime_s"],
         scope="Feasibility signal on four fit scenes, including zero-trigger rows. No formal heldout or population-effect estimate.")
     if dev:
         del protocol["fit_offsets"]
-        protocol.update(development_offsets=spec["offsets"], scope=spec["scope"], policy_gpu=3, render_gpu=3,
+        protocol.update(development_offsets=spec["offsets"], scope=spec["scope"], policy_gpu=gpu, render_gpu=gpu,
                         minimum_free_mib=17000, request_coupling="Per-episode exact seeded Qwen payload cache.",
                         retry="Keep partial attempts. Retry lease expiry and at most two other GPU or transport failures per arm.")
+    if gpu == 2:
+        protocol.update(transfer_sha=digest(a.out / "transfer.json"), inherited_gpu3_offsets=[0,1],
+                        gpu2_offsets=list(range(2,16)), colocated_qwen=True, min_service_ttl_s=2100,
+                        latency="Stratify timing by device and exclude cache hits from fresh Qwen latency.")
     locked_plan(a.out/"protocol.json",protocol)
     completed=[]
     for index,row in enumerate(rows):
@@ -228,7 +236,7 @@ def run(a):
             artifacts = {}
             while len(artifacts) < len(arms):
                 print("QUEUE_PAIR", row["uid"], flush=True)
-                with (a.services / ".ch4_policy_gpu3.lock").open("a") as slot:
+                with (a.services / f".ch4_policy_gpu{gpu}.lock").open("a") as slot:
                     fcntl.flock(slot,fcntl.LOCK_EX)
                     for arm in arms:
                         if arm not in artifacts:
