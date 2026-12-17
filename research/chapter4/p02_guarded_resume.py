@@ -75,6 +75,55 @@ def resource_failures(folder):
                for p in folder.glob("attempt_*"))
 
 
+def split_lease(root, state, script, kind, previous, placement, event):
+    """Renew the registered split placement without treating a busy port as an episode failure."""
+    import errno
+    import json
+    import socket
+    from continue_fit import lease_running, spawn
+    from services import free, ready
+
+    device = placement[kind + "_gpu"]
+    endpoints = [17660] if kind == "qwen" else [17661, 17662]
+    for d in [*sorted(root.glob("renew_" + kind + "_*"), reverse=True), previous]:
+        if not (d / "plan.json").exists() or (d / "released.json").exists():
+            continue
+        plan = json.loads((d / "plan.json").read_text())
+        if time.time() > plan["start"] + plan["lease_s"] + 30:
+            continue
+        if any(v["gpu"] != device for v in plan["ports"].values()):
+            return None
+        return d if lease_running(d, kind) else None
+    if free(device) < (21900 if kind == "qwen" else 6100) or not ready(14181, "gdino"):
+        return None
+    for port in endpoints:
+        try:
+            with socket.socket() as sock:
+                sock.bind(("127.0.0.1", port))
+        except OSError as exc:
+            if exc.errno != errno.EADDRINUSE:
+                raise
+            event("waiting_for_port", port=port, service=kind)
+            return None
+    dest = root / f"renew_{kind}_{time.time_ns()}"
+    log = state / (dest.name + ".log")
+    args = [sys.executable, "-u", str(script), str(dest), "--qgpu", str(placement["qwen_gpu"]),
+            "--vision-gpu", str(placement["vision_gpu"]), "--base", "17660", "--seconds", "43200",
+            "--kind", kind, "--memory-fraction", "0.44"]
+    proc = spawn(args, log)
+    print("LEASE", kind, proc.pid, dest, flush=True)
+    for _ in range(125):
+        if lease_running(dest, kind):
+            return dest
+        if proc.poll() is not None:
+            if "[Errno 98] Address already in use" in log.read_text(errors="replace"):
+                event("waiting_for_port", service=kind, log=str(log))
+                return None
+            raise RuntimeError(f"Service startup exited. Inspect {dest} and its supervisor log")
+        time.sleep(5)
+    raise TimeoutError(f"Service startup deadline: {dest}")
+
+
 def resume(folder, prior=None):
     from p02_service_retry import validate, read, startup_oom
     out = folder.parent
@@ -111,6 +160,14 @@ def resume(folder, prior=None):
     print("PRIOR_PAIRS", len(proofs), flush=True)
     natural, arm, lease = pilot.run_natural, pilot.run_arm, pilot.lease
     minimum = read(origin / "protocol.json")["minimum_free_mib"]
+    placement = None
+    if (folder / "placement_amendment.json").is_file():
+        placement = read(folder / "placement_amendment.json")
+        if (not prior or placement["original_protocol_sha"] != pilot.digest(out / "protocol.json")
+                or [placement[k + "_gpu"] for k in ("policy", "render", "qwen", "vision")] != [2, 2, 3, 1]
+                or any(pilot.digest(out / k / "comparison.json") != v
+                       for k, v in placement["prior_hashes"].items())):
+            raise ValueError("Split service placement does not match the registered queue")
     leases = {}
     cooldown = 0.
     failures = {"service": 0, "egl": 0}
@@ -123,7 +180,10 @@ def resume(folder, prior=None):
             stream.write(json.dumps(obj) + "\n")
 
     def checked_lease(root, state, script, kind, previous):
-        leases[kind] = lease(root, state, script, kind, previous)
+        if placement:
+            leases[kind] = split_lease(root, state, script, kind, previous, placement, event)
+        else:
+            leases[kind] = lease(root, state, script, kind, previous)
         return leases[kind]
 
     def render_then_run(dest, *args, **kwargs):
@@ -135,6 +195,8 @@ def resume(folder, prior=None):
         ttl = {}
         for k, path in leases.items():
             spec = read(path / "plan.json")
+            if placement and any(v["gpu"] != placement[k + "_gpu"] for v in spec["ports"].values()):
+                raise ValueError("Unexpected service GPU")
             ttl[k] = int(spec["start"] + spec["lease_s"] - time.time())
             if ttl[k] < (2100 if prior else 120) or not lease_running(path, k):
                 raise NotReady("service_expiring_" + k)
@@ -179,6 +241,8 @@ def resume(folder, prior=None):
             return None
         if resource_failures(where) > 2:
             raise RuntimeError("GPU or transport retries exhausted for " + str(where))
+        if placement and row["offset"] not in placement["remaining_offsets"]:
+            raise ValueError("Attempt outside registered split placement")
         before = set(where.glob("attempt_*"))
         leases.clear()
         try:
