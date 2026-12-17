@@ -5,6 +5,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import ch4_adaptive_geometry as ag
 
 class AdaptiveTests(unittest.TestCase):
+    def test_contour_boundary(self):
+        p=np.zeros((12,12),bool)
+        p[4:10,4:10]=1
+        p[0,:3]=1
+        s=np.array([[6,6],[8,8]])
+        self.assertTrue(ag.component_check(p,s)['ok'])
+        p[0:5,5]=1
+        self.assertFalse(ag.component_check(p,s)['ok'])
     def test_cycle_guard(self):
         import ch4_view_route as route
         free=np.ones((601,601),bool)

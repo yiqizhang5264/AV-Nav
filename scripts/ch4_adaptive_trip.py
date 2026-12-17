@@ -21,6 +21,7 @@ def main():
     parser.add_argument('--map',choices=['floor','scan'],required=True)
     parser.add_argument('--cycle-guard',action='store_true')
     parser.add_argument('--actual-arrival',action='store_true')
+    parser.add_argument('--contour-audit',action='store_true')
     parser.add_argument('--first-choice',choices=['path','geometry','frontal'],default='path')
     args = parser.parse_args()
     args.arm='corridor'
@@ -228,7 +229,8 @@ def main():
         begin=len(trace)
         def ready():
             at=here()[0]
-            return route.can_align(at,goal,locked,True) and real_aim(at)
+            distinct=not args.contour_audit or all(math.dist(at,p)>=.15 for p in invalid)
+            return distinct and route.can_align(at,goal,locked,True) and real_aim(at)
         for i,sub in enumerate(waypoints):
             recent=[]
             tracking=False
@@ -264,6 +266,7 @@ def main():
             def terminal(pt):
                 aim=real_aim(pt)
                 good=bool(aim and abs(route.turn(aim['yaw']-v1['yaw']))<1 and
+                     (not args.contour_audit or all(math.dist(pt,p)>=.15 for p in invalid)) and
                      all(math.dist(pt,q)>=.20 for q in locked))
                 if not good:
                     rec.setdefault('filtered_endpoints',[]).append(pt)
@@ -298,11 +301,11 @@ def main():
         return (xyz-origin)@axis
     def observe(g,obs,name,box):
         nonlocal hist,predictor
-        if args.method=='fixed':return g,dict(update=False,reason='frozen')
+        if args.method=='fixed' and not args.contour_audit:return g,dict(update=False,reason='frozen')
         start_t=time.monotonic()
         roi=np.ones((480,640),bool)
         sam={}
-        if args.method=='filtered':
+        if args.method=='filtered' or args.contour_audit:
             if predictor is None:
                 weight=deployed/'data/mobile_sam.pt'
                 assert geo.checksum(weight)==ag.SAM_SHA
@@ -316,6 +319,11 @@ def main():
             uv=ag.projected_mask_seed(surface,t,R,obs['depth'],f)
             roi,sam=ag.mask_gate(predictor,obs['rgb'][:,:,:3],uv,box)
             assert cv2.imwrite(str(out/(name+'_association.png')),roi.astype(np.uint8)*255)
+            if args.contour_audit:
+                sam['component']=ag.component_check(roi,uv)
+                if args.method=='fixed':
+                    return g,dict(update=False,reason='frozen',sam=sam,seconds=time.monotonic()-start_t)
+                if args.method=='dynamic':roi=np.ones_like(roi,dtype=bool)
         counts,bins,valid=ag.strip_sample(g,world_points(obs['depth']),obs['depth'],roi)
         np.savez_compressed(out/(name+'_usage.npz'),bins=bins,valid=valid)
         hist+=counts
@@ -434,8 +442,13 @@ def main():
         for item in accepted:
             pos=np.array(item['pose'][:2])
             box=tg.frame(g,pos,*item['pose'][2:])
-            item['valid']=box is not None
-            validate.append(dict(name=item['name'],valid=box is not None,final_projection=box))
+            gate=box is not None
+            if args.contour_audit:
+                contour=next(t['update']['sam']['component'] for t in trials if t.get('frame_t')==item['t'])
+                gate=contour['ok']
+                if gate:item['bbox']=contour['bbox']
+            item['valid']=gate
+            validate.append(dict(name=item['name'],valid=gate,final_projection=box))
         save('geometry.json',g)
         save('recheck.json',validate)
         save('poses.json',pose_records)
@@ -452,7 +465,8 @@ def main():
           versions=[hs.__version__,torch.__version__,np.__version__],gpu=os.getenv("CUDA_VISIBLE_DEVICES"),
           policy=PINNED,weight=WEIGHT,commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
           update_source=geo.checksum(Path(ag.__file__)),prior_sha=geo.checksum(args.prior/'geometry.json'),
-          sam_sha=ag.SAM_SHA if args.method=='filtered' else None,
+          sam_sha=ag.SAM_SHA if args.method=='filtered' or args.contour_audit else None,
+          final_gate='observed_component' if args.contour_audit else 'final_obb',
           free_sha=hashlib.sha256(initial_free.tobytes()).hexdigest(),recheck=validate,
           cycle_guard=args.cycle_guard,tracking_steps=sum(int(t['tracking']) for t in turns),
           argv=sys.argv,scope="Replay to t262, conditional RGB-D triplet navigation. No ground truth feedback, joint review and terminal branch separate."))

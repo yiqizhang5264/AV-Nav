@@ -67,6 +67,20 @@ def projected_mask_seed(surface,t,R,depth,f):
     ok[ok]=abs(depth[v[ok],u[ok]]-z[ok])<=.08
     return np.unique(np.column_stack((u[ok],v[ok])),axis=0)
 
+
+def component_check(mask,seed):
+    """Check only the component supported by the original track. Do not erode its boundaries."""
+    from scipy.ndimage import label
+    labels,_=label(mask,np.ones((3,3),int))
+    support=np.bincount(labels[seed[:,1],seed[:,0]],minlength=2)
+    which=1+int(np.argmax(support[1:]))
+    v,u=np.where(labels==which)
+    if not len(u):return dict(ok=False,reason='empty')
+    margin=int(min(u.min(),v.min(),labels.shape[1]-1-u.max(),labels.shape[0]-1-v.max()))
+    recall=float(support[which]/max(1,len(seed)))
+    return dict(ok=bool(recall>=.60 and margin>0),margin=margin,recall=recall,
+                bbox=[int(u.min()),int(v.min()),int(u.max()+1),int(v.max()+1)])
+
 def mask_gate(predictor,rgb,uv,box):
     import cv2
     import torch
