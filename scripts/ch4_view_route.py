@@ -98,13 +98,18 @@ def steer(yaw, offset):
     return 1
 
 
-def endpoint_action(proposed, yaw, offset, grid, xy, guarded):
+def endpoint_action(proposed, yaw, offset, grid, xy, guarded, corridor=False):
     """Use the closest executable heading for short precision segments.
     Veto a forward action outside known free cells in both arms."""
     step = .25*np.array([math.cos(math.radians(yaw)), math.sin(math.radians(yaw))])
     precise = steer(yaw,offset)
     unsafe = proposed==1 and not clear(grid,xy,xy+step)
-    if guarded and (np.linalg.norm(offset) <= .85 or unsafe or proposed==0):
+    # Veto a forward step that would leave a segment's precision corridor.
+    # Projection is onto the remaining segment, not an infinite straight line.
+    along = np.clip(step@offset / max(1e-12,float(offset@offset)),0.,1.)
+    drift = np.linalg.norm(step-along*offset)
+    outside = corridor and proposed==1 and drift>.065
+    if guarded and (np.linalg.norm(offset) <= .85 or unsafe or proposed==0 or outside):
         if precise==1 and not clear(grid,xy,xy+step):
             return None
         if precise in (2,3) and proposed in (2,3):

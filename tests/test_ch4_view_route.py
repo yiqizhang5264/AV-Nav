@@ -44,3 +44,8 @@ class RouteTests(unittest.TestCase):
         g[:]=False
         g[300,300]=True
         self.assertEqual(r.lattice(g,[0.,0.],0,[.5,0.],0)[0],[])
+
+    def test_forward_drift_away_from_approach(self):
+        args=(1,30,np.array([1.,0.]),np.ones_like(self.grid),np.zeros(2),True)
+        self.assertEqual(r.endpoint_action(*args),1)
+        self.assertEqual(r.endpoint_action(*args,corridor=True),3)

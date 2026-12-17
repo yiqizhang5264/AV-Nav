@@ -14,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("root", "run", "output"):
         parser.add_argument(arg, type=Path)
-    parser.add_argument("--arm",choices=["native","guard","left","lattice"],required=True)
+    parser.add_argument("--arm",choices=["native","guard","left","lattice","corridor"],required=True)
     args = parser.parse_args()
     deployed = Path("/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b")
     hist = args.root/"experiments/aa_wave1_20261203_01/arms/ep83_A0/historical_runtime.json"
@@ -196,7 +196,7 @@ def main():
         state._observations_cache=dict(robot_xy=xy,robot_heading=h,nav_depth=torch.from_numpy(depth[None]).cuda())
         with torch.inference_mode():
             action=int(act(state,target,stop=False).item())
-        a=route.endpoint_action(action,yaw,delta,grid_ok,x,args.arm!='native')
+        a=route.endpoint_action(action,yaw,delta,grid_ok,x,args.arm!='native',args.arm=='corridor')
         turns.append(dict(t=state._num_steps,slot=slot,attempt=attempt,raw=action,chosen=a,subgoal=tgt,
                           rho=float(np.linalg.norm(delta)),rho_theta=state._policy_info['rho_theta']))
         if a is None or a==0:
@@ -319,7 +319,7 @@ def main():
                         rec['retry']='detour'
                 cells=route.search(free,route.cell(x),route.cell(goal))
                 waypoints=route.simplify(free,x,cells,goal) if cells else []
-                if args.arm=='lattice' and cells:
+                if args.arm in ('lattice','corridor') and cells:
                     waypoints,rec['motor_cost'],rec['nodes']=route.lattice(free,x,y,goal,yaw)
                 rec.update(goal=goal,yaw=yaw,astar_cells=cells,waypoints=waypoints,
                            start_free=bool(free[route.cell(x)]),end_free=bool(free[route.cell(goal)]))
@@ -351,6 +351,18 @@ def main():
         save('poses.json',pose_records)
         save('trace.json',trace)
         save('pointnav.json',turns)
+        # Separate post-flight diagnostic. No oracle calls before motion terminates.
+        audit={}
+        for name,(delta,_) in goals.items():
+            pt=origin + axis@np.asarray(delta)
+            snap=eng.pathfinder.snap_point(pt)
+            path=hs.ShortestPath()
+            path.requested_start=origin.astype(np.float32)
+            path.requested_end=np.asarray(snap,dtype=np.float32)
+            exists=eng.pathfinder.find_path(path)
+            audit[name]=dict(requested=pt,snapped=snap,nearest_error=float(np.linalg.norm(pt-snap)),
+                 navigable=bool(eng.pathfinder.is_navigable(pt)),snap_distance=float(path.geodesic_distance) if exists else None)
+        save('postflight.json',audit)
         save('result.json',dict(arm=args.arm,uid=uid,order=order,seed=0,fork=262,suffix=len(trace),prefix_m=prefix_m,
           duration_s=time.monotonic()-begin,travel_m=sum(e['travel'] for e in trace),collisions=sum(bool(e['collision']) for e in trace),
           accepted_provisional=accepted,trials=trials,calls=len(turns),guarded=sum(e['mode']=='guard' for e in trace),
