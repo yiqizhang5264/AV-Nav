@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--prior',type=Path,required=True)
     parser.add_argument('--map',choices=['floor','scan'],required=True)
     parser.add_argument('--cycle-guard',action='store_true')
+    parser.add_argument('--actual-arrival',action='store_true')
     parser.add_argument('--first-choice',choices=['path','geometry','frontal'],default='path')
     args = parser.parse_args()
     args.arm='corridor'
@@ -143,7 +144,11 @@ def main():
         kernel=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9))
         obstacles=cv2.dilate(obsmap,kernel)
         # Previously traversed body centres have direct evidence of occupancy-free space.
-        return (((known>0)&(obstacles==0))|((visited>0)&(obsmap==0)))&(banned==0)
+        ok=(((known>0)&(obstacles==0))|((visited>0)&(obsmap==0)))&(banned==0)
+        if args.actual_arrival:
+            # A partial collision can put the body in the same 5cm cell as the denied command.
+            ok[route.cell(here()[0])]=True
+        return ok
     def checks(obs):
         depth=obs['depth']
         t,R=camera()
@@ -235,6 +240,9 @@ def main():
                 if recent.count(key)>=3 or (not args.cycle_guard and recent.count(key)>=2):return 'cycle'
                 recent.append(key)
                 reason=motor(sub,feasible(),tracking)
+                if args.actual_arrival and reason=='collision' and ready():
+                    rec['partial_arrival']=True
+                    break
                 if reason:return reason
         shot=ready()
         if not shot:return 'endpoint_error'
