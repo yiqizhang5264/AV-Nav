@@ -135,7 +135,8 @@ def main():
                     if not row['collision'] and not info['0.2']['step_clear']:audit['blocked_steps'].append(row['t'])
                 a=row['action']
                 collided=bool(agent.act(a)) if a in (1,2,3) else apply(agent,a,tilt)
-                assert bool(collided)==row['collision']
+                # The camera-only tilt helper returns None. Keep that distinct from False.
+                assert collided==row['collision'], (name,row['t'],collided,row['collision'])
                 err=math.dist(rel(agent.get_state().position),row['position'])
                 assert err<1e-4
                 audit['max_xy_m']=max(audit['max_xy_m'],err)
