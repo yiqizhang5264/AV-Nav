@@ -35,6 +35,21 @@ def ray_candidates(g,goal,free,invalid,locked,aim):
     return candidates,stats
 
 
+def explain_ray(g,goal,free,invalid,locked):
+    """Passively separate open space from framing with native camera actions."""
+    d=tg.unit(g['front_yaw_deg']+goal['angle'])
+    opened,framed,both=[],[],[]
+    for cm in range(60,451):
+        xy=g['center']+d*(cm/100.)
+        valid=(free[route.cell(xy)] and not any(math.dist(xy,p)<.15 for p in invalid)
+               and not any(math.dist(xy,p)<.20 for p in locked))
+        if valid:opened.append(cm)
+        if tg.aims(g,xy):
+            framed.append(cm)
+            if valid:both.append(cm)
+    return dict(open_cm=opened,frame_cm=framed,intersection_cm=both)
+
+
 def confirm_profile(point,foot,h,centers,rotations,depth,f,near,far):
     """Check the body axis at four heights using unfilled rays. Unknown is not a pass."""
     p=np.array([np.r_[point,foot+h*w] for w in (.125,.375,.625,.875)])

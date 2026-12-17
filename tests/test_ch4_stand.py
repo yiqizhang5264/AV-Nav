@@ -19,6 +19,21 @@ class StandTests(unittest.TestCase):
             self.assertLess(np.linalg.norm(candidates[0]['xy']-aim),1e-6)
             self.assertFalse(guard.ray_candidates(g,dict(r=2,angle=az),~grid,[],[],lambda x:True)[0])
 
+    def test_frame_and_open_ranges(self):
+        g=dict(center=np.zeros(2),front_yaw_deg=0.,front=np.array([1.,0.]),
+               tangent=np.array([0.,1.]),size=[2.,.8,.8],height=.88,focal=388.)
+        goal=dict(angle=0,r=2.)
+        grid=np.zeros((601,601),bool)
+        grid[route.cell([1.,0.])]=True
+        a=guard.explain_ray(g,goal,grid,[],[])
+        self.assertTrue(a['open_cm'] and a['frame_cm'])
+        self.assertFalse(a['intersection_cm'])
+        grid[:]=True
+        b=guard.explain_ray(g,goal,grid,[],[])
+        pool,stat=guard.ray_candidates(g,goal,grid,[],[],lambda xy:next(iter(tg.aims(g,xy)),None))
+        self.assertEqual(len(b['intersection_cm']),len(pool))
+        self.assertEqual(len(b['open_cm']),stat['open_cells'])
+
     def test_free_rays(self):
         rot=np.array([[[0.,0.,-1.],[-1.,0.,0.],[0.,1.,0.]]])
         for distance,expected in [(3.,[1]*4),(.1,[0]*4),(2.,[0]*4),(5.,[0]*4)]:

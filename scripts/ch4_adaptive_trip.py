@@ -24,7 +24,7 @@ def main():
     parser.add_argument('--contour-audit',action='store_true')
     parser.add_argument('--first-choice',choices=['path','geometry','frontal'],default='path')
     parser.add_argument('--body-mode',choices=['off','shadow','enforce'],default='off')
-    parser.add_argument('--station',choices=list('ABC'))
+    parser.add_argument('--station',choices=['A','B','C','ABC','ACB','BAC','BCA','CAB','CBA'])
     parser.add_argument('--exact-ray',action='store_true')
     parser.add_argument('--history-init',action='store_true')
     args = parser.parse_args()
@@ -297,6 +297,10 @@ def main():
                 free=filtered_map
             if args.exact_ray:
                 pool,stat=guard.ray_candidates(g,goals[slot],free,invalid,locked,real_aim)
+                # Diagnose empty intersections independently of the path finder.
+                # Keep the old candidates, action order, gates and retry budget.
+                if not pool:
+                    rec['ray_audit']=guard.explain_ray(g,goals[slot],free,invalid,locked)
             elif enforce:
                 pool,stat=tg.shortlist(g,pos,free,goals[slot],vox,locked,invalid)
         rec['screen']=stat
