@@ -20,6 +20,7 @@ def main():
     parser.add_argument('--prior',type=Path,required=True)
     parser.add_argument('--map',choices=['floor','scan'],required=True)
     parser.add_argument('--cycle-guard',action='store_true')
+    parser.add_argument('--first-choice',choices=['path','geometry','frontal'],default='path')
     args = parser.parse_args()
     args.arm='corridor'
     args.terminal_constraint=True
@@ -376,6 +377,10 @@ def main():
             if pool:provisional[slot]=pool[0]
         if len(provisional)==3:
             order,costs=tg.order_triplet(g,free,provisional,here()[0])
+            if args.first_choice!='path':
+                # Compare origin choices without inserting case-specific waypoints.
+                first=min(provisional,key=lambda k:provisional[k]['dev'] if args.first_choice=='geometry' else abs(goals[k]['angle']))
+                order=min((p for p in costs if p[0]==first),key=costs.get)
         else:
             order,costs='',{}
         save('plan.json',dict(ideal=goals,stations=provisional,order=order,path_costs=costs,
