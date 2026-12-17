@@ -91,6 +91,29 @@ def turn(delta):
     return (delta+180)%360-180
 
 
+def can_align(position,goal,locked,within_step):
+    """Gate camera adjustment, never semantic acceptance or task STOP.
+
+    A nominal 25 cm separation can round slightly below 25 cm in Habitat.
+    Disallow duplicate exposures and compare against actual locked centres.
+    """
+    distance=math.dist(position,goal)
+    if not within_step:
+        return distance<=.065
+    return distance < .25-1e-5 and all(math.dist(position,s)>=.20 for s in locked)
+
+
+def transport_yaw(center,original,actual,prior):
+    """Transport the registered framing angle to a measured camera centre."""
+    a,b=(np.subtract(center,x) for x in (original,actual))
+    if min(np.linalg.norm(a),np.linalg.norm(b))<1e-5:
+        return None
+    prev,now=(math.degrees(math.atan2(q[1],q[0])) for q in (a,b))
+    wanted=turn(prior+turn(now-prev))
+    return dict(from_bearing=prev,actual_bearing=now,continuous=wanted,
+                discrete=turn(30*round(wanted/30)))
+
+
 def steer(yaw, offset):
     error = turn(math.degrees(math.atan2(offset[1],offset[0])) - yaw)
     if abs(error) > 15.001:

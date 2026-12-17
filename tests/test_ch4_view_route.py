@@ -4,6 +4,18 @@ from scripts import ch4_view_route as r
 
 
 class RouteTests(unittest.TestCase):
+    def test_alignment_is_not_same_centre_or_a_full_step(self):
+        self.assertTrue(r.can_align([0.,0.],[.15,0.],[],True))
+        self.assertFalse(r.can_align([0.,0.],[.2499998,0.],[],True))
+        self.assertFalse(r.can_align([0.,0.],[.08,0.],[[.05,0.]],True))
+        self.assertFalse(r.can_align([0.,0.],[.07,0.],[],False))
+
+    def test_bearing_at_realized_position(self):
+        o=[0.,0.]
+        self.assertEqual(r.transport_yaw([1.,0.],o,o,30)['discrete'],30)
+        self.assertEqual(r.transport_yaw([1.,0.],o,[0.,1.],30)['discrete'],0)
+        self.assertIsNone(r.transport_yaw([1.,0.],o,[1.,0.],30))
+
     def setUp(self):
         self.grid = np.zeros((r.N,r.N),bool)
         self.grid[295:306,295:306] = True

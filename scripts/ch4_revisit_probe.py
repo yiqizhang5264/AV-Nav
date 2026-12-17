@@ -14,6 +14,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("root", "run", "output"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument("--within-step",action="store_true")
+    parser.add_argument("--actual-bearing",action="store_true")
     parser.add_argument("--arm",choices=["native","guard","left","lattice","corridor","intent","fixedpath"],required=True)
     args = parser.parse_args()
     deployed = Path("/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b")
@@ -207,10 +209,11 @@ def main():
         return None
     def follow(waypoints,target_yaw,final_goal):
         begin=len(trace)
+        ready=lambda: route.can_align(here()[0],final_goal,locked,args.within_step)
         for i,sub in enumerate(waypoints):
             last=i==len(waypoints)-1
             recent=[]
-            while math.dist(here()[0],sub)>(.065 if last else .13):
+            while not ready() and (last or math.dist(here()[0],sub)>.13):
                 if len(trace)-begin>=40:
                     return 'action_limit'
                 st=here()
@@ -223,8 +226,18 @@ def main():
                 reason=motor(sub,feasible())
                 if reason:
                     return reason
-        if math.dist(here()[0],final_goal)>.065:
+        if not ready():
             return 'endpoint_error'
+        actual=here()[0]
+        rec['prealign']=dict(t=262+len(trace),position=actual,heading=here()[1],
+              intended=route.transport_yaw(center,original,goal,yaw0),
+              realized=route.transport_yaw(center,original,actual,yaw0),
+              distance=math.dist(actual,final_goal),baselines=[math.dist(actual,a) for a in locked])
+        if args.actual_bearing:
+            if rec['prealign']['realized'] is None:
+                return 'yaw_error'
+            target_yaw=rec['prealign']['realized']['discrete']
+        rec['alignment_yaw']=target_yaw
         for i in range(6):
             error=route.turn(target_yaw-here()[1])
             if abs(error)<1:
@@ -300,6 +313,7 @@ def main():
         np.savez_compressed(out/'initial_map.npz',known=known,occupied=obsmap,visited=visited,free=free)
         trials=[]
         accepted=[]
+        locked=[]
         reserved=[np.array(goals[k][0]) for k in order]
         print('anchored',rgb,center,h0,tilt,flush=True)
         for slot in order:
@@ -339,7 +353,7 @@ def main():
                            start_free=bool(free[route.cell(x)]),end_free=bool(free[route.cell(goal)]))
                 fail=follow(waypoints,yaw,goal) if waypoints else 'no_route'
                 at,yaw_at=here()
-                rec.update(failure=fail,error_m=math.dist(at,goal),error_deg=abs(route.turn(yaw_at-yaw)),
+                rec.update(failure=fail,error_m=math.dist(at,goal),error_deg=abs(route.turn(yaw_at-rec.get('alignment_yaw',yaw))),
                            arrival=at,actual_yaw=yaw_at)
                 if not fail:
                     if slot!='L':
@@ -354,7 +368,8 @@ def main():
                         execute(4,'restore')
                     if rec['failure'] is None:
                         accepted.append(name)
-                        reserved.append(goal)
+                        locked.append(at.copy())
+                        reserved.append(at.copy())
                         reached=True
                 rec['end']=262+len(trace)
                 print(slot,attempt,rec['failure'],rec.get('check'),at,yaw_at,flush=True)
