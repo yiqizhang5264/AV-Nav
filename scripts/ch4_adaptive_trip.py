@@ -26,8 +26,12 @@ def main():
     parser.add_argument('--body-mode',choices=['off','shadow','enforce'],default='off')
     parser.add_argument('--station',choices=['A','B','C','ABC','ACB','BAC','BCA','CAB','CBA'])
     parser.add_argument('--exact-ray',action='store_true')
+    parser.add_argument('--probe-offset',action='store_true',
+                        help='Diagnostic only. On the one retry after an empty ray, test the old nearest-view ranking. Never qualifies for a triplet.')
     parser.add_argument('--history-init',action='store_true')
     args = parser.parse_args()
+    if args.probe_offset and not (args.exact_ray and args.body_mode=='enforce' and args.station):
+        parser.error('--probe-offset needs enforced body checks and exact-ray stations')
     if args.body_mode!='off' or args.station or args.exact_ray or args.history_init:
         assert args.station and args.body_mode!='off' and args.map=='floor'
         assert args.method=='fixed' and args.contour_audit
@@ -254,7 +258,7 @@ def main():
         def ready():
             at=here()[0]
             distinct=not args.contour_audit or all(math.dist(at,p)>=.15 for p in invalid)
-            if args.exact_ray and guard.ray_error(g,at,goals[slot]['angle'])['cross_m']>route.CELL:return False
+            if exact and guard.ray_error(g,at,goals[slot]['angle'])['cross_m']>route.CELL:return False
             return distinct and route.can_align(at,goal,locked,True) and real_aim(at)
         for i,sub in enumerate(waypoints):
             recent=[]
@@ -295,7 +299,7 @@ def main():
                 filtered_map=body.route_mask(free,foot(),pos)
                 rec['rejected_cells']=int((free&~filtered_map).sum())
                 free=filtered_map
-            if args.exact_ray:
+            if exact:
                 pool,stat=guard.ray_candidates(g,goals[slot],free,invalid,locked,real_aim)
                 # Diagnose empty intersections independently of the path finder.
                 # Keep the old candidates, action order, gates and retry budget.
@@ -315,7 +319,7 @@ def main():
                 good=bool(aim and abs(route.turn(aim['yaw']-v1['yaw']))<1 and
                      (not args.contour_audit or all(math.dist(pt,p)>=.15 for p in invalid)) and
                      all(math.dist(pt,q)>=.20 for q in locked))
-                if good and args.exact_ray:
+                if good and exact:
                     good=guard.ray_error(g,pt,goals[slot]['angle'])['cross_m']<=route.CELL
                 if good and enforce:
                     good=profile(pt,pt,'terminal')
@@ -466,6 +470,9 @@ def main():
             invalid=[]
             for attempt in range(1,route.ATTEMPTS+1):
                 rec=dict(slot=slot,attempt=attempt,begin=262+len(trace),start=here()[0],ideal=goals[slot])
+                probe=(args.probe_offset and attempt==2 and 'ray_audit' in trials[-1])
+                exact=args.exact_ray and not probe
+                if probe:rec['offset_probe']=True
                 trials.append(rec)
                 wp,goal=choose(feasible(),slot,invalid)
                 fail=follow(wp,goal) if wp else 'no_route'
@@ -498,6 +505,11 @@ def main():
                                 accepted.pop()
                                 locked.pop()
                     if pitch:execute(4,'restore')
+                    if probe and not rec['failure']:
+                        rec['probe_capture']=accepted.pop()
+                        rec['probe_capture']['valid']=False
+                        locked.pop()
+                        rec['failure']='off_ray_diagnostic_only'
                 rec['end']=262+len(trace)
                 print(slot,attempt,rec['failure'],rec.get('check'),rec.get('features'),at,yaw_at,flush=True)
                 if not rec['failure']:break
@@ -524,7 +536,7 @@ def main():
         save('poses.json',pose_records)
         save('trace.json',trace)
         save('pointnav.json',turns)
-        if len(accepted)==3 and all(t['valid'] for t in accepted):
+        if not args.probe_offset and len(accepted)==3 and all(t['valid'] for t in accepted):
             save('review_manifest.json',dict(uid=uid,round_id=out.name,track_id='t262_mask0',views=accepted))
         save('result.json',dict(arm=args.method,map_mode=args.map,controller=args.arm,uid=uid,order=order,seed=0,fork=262,suffix=len(trace),prefix_m=prefix_m,
           duration_s=time.monotonic()-begin,travel_m=sum(e['travel'] for e in trace),collisions=sum(bool(e['collision']) for e in trace),
