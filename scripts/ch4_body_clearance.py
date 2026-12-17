@@ -63,6 +63,7 @@ class DepthAudit:
         self.raw=[]
         self.frames=0
         self.params=dict(open3d=o3d.__version__,resolution_m=p['voxel_size'],weight_threshold=1.,
+                         extract='cpu',fusion=p['device'],
                          sensor=[self.near,self.far],radius_m=self.r,height_m=self.h,
                          forward_m=self.step,stride_vu=[5,4],tsdf_axes=self.episode.tolist())
         self.last=None
@@ -89,9 +90,22 @@ class DepthAudit:
         self.state.update(np.ascontiguousarray(obs['rgb'][:,:,:3]),filtered,ext,
                           float(t[1]-self.base[1]-self.h),res_dict={})
 
+    def close(self):
+        import open3d as o3d
+        import gc
+        self.raw.clear()
+        self.state=None
+        self.last=None
+        gc.collect()
+        o3d.core.cuda.synchronize()
+        o3d.core.cuda.release_cache()
+
     def check(self,a,b,foot):
         if self.last is None:
-            cloud=self.state.world.extract_point_cloud(weight_threshold=1.0)
+            # Extract from a CPU copy so the query never holds the GPU fusion buffers.
+            import open3d as o3d
+            mirror=self.state.world.to(o3d.core.Device('CPU:0'),copy=True)
+            cloud=mirror.extract_point_cloud(weight_threshold=1.0)
             pts=cloud.point.positions.cpu().numpy()
             self.last=(pts@self.episode.T+self.base-self.origin)@self.frame
         center=np.r_[(np.asarray(a)+b)*.5,foot+.5*self.h]

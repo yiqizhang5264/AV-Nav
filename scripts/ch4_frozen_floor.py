@@ -172,6 +172,7 @@ def main():
             print(name,audit['floor_match'],audit['max_xy_m'],audit['blocked_steps'],flush=True)
             if args.body:
                 print([(s['slot'],s['tsdf']['n'],s['raw']['n']) for s in audit['station_checks']],flush=True)
+                body.close()
                 body=None
     finally:
         body=None
