@@ -116,8 +116,8 @@ def band_clear(g,xy,shot,vox):
 
 def shortlist(g,start,free,wanted,vox,locked,invalid):
     # All candidates share a connected component with the actual robot.
-    import cv2
-    _,labels=cv2.connectedComponents(free.astype(np.uint8),connectivity=4)
+    from scipy.ndimage import label as connected
+    labels,_=connected(free)
     label=labels[route.cell(start)]
     if not label:return [],{}
     pts=(np.argwhere(labels==label)-route.O)*route.CELL

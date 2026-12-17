@@ -1,0 +1,371 @@
+"""Conditional triplet navigation. No semantic or legal-view feedback."""
+import argparse
+import gzip
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import ch4_view_route as route
+import ch4_trip_geometry as tg
+from types import SimpleNamespace
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for arg in ("root", "run", "output"):
+        parser.add_argument(arg, type=Path)
+    args = parser.parse_args()
+    args.arm='corridor'
+    deployed = Path("/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b")
+    hist = args.root/"experiments/aa_wave1_20261203_01/arms/ep83_A0/historical_runtime.json"
+    sys.path[:] = [str(deployed), str(args.root/"checkout/beliefmapnav_failure_research/scripts"),
+                   str(args.root/"named_review_20261207/scripts"), *filter(None,json.loads(hist.read_text())["paths"])]
+    import habitat_sim as hs
+    import numpy as np
+    import torch
+    from habitat.sims.habitat_simulator.habitat_simulator import HabitatSimDepthSensor
+    from habitat.tasks.nav.nav import HeadingSensor
+    from habitat.utils.geometry_utils import quaternion_from_coeff, quaternion_rotate_vector
+    from vlfm.policy.utils.pointnav_policy import WrappedPointNavResNetPolicy
+    import probe_action_geometry as geo
+    import probe_habitat_motion as motion
+    import probe_semantic_windows as sem
+    from replay_full_opportunities import check_start,run_config
+    from restore_native_sensor_snapshot import apply
+    from replay_blacklist_pointnav import original_method,PINNED,WEIGHT
+    import quaternion, math, cv2, time, random, subprocess
+    random.seed(0); np.random.seed(0); torch.manual_seed(0); torch.cuda.manual_seed_all(0)
+    torch.backends.cudnn.benchmark=False
+    torch.backends.cudnn.deterministic=True
+
+    uid = "p53SfW6mjZe:42"
+    idx = next(r for r in geo.read_csv(args.root/"data/episode_master_index.csv") if r["episode_uid"] == uid)
+    run, flat, config = run_config(Path(idx["provenance_path"]).with_name("stderr.log"))
+    ep, mesh, _, groups, dsha = geo.episode_geometry(idx,run)
+    views = {v["name"]:v for v in json.loads((args.run/"views/views.json").read_text())}
+    render = json.loads((args.run/"views/render.json").read_text())
+    with gzip.open(args.root/"diagnostics/module_events_02/timeline.jsonl.gz","rt") as f:
+        original = next(r["rows"] for r in map(json.loads,f) if r["episode_uid"]==uid)
+    actions = [r["action"] for r in original]
+    assert len(actions)==500 and all(r["mode"] != "navigate" for r in original[:263])
+    assert hashlib.sha256(bytes(actions)).hexdigest()==render["action_hash"]
+    assert dsha==render["dataset_hash"] and hs.__version__.split("+")[0]=="0.2.5"
+    for f,expected in PINNED.items():
+        assert geo.checksum(deployed/f)==expected, f
+    cfg,_ = motion.create_config(hs,idx,ep,mesh,run,flat)
+    specs,cam,tilt = sem.camera_and_actions(hs,flat)
+    prefix = "habitat.simulator.agents.main_agent.sim_sensors.depth_sensor."
+    dp = {k[len(prefix):]:v for k,v in flat.items() if k.startswith(prefix)}
+    depth = hs.CameraSensorSpec()
+    depth.uuid,depth.sensor_type,depth.sensor_subtype="depth",hs.SensorType.DEPTH,hs.SensorSubType.PINHOLE
+    depth.resolution,depth.position,depth.orientation,depth.hfov=[dp["height"],dp["width"]],dp["position"],dp["orientation"],dp["hfov"]
+    cfg.agents[0].sensor_specifications=specs+[depth]
+    cfg.sim_cfg.create_renderer=cfg.sim_cfg.requires_textures=cfg.sim_cfg.load_semantic_mesh=True
+    cfg.sim_cfg.gpu_device_id=0
+    eng=hs.Simulator(hs.Configuration(cfg.sim_cfg,cfg.agents))
+    agent = eng.get_agent(0)
+    start=quaternion_from_coeff(ep["start_rotation"])
+    dp_sensor=SimpleNamespace(uuid="depth",min_depth_value=dp["min_depth"],max_depth_value=dp["max_depth"],normalize_depth=dp["normalize_depth"])
+    pp="habitat_baselines.rl.policy."
+    weights=deployed/flat[pp+"pointnav_policy_path"]
+    assert geo.checksum(weights)==WEIGHT
+    wrapper=WrappedPointNavResNetPolicy(str(weights))
+    act=original_method(deployed,torch,np)
+    limit=flat["habitat.task.measurements.success.success_distance"]
+
+    def pose():
+        state=agent.get_state()
+        local=quaternion_rotate_vector(start.inverse(),state.position-np.asarray(ep["start_position"],dtype=np.float32))
+        xy=np.array([-local[2],-local[0]],dtype=np.float32)
+        return xy,float(HeadingSensor._quat_to_xy_heading(None,state.rotation.inverse()*start)[0])
+
+    def observe_rgb_hash():
+        obs=eng.get_sensor_observations()
+        return obs, hashlib.sha256(obs["rgb"][:,:,:3].tobytes()).hexdigest()
+
+    out=args.output
+    out.mkdir(exist_ok=False,parents=True)
+    v=views['history_262']
+    origin=np.array(v['world_position'])
+    basis=quaternion.as_rotation_matrix(np.quaternion(*v['camera_wxyz']))
+    axis=np.column_stack([-basis[:,2],-basis[:,0]])
+    rel=lambda xyz: (np.array(xyz)-origin)@axis
+    def save(name,x):
+        with (out/name).open("x") as f:
+            json.dump(x,f,indent=2,allow_nan=False,default=lambda z:z.tolist())
+    def here():
+        st=agent.get_state()
+        vec=axis.T@(-quaternion.as_rotation_matrix(st.rotation)[:,2])
+        return rel(st.position),math.degrees(math.atan2(vec[1],vec[0]))
+    f=320/math.tan(math.radians(dp['hfov']/2))
+    yy,xx=np.indices((480,640))
+    grid=np.stack([(xx+.5-320)/f,(240-yy-.5)/f,-np.ones_like(xx)],axis=2).astype(np.float32)
+    obsmap=np.zeros((route.N,route.N),np.uint8)
+    visited=np.zeros_like(obsmap)
+    known=np.zeros_like(obsmap)
+    banned=np.zeros_like(obsmap)
+    def camera():
+        cam=agent.get_state().sensor_states['rgb']
+        return cam.position.astype(float),quaternion.as_rotation_matrix(cam.rotation)
+    def integrate(obs):
+        # Project observed depth on the current floor. Mark free projected
+        # rays up to the first observed surface, and separately inflate hits.
+        t,R=camera()
+        if abs(t[1]-origin[1]-.88)>.12:
+            return
+        xyz=rel(t)
+        depth=obs['depth'][::5,::4]
+        dirs=grid[::5,::4]@R.T
+        hit=dirs*np.minimum(depth,5.)[...,None]
+        height=t[1]-origin[1]+hit[...,1]
+        mask=np.isfinite(depth)&(depth>=.5)
+        selected=mask&(depth<5.)&(height>=.5)&(height<=.88)
+        blocked=np.rint((xyz+hit[selected]@axis)/route.CELL).astype(int)+route.O
+        ok=((blocked>=0)&(blocked<route.N)).all(axis=1)
+        obsmap[tuple(blocked[ok].T)]=1
+        # One observed ray per sampled column, near horizontal when possible.
+        center=np.abs(dirs[...,1])+np.where(mask,0,5)
+        cols=np.arange(depth.shape[1])
+        rows0=center.argmin(axis=0)
+        pixels=hit[rows0,cols][mask[rows0,cols]]
+        for e in np.rint((xyz+pixels@axis)/route.CELL).astype(int)+route.O:
+            cv2.line(known,route.cell(xyz)[::-1],tuple(e[::-1]),1,1)
+        cv2.circle(visited,route.cell(xyz)[::-1],3,1,-1)
+    def feasible():
+        kernel=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9))
+        obstacles=cv2.dilate(obsmap,kernel)
+        # Previously traversed body centres have direct evidence of occupancy-free space.
+        return (((known>0)&(obstacles==0))|((visited>0)&(obsmap==0)))&(banned==0)
+    def checks(obs):
+        depth=obs['depth']
+        t,R=camera()
+        h=t[1]-origin[1]+depth*(grid@R[1,:])
+        side=[]
+        for edge in [xx<32,xx>=608]:
+            zlimit=.6/np.maximum(abs(grid[...,0]),1e-5)
+            unknown=(~np.isfinite(depth))|(depth<.5)
+            intruder=(depth<zlimit)&(abs(h)>.05)&(~unknown)
+            side.append(dict(near=int((edge&intruder).sum()),unknown=int((edge&unknown).sum())))
+        xyz=(surface-t)@R
+        z=-xyz[:,2]
+        u=np.floor(f*xyz[:,0]/z+320).astype(int)
+        v0=np.floor(-f*xyz[:,1]/z+240).astype(int)
+        inside=(z>=.5)&(z<=5.)&(u>=0)&(u<640)&(v0>=0)&(v0<480)
+        supported=np.abs(depth[v0[inside],u[inside]]-z[inside])<=.08
+        return dict(sides=side,partial_cloud_in_frame=float(inside.mean()),
+                    partial_surface_support=float(supported.sum()/len(z)),
+                    provisional=bool(not any(m['near']+m['unknown'] for m in side) and
+                                     inside.all() and supported.sum()>=len(z)*.25))
+    pose_records=[]
+    def capture(name,obs):
+        cam=agent.get_state().sensor_states['rgb']
+        record=dict(name=name,position=cam.position,rotation=list(sem.q_wxyz(cam.rotation)),
+                    rgb_sha256=hashlib.sha256(obs['rgb'][:,:,:3].tobytes()).hexdigest(),
+                    depth_sha256=hashlib.sha256(obs['depth'].tobytes()).hexdigest())
+        pose_records.append(record)
+        assert cv2.imwrite(str(out/(name+'.png')),obs['rgb'][:,:,:3][:,:,::-1])
+        np.savez_compressed(out/(name+'.npz'),depth=obs["depth"],labels=obs["semantic"])
+        return record
+    obs=None
+    trace=[]
+    turns=[]
+    def execute(a,mode,**kw):
+        nonlocal obs
+        if len(trace)>=238:
+            raise RuntimeError("suffix budget")
+        before=agent.get_state().position.copy()
+        collision=bool(agent.act(a)) if a in (1,2,3) else apply(agent,a,tilt)
+        obs=eng.get_sensor_observations()
+        integrate(obs)
+        x,yaw=here()
+        row=dict(t=262+len(trace),slot=slot,attempt=attempt,mode=mode,action=a,collision=collision,
+                 travel=float(np.linalg.norm(agent.get_state().position-before)),position=x,yaw=yaw,**kw)
+        trace.append(row)
+        if collision:
+            # Do not declare all neighbours blocked when only one advance failed.
+            step=.25*np.array([math.cos(math.radians(yaw)),math.sin(math.radians(yaw))])
+            banned[route.cell(rel(before)+step)]=1
+        return row
+    def motor(tgt,grid_ok):
+        xy,h=pose()
+        x,yaw=here()
+        delta=tgt-x
+        target=xy+np.array([[np.cos(h0),-np.sin(h0)],[np.sin(h0),np.cos(h0)]])@delta
+        depth=HabitatSimDepthSensor.get_observation(dp_sensor,{"depth":obs["depth"]})
+        state._num_steps=262+len(trace)
+        state._observations_cache=dict(robot_xy=xy,robot_heading=h,nav_depth=torch.from_numpy(depth[None]).cuda())
+        with torch.inference_mode():
+            action=int(act(state,target,stop=False).item())
+        a=route.endpoint_action(action,yaw,delta,grid_ok,x,args.arm!='native',args.arm=='corridor')
+        turns.append(dict(t=state._num_steps,slot=slot,attempt=attempt,raw=action,chosen=a,subgoal=tgt,
+                          rho=float(np.linalg.norm(delta)),rho_theta=state._policy_info['rho_theta']))
+        if a is None or a==0:
+            return 'unsafe_forward' if a is None else 'policy_stop'
+        row=execute(a,'pointnav' if action==a else 'guard',raw=action,subgoal=tgt)
+        if row['collision']:
+            return 'collision'
+        return None
+    def real_aim(x):
+        valid=tg.aims(g,x)
+        near=vox[(abs(vox[:,0]-x[0])<1.3)&(abs(vox[:,1]-x[1])<1.3)]
+        return next((s for s in valid if tg.band_clear(g,x,s,near)),None)
+    def follow(waypoints,goal):
+        begin=len(trace)
+        def ready():
+            at=here()[0]
+            return route.can_align(at,goal,locked,True) and real_aim(at)
+        for i,sub in enumerate(waypoints):
+            recent=[]
+            while not ready() and math.dist(here()[0],sub)>.11:
+                if len(trace)-begin>=40:return 'action_limit'
+                st=here()
+                key=(route.cell(st[0]),round(st[1]/30)%12)
+                if recent.count(key)>=2:return 'cycle'
+                recent.append(key)
+                reason=motor(sub,feasible())
+                if reason:return reason
+        shot=ready()
+        if not shot:return 'endpoint_error'
+        rec['aim']=shot
+        for i in range(6):
+            error=route.turn(shot['yaw']-here()[1])
+            if abs(error)<1:break
+            execute(2 if error>0 else 3,'align')
+        return None if abs(route.turn(shot['yaw']-here()[1]))<1 else 'yaw_error'
+    def choose(free,slot,invalid):
+        pos,yaw=here()
+        pool,stat=tg.shortlist(g,pos,free,goals[slot],vox,locked,invalid)
+        rec['screen']=stat
+        rec['unreachable']=[]
+        for v1 in pool:
+            x=v1['xy']
+            chain=route.search(free,route.cell(pos),route.cell(x))
+            if not chain:continue
+            wp,cost,nodes=route.lattice(free,pos,yaw,x,v1['yaw'])
+            endpoint=wp[-1] if wp else None
+            if not wp or not real_aim(endpoint) or any(math.dist(endpoint,q)<.20 for q in locked):
+                rec['unreachable'].append(dict(xy=x,nodes=nodes,endpoint=endpoint))
+                continue
+            rec.update(station=v1,waypoints=wp,astar=chain,planned_actions=cost,nodes=nodes)
+            return wp,x
+        return [],None
+    def visible_features(obs):
+        # Depth reprojection support in two separate height bands of the original instance.
+        t,R=camera()
+        xyz=(surface-t)@R
+        z=-xyz[:,2]
+        u=np.floor(f*xyz[:,0]/z+320).astype(int)
+        v0=np.floor(-f*xyz[:,1]/z+240).astype(int)
+        h=surface[:,1]-origin[1]
+        valid=(z>=.5)&(z<=5.)&(u>=0)&(u<640)&(v0>=0)&(v0<480)
+        support=valid.copy()
+        support[valid]&=abs(obs["depth"][v0[valid],u[valid]]-z[valid])<=.08
+        masks=[abs(h-g['seat'])<=.065,h>=g['seat']+.10]
+        return [dict(n=int(b.sum()),support=float(support[b].mean()) if b.any() else 0) for b in masks]
+    begin=time.monotonic()
+    try:
+        assert max(check_start(eng,ep))<1e-5
+        prefix_m=0.
+        for action in actions[:262]:
+            integrate(eng.get_sensor_observations())
+            before=agent.get_state().position.copy()
+            apply(agent,action,tilt)
+            prefix_m+=float(np.linalg.norm(agent.get_state().position-before))
+        obs,rgb=observe_rgb_hash()
+        assert rgb==v["rgb_sha256"]
+        assert hashlib.sha256(obs['depth'].tobytes()).hexdigest()==v["depth_sha256"]
+        assert np.linalg.norm(here()[0])<1e-5 and abs(here()[1])<1e-3
+        assert tilt[5]==-30 and tilt[4]==30
+        integrate(obs)
+        maskfile=args.run/'perception/history_262_yolov7_0_mask.png'
+        mask=(cv2.imread(str(maskfile),0)>0)&(obs['depth']>=.5)&(obs['depth']<=5)
+        t,R=camera()
+        surface=t+(grid[mask]*obs['depth'][mask,None])@R.T
+        assert len(surface)>20
+        center=rel(np.median(surface,axis=0))
+        xy0,h0=pose()
+        wrapper.reset()
+        state=SimpleNamespace(_pointnav_policy=wrapper,_depth_image_shape=tuple(flat[pp+"depth_image_shape"]),
+              _pointnav_stop_radius=flat[pp+"pointnav_stop_radius"],_policy_info={},_stop_action=torch.tensor([[0]],device="cuda"),
+              _last_goal=xy0+np.array([10.,0.]))
+        pre=out.parent/'prefix01'
+        assert json.loads((pre/'manifest.json').read_bytes())['t262_rgb']==rgb
+        archive=np.load(pre/'prefix.npz')
+        assert (archive['free']==feasible()).all()
+        g,vox=tg.infer(out.parent/'prior01',archive)
+        assert geo.checksum(maskfile)==g['prior']['mask_sha256']
+        save('geometry.json',g)
+        local=rel(surface)-g['center']
+        L,D,H=g['size']
+        filtered=(abs(local@g['tangent'])<L/2)&(abs(local@g['front'])<D/2+.06)&(abs(surface[:,1]-origin[1]-H/2)<H/2)
+        surface=surface[filtered]
+        assert len(surface)>=.75*mask.sum()
+        goals=tg.ideal(g)
+        locked=[]
+        trials=[]
+        accepted=[]
+        free=feasible()
+        provisional={}
+        for slot,wanted in goals.items():
+            pool,st=tg.shortlist(g,here()[0],free,wanted,vox,[p['xy'] for p in provisional.values()],[])
+            if pool:provisional[slot]=pool[0]
+        if len(provisional)==3:
+            order,costs=tg.order_triplet(g,free,provisional,here()[0])
+        else:
+            order,costs='',{}
+        save('plan.json',dict(ideal=goals,stations=provisional,order=order,path_costs=costs,
+                              n_support=len(surface),mask_pixels=int(mask.sum())))
+        print('order',order,costs,flush=True)
+        for slot in order:
+            invalid=[]
+            for attempt in range(1,route.ATTEMPTS+1):
+                rec=dict(slot=slot,attempt=attempt,begin=262+len(trace),start=here()[0],ideal=goals[slot])
+                trials.append(rec)
+                wp,goal=choose(feasible(),slot,invalid)
+                fail=follow(wp,goal) if wp else 'no_route'
+                at,yaw_at=here()
+                rec.update(failure=fail,error_m=math.dist(at,goal) if goal is not None else None,
+                           arrival=at,actual_yaw=yaw_at,range_angle=tg.polar(g,at))
+                if not fail:
+                    pitch=rec['aim']['pitch']
+                    if pitch:execute(5,'tilt')
+                    name=slot+str(attempt)
+                    rec['frame_t']=262+len(trace)
+                    rec['frame']=capture(name,obs)
+                    rec['check']=checks(obs)
+                    rec['features']=visible_features(obs)
+                    final=tg.frame(g,at,yaw_at,pitch)
+                    if not (final and rec['check']['provisional'] and min(f1['support'] for f1 in rec['features'])>=.2):
+                        rec['failure']='view_gate'
+                    else:
+                        accepted.append(dict(name=name,pose=[*at,yaw_at,pitch],bbox=final['bbox'],t=rec['frame_t'],
+                            rgb_sha256=rec['frame']['rgb_sha256'],valid=True))
+                        locked.append(at.copy())
+                    if pitch:execute(4,'restore')
+                rec['end']=262+len(trace)
+                print(slot,attempt,rec['failure'],rec.get('check'),rec.get('features'),at,yaw_at,flush=True)
+                if not rec['failure']:break
+                if goal is not None:invalid.append(goal)
+                if 'frame_t' in rec:invalid.append(at)
+            if rec['failure']:break
+        save('poses.json',pose_records)
+        save('trace.json',trace)
+        save('pointnav.json',turns)
+        if len(accepted)==3:
+            save('review_manifest.json',dict(uid=uid,round_id=out.name,track_id='t262_mask0',views=accepted))
+        save('result.json',dict(arm=args.arm,uid=uid,order=order,seed=0,fork=262,suffix=len(trace),prefix_m=prefix_m,
+          duration_s=time.monotonic()-begin,travel_m=sum(e['travel'] for e in trace),collisions=sum(bool(e['collision']) for e in trace),
+          accepted_provisional=accepted,trials=trials,calls=len(turns),guarded=sum(e['mode']=='guard' for e in trace),
+          dataset_sha256=dsha,config=config,actions_sha256=render["action_hash"],t262_rgb=rgb,t262_depth=v["depth_sha256"],
+          hfov=dp["hfov"],tilt=tilt,initial_goal_offsets=goals,source=geo.checksum(Path(__file__)),
+          planner=geo.checksum(Path(route.__file__)),mask=geo.checksum(maskfile),hardware=torch.cuda.get_device_name(),
+          versions=[hs.__version__,torch.__version__,np.__version__],gpu=os.getenv("CUDA_VISIBLE_DEVICES"),
+          policy=PINNED,weight=WEIGHT,commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
+          argv=sys.argv,scope="Replay to t262, conditional RGB-D triplet navigation. No ground truth feedback, joint review and terminal branch separate."))
+    finally:
+        eng.close()
+
+
+if __name__=="__main__":
+    main()
