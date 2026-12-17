@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--method',choices=['fixed','dynamic','filtered'],required=True)
     parser.add_argument('--prior',type=Path,required=True)
     parser.add_argument('--map',choices=['floor','scan'],required=True)
+    parser.add_argument('--cycle-guard',action='store_true')
     args = parser.parse_args()
     args.arm='corridor'
     args.terminal_constraint=True
@@ -192,7 +193,7 @@ def main():
             step=.25*np.array([math.cos(math.radians(yaw)),math.sin(math.radians(yaw))])
             banned[route.cell(rel(before)+step)]=1
         return row
-    def motor(tgt,grid_ok):
+    def motor(tgt,grid_ok,tracking=False):
         xy,h=pose()
         x,yaw=here()
         delta=tgt-x
@@ -203,8 +204,10 @@ def main():
         with torch.inference_mode():
             action=int(act(state,target,stop=False).item())
         a=route.endpoint_action(action,yaw,delta,grid_ok,x,args.arm!='native',args.arm=='corridor')
+        if tracking:
+            a=route.tracked_action(yaw,delta,grid_ok,x)
         turns.append(dict(t=state._num_steps,slot=slot,attempt=attempt,raw=action,chosen=a,subgoal=tgt,
-                          rho=float(np.linalg.norm(delta)),rho_theta=state._policy_info['rho_theta']))
+                          rho=float(np.linalg.norm(delta)),rho_theta=state._policy_info['rho_theta'],tracking=tracking))
         if a is None or a==0:
             return 'unsafe_forward' if a is None else 'policy_stop'
         row=execute(a,'pointnav' if action==a else 'guard',raw=action,subgoal=tgt)
@@ -222,13 +225,15 @@ def main():
             return route.can_align(at,goal,locked,True) and real_aim(at)
         for i,sub in enumerate(waypoints):
             recent=[]
+            tracking=False
             while not ready() and math.dist(here()[0],sub)>.11:
                 if len(trace)-begin>=40:return 'action_limit'
                 st=here()
                 key=(route.cell(st[0]),round(st[1]/30)%12)
-                if recent.count(key)>=2:return 'cycle'
+                if args.cycle_guard and key in recent:tracking=True
+                if recent.count(key)>=3 or (not args.cycle_guard and recent.count(key)>=2):return 'cycle'
                 recent.append(key)
-                reason=motor(sub,feasible())
+                reason=motor(sub,feasible(),tracking)
                 if reason:return reason
         shot=ready()
         if not shot:return 'endpoint_error'
@@ -436,6 +441,7 @@ def main():
           update_source=geo.checksum(Path(ag.__file__)),prior_sha=geo.checksum(args.prior/'geometry.json'),
           sam_sha=ag.SAM_SHA if args.method=='filtered' else None,
           free_sha=hashlib.sha256(initial_free.tobytes()).hexdigest(),recheck=validate,
+          cycle_guard=args.cycle_guard,tracking_steps=sum(int(t['tracking']) for t in turns),
           argv=sys.argv,scope="Replay to t262, conditional RGB-D triplet navigation. No ground truth feedback, joint review and terminal branch separate."))
     finally:
         eng.close()

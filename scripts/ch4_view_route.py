@@ -121,6 +121,15 @@ def steer(yaw, offset):
     return 1
 
 
+def tracked_action(yaw, offset, grid, xy):
+    """After revisiting a pose on one segment, track its next safe native step."""
+    a=steer(yaw,offset)
+    if a!=1:return a
+    t=math.radians(yaw)
+    end=np.asarray(xy)+.25*np.array([math.cos(t),math.sin(t)])
+    return 1 if clear(grid,xy,end) else None
+
+
 def endpoint_action(proposed, yaw, offset, grid, xy, guarded, corridor=False):
     """Use the closest executable heading for short precision segments.
     Veto a forward action outside known free cells in both arms."""

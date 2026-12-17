@@ -5,6 +5,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 import ch4_adaptive_geometry as ag
 
 class AdaptiveTests(unittest.TestCase):
+    def test_cycle_guard(self):
+        import ch4_view_route as route
+        free=np.ones((601,601),bool)
+        p=np.zeros(2)
+        self.assertEqual(route.tracked_action(-150,[-1.,0],free,p),3)
+        self.assertEqual(route.tracked_action(180,[-1.,0],free,p),1)
+        free[route.cell([-.15,0])]=False
+        self.assertIsNone(route.tracked_action(180,[-1.,0],free,p))
     def setUp(self):
         self.g=dict(anchor=.5,front=np.array([0.,1.]),tangent=np.array([1.,0.]),
             size=[2.,1.,1.],prior={'intervals':[[1.5,2.,2.5]]},near=.5,seat=.5,observed_span=.6)
