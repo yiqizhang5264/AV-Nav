@@ -158,7 +158,8 @@ def main():
                             grid2d=info['0.5']['step_clear'],xy=proposed.tolist(),foot=foot,**profile))
                     if row['collision'] or (not args.body and not info['0.2']['step_clear']):
                         audit['events'][row['t']]=dict(collision=row['collision'],slot=row['slot'],cells=info)
-                    if not row['collision'] and not info['0.2']['step_clear']:audit['blocked_steps'].append(row['t'])
+                    if not args.body and not row['collision'] and not info['0.2']['step_clear']:
+                        audit['blocked_steps'].append(row['t'])
                 a=row['action']
                 collided=bool(agent.act(a)) if a in (1,2,3) else apply(agent,a,tilt)
                 # The camera-only tilt helper returns None. Keep that distinct from False.
@@ -173,6 +174,7 @@ def main():
                 print([(s['slot'],s['tsdf']['n'],s['raw']['n']) for s in audit['station_checks']],flush=True)
                 body=None
     finally:
+        body=None
         eng.close()
     with args.output.open('x') as fout:json.dump(results,fout,indent=2,allow_nan=False)
 
