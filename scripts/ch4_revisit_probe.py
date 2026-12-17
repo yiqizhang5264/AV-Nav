@@ -14,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("root", "run", "output"):
         parser.add_argument(arg, type=Path)
-    parser.add_argument("--arm",choices=["native","guard","left","lattice","corridor"],required=True)
+    parser.add_argument("--arm",choices=["native","guard","left","lattice","corridor","intent"],required=True)
     args = parser.parse_args()
     deployed = Path("/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b")
     hist = args.root/"experiments/aa_wave1_20261203_01/arms/ep83_A0/historical_runtime.json"
@@ -247,6 +247,13 @@ def main():
             x=route.metric(c)
             direction=center-x
             yaw0=round(math.degrees(math.atan2(direction[1],direction[0]))/30)*30
+            if args.arm=='intent':
+                # Carry the planned viewing offset through a change of camera
+                # position. Quantize the bearing change, not the absolute bearing
+                # of the visible (possibly partial) surface.
+                old=center-original
+                delta=route.turn(math.degrees(math.atan2(direction[1],direction[0])-math.atan2(old[1],old[0])))
+                yaw0=yaw+round(delta/30)*30
             if slot!='L':
                 # Reject replacements truncating even the known part of the object.
                 co,si=math.cos(math.radians(yaw0)),math.sin(math.radians(yaw0))
@@ -319,7 +326,7 @@ def main():
                         rec['retry']='detour'
                 cells=route.search(free,route.cell(x),route.cell(goal))
                 waypoints=route.simplify(free,x,cells,goal) if cells else []
-                if args.arm in ('lattice','corridor') and cells:
+                if args.arm in ('lattice','corridor','intent') and cells:
                     waypoints,rec['motor_cost'],rec['nodes']=route.lattice(free,x,y,goal,yaw)
                 rec.update(goal=goal,yaw=yaw,astar_cells=cells,waypoints=waypoints,
                            start_free=bool(free[route.cell(x)]),end_free=bool(free[route.cell(goal)]))
