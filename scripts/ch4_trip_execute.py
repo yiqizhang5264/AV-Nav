@@ -15,6 +15,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("root", "run", "output"):
         parser.add_argument(arg, type=Path)
+    parser.add_argument('--terminal-constraint',action='store_true')
     args = parser.parse_args()
     args.arm='corridor'
     deployed = Path("/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b")
@@ -242,7 +243,15 @@ def main():
             x=v1['xy']
             chain=route.search(free,route.cell(pos),route.cell(x))
             if not chain:continue
-            wp,cost,nodes=route.lattice(free,pos,yaw,x,v1['yaw'])
+            def terminal(pt):
+                aim=real_aim(pt)
+                good=bool(aim and abs(route.turn(aim['yaw']-v1['yaw']))<1 and
+                     all(math.dist(pt,q)>=.20 for q in locked))
+                if not good:
+                    rec.setdefault('filtered_endpoints',[]).append(pt)
+                return good
+            wp,cost,nodes=route.lattice(free,pos,yaw,x,v1['yaw'],
+                                      terminal=terminal if args.terminal_constraint else None)
             endpoint=wp[-1] if wp else None
             if not wp or not real_aim(endpoint) or any(math.dist(endpoint,q)<.20 for q in locked):
                 rec['unreachable'].append(dict(xy=x,nodes=nodes,endpoint=endpoint))

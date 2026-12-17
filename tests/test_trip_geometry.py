@@ -19,3 +19,8 @@ class GeometryTests(unittest.TestCase):
         p=np.array([2.,0.])
         self.assertFalse(g.band_clear(self.d,p,dict(yaw=180,pitch=0),np.array([[1.35,.51,.85]])))
         self.assertTrue(g.band_clear(self.d,p,dict(yaw=180,pitch=0),np.array([[1.35,.01,.85]])))
+    def test_endpoint_is_feasible(self):
+        free=np.ones((601,601),bool)
+        wp,_,_=g.route.lattice(free,np.zeros(2),0,np.array([.125,0]),0,
+                              tolerance=.15,terminal=lambda p:p[0]>.20)
+        self.assertAlmostEqual(wp[-1][0],.25)

@@ -144,7 +144,7 @@ def endpoint_action(proposed, yaw, offset, grid, xy, guarded, corridor=False):
     return None if unsafe else proposed
 
 
-def lattice(grid, start, yaw, goal, face, tolerance=.065, max_nodes=18000):
+def lattice(grid, start, yaw, goal, face, tolerance=.065, max_nodes=18000, terminal=None):
     """A* on native 25 cm / 30 degree controls. No pathfinder calls.
 
     Return turning points for PointNav, not actions to play back.
@@ -168,7 +168,7 @@ def lattice(grid, start, yaw, goal, face, tolerance=.065, max_nodes=18000):
         _,cost,s=heapq.heappop(q)
         if cost!=dist.get(s):
             continue
-        if heuristic(s)==0:
+        if heuristic(s)==0 and (terminal is None or terminal(np.asarray(s[:2]))):
             pts=[]
             last=None
             while parent[s] is not None:
@@ -177,7 +177,7 @@ def lattice(grid, start, yaw, goal, face, tolerance=.065, max_nodes=18000):
                     pts.append(np.array(s[:2]))
                     last=s[2]
                 s=old
-            return pts[::-1] or [np.array(goal)],cost,len(parent)
+            return pts[::-1] or [np.array(start[:2]) if terminal else np.array(goal)],cost,len(parent)
         h=s[2]
         options=[state(s,h+1), state(s,h-1)]
         r=math.radians(30*h)
