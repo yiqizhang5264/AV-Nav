@@ -114,3 +114,53 @@ def endpoint_action(proposed, yaw, offset, grid, xy, guarded):
                 return proposed
         return precise
     return None if unsafe else proposed
+
+
+def lattice(grid, start, yaw, goal, face, tolerance=.065, max_nodes=18000):
+    """A* on native 25 cm / 30 degree controls. No pathfinder calls.
+
+    Return turning points for PointNav, not actions to play back.
+    Cost: total control steps including final alignment. Lower bound:
+    minimum forward count plus minimum net turn count.
+    """
+    def state(p,h):
+        return round(float(p[0]),6),round(float(p[1]),6),int(h)%12
+
+    def heuristic(s):
+        required = max(0., math.dist(s[:2],goal)-tolerance)
+        turns = abs(turn(s[2]*30-face))/30.
+        return math.ceil(required/.250002)+round(turns)
+
+    start=state(start,round(yaw/30))
+    dist={start:0}
+    parent={start:None}
+    q=[(heuristic(start),0,start)]
+    checks={}
+    while q and len(parent)<=max_nodes:
+        _,cost,s=heapq.heappop(q)
+        if cost!=dist.get(s):
+            continue
+        if heuristic(s)==0:
+            pts=[]
+            last=None
+            while parent[s] is not None:
+                old=parent[s]
+                if s[2]==old[2] and last!=s[2]:
+                    pts.append(np.array(s[:2]))
+                    last=s[2]
+                s=old
+            return pts[::-1] or [np.array(goal)],cost,len(parent)
+        h=s[2]
+        options=[state(s,h+1), state(s,h-1)]
+        r=math.radians(30*h)
+        fwd=state((s[0]+.25*math.cos(r),s[1]+.25*math.sin(r)),h)
+        if s not in checks:
+            checks[s]=clear(grid,s[:2],fwd[:2])
+        if checks[s]:
+            options.append(fwd)
+        for u in options:
+            if cost+1<dist.get(u,math.inf):
+                parent[u]=s
+                dist[u]=cost+1
+                heapq.heappush(q,(cost+1+heuristic(u),cost+1,u))
+    return [],None,len(parent)

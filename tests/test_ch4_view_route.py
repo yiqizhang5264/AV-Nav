@@ -34,3 +34,13 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(r.endpoint_action(*args,True),1)
         self.grid[302,300]=False
         self.assertIsNone(r.endpoint_action(*args,True))
+
+    def test_lattice_reachable_and_unreachable(self):
+        g=np.zeros_like(self.grid)
+        g[270:331,270:331]=True
+        p,cost,_=r.lattice(g,[0.,0.],0,[.5,.25],90)
+        self.assertAlmostEqual(np.linalg.norm(p[-1]-[.5,.25]),0)
+        self.assertEqual(cost,6)
+        g[:]=False
+        g[300,300]=True
+        self.assertEqual(r.lattice(g,[0.,0.],0,[.5,0.],0)[0],[])

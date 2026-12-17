@@ -14,7 +14,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("root", "run", "output"):
         parser.add_argument(arg, type=Path)
-    parser.add_argument("--arm",choices=["native","guard","left"],required=True)
+    parser.add_argument("--arm",choices=["native","guard","left","lattice"],required=True)
     args = parser.parse_args()
     deployed = Path("/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b")
     hist = args.root/"experiments/aa_wave1_20261203_01/arms/ep83_A0/historical_runtime.json"
@@ -205,7 +205,7 @@ def main():
         if row['collision']:
             return 'collision'
         return None
-    def follow(waypoints,target_yaw):
+    def follow(waypoints,target_yaw,final_goal):
         begin=len(trace)
         for i,sub in enumerate(waypoints):
             last=i==len(waypoints)-1
@@ -218,9 +218,13 @@ def main():
                 if recent.count(key)>=2:
                     return 'cycle'
                 recent.append(key)
+                # Each straight segment has a planned entry orientation. An erroneous
+                # move at a bend can make the terminal pose unreachable at this step size.
                 reason=motor(sub,feasible())
                 if reason:
                     return reason
+        if math.dist(here()[0],final_goal)>.065:
+            return 'endpoint_error'
         for i in range(6):
             error=route.turn(target_yaw-here()[1])
             if abs(error)<1:
@@ -304,7 +308,7 @@ def main():
                 goal,yaw=original,yaw0
                 if attempt==2:
                     last=trials[-2]
-                    if last['failure'] in ('no_route','view_gate','yaw_error','policy_stop','cycle','unsafe_forward','action_limit') or not route.search(free,route.cell(x),route.cell(goal)):
+                    if last['failure'] in ('no_route','view_gate','yaw_error','policy_stop','cycle','unsafe_forward','action_limit','endpoint_error') or not route.search(free,route.cell(x),route.cell(goal)):
                         candidate=alt(original,yaw0,free)
                         if candidate is None:
                             rec.update(failure='no_replacement')
@@ -315,9 +319,11 @@ def main():
                         rec['retry']='detour'
                 cells=route.search(free,route.cell(x),route.cell(goal))
                 waypoints=route.simplify(free,x,cells,goal) if cells else []
+                if args.arm=='lattice' and cells:
+                    waypoints,rec['motor_cost'],rec['nodes']=route.lattice(free,x,y,goal,yaw)
                 rec.update(goal=goal,yaw=yaw,astar_cells=cells,waypoints=waypoints,
                            start_free=bool(free[route.cell(x)]),end_free=bool(free[route.cell(goal)]))
-                fail=follow(waypoints,yaw) if waypoints else 'no_route'
+                fail=follow(waypoints,yaw,goal) if waypoints else 'no_route'
                 at,yaw_at=here()
                 rec.update(failure=fail,error_m=math.dist(at,goal),error_deg=abs(route.turn(yaw_at-yaw)),
                            arrival=at,actual_yaw=yaw_at)
