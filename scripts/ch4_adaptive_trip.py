@@ -23,7 +23,18 @@ def main():
     parser.add_argument('--actual-arrival',action='store_true')
     parser.add_argument('--contour-audit',action='store_true')
     parser.add_argument('--first-choice',choices=['path','geometry','frontal'],default='path')
+    parser.add_argument('--body-mode',choices=['off','shadow','enforce'],default='off')
+    parser.add_argument('--station',choices=list('ABC'))
+    parser.add_argument('--exact-ray',action='store_true')
+    parser.add_argument('--history-init',action='store_true')
     args = parser.parse_args()
+    if args.body_mode!='off' or args.station or args.exact_ray or args.history_init:
+        assert args.station and args.body_mode!='off' and args.map=='floor'
+        assert args.method=='fixed' and args.contour_audit
+        import ch4_stand_guard as guard
+    body=None
+    enforce=args.body_mode=='enforce'
+    safety=[]
     args.arm='corridor'
     args.terminal_constraint=True
     deployed = Path("/home/zyq/BeliefMapNav-repro/c9800d0-gpu0-vqa-v2-fa7d56b")
@@ -121,6 +132,7 @@ def main():
         # Project observed depth on the current floor. Mark free projected
         # rays up to the first observed surface, and separately inflate hits.
         t,R=camera()
+        if body is not None:body.observe(obs,t,R,grid)
         if abs(t[1]-origin[1]-.88)>.12:
             return
         xyz=rel(t)
@@ -200,6 +212,12 @@ def main():
             step=.25*np.array([math.cos(math.radians(yaw)),math.sin(math.radians(yaw))])
             banned[route.cell(rel(before)+step)]=1
         return row
+    def foot():
+        return float(agent.get_state().position[1]-origin[1])
+    def profile(x,goal,kind):
+        result=body.assess(x,goal,foot())
+        safety.append(dict(t=262+len(trace),kind=kind,slot=slot,attempt=attempt,start=x,xy=goal,**result))
+        return result['allow'] or not enforce
     def motor(tgt,grid_ok,tracking=False):
         xy,h=pose()
         x,yaw=here()
@@ -217,6 +235,12 @@ def main():
                           rho=float(np.linalg.norm(delta)),rho_theta=state._policy_info['rho_theta'],tracking=tracking))
         if a is None or a==0:
             return 'unsafe_forward' if a is None else 'policy_stop'
+        if body is not None and a==1:
+            dest=body.step_goal(agent,x)
+            if not profile(x,dest,'advance'):
+                banned[route.cell(dest)]=1
+                turns[-1]['veto']=True
+                return 'body_step' if safety[-1]['hit'] else 'unknown_step'
         row=execute(a,'pointnav' if action==a else 'guard',raw=action,subgoal=tgt)
         if row['collision']:
             return 'collision'
@@ -230,6 +254,7 @@ def main():
         def ready():
             at=here()[0]
             distinct=not args.contour_audit or all(math.dist(at,p)>=.15 for p in invalid)
+            if args.exact_ray and guard.ray_error(g,at,goals[slot]['angle'])['cross_m']>route.CELL:return False
             return distinct and route.can_align(at,goal,locked,True) and real_aim(at)
         for i,sub in enumerate(waypoints):
             recent=[]
@@ -248,6 +273,7 @@ def main():
                 if reason:return reason
         shot=ready()
         if not shot:return 'endpoint_error'
+        if body is not None and not profile(here()[0],here()[0],'arrive'):return 'body_arrival'
         rec['aim']=shot
         for i in range(6):
             error=route.turn(shot['yaw']-here()[1])
@@ -257,10 +283,27 @@ def main():
     def choose(free,slot,invalid):
         pos,yaw=here()
         pool,stat=tg.shortlist(g,pos,free,goals[slot],vox,locked,invalid)
+        if body is not None:
+            # Inspect the best conventional candidates before altering any planning mask.
+            rec['original_candidates']=[]
+            for item in pool:
+                x=item['xy']
+                profile(x,x,'inspect')
+                rec['original_candidates'].append(dict(xy=x,angle=item['angle'],allow=safety[-1]['allow'],
+                    supported=safety[-1]['supported'],raw=safety[-1]['raw']['n'],tsdf=safety[-1]['tsdf']['n']))
+            if enforce:
+                filtered_map=body.route_mask(free,foot(),pos)
+                rec['rejected_cells']=int((free&~filtered_map).sum())
+                free=filtered_map
+            if args.exact_ray:
+                pool,stat=guard.ray_candidates(g,goals[slot],free,invalid,locked,real_aim)
+            elif enforce:
+                pool,stat=tg.shortlist(g,pos,free,goals[slot],vox,locked,invalid)
         rec['screen']=stat
         rec['unreachable']=[]
         for v1 in pool:
             x=v1['xy']
+            if body is not None and not profile(x,x,'candidate'):continue
             chain=route.search(free,route.cell(pos),route.cell(x))
             if not chain:continue
             def terminal(pt):
@@ -268,7 +311,11 @@ def main():
                 good=bool(aim and abs(route.turn(aim['yaw']-v1['yaw']))<1 and
                      (not args.contour_audit or all(math.dist(pt,p)>=.15 for p in invalid)) and
                      all(math.dist(pt,q)>=.20 for q in locked))
-                if not good:
+                if good and args.exact_ray:
+                    good=guard.ray_error(g,pt,goals[slot]['angle'])['cross_m']<=route.CELL
+                if good and enforce:
+                    good=profile(pt,pt,'terminal')
+                if not good and len(rec.get('filtered_endpoints',[]))<50:
                     rec.setdefault('filtered_endpoints',[]).append(pt)
                 return good
             wp,cost,nodes=route.lattice(free,pos,yaw,x,v1['yaw'],
@@ -336,6 +383,9 @@ def main():
         return proposal,stats
     begin=time.monotonic()
     try:
+        if args.body_mode!='off':
+            body=guard.StandGuard(ep,dp,origin,axis,f,cfg.agents[0],run['forward_m'])
+            body.params['focal']=f
         assert max(check_start(eng,ep))<1e-5
         prefix_m=0.
         for action in actions[:262]:
@@ -363,6 +413,8 @@ def main():
         g=ag.initialize(args.prior)
         assert geo.checksum(maskfile)==g['prior']['mask_sha256']
         assert geo.checksum(args.run/'views/history_262.npz')==g['prior']['depth_file_sha256']
+        if args.history_init:
+            g.update(body.history_init(grid,args.prior))
         save('initial_geometry.json',g)
         pts=world_points(obs['depth'])
         hist,_,_=ag.strip_sample(g,pts,obs['depth'],mask)
@@ -399,6 +451,8 @@ def main():
                 order=min((p for p in costs if p[0]==first),key=costs.get)
         else:
             order,costs='',{}
+        if args.station:
+            order=args.station
         save('plan.json',dict(ideal=goals,stations=provisional,order=order,path_costs=costs,
                               n_support=len(surface),mask_pixels=int(mask.sum())))
         print('order',order,costs,flush=True)
@@ -414,6 +468,8 @@ def main():
                 at,yaw_at=here()
                 rec.update(failure=fail,error_m=math.dist(at,goal) if goal is not None else None,
                            arrival=at,actual_yaw=yaw_at,range_angle=tg.polar(g,at))
+                if body is not None:
+                    rec['achieved']=guard.ray_error(g,at,goals[slot]['angle'])
                 if not fail:
                     pitch=rec['aim']['pitch']
                     if pitch:execute(5,'tilt')
@@ -431,6 +487,12 @@ def main():
                         locked.append(at.copy())
                         g,rec['update']=observe(g,obs,name,final['bbox'])
                         print('update',name,g['center'],g['size'],flush=True)
+                        if body is not None:
+                            sam=rec['update']['sam']
+                            if not (sam.get('passed',False) and sam['component']['ok']):
+                                rec['failure']='instance_gate'
+                                accepted.pop()
+                                locked.pop()
                     if pitch:execute(4,'restore')
                 rec['end']=262+len(trace)
                 print(slot,attempt,rec['failure'],rec.get('check'),rec.get('features'),at,yaw_at,flush=True)
@@ -449,6 +511,10 @@ def main():
                 if gate:item['bbox']=contour['bbox']
             item['valid']=gate
             validate.append(dict(name=item['name'],valid=gate,final_projection=box))
+        if body is not None:
+            save('safety.json',dict(mode=args.body_mode,profile=safety,settings=body.params,
+                 history_frames=len(body.history),surface_engine=geo.checksum(deployed/'vlfm/mapping/openfusion/state.py'),
+                 closed_loop=geo.checksum(Path(guard.__file__)),map_band=[.50,.88],actual_ray_cross_m=route.CELL if args.exact_ray else None))
         save('geometry.json',g)
         save('recheck.json',validate)
         save('poses.json',pose_records)
@@ -471,6 +537,7 @@ def main():
           cycle_guard=args.cycle_guard,tracking_steps=sum(int(t['tracking']) for t in turns),
           argv=sys.argv,scope="Replay to t262, conditional RGB-D triplet navigation. No ground truth feedback, joint review and terminal branch separate."))
     finally:
+        if body is not None:body.close()
         eng.close()
 
 
