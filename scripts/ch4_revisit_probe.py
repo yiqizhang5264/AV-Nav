@@ -360,7 +360,7 @@ def main():
             path.requested_start=origin.astype(np.float32)
             path.requested_end=np.asarray(snap,dtype=np.float32)
             exists=eng.pathfinder.find_path(path)
-            audit[name]=dict(requested=pt,snapped=snap,nearest_error=float(np.linalg.norm(pt-snap)),
+            audit[name]=dict(requested=pt,snapped=np.asarray(snap).tolist(),nearest_error=float(np.linalg.norm(pt-np.asarray(snap))),
                  navigable=bool(eng.pathfinder.is_navigable(pt)),snap_distance=float(path.geodesic_distance) if exists else None)
         save('postflight.json',audit)
         save('result.json',dict(arm=args.arm,uid=uid,order=order,seed=0,fork=262,suffix=len(trace),prefix_m=prefix_m,
