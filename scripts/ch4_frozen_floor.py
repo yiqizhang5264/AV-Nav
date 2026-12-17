@@ -4,12 +4,14 @@ No pathfinder queries or semantic labels are used. No policy is called.
 import argparse, gzip, hashlib, json, math, subprocess, sys
 from pathlib import Path
 import ch4_view_route as route
+from ch4_body_clearance import DepthAudit
 
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--body',action='store_true',help='Keep original height band and observe 3D independently')
     for arg in ['root','run','frozen','output']:
         ap.add_argument(arg,type=Path)
     args=ap.parse_args()
@@ -53,12 +55,14 @@ def main():
     f=320/math.tan(math.radians(dp['hfov']/2))
     yy,xx=np.indices((480,640))
     grid=np.stack([(xx+.5-320)/f,(240-yy-.5)/f,-np.ones_like(xx)],axis=2).astype(np.float32)
-    bands=[.50,.20]
+    bands=[.50] if args.body else [.50,.20]
+    body=None
     kernel=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9))
     def integrate(obs):
         camera=agent.get_state().sensor_states['rgb']
         t=camera.position.astype(float)
         R=quaternion.as_rotation_matrix(camera.rotation)
+        if body is not None:body.observe(obs,t,R,grid)
         if abs(t[1]-origin[1]-.88)>.12:return
         xy=rel(t)
         z=obs['depth'][::5,::4]
@@ -97,6 +101,11 @@ def main():
         return out
     results.update(uid=uid,dataset_sha256=dsha,habitat=hs.__version__,depth_lowers_m=bands,
                    scope='Paired depth-map diagnostic on frozen actions, no controller or STOP inference.')
+    if args.body:
+        results.update(scope='Frozen body and step audit, only the original 2D band, geometry-only CFState plus raw depth; no policy actions.',
+                       adapter_sha=sha(Path(__file__).with_name('ch4_body_clearance.py')),
+                       state_sha=sha(deployed/'vlfm/mapping/openfusion/state.py'),
+                       params_sha=sha(deployed/'config/openspace/build.py'))
     try:
         for name in ['guard_fixed','contour_fixed','contour_filtered']:
             folder=args.frozen/name
@@ -111,6 +120,9 @@ def main():
             audit=dict(parent_commit=result['commit'],trace_sha=sha(folder/'trace.json'),config=result['config'],
                        stations=goals,events={},blocked_steps=[],max_xy_m=0.)
             results[name]=audit
+            if args.body:
+                body=DepthAudit(ep,dp,origin,axis,f,cfg.agents[0],run['forward_m'])
+                audit.update(params=body.params,station_checks=[],advances=[])
             assert max(check_start(eng,ep))<1e-5
             for a in actions[:262]:
                 if result['map_mode']=='floor':integrate(eng.get_sensor_observations())
@@ -121,6 +133,14 @@ def main():
             integrate(obs)
             for i,row in enumerate(trace):
                 before=rel(agent.get_state().position)
+                if args.body:
+                    foot=float(agent.get_state().position[1]-origin[1])
+                    for station in result['trials']:
+                        if station['begin']!=row['t']:continue
+                        x=np.array(station['station']['xy'])
+                        info=body.check(x,x,foot)
+                        audit['station_checks'].append(dict(t=row['t'],slot=station['slot'],
+                            attempt=station['attempt'],xy=x.tolist(),grid2d=bool(free(.50)[route.cell(x)]),**info))
                 if (i==0 and result['map_mode']=='floor') or (i==12 and result['map_mode']=='scan'):
                     ref=np.load(folder/'start_floor.npz')['free']
                     assert np.array_equal(ref,free(.50))
@@ -130,7 +150,13 @@ def main():
                     angle=math.radians(row['yaw'])
                     dest=before+.25*np.array([math.cos(angle),math.sin(angle)])
                     info=inspect(before,dest)
-                    if row['collision'] or not info['0.2']['step_clear']:
+                    if args.body:
+                        proposed=body.step_goal(agent,before)
+                        assert math.dist(dest,proposed)<1e-5
+                        profile=body.check(before,proposed,foot)
+                        audit['advances'].append(dict(t=row['t'],slot=row['slot'],collision=row['collision'],
+                            grid2d=info['0.5']['step_clear'],xy=proposed.tolist(),foot=foot,**profile))
+                    if row['collision'] or (not args.body and not info['0.2']['step_clear']):
                         audit['events'][row['t']]=dict(collision=row['collision'],slot=row['slot'],cells=info)
                     if not row['collision'] and not info['0.2']['step_clear']:audit['blocked_steps'].append(row['t'])
                 a=row['action']
@@ -143,6 +169,9 @@ def main():
                 integrate(eng.get_sensor_observations())
                 if collided:banned[route.cell(dest)]=1
             print(name,audit['floor_match'],audit['max_xy_m'],audit['blocked_steps'],flush=True)
+            if args.body:
+                print([(s['slot'],s['tsdf']['n'],s['raw']['n']) for s in audit['station_checks']],flush=True)
+                body=None
     finally:
         eng.close()
     with args.output.open('x') as fout:json.dump(results,fout,indent=2,allow_nan=False)
