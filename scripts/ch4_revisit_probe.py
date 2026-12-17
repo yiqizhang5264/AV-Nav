@@ -139,7 +139,7 @@ def main():
     def checks(obs):
         depth=obs['depth']
         t,R=camera()
-        h=t[1]-origin[1]+depth*(grid@R[:,1])
+        h=t[1]-origin[1]+depth*(grid@R[1,:])
         side=[]
         for edge in [xx<32,xx>=608]:
             zlimit=.6/np.maximum(abs(grid[...,0]),1e-5)
@@ -233,7 +233,7 @@ def main():
         pool=[]
         for c in np.argwhere(free):
             x=route.metric(c)
-            if min([math.dist(x,a) for a in reserved]+[math.dist(original,x)])<.20:
+            if math.dist(original,x)<.066 or any(math.dist(x,a)<.20 for a in reserved if math.dist(a,original)>.001):
                 continue
             if math.dist(x,original)>1.5 or math.dist(x,center)<.25:
                 continue
@@ -243,6 +243,15 @@ def main():
             x=route.metric(c)
             direction=center-x
             yaw0=round(math.degrees(math.atan2(direction[1],direction[0]))/30)*30
+            if slot!='L':
+                # Reject replacements truncating even the known part of the object.
+                co,si=math.cos(math.radians(yaw0)),math.sin(math.radians(yaw0))
+                Y=np.array([[co,0,si],[0,1,0],[-si,0,co]])
+                X=np.array([[1,0,0],[0,math.sqrt(.75),.5],[0,-.5,math.sqrt(.75)]])
+                proj=(surface-origin-axis@x-[0,.88,0])@(basis@Y@X)
+                z=-proj[:,2]
+                if not ((z>.5)&(abs(proj[:,0]*f)<320*z)&(abs(proj[:,1]*f)<240*z)).all():
+                    continue
             # Unseen side bands and features are checked on arrival.
             chain=route.search(free,route.cell(here()[0]),c)
             if chain:
