@@ -32,7 +32,9 @@ def main():
     os.chdir(out)
     from vlfm.vlm.yolov7 import YOLOv7
     from vlfm.vlm.server_wrapper import str_to_image,image_to_str
-    net=YOLOv7(meta['weight'])
+    # Upstream YOLO lowercases paths when probing availability.
+    Path("yolov7-e6e.pt").symlink_to(Path(meta["weight"]))
+    net=YOLOv7("yolov7-e6e.pt")
     frames=[(ref/'views',next(x for x in json.loads((ref/'views/views.json').read_text()) if x['name']=='history_262'))]
     for directory in args.arms:
         frames.extend((directory,x) for x in json.loads((directory/'poses.json').read_text()))
