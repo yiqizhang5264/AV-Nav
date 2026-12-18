@@ -24,6 +24,8 @@ def main():
     p.add_argument('--shard',type=int,required=True);p.add_argument('--n',type=int,required=True)
     p.add_argument('--limit',type=int)
     p.add_argument('--only',nargs='+')
+    p.add_argument('--cloud-miss',action='store_true',
+                   help='Additional audit: only fire at native map_post_false on the current policy step')
     a=p.parse_args()
     a.out=a.out.resolve()
     a.out.mkdir(exist_ok=False,parents=True)
@@ -64,6 +66,13 @@ def main():
     if a.only: chosen=[i for i in chosen if i in a.only]
     with gzip.open(a.root/'diagnostics/module_events_02/timeline.jsonl.gz','rt') as f:
         data={q['episode_uid']:q['rows'] for q in map(json.loads,f) if q['episode_uid'] in chosen}
+    def miss(row):
+        return any(e['event']=='map_post_false' for e in row['events'])
+    if a.cloud_miss:
+        # Only avoid rendering negative episodes. Timing within each episode remains causal.
+        by_id={u:[r['policy_step'] for r in data[u] if miss(r)] for u in chosen}
+        write(a.out/'event_universe.json',by_id)
+        chosen=[u for u in chosen if by_id[u]]
     write(a.out/'provenance.json',dict(argv=sys.argv,commit=commit,seed=0,ids=chosen,models={str(x):geo.checksum(x) for x in
       [weight,samweight,Path(yolov7.__file__),Path(sam.__file__),Path(__file__)]},torch=torch.__version__,habitat=hs.__version__,
       cuda=os.environ['CUDA_VISIBLE_DEVICES'],card=torch.cuda.get_device_name(),jpeg=90,min_box_px=[2,2]))
@@ -99,7 +108,7 @@ def main():
                 st=agent.get_state()
                 c=st.sensor_states['rgb']
                 eligible=r['mode'] in ('explore','navigate') and abs(c.rotation.x)<.0005 and abs(c.rotation.z)<.0005
-                if eligible:
+                if eligible and (not a.cloud_miss or miss(r)):
                     obs=eng.get_sensor_observations()
                     rgb=np.ascontiguousarray(obs['rgb'][:,:,:3])
                     h=digest(rgb)
@@ -127,6 +136,7 @@ def main():
                             valid=mask&(z>=.5)&(z<5)&np.isfinite(z)
                             step.update(pixels=int(mask.sum()),valid=int(valid.sum()))
                             if valid.sum()<24:continue
+                            if a.cloud_miss:assert 'unresolved_cloud' in why
                             record.update(status='trigger',fork=t)
                             (dst/'views').mkdir();(dst/'perception').mkdir()
                             rgb0=poses[0][1] if poses else rgb
