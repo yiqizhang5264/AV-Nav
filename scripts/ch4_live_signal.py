@@ -248,7 +248,7 @@ class LiveSignal:
                 continue
             p=_reduced(_points(frame,mask))
             if row['sam'] and len(p)>=6:
-                self.bank.append((int(t),p))
+                self.bank.append((int(t),k,p))
             if not edges:
                 row['reason']='interior'
                 continue
@@ -294,16 +294,17 @@ class LiveSignal:
             support=[]
             if len(points)>=6:
                 tree=cKDTree(points)
-                for old_t,old in previous:
+                for old_t,old_k,old in previous:
                     d=tree.query(old,distance_upper_bound=.08)[0]
                     if np.isfinite(d).sum()<6:continue
                     back=cKDTree(old).query(points,distance_upper_bound=.08)[0]
                     if max(float(np.isfinite(d).mean()),float(np.isfinite(back).mean()))<.2:continue
                     new,cloud,info=_merge(g,points,old)
                     if info['matched']:
-                        support.append(old_t)
+                        support.append((old_t,old_k))
                         g,points=new,cloud
-            row.update(hist,associated_steps=support,points=len(points),size=list(map(float,g['size'])),
+            row.update(hist,associated_steps=[s[0] for s in support],associated_boxes=support,
+                       points=len(points),size=list(map(float,g['size'])),
                        center=g['center'].tolist(),current_range=float(np.linalg.norm(g['center']-c[:2])))
             save(folder/'geometry.json',g)
             report.update(index=idx,folder=str(folder))

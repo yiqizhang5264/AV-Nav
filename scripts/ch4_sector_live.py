@@ -91,6 +91,34 @@ def floor_route(free,xy,plan):
     return min(itertools.permutations(stations),key=lambda p:sum(edges[a,b]for a,b in zip(('X',)+p,p)))
 
 
+@dataclasses.dataclass
+class ReviewBudget:
+    track:str
+    boxes:set
+    center:np.ndarray
+    xy:np.ndarray
+    t:int
+    rounds:int
+
+
+def continue_track(ledger, candidate, xy, t):
+    """Carry a per-object budget across proposals even if the shape estimate moves.
+
+    Only detections that passed 3-D association can link two observations.
+    An image alone is not an identity as it may contain several instances.
+    """
+    sources={tuple(k) for k in candidate['associated_boxes']}
+    direct=[record for record in ledger.values() if not record.boxes.isdisjoint(sources)]
+    matches=direct or [record for record in ledger.values()
+                       if math.dist(record.center,candidate['center'])<.45]
+    if len(matches)>1:return None,'ambiguous_history'
+    if not matches:return None,None
+    prior=matches[0]
+    if prior.rounds>=3:return prior,'round_limit'
+    if t-prior.t<20 or math.dist(xy,prior.xy)<.5:return prior,'no_new_baseline'
+    return prior,None
+
+
 class Controller:
     def __init__(self,dst):
         self.dst=dst/'active'
@@ -107,7 +135,7 @@ class Controller:
         self.floor=None
         self.phase='native'
         self.started=0
-        self.shelved=[]
+        self.by_floor={}
         self.negative=[]
         self.history=[]
         self.relax=False
@@ -118,10 +146,13 @@ class Controller:
     def log(self,event,**kw):
         self.events.write(json.dumps(dict(t=self.t,event=event,phase=self.phase,**kw),default=conv,ensure_ascii=False)+'\n')
 
+    def archive(self):
+        self.shelved[self.track]=ReviewBudget(self.track,self.lineage.copy(),
+            self.g['center'].copy(),self.xy.copy(),self.t,self.round)
+
     def finish(self,reason):
         self.log('return_to_native',reason=reason)
-        if self.phase!='native':
-            self.shelved.append((self.g['center'].copy(),self.xy.copy(),self.t,self.round))
+        if self.phase!='native':self.archive()
         self.phase='native'
         self.relax=True
         return self.level()
@@ -341,6 +372,15 @@ class Controller:
             if any('HTTP ' in str(r.get('error','')) for r in info['candidates']):
                 raise RuntimeError('geometry service failure, see signal log')
         if self.t>=497:return None
+        if info['status'] not in ('turn_only','review'):return None
+        candidate=info['candidates'][info['index']]
+        previous,reason=continue_track(self.shelved,candidate,self.xy,self.t)
+        if reason:
+            if previous and not previous.boxes.isdisjoint(map(tuple,candidate['associated_boxes'])):
+                previous.boxes.add((self.t,info['index']))
+            self.log('deferred',reason=reason,track=previous.track if previous else None,
+                     rounds=previous.rounds if previous else None)
+            return None
         if info.get('action') in (2,3):
             if self.t-self.last_yaw_probe>1:self.probe_turns=0
             if self.probe_turns<2:
@@ -348,17 +388,21 @@ class Controller:
                 self.probe_turns+=1
                 return info['action']
         if g is None:return None
-        if any(math.dist(c,g['center'])<.45 and (self.t-st<20 or math.dist(self.xy,pos)<.5 or rid>=3)
-               for c,pos,st,rid in self.shelved):
-            self.log('deferred',reason='no_new_baseline')
-            return None
         self.g,self.points=g,points
-        self.started+=1
-        self.track=f'instance{self.started}'
+        self.lineage={tuple(k) for k in candidate['associated_boxes']}
+        self.lineage.add((self.t,info['index']))
+        if previous:
+            self.track=previous.track
+            self.lineage.update(previous.boxes)
+            self.round=previous.rounds+1
+        else:
+            self.started+=1
+            self.track=f'instance{self.started}'
+            self.round=1
         self.begin=self.t
         self.available=499-self.t
-        self.round=1
-        self.log('trigger',track=self.track,geometry=compact(g),points=len(points))
+        self.log('trigger',track=self.track,rid=self.round,geometry=compact(g),points=len(points),
+                 lineage=sorted(self.lineage))
         self.plan_round()
         return self.advance()
 
@@ -371,11 +415,14 @@ class Controller:
         self.yaw=math.degrees(float(cache['robot_heading']))
         self.pitch=float(p._pitch_angle)
         if self.floor is not p._obstacle_map:
+            if self.phase!='native':self.archive()
             self.floor=p._obstacle_map
             self.origin_z=float(cache['robot_height'])
             self.phase='native'
             self.frames=[]
-            self.shelved=[];self.negative=[]
+            # Keep the map reference so an unrelated floor cannot reuse its object id.
+            self.shelved=self.by_floor.setdefault(id(self.floor),(self.floor,{}))[1]
+            self.negative=[]
             self.signal=LiveSignal(self.target,self.port,self.dst)
         ext=np.asarray(cache['value_map_rgbd'][0][3])
         frame=(np.r_[self.xy,float(p._camera_height)+float(cache['robot_height'])-self.origin_z],

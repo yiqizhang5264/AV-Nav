@@ -79,6 +79,14 @@ class LiveSignalTest(unittest.TestCase):
         self.assertTrue(np.all(p[:,0]<1))
         self.assertGreaterEqual(g['bottom_z_m'],3.-1e-6)
 
+    def test_provenance_includes_box_slot(self):
+        self.depth[self.depth>0]=.9
+        self.answer['length_m']=[1.5,2.3,2.6]
+        interior=dict(self.box,box=[15,200,120,290])
+        self.model.propose([self.frame],self.rgb,[dict(interior,mask=np.zeros_like(self.depth)),interior],4)
+        _,_,info=self.run_frame(5)
+        self.assertEqual(info['candidates'][0]['associated_boxes'],[(4,1)])
+
     def test_prior_error_is_not_a_review(self):
         with patch.object(signal,'request',side_effect=RuntimeError('offline')):
             g,p,r=self.model.propose([self.frame],self.rgb,[self.box],0)
