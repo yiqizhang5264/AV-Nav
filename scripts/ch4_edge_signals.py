@@ -1,5 +1,6 @@
 """Boundary-only review diagnostics. Visible cues and offline checks are separate."""
 import math
+from functools import lru_cache
 import numpy as np
 
 SIDES=('left','right','top','bottom')
@@ -61,9 +62,20 @@ def linked_labels(native,wide,sid,valid,edges):
                 best_run=max((res[s]['supported'] for s in edges),default=0))
 
 
+@lru_cache(maxsize=1)
+def pixel_solid_angles():
+    # Solid angle of a rectangular pixel on a pinhole camera, in steradians.
+    f=320/math.tan(math.radians(79/2))
+    x=(np.arange(641)-320)/f
+    y=((np.arange(481)-240)/f)[:,None]
+    area=np.arctan2(x*y,np.sqrt(1+x*x+y*y))
+    return np.diff(np.diff(area,axis=0),axis=1)
+
+
 def pose_quality(array,sid):
     fg=array==sid
-    return dict(px=int(fg.sum()),touch=bool(any(a.any() for a in rims(fg))))
+    return dict(px=int(fg.sum()),sr=float(pixel_solid_angles()[fg].sum()),
+                touch=bool(any(a.any() for a in rims(fg))))
 
 
 def dimensions():

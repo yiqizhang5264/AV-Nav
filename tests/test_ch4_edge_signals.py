@@ -4,6 +4,15 @@ from scripts.ch4_edge_signals import online,linked_labels,longest_run
 
 
 class EdgeSignals(unittest.TestCase):
+    def test_solid_angle(self):
+        from scripts.ch4_edge_signals import pixel_solid_angles
+        s=pixel_solid_angles()
+        self.assertEqual(s.shape,(480,640))
+        self.assertTrue((s>0).all())
+        self.assertGreater(s[240,320],s[240,0])
+        w=np.tan(np.deg2rad(79/2))
+        self.assertAlmostEqual(s.sum(),4*np.arctan2(w*w*.75,np.sqrt(1+w*w*(1+.75**2))))
+
     def test_geometry(self):
         mask=np.zeros((480,640),bool)
         mask[-22:,0:40]=1

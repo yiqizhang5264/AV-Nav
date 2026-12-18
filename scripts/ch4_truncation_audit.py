@@ -29,6 +29,8 @@ def main():
     from replay_full_opportunities import check_start,run_config
     from restore_native_sensor_snapshot import apply
     from ch4_edge_signals import online,linked_labels,pose_quality,dimensions
+    from functools import lru_cache
+    run_config=lru_cache(maxsize=128)(run_config)
     cv2.setNumThreads(1)
     a.out.mkdir(exist_ok=False)
     index={r['episode_uid']:r for r in geo.read_csv(a.root/'data/episode_master_index.csv')}
@@ -77,7 +79,8 @@ def main():
             if not sources:continue
             row=index[u];cmd=commands[u]
             assert hashlib.sha256(bytes(cmd)).hexdigest()==r['actions_sha']
-            run,flat,_=run_config(Path(row['provenance_path']).with_name('stderr.log'))
+            run,flat,conf=run_config(Path(row['provenance_path']).with_name('stderr.log'))
+            assert conf==test['config']
             ep,mesh,key,_,ds=geo.episode_geometry(row,run)
             assert r['dataset_sha']==ds and run['turn_deg']==30
             goals=[g for g in geo.load_dataset(Path(row['dataset_file']))[0]['goals_by_category'][key]
