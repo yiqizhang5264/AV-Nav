@@ -15,9 +15,16 @@ def main():
     for arg in ("root","run","trip","review","output"):
         parser.add_argument(arg,type=Path)
     args = parser.parse_args()
-    from ch4_final_three import read_round, parse_answer
+    from ch4_final_three import read_round, parse_answer, make_request, sha
     review=json.loads(args.review.read_bytes())
-    meta,_=read_round(args.trip)
+    meta,inputs=read_round(args.trip)
+    guarded=(args.trip/'rounds.json').exists()
+    if guarded:
+        from ch4_stand_guard import StandGuard
+        payload,redacted,hashes=make_request(review['model'],inputs)
+        if (review['png_sequence']!=hashes or review['request_sha256']!=sha(payload)
+                or review['request_redacted']!=redacted):
+            raise ValueError("Joint request does not match last-round manifest")
     if (not __debug__ or not review["parse_ok"] or review["submitted"]!=1 or review["target"]!="couch"
             or review["uid"]!="p53SfW6mjZe:42" or any(review[k]!=v for k,v in meta.items())
             or parse_answer(review["raw_response"],review["model"])!=review["parsed"]
@@ -117,6 +124,8 @@ def main():
     visited=np.zeros_like(obsmap)
     known=np.zeros_like(obsmap)
     banned=np.zeros_like(obsmap)
+    body=None
+    checks=[]
     def camera():
         cam=agent.get_state().sensor_states['rgb']
         return cam.position.astype(float),quaternion.as_rotation_matrix(cam.rotation)
@@ -124,6 +133,7 @@ def main():
         # Project observed depth on the current floor. Mark free projected
         # rays up to the first observed surface, and separately inflate hits.
         t,R=camera()
+        if body is not None:body.observe(obs,t,R,grid)
         if abs(t[1]-origin[1]-.88)>.12:
             return
         xyz=rel(t)
@@ -151,6 +161,9 @@ def main():
         return (((known>0)&(obstacles==0))|((visited>0)&(obsmap==0)))&(banned==0)
     begin=time.monotonic()
     try:
+        if guarded:
+            body=StandGuard(ep,dp,origin,axis,f,cfg.agents[0],run['forward_m'])
+            body.params['focal']=f
         assert max(check_start(eng,ep))<1e-5
         p_start=agent.get_state().position.copy()
         prefix_m=0.
@@ -228,6 +241,13 @@ def main():
         from scipy.spatial import cKDTree
         free=feasible()
         dock_start,yaw=here()
+        if guarded:
+            foot=float(agent.get_state().position[1]-origin[1])
+            free=body.route_mask(free,foot,dock_start)
+            free[route.cell(dock_start)]=True
+            proof=body.assess(dock_start,dock_start,foot)
+            checks.append(dict(t=handoff,kind='handoff',xy=dock_start,**proof))
+            assert proof['allow'], 'handoff lacks standing support'
         components,_=label(free)
         cc=components[route.cell(dock_start)]
         assert cc!=0, "unknown handoff floor"
@@ -282,6 +302,15 @@ def main():
             row=dict(t=step,action=action,mode=dispatch,cloud_goal_distance=dist,near_count=near,
                      previous_distance=last_distance if np.isfinite(last_distance) else None,
                      position=location,fl=x,yaw=yaw,error_deg=error,heading=angle,path_from_handoff=travelled)
+            if guarded and action in (0,1):
+                dest=body.step_goal(agent,x) if action==1 else x
+                proof=body.assess(x,dest,float(location[1]-origin[1]))
+                checks.append(dict(t=step,kind='advance' if action==1 else 'stop',start=x,xy=dest,**proof))
+                if not proof['allow']:
+                    row.update(proposed=action,action=None,mode='body_veto')
+                    rows.append(row)
+                    term='body_veto'
+                    break
             rows.append(row)
             if action in (None,0):
                 term="stop" if action==0 else "revoked"
@@ -291,6 +320,9 @@ def main():
             row["collision"]=bool(agent.act(action))
             travelled+=float(np.linalg.norm(agent.get_state().position-location))
             obs=eng.get_sensor_observations()
+            if guarded:integrate(obs)
+        if guarded:
+            save('safety.json',dict(mode='enforce',settings=body.params,profile=checks))
         # Ground truth is queried only after action selection has terminated.
         assert cv2.imwrite(str(out/'terminal.png'),obs['rgb'][:,:,:3][:,:,::-1])
         distance=geo.distance_query(hs,eng.pathfinder,np.concatenate([g0[2] for g0 in groups]))
@@ -314,6 +346,7 @@ def main():
         save("result.json",result)
         print(uid,term,success,final,total,result["conditional_spl"],flush=True)
     finally:
+        if body is not None:body.close()
         eng.close()
 
 
