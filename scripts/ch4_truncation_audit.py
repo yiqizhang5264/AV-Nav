@@ -17,6 +17,8 @@ def main():
     for k in ('root','previous','run','out'):
         p.add_argument(k,type=Path)
     p.add_argument('--limit-ids',nargs='+',type=int)
+    p.add_argument('--sweep',action='store_true',
+                   help='Offline stress test at 12 headings and 5 pitches. No translations or policy input.')
     a=p.parse_args()
     src=a.root/'checkout/beliefmapnav_failure_research/scripts'
     hist=a.root/'experiments/aa_wave1_20261203_01/arms/ep83_A0/historical_runtime.json'
@@ -160,6 +162,10 @@ def main():
                 if observed['edges']:
                     assert cv2.imwrite(str(d/'before.png'),obs['rgb'][:,:,2::-1])
                     variants=[actions]+[[a for a in (yaw,pitch) if a] for yaw in (None,2,3) for pitch in (None,4,5)]
+                    if a.sweep:
+                        variants.extend(([2]*yaw if yaw>0 else [3]*(-yaw))+
+                                        ([4]*pitch if pitch>0 else [5]*(-pitch))
+                                        for yaw in range(-5,7) for pitch in range(-2,3))
                     for seq in dict.fromkeys(map(tuple,variants)):
                         if not seq:continue
                         agent.set_state(base,False,False)
