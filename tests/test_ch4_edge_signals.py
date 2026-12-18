@@ -1,0 +1,26 @@
+import unittest
+import numpy as np
+from scripts.ch4_edge_signals import online,linked_labels,longest_run
+
+
+class EdgeSignals(unittest.TestCase):
+    def test_geometry(self):
+        mask=np.zeros((480,640),bool)
+        mask[-22:,0:40]=1
+        obs=online([0,450,44,479],mask,mask)
+        self.assertEqual(obs['actions'],[2,5])
+        self.assertTrue(obs['backed'])
+        self.assertEqual(online([2,3,638,476],mask,mask)['actions'],[])
+        self.assertFalse(online([0,450,44,479],mask,mask&False)['backed'])
+        self.assertEqual(longest_run([1,0,1,1,1]),3)
+        self.assertEqual(longest_run([0,0,0]),0)
+
+    def test_same_instance_across_seam(self):
+        w=np.zeros((24,32),int)
+        w[8:12,4:13]=3
+        n=w[6:18,8:24].copy()
+        self.assertTrue(linked_labels(n,w,3,n==3,['left'])['linked_box'])
+        self.assertFalse(linked_labels(n,w,3,n==3,['top'])['linked_box'])
+        self.assertFalse(linked_labels(n,w,3,n==8,['left'])['linked_box'])
+        w[:,7]=4
+        self.assertFalse(linked_labels(n,w,3,n==3,['left'])['linked_any'])
