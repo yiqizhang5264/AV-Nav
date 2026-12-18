@@ -8,6 +8,8 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     for k in ['root','trip','dock','output']:
         ap.add_argument(k,type=Path)
+    ap.add_argument('--oracle-fork-stop',action='store_true',
+                    help='Additionally score an immediate STOP at the frozen fork. Offline oracle only.')
     args=ap.parse_args()
     load=lambda p:json.loads(p.read_bytes())
     trip=load(args.trip/'result.json')
@@ -87,6 +89,8 @@ def main():
     try:
         baseline=score(old,False)
         variant=score(new,True)
+        if args.oracle_fork_stop:
+            oracle=score(old[:trip['fork']]+[0],False)
     finally:
         engine.close()
     check=dict(baseline_success=baseline['metrics']['success']==float(row['success']),
@@ -100,6 +104,9 @@ def main():
          simulator_sha256=digest(simlab.__file__),git=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
          cmd=sys.argv,baseline=baseline,variant=variant,checks=check,source=digest(__file__),
          scope='Offline motion replay. Native Habitat-Lab StopAction, geodesic distance, DistanceToGoal, Success, SPL. Tilt has no base motion. No model inference.')
+    if args.oracle_fork_stop:
+        result['oracle_stop_at_fork']=oracle
+        print('Diagnostic premature STOP',oracle['metrics'])
     args.output.mkdir(parents=True,exist_ok=False)
     with (args.output/'result.json').open('x') as f:
         json.dump(result,f,indent=2,default=lambda x:x.item(),allow_nan=False)
