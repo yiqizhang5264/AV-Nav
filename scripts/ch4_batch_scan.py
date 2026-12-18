@@ -26,6 +26,8 @@ def main():
     p.add_argument('--only',nargs='+')
     p.add_argument('--cloud-miss',action='store_true',
                    help='Additional audit: only fire at native map_post_false on the current policy step')
+    p.add_argument('--boundary-only',action='store_true',
+                   help='Only consider boxes within 1 px of a sensor edge. No confidence-only trigger.')
     a=p.parse_args()
     a.out=a.out.resolve()
     a.out.mkdir(exist_ok=False,parents=True)
@@ -134,7 +136,7 @@ def main():
                             why=reasons(score,box,[e['event'] for e in r['events']])
                             step=dict(t=t,mode=r['mode'],score=score,box=box,why=why)
                             record['events'].append(step)
-                            if not why:continue
+                            if not why or (a.boundary_only and 'boundary' not in why):continue
                             record['n_proposals']+=1
                             mask=seg.segment_bbox(str_to_image(image_to_str(rgb,quality=90)),box)>0
                             z=obs['depth']
