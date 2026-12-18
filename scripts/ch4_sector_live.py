@@ -1,5 +1,6 @@
 """Single episode hook for the deployed policy. Only on-board policy observations enter control."""
 import dataclasses, hashlib, inspect, io, itertools, json, math, os, textwrap, time
+import atexit, gc, weakref
 from pathlib import Path
 from urllib.parse import urlparse
 import numpy as np
@@ -145,6 +146,15 @@ class Controller:
 
     def log(self,event,**kw):
         self.events.write(json.dumps(dict(t=self.t,event=event,phase=self.phase,**kw),default=conv,ensure_ascii=False)+'\n')
+
+    def close(self):
+        # B.act retains this callback's controller. Drop map references before
+        # Open3D tears down its allocator, including in a failed Habitat worker.
+        self.events.close()
+        self.frames.clear()
+        self.floor=None
+        self.by_floor.clear()
+        gc.collect()
 
     def archive(self):
         self.shelved[self.track]=ReviewBudget(self.track,self.lineage.copy(),
@@ -407,7 +417,8 @@ class Controller:
         return self.advance()
 
     def step(self,p,obs):
-        self.policy=p; self.t+=1
+        self.policy=weakref.proxy(p)
+        self.t+=1
         cache=p._observations_cache
         self.target=p._target_object.split('|')[0]
         self.f=float(p._fx)
@@ -449,6 +460,7 @@ def install(dst):
     from vlfm.policy.habitat_policies import HabitatMixin
     from vlfm.policy.base_objectnav_policy import BaseObjectNavPolicy as B
     control=Controller(dst)
+    atexit.register(control.close)
     src=inspect.getsource(B.act)
     old_cache=HabitatMixin._cache_observations
     old_detect=B._get_object_detections
