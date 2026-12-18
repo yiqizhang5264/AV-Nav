@@ -30,6 +30,7 @@ def main():
     parser.add_argument('--probe-offset',action='store_true',
                         help='Diagnostic only. On the one retry after an empty ray, test the old nearest-view ranking. Never qualifies for a triplet.')
     parser.add_argument('--history-init',action='store_true')
+    parser.add_argument('--batch',action='store_true')
     parser.add_argument('--joint-threshold-m',type=float,help='Live rounds, ray first then minimum angular/radial deviation on the only retry.')
     args = parser.parse_args()
     joint=args.joint_threshold_m is not None
@@ -70,16 +71,26 @@ def main():
     torch.backends.cudnn.benchmark=False
     torch.backends.cudnn.deterministic=True
 
-    uid = "p53SfW6mjZe:42"
+    batch=args.batch
+    source=json.loads((args.run/'input.json').read_bytes()) if batch else None
+    uid=source['uid'] if batch else "p53SfW6mjZe:42"
+    fork=source['fork'] if batch else 262
+    target=source['target'] if batch else 'couch'
+    track_id='t%d_mask0'%fork
     idx = next(r for r in geo.read_csv(args.root/"data/episode_master_index.csv") if r["episode_uid"] == uid)
     run, flat, config = run_config(Path(idx["provenance_path"]).with_name("stderr.log"))
     ep, mesh, _, groups, dsha = geo.episode_geometry(idx,run)
-    views = {v["name"]:v for v in json.loads((args.run/"views/views.json").read_text())}
-    render = json.loads((args.run/"views/render.json").read_text())
+    if batch:
+        render=source
+        assert source['raw_category']==idx['target_category']
+    else:
+        views = {v["name"]:v for v in json.loads((args.run/"views/views.json").read_text())}
+        render = json.loads((args.run/"views/render.json").read_text())
     with gzip.open(args.root/"diagnostics/module_events_02/timeline.jsonl.gz","rt") as f:
         original = next(r["rows"] for r in map(json.loads,f) if r["episode_uid"]==uid)
     actions = [r["action"] for r in original]
-    assert len(actions)==500 and all(r["mode"] != "navigate" for r in original[:263])
+    assert 0<=fork<len(actions)<=500 and 0 not in actions[:fork]
+    if not batch:assert len(actions)==500 and all(r["mode"] != "navigate" for r in original[:263])
     assert hashlib.sha256(bytes(actions)).hexdigest()==render["action_hash"]
     assert dsha==render["dataset_hash"] and hs.__version__.split("+")[0]=="0.2.5"
     for f,expected in PINNED.items():
@@ -117,7 +128,7 @@ def main():
 
     out=args.output
     out.mkdir(exist_ok=False,parents=True)
-    v=views['history_262']
+    v=source if batch else views['history_262']
     origin=np.array(v['world_position'])
     basis=quaternion.as_rotation_matrix(np.quaternion(*v['camera_wxyz']))
     axis=np.column_stack([-basis[:,2],-basis[:,0]])
@@ -208,14 +219,14 @@ def main():
     turns=[]
     def execute(a,mode,**kw):
         nonlocal obs
-        if len(trace)>=238:
+        if len(trace)>=500-fork:
             raise RuntimeError("suffix budget")
         before=agent.get_state().position.copy()
         collision=bool(agent.act(a)) if a in (1,2,3) else apply(agent,a,tilt)
         obs=eng.get_sensor_observations()
         integrate(obs)
         x,yaw=here()
-        row=dict(t=262+len(trace),slot=slot,attempt=attempt,mode=mode,action=a,collision=collision,
+        row=dict(t=fork+len(trace),slot=slot,attempt=attempt,mode=mode,action=a,collision=collision,
                  travel=float(np.linalg.norm(agent.get_state().position-before)),position=x,yaw=yaw,**kw)
         trace.append(row)
         if joint:row['round_id']=rounds.round
@@ -228,7 +239,7 @@ def main():
         return float(agent.get_state().position[1]-origin[1])
     def profile(x,goal,kind):
         result=body.assess(x,goal,foot())
-        safety.append(dict(t=262+len(trace),kind=kind,slot=slot,attempt=attempt,start=x,xy=goal,**result))
+        safety.append(dict(t=fork+len(trace),kind=kind,slot=slot,attempt=attempt,start=x,xy=goal,**result))
         return result['allow'] or not enforce
     def motor(tgt,grid_ok,tracking=False):
         xy,h=pose()
@@ -236,7 +247,7 @@ def main():
         delta=tgt-x
         target=xy+np.array([[np.cos(h0),-np.sin(h0)],[np.sin(h0),np.cos(h0)]])@delta
         depth=HabitatSimDepthSensor.get_observation(dp_sensor,{"depth":obs["depth"]})
-        state._num_steps=262+len(trace)
+        state._num_steps=fork+len(trace)
         state._observations_cache=dict(robot_xy=xy,robot_heading=h,nav_depth=torch.from_numpy(depth[None]).cuda())
         with torch.inference_mode():
             action=int(act(state,target,stop=False).item())
@@ -355,6 +366,9 @@ def main():
         support=valid.copy()
         support[valid]&=abs(obs["depth"][v0[valid],u[valid]]-z[valid])<=.08
         masks=[abs(h-g['seat'])<=.065,h>=g['seat']+.10]
+        if batch:
+            mid=np.median(h)
+            masks=[h<=mid,h>=mid]
         return [dict(n=int(b.sum()),support=float(support[b].mean()) if b.any() else 0) for b in masks]
     def world_points(depth):
         t,R=camera()
@@ -406,7 +420,7 @@ def main():
             body.params['focal']=f
         assert max(check_start(eng,ep))<1e-5
         prefix_m=0.
-        for action in actions[:262]:
+        for action in actions[:fork]:
             if args.map=='floor':integrate(eng.get_sensor_observations())
             before=agent.get_state().position.copy()
             apply(agent,action,tilt)
@@ -417,7 +431,7 @@ def main():
         assert np.linalg.norm(here()[0])<1e-5 and abs(here()[1])<1e-3
         assert tilt[5]==-30 and tilt[4]==30
         integrate(obs)
-        maskfile=args.run/'perception/history_262_yolov7_0_mask.png'
+        maskfile=args.run/('perception/mask.png' if batch else 'perception/history_262_yolov7_0_mask.png')
         mask=(cv2.imread(str(maskfile),0)>0)&(obs['depth']>=.5)&(obs['depth']<=5)
         t,R=camera()
         surface=t+(grid[mask]*obs['depth'][mask,None])@R.T
@@ -430,15 +444,22 @@ def main():
               _last_goal=xy0+np.array([10.,0.]))
         g=ag.initialize(args.prior)
         assert geo.checksum(maskfile)==g['prior']['mask_sha256']
-        assert geo.checksum(args.run/'views/history_262.npz')==g['prior']['depth_file_sha256']
+        assert geo.checksum(args.run/('views/current.npz' if batch else 'views/history_262.npz'))==g['prior']['depth_file_sha256']
+        if batch:
+            assert all(g['prior'][key]==source[key] for key in ('uid','target','fork','mask_sha256'))
         if args.history_init:
-            g.update(body.history_init(grid,args.prior))
+            try:
+                g.update(body.history_init(grid,args.prior))
+            except ValueError as exc:
+                if not batch:raise
+                g['history_unresolved']=str(exc)
         save('initial_geometry.json',g)
         pts=world_points(obs['depth'])
         hist,_,_=ag.strip_sample(g,pts,obs['depth'],mask)
         if joint:
             rounds=ReviewRounds(g['center'],threshold_m=args.joint_threshold_m)
-            # The initial support already contains t262. Keep it across rounds.
+        if joint and 'strip_support' in g:
+            # The initial support already contains the fork frame.
             lo=100+round(10*g['span'][0])
             counts=g['strip_support']
             hist[:]=0
@@ -456,9 +477,9 @@ def main():
         np.savez_compressed(out/'start_floor.npz',free=initial_free)
         local=rel(surface)-g['center']
         L,D,H=g['size']
-        filtered=(abs(local@g['tangent'])<L/2)&(abs(local@g['front'])<D/2+.06)&(abs(surface[:,1]-origin[1]-H/2)<H/2)
+        filtered=(abs(local@g['tangent'])<L/2)&(abs(local@g['front'])<D/2+.06)&(abs(surface[:,1]-origin[1]-g.get('bottom_z_m',0.)-H/2)<H/2)
         surface=surface[filtered]
-        assert len(surface)>=.75*mask.sum()
+        if len(surface)<.75*mask.sum():raise ValueError('insufficient_instance_geometry')
         goals=tg.ideal(g)
         initial_goals=goals
         locked=[]
@@ -489,7 +510,7 @@ def main():
             goals=tg.ideal(g)
             invalid=[]
             for attempt in range(1,route.ATTEMPTS+1):
-                rec=dict(slot=slot,attempt=attempt,begin=262+len(trace),start=here()[0],ideal=goals[slot])
+                rec=dict(slot=slot,attempt=attempt,begin=fork+len(trace),start=here()[0],ideal=goals[slot])
                 probe=(args.probe_offset and attempt==2 and 'ray_audit' in trials[-1])
                 exact=args.exact_ray and not probe and not (joint and attempt==2)
                 if joint:
@@ -508,7 +529,7 @@ def main():
                     if pitch:execute(5,'tilt')
                     name=slot+str(attempt)
                     if joint:name='r%d_%s'%(rounds.round,name)
-                    rec['frame_t']=262+len(trace)
+                    rec['frame_t']=fork+len(trace)
                     rec['frame']=capture(name,obs)
                     rec['check']=checks(obs)
                     rec['features']=visible_features(obs)
@@ -533,13 +554,13 @@ def main():
                         rec['probe_capture']['valid']=False
                         locked.pop()
                         rec['failure']='off_ray_diagnostic_only'
-                rec['end']=262+len(trace)
+                rec['end']=fork+len(trace)
                 print(slot,attempt,rec['failure'],rec.get('check'),rec.get('features'),at,yaw_at,flush=True)
                 if joint:
                     ok=rec['failure'] is None
                     frame=name if 'frame_t' in rec else None
                     if ok:
-                        accepted[-1].update(round_id=rounds.round,track_id='t262_mask0',uid=uid,
+                        accepted[-1].update(round_id=rounds.round,track_id=track_id,uid=uid,
                                             station=slot,nominal_angle=goals[slot]['angle'])
                     rec['outcome']=rounds.record(goals[slot]['angle'],frame,g['center'],
                         reliable=ok and bool(rec['update'].get('update')),valid=ok)
@@ -575,19 +596,19 @@ def main():
         if joint:
             names=[p['name'] for p in accepted if p['valid']]
             certified=rounds.finish(names) if rounds.state=='recheck' else ()
-            ledger=dict(round_id=rounds.round,uid=uid,track_id='t262_mask0',state=rounds.state,
+            ledger=dict(round_id=rounds.round,uid=uid,track_id=track_id,state=rounds.state,
                         threshold_m=rounds.threshold,events=rounds.log,certified=certified)
             save('rounds.json',ledger)
             if certified:
                 assert len(accepted)==3 and set(names)==set(certified)
-                save('review_manifest.json',dict(uid=uid,round_id=rounds.round,track_id='t262_mask0',views=accepted,
+                save('review_manifest.json',dict(uid=uid,round_id=rounds.round,track_id=track_id,views=accepted,target=target,
                      rounds_sha256=geo.checksum(out/'rounds.json')))
         elif not args.probe_offset and len(accepted)==3 and all(t['valid'] for t in accepted):
             save('review_manifest.json',dict(uid=uid,round_id=out.name,track_id='t262_mask0',views=accepted))
-        save('result.json',dict(arm=args.method,map_mode=args.map,controller=args.arm,uid=uid,order=order,seed=0,fork=262,suffix=len(trace),prefix_m=prefix_m,
+        save('result.json',dict(arm=args.method,map_mode=args.map,controller=args.arm,uid=uid,order=order,seed=0,batch=batch,target=target,fork=fork,suffix=len(trace),prefix_m=prefix_m,
           duration_s=time.monotonic()-begin,travel_m=sum(e['travel'] for e in trace),collisions=sum(bool(e['collision']) for e in trace),
           accepted_provisional=accepted,trials=trials,calls=len(turns),guarded=sum(e['mode']=='guard' for e in trace),
-          dataset_sha256=dsha,config=config,actions_sha256=render["action_hash"],t262_rgb=rgb,t262_depth=v["depth_sha256"],
+          dataset_sha256=dsha,config=config,actions_sha256=render["action_hash"],**({'fork_rgb':rgb,'fork_depth':v['depth_sha256']} if batch else {'t262_rgb':rgb,'t262_depth':v['depth_sha256']}),
           hfov=dp["hfov"],tilt=tilt,initial_goal_offsets=initial_goals,source=geo.checksum(Path(__file__)),
           planner=geo.checksum(Path(route.__file__)),mask=geo.checksum(maskfile),hardware=torch.cuda.get_device_name(),
           versions=[hs.__version__,torch.__version__,np.__version__],gpu=os.getenv("CUDA_VISIBLE_DEVICES"),
@@ -597,7 +618,15 @@ def main():
           final_gate='observed_component' if args.contour_audit else 'final_obb',
           free_sha=hashlib.sha256(initial_free.tobytes()).hexdigest(),recheck=validate,
           cycle_guard=args.cycle_guard,tracking_steps=sum(int(t['tracking']) for t in turns),
-          argv=sys.argv,scope="Replay to t262, conditional RGB-D triplet navigation. No ground truth feedback, joint review and terminal branch separate."))
+          argv=sys.argv,scope="Replay to t%d, conditional RGB-D triplet navigation. No ground truth feedback, joint review and terminal branch separate."%fork))
+    except (ValueError,RuntimeError) as exc:
+        if not batch or str(exc) not in ('no nominal range','insufficient_instance_geometry','suffix budget'):raise
+        save('trace.json',trace)
+        save('result.json',dict(uid=uid,batch=True,fork=fork,target=target,status='incomplete',failure=str(exc),
+             suffix=len(trace),travel_m=sum(p['travel'] for p in trace),collisions=sum(bool(p['collision']) for p in trace),
+             dataset_sha256=dsha,actions_sha256=render['action_hash'],trials=trials if 'trials' in locals() else [],
+             argv=sys.argv,accepted_provisional=[],commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()))
+        print(uid,str(exc))
     finally:
         if body is not None:body.close()
         eng.close()

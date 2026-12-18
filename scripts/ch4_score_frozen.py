@@ -4,17 +4,57 @@ import argparse, json, gzip, hashlib, sys, subprocess
 from types import SimpleNamespace as NS
 
 
+def replay_commands(trip, dock, trace, old, limit):
+    """Score only actions emitted by the policy. A veto or revocation emits no action."""
+    fork=trip['fork']
+    if (type(fork) is not int or not 0<=fork<len(old)<=limit or 0 in old[:-1]
+            or any(a not in (0,1,2,3,4,5) for a in old)):
+        raise ValueError('invalid baseline or fork')
+    if trip.get('batch') is True:
+        if dock.get('batch') is not True or any(dock[k]!=trip[k] for k in ('uid','target','fork','actions_sha256')):
+            raise ValueError('batch mismatch')
+    elif len(old)!=limit or dock['termination']!='stop':
+        raise ValueError('unexpected legacy run')
+    handoff=fork+len(trace)
+    if (dock['handoff_t']!=handoff or any(r['t']!=i or r['action'] not in (1,2,3,4,5)
+                                          for i,r in enumerate(trace,fork))):
+        raise ValueError('invalid trip handoff')
+    rows=dock['rows']
+    if any(r['t']!=i for i,r in enumerate(rows,handoff)):
+        raise ValueError('non-contiguous docking steps')
+    term=dock['termination']
+    if term not in ('stop','budget','body_veto','revoked'):
+        raise ValueError('unknown termination')
+    if term in ('revoked','body_veto'):
+        if not rows or rows[-1]['action'] is not None:raise ValueError('missing veto')
+        rows=rows[:-1]
+    commands=old[:fork]+[r['action'] for r in trace+rows]
+    if (not commands or len(commands)>limit or any(c not in (0,1,2,3,4,5) for c in commands)
+            or 0 in commands[:-1] or (commands[-1]==0)!=(term=='stop')
+            or (term=='budget' and len(commands)!=limit)
+            or dock['t_terminal']!=len(commands)-int(term=='stop')):
+        raise ValueError('inconsistent command termination')
+    return commands
+
+
 def main():
+    paths=sys.path[:]
+    try:
+        return _run()
+    finally:
+        sys.path[:]=paths
+
+
+def _run():
     ap=argparse.ArgumentParser(description=__doc__)
     for k in ['root','trip','dock','output']:
         ap.add_argument(k,type=Path)
-    ap.add_argument('--oracle-fork-stop',action='store_true',
-                    help='Additionally score an immediate STOP at the frozen fork. Offline oracle only.')
     args=ap.parse_args()
     load=lambda p:json.loads(p.read_bytes())
     trip=load(args.trip/'result.json')
     dock=load(args.dock/'result.json')
-    assert dock['uid']==trip['uid'] and dock['termination']=='stop'
+    if not __debug__ or dock['uid']!=trip['uid']:
+        raise ValueError('invalid scoring context')
     def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
     assert digest(args.trip/'trace.json')==dock['trace_sha256']
     trace=load(args.trip/'trace.json')
@@ -37,10 +77,8 @@ def main():
         original=next(x['rows'] for x in map(json.loads,f) if x['episode_uid']==trip['uid'])
     old=[q['action'] for q in original]
     assert hashlib.sha256(bytes(old)).hexdigest()==trip['actions_sha256']
-    new=old[:trip['fork']]+[q['action'] for q in trace+dock['rows']]
-    assert len(new)==dock['t_terminal']+1 and new[-1]==0 and 0 not in new[:-1]
     limit=flat['habitat.environment.max_episode_steps']
-    assert len(new)<=limit and len(old)==limit
+    new=replay_commands(trip,dock,trace,old,limit)
     cfg=NS(distance_to=flat['habitat.task.measurements.distance_to_goal.distance_to'],
            success_distance=flat['habitat.task.measurements.success.success_distance'])
     assert cfg.distance_to=='VIEW_POINTS' and cfg.success_distance==dock['threshold']
@@ -89,24 +127,27 @@ def main():
     try:
         baseline=score(old,False)
         variant=score(new,True)
-        if args.oracle_fork_stop:
-            oracle=score(old[:trip['fork']]+[0],False)
     finally:
         engine.close()
+    end_distance=dock['terminal_legal_distance']
+    native_distance=variant['metrics']['distance_to_goal']
+    import math
     check=dict(baseline_success=baseline['metrics']['success']==float(row['success']),
-               same_poses=variant['pose_error_m']<1e-5,
+               same_poses=(variant['pose_error_m']<1e-5 if variant['pose_error_m'] is not None
+                           else len(new)==dock['handoff_t']),
                path=abs(variant['path_m']-dock['full_path_m'])<1e-4,
                success=variant['metrics']['success']==float(dock['conditional_success']),
-               distance=abs(variant['metrics']['distance_to_goal']-dock['terminal_legal_distance'])<1e-5,
+               distance=(not math.isfinite(native_distance) if end_distance is None
+                         else abs(native_distance-end_distance)<1e-5),
                spl=abs(variant['metrics']['spl']-dock['conditional_spl'])<1e-5)
     result=dict(uid=trip['uid'],dataset_sha256=ds,config=config,measurement_config=vars(cfg),
          episode_limit=limit,sim=hs.__version__,nav_source=nav.__file__,nav_sha256=digest(nav.__file__),
          simulator_sha256=digest(simlab.__file__),git=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
          cmd=sys.argv,baseline=baseline,variant=variant,checks=check,source=digest(__file__),
          scope='Offline motion replay. Native Habitat-Lab StopAction, geodesic distance, DistanceToGoal, Success, SPL. Tilt has no base motion. No model inference.')
-    if args.oracle_fork_stop:
-        result['oracle_stop_at_fork']=oracle
-        print('Diagnostic premature STOP',oracle['metrics'])
+    if trip.get('batch') is True:
+        result.update(batch=True,target=trip['target'],fork=trip['fork'],termination=dock['termination'],
+                      dock_sha256=digest(args.dock/'result.json'),trip_sha256=digest(args.trip/'result.json'))
     args.output.mkdir(parents=True,exist_ok=False)
     with (args.output/'result.json').open('x') as f:
         json.dump(result,f,indent=2,default=lambda x:x.item(),allow_nan=False)

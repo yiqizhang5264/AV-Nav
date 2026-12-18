@@ -11,6 +11,13 @@ def initialize(root):
     lo,hi=np.array(m['robust_bounds_along_tangent_front_up'])
     e,n=np.array(p['tangent']),np.array(p['front'])
     F,X,z=m['visible_center_FLU']
+    if 'bottom_z_m' in p:
+        if p['status']!='ok':raise ValueError('unsupported prior')
+        return dict(size=p['size'],center=np.asarray(p['center']),tangent=e,front=n,
+                    front_yaw_deg=p['front_yaw_deg'],bottom_z_m=p['bottom_z_m'],
+                    initial_edge=p['initial_edge'],anchor=float((lo[0]+hi[0])/2),
+                    near=float(hi[1]),seat=z,observed_span=float(hi[0]-lo[0]),prior=p,
+                    height=m['height'],focal=m['focal_px'],coordinates=p['coordinates'])
     # Use crop in the camera, then the derivative of image x along the measured axis.
     du=m['focal_px']*(X*e[0]-F*e[1])/F**2
     l,r=m['box_xyxy'][::2]

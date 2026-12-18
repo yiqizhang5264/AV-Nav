@@ -138,13 +138,28 @@ def read_round(folder):
     return dict(manifest_sha256=sha(manifest), views=rows, **{k: doc[k] for k in keys}), inputs
 
 
-def make_request(model, inputs):
-    content = [{"type": "text", "text": PROMPT}] + inputs
+def make_request(model, inputs, target=TARGET):
+    if target==TARGET:
+        prompt= PROMPT
+        schema=SCHEMA
+    else:
+        check(target in {'toilet','chair','tv','potted plant','bed'}, 'unknown category')
+        prompt=f"""Assess one candidate for the target category {target} using only the three full RGB views.
+Each bounding box [left, top, right, bottom] is an approximate attention region, not a label.
+Camera positions are in metres in a shared forward-left frame. Yaw and pitch in degrees.
+Check whether all three regions depict the same physical object using stable context, material,
+edges and structural details. Consider viewpoint-dependent occlusion and alternative categories.
+Describe discriminative features or limitations in each image and the strongest contrary evidence.
+Use complementary information, do not count votes. Do not rely on an unrelated object nearby.
+Use positive if the same item is clearly the target, negative if clearly another category,
+and unknown if the identity or association is uncertain. Do not infer a stopping location."""
+        schema=strict_json(json.dumps(SCHEMA).replace('couch_vs_bed','category_alternatives'))
+    content = [{"type": "text", "text": prompt}] + inputs
     payload = dict(model=model, messages=[dict(role="user", content=content)],
                    temperature=0, seed=0, max_tokens=1024, n=1, stream=False,
                    chat_template_kwargs={"enable_thinking": False},
                    response_format={"type": "json_schema", "json_schema": {
-                       "name": "three_view_review", "strict": True, "schema": SCHEMA}})
+                       "name": "three_view_review", "strict": True, "schema": schema}})
     body = json.dumps(payload, separators=(",", ":"), allow_nan=False).encode("utf8")
     # Audit the serialized image sequence, not just the input manifest.
     sent = strict_json(body)
@@ -170,13 +185,14 @@ def call(port, path, body=None):
         conn.close()
 
 
-def parse_answer(reply, model):
+def parse_answer(reply, model, target=TARGET):
     check(reply["model"] == model and len(reply["choices"]) == 1, "unexpected model or count")
     choice = reply["choices"][0]
     check(choice["finish_reason"] == "stop", "truncated or interrupted completion")
     data = strict_json(choice["message"]["content"])
-    check(type(data) is dict and set(data) == set(SCHEMA["required"]), "response key mismatch")
-    for key, field in SCHEMA["properties"].items():
+    schema=SCHEMA if target==TARGET else strict_json(json.dumps(SCHEMA).replace('couch_vs_bed','category_alternatives'))
+    check(type(data) is dict and set(data) == set(schema["required"]), "response key mismatch")
+    for key, field in schema["properties"].items():
         val = data[key]
         check(type(val) is str and val.strip(), "missing text: " + key)
         if "enum" in field:
@@ -202,7 +218,9 @@ def main():
         try:
             meta, inputs = read_round(args.folder)
             result.update(meta)
-            body, audit, hashes = make_request(args.model, inputs)
+            target=strict_json((args.folder/'review_manifest.json').read_bytes()).get('target',TARGET)
+            result['target']=target
+            body, audit, hashes = make_request(args.model, inputs,target)
             check(hashes == [v["png_sha256"] for v in meta["views"]], "reordered images")
             result.update(request_sha256=sha(body), request_redacted=audit, png_sequence=hashes)
             models = call(args.port, "/v1/models")
@@ -214,7 +232,7 @@ def main():
             result["submitted"] = 1
             reply = call(args.port, "/v1/chat/completions", body)
             result.update(raw_response=reply, inference_request_s=time.monotonic() - then)
-            parsed = parse_answer(reply, args.model)
+            parsed = parse_answer(reply, args.model,target)
             result.update(parsed=parsed, verdict=parsed["verdict"], parse_ok=True)
         except Exception as exc:
             result["error"] = type(exc).__name__ + ": " + str(exc)

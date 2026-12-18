@@ -4,6 +4,11 @@ from pathlib import Path
 from collections import deque
 
 NAMES={'plant':'potted plant','tv_monitor':'tv','sofa':'couch'}
+def usable_pixel_box(box):
+    """Detector coordinates have already been rounded to native image pixels."""
+    x,y,r,b=box
+    return 0<=x and r<=640 and 0<=y and b<=480 and r-x>=2 and b-y>=2
+
 def reasons(score,box,events):
     x,y,r,b=box
     return [k for k,v in [('below_policy',score<.8),('boundary',min(x,y,640-r,480-b)<=1),
@@ -61,7 +66,7 @@ def main():
         data={q['episode_uid']:q['rows'] for q in map(json.loads,f) if q['episode_uid'] in chosen}
     write(a.out/'provenance.json',dict(argv=sys.argv,commit=commit,seed=0,ids=chosen,models={str(x):geo.checksum(x) for x in
       [weight,samweight,Path(yolov7.__file__),Path(sam.__file__),Path(__file__)]},torch=torch.__version__,habitat=hs.__version__,
-      cuda=os.environ['CUDA_VISIBLE_DEVICES'],card=torch.cuda.get_device_name(),jpeg=90))
+      cuda=os.environ['CUDA_VISIBLE_DEVICES'],card=torch.cuda.get_device_name(),jpeg=90,min_box_px=[2,2]))
     def run_one(uid,i):
         start=time.monotonic()
         row=master[uid]; rows=data[uid]
@@ -88,7 +93,7 @@ def main():
             dst.mkdir()
             record=dict(uid=uid,target=target,index=i,status='no_trigger',n=0,n_target_frames=0,n_proposals=0,
                  baseline_actions=len(commands),fork=None,dataset_hash=ds,action_hash=hashlib.sha256(bytes(commands)).hexdigest(),
-                 config=conf,events=[])
+                 config=conf,events=[],min_box_px=[2,2],n_skipped=0)
             cache={};poses=deque(maxlen=2)
             for t,r in enumerate(rows):
                 st=agent.get_state()
@@ -107,6 +112,11 @@ def main():
                     if cache[h]:
                         record['n_target_frames']+=1
                         for score,box in cache[h]:
+                            if not usable_pixel_box(box):
+                                record['events'].append(dict(t=t,mode=r['mode'],score=score,box=box,
+                                    why=[],skip='out_of_bounds_or_under_2px'))
+                                record['n_skipped']+=1
+                                continue
                             why=reasons(score,box,[e['event'] for e in r['events']])
                             step=dict(t=t,mode=r['mode'],score=score,box=box,why=why)
                             record['events'].append(step)

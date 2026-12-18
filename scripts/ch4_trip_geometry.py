@@ -39,7 +39,7 @@ def infer(prior,archive):
     sigma=(model['intervals'][0][2]-model['intervals'][0][0])/2
     fused=max(extent,(extent/.10**2+L/sigma**2)/(1/.10**2+1/sigma**2))
     center=np.mean(bounds)*e+(hi[1]-.5*D)*n
-    g=dict(size=[fused,D,max(H,hi[2])],center=center,front=n,tangent=e,
+    g=dict(size=[fused,D,max(H,hi[2]-model.get('bottom_z_m',0.))],center=center,front=n,tangent=e,
            front_yaw_deg=model['front_yaw_deg'],prior=model,
            span=bounds,strip_support=counts[i:j+1],length_errors=[.1,sigma],seat=z0,
            coordinates='t262 FL m, positive yaw left, 0 at robot heading, z from floor',
@@ -52,7 +52,7 @@ def infer(prior,archive):
 
 def corners(g):
     L,D,H=g['size']
-    return np.array([np.r_[g['center']+i*L/2*np.array(g['tangent'])+j*D/2*np.array(g['front']),k*H]
+    return np.array([np.r_[g['center']+i*L/2*np.array(g['tangent'])+j*D/2*np.array(g['front']),g.get('bottom_z_m',0.)+k*H]
                      for i,j,k in itertools.product([-1,1],[-1,1],[0,1])])
 
 
@@ -88,7 +88,7 @@ def ideal(g):
         for r in np.arange(.6,4.51,.01):
             # Continuous aiming at object centre for ideal distance.
             xy=g['center']+r*unit(theta)
-            pitch=math.degrees(math.atan2(g['size'][2]/2-g['height'],r))
+            pitch=math.degrees(math.atan2(g.get('bottom_z_m',0.)+g['size'][2]/2-g['height'],r))
             shot=frame(g,xy,route.turn(theta+180),pitch,.05)
             if shot:
                 result[slot]=dict(xy=xy,angle=angle,r=r,**shot)
