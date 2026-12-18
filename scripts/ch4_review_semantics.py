@@ -1,0 +1,119 @@
+"""Post-episode, read-only HM3D instance check. No output is accessible to the policy."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('root',type=Path)
+    parser.add_argument('episode',type=Path)
+    parser.add_argument('out',type=Path)
+    args=parser.parse_args()
+    root,episode=args.root,args.episode
+    src=root/'checkout/beliefmapnav_failure_research/scripts'
+    hist=root/'experiments/aa_wave1_20261203_01/arms/ep83_A0/historical_runtime.json'
+    sys.path[:]=[str(src),*filter(None,read(hist)['paths'])]
+    import numpy as np
+    import habitat_sim as hs
+    import probe_action_geometry as geo
+    import probe_habitat_motion as motion
+    import probe_semantic_windows as sem
+    from replay_full_opportunities import run_config
+    from PIL import Image
+
+    rc=read(episode/'exit.json')['returncode']
+    ident=read(episode/'identity.json')
+    uid=ident['scene']+':'+str(ident['row_index'])
+    row=next(v for v in geo.read_csv(root/'data/episode_master_index.csv') if v['episode_uid']==uid)
+    run,flat,_=run_config(Path(row['provenance_path']).with_name('stderr.log'))
+    ep,mesh,key,groups,ds=geo.episode_geometry(row,run)
+    assert ds==ident['shard_sha256'] and ep['start_position']==ident['start_position']
+    assert ep['start_rotation']==ident['start_rotation'] and ep['object_category']==ident['category']
+    goals=[g for g in geo.load_dataset(Path(row['dataset_file']))[0]['goals_by_category'][key] if g['view_points']]
+    views=np.concatenate([v for _,_,v in groups])
+    pre=[json.loads(line)for line in (episode/'prefix.jsonl').read_bytes().splitlines()]
+    actions=[v['action']for v in pre]
+    assert (actions[-1]==0 or len(actions)==500) and 0 not in actions[:-1]
+    events=[json.loads(line)for line in (episode/'active/events.jsonl').read_bytes().splitlines()]
+    obs=[v for v in events if v['event']=='obs']
+    assert [o['t']for o in obs]==[p['t']for p in pre]==list(range(len(actions)))
+    shots={v['t']:episode/'active'/(v['name']+'.png') for v in events if v['event']=='exposure'}
+    for v in events:
+        if v['event']=='signal' and v['info'].get('folder'):
+            shots[v['t']]=episode/'active/signal'/Path(v['info']['folder']).name/'current.png'
+    reviewed={i['t']:i['bbox']for e in events if e['event']=='review_request' for i in e['views']}
+    steps=set(shots)|{0,len(actions)-1}|{o['t'] for o in obs if o['boxes']}
+    entry=next((o['t']for o in obs if o['native_cloud']),None)
+    if entry is not None:steps.add(entry)
+    specs,cam,tilt=sem.camera_and_actions(hs,flat)
+    assert cam['hfov']==79 and tilt=={4:30,5:-30}
+    cfg,_=motion.create_config(hs,row,ep,mesh,run,flat)
+    cfg.agents[0].sensor_specifications=specs
+    cfg.sim_cfg.create_renderer=cfg.sim_cfg.requires_textures=cfg.sim_cfg.load_semantic_mesh=True
+    cfg.sim_cfg.gpu_device_id=0
+    table=sem.semantic_table(mesh.with_name(mesh.name.replace('.basis.navmesh','.semantic.txt')))
+    eng=hs.Simulator(hs.Configuration(cfg.sim_cfg,cfg.agents))
+    try:
+        mapping=sem.goal_mapping(eng.semantic_scene,table,goals,row['target_category'])
+        assert mapping['aligned']
+        targets=[v['semantic_id'] for v in mapping['goals']]
+        labels={}
+        imgs,_,frames,poses,distance=sem.observe(hs,eng,ep,actions,steps,views,tilt,retain_labels=labels)
+        terminal=distance(poses[-1])
+        path_m=float(np.linalg.norm(np.diff(poses,axis=0),axis=1).sum())
+    finally:
+        eng.close()
+    rows=[]
+    for t in sorted(steps):
+        label=labels[t]
+        image=np.ascontiguousarray(imgs[t][None])
+        exact=sha(str((image.dtype.str,image.shape)).encode()+image.tobytes())==pre[t]['pre']['rgb']
+        diff=None
+        if t in shots:
+            with Image.open(shots[t])as f:original=np.asarray(f)
+            assert sha(str((original.dtype.str,original[None].shape)).encode()+original.tobytes())==pre[t]['pre']['rgb']
+            diff=float(np.abs(original.astype(float)-image[0].astype(float)).mean())
+        def inspect_box(box):
+            l,h,r,b=np.rint(box).astype(int)
+            roi=label[max(0,h):min(480,b),max(0,l):min(640,r)]
+            ids,count=np.unique(roi,return_counts=True)
+            top=sorted(zip(ids.tolist(),count.tolist()),key=lambda a:-a[1])[:4]
+            return dict(xyxy=[int(a)for a in (l,h,r,b)],n=int(roi.size),
+                        hits={sid:int((roi==sid).sum())for sid in targets if (roi==sid).any()},
+                        top=[[sid,table.get(sid,{}).get('category'),n]for sid,n in top])
+        instances=[]
+        for sid in targets:
+            y,x=np.nonzero(label==sid)
+            if not len(x):continue
+            instances.append(dict(sid=sid,pixels=len(x),bounds=[int(x.min()),int(y.min()),int(x.max()),int(y.max())],
+                edge_pixels_LRTB=[int((x==0).sum()),int((x==639).sum()),int((y==0).sum()),int((y==479).sum())]))
+        rows.append(dict(t=t,rgb_exact=exact,mae=diff,goal_instances=instances,
+                         raw_boxes=[inspect_box(box)for box,_ in obs[t]['boxes']],
+                         review_box=inspect_box(reviewed[t]) if t in reviewed else None,
+                         distance=frames[t]['pre_distance_m']))
+    meta=dict(uid=uid,cmd=sys.argv,reference_only=True,exit_code=rc,commit=subprocess.check_output(
+              ['git','rev-parse','HEAD'],text=True).strip(),version=hs.__version__,gpu=os.getenv('CUDA_VISIBLE_DEVICES'),
+              camera=cam,dataset=ds,inputs={str(p):geo.checksum(p)for p in [
+                Path(__file__),episode/'prefix.jsonl',episode/'active/events.jsonl',hist,
+                src/'probe_action_geometry.py',src/'probe_habitat_motion.py',src/'probe_semantic_windows.py']},
+              goal_mapping=mapping,steps=len(actions),path_m=path_m,terminal=terminal,
+              n_rgb_exact=sum(r['rgb_exact']for r in rows),n_checked=len(rows),rows=rows)
+    with args.out.open('x')as f:json.dump(meta,f,indent=1,allow_nan=False)
+    print(uid,len(actions),meta['n_rgb_exact'],len(rows),terminal,path_m,flush=True)
+
+
+if __name__=='__main__':
+    main()
