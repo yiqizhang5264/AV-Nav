@@ -4,6 +4,17 @@ from scripts.ch4_edge_signals import online,linked_labels,longest_run
 
 
 class EdgeSignals(unittest.TestCase):
+    def test_project(self):
+        from scripts.ch4_transfer_view import warped_support
+        a=np.zeros((480,640),bool)
+        a[100:128,560:600]=True
+        self.assertTrue(np.array_equal(warped_support(a,[]),a))
+        y,x=np.where(warped_support(a,[3,4]))
+        self.assertLess(x.mean(),450)
+        self.assertGreater(y.mean(),200)
+        with self.assertRaises(ValueError):
+            warped_support(a,[1])
+
     def test_solid_angle(self):
         from scripts.ch4_edge_signals import pixel_solid_angles
         s=pixel_solid_angles()
