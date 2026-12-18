@@ -48,7 +48,9 @@ def main():
     assert geo.checksum(samweight)=='6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f'
     assert geo.checksum(Path(yolov7.__file__))==meta['module_sha256']
     assert geo.checksum(Path(sam.__file__))==json.loads((w/'services/sam.json').read_bytes())['module_sha256']
-    yolo=yolov7.YOLOv7(str(weight))
+    # This loader lowercases its path when testing for a local checkpoint.
+    assert Path(str(weight.resolve()).lower()).samefile(weight)
+    yolo=yolov7.YOLOv7(str(weight.resolve()))
     seg=sam.MobileSAM(str(samweight))
     ids=json.loads((a.root/'named_review_20261207/semantic/ids.json').read_bytes())
     master={r['episode_uid']:r for r in geo.read_csv(a.root/'data/episode_master_index.csv')}
