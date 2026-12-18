@@ -77,6 +77,22 @@ def vector(v):
             and all(type(x) in (int, float) and math.isfinite(x) for x in v))
 
 
+def verify_last_round(doc, ledger):
+    check(ledger["state"]=="ready" and ledger["events"], "round incomplete")
+    for key in ("uid","track_id","round_id"):
+        check(ledger[key]==doc[key], "ledger mismatch")
+    rid=ledger["round_id"]
+    check(1<=rid<=3 and rid==max(e["round"] for e in ledger["events"]), "not the final round")
+    valid=[e for e in ledger["events"] if e["round"]==rid and e["valid"]]
+    check(len(valid)==3 and valid[-1]["outcome"]=="recheck", "last round needs three valid images")
+    target={"A":-45,"B":0,"C":45}
+    check({v["station"] for v in doc["views"]}==set(target), "duplicate or missing angle")
+    check(set(ledger["certified"])=={v["name"] for v in doc["views"]}, "uncertified image")
+    for e,v in zip(valid,doc["views"]):
+        check(v["round_id"]==rid and v["name"]==e["frame"] and
+              v["nominal_angle"]==target[v["station"]]==e["angle"], "mixed stations or rounds")
+
+
 def read_round(folder):
     manifest = (folder / "review_manifest.json").read_bytes()
     doc = strict_json(manifest)
@@ -85,6 +101,10 @@ def read_round(folder):
         check(type(doc[k]) in (str, int) and str(doc[k]).strip(), "invalid " + k)
     views = doc["views"]
     check(isinstance(views, list) and len(views) == 3, "three designated views required")
+    if (folder / 'rounds.json').exists() or 'rounds_sha256' in doc:
+        data=(folder / 'rounds.json').read_bytes()
+        check(sha(data)==doc.get('rounds_sha256'), 'wrong round ledger')
+        verify_last_round(doc,strict_json(data))
     rows, inputs = [], []
     for v in views:
         check(v["valid"] is True, "unverified station")

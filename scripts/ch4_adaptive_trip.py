@@ -9,6 +9,7 @@ import sys
 import ch4_view_route as route
 import ch4_trip_geometry as tg
 import ch4_adaptive_geometry as ag
+from ch4_round_gate import ReviewRounds
 from types import SimpleNamespace
 
 
@@ -29,12 +30,18 @@ def main():
     parser.add_argument('--probe-offset',action='store_true',
                         help='Diagnostic only. On the one retry after an empty ray, test the old nearest-view ranking. Never qualifies for a triplet.')
     parser.add_argument('--history-init',action='store_true')
+    parser.add_argument('--joint-threshold-m',type=float,help='Live rounds, ray first then minimum angular/radial deviation on the only retry.')
     args = parser.parse_args()
+    joint=args.joint_threshold_m is not None
+    if joint and not (args.body_mode=='enforce' and args.exact_ray and not args.probe_offset
+                      and args.station and len(args.station)==3 and args.history_init
+                      and args.method=='filtered' and args.contour_audit and args.actual_arrival):
+        parser.error('joint mode needs full sequence, history, filtered geometry, exact rays, enforced body and actual-pose checks')
     if args.probe_offset and not (args.exact_ray and args.body_mode=='enforce' and args.station):
         parser.error('--probe-offset needs enforced body checks and exact-ray stations')
     if args.body_mode!='off' or args.station or args.exact_ray or args.history_init:
         assert args.station and args.body_mode!='off' and args.map=='floor'
-        assert args.method=='fixed' and args.contour_audit
+        assert (args.method=='fixed' or joint) and args.contour_audit
         import ch4_stand_guard as guard
     body=None
     enforce=args.body_mode=='enforce'
@@ -211,6 +218,7 @@ def main():
         row=dict(t=262+len(trace),slot=slot,attempt=attempt,mode=mode,action=a,collision=collision,
                  travel=float(np.linalg.norm(agent.get_state().position-before)),position=x,yaw=yaw,**kw)
         trace.append(row)
+        if joint:row['round_id']=rounds.round
         if collision:
             # Do not declare all neighbours blocked when only one advance failed.
             step=.25*np.array([math.cos(math.radians(yaw)),math.sin(math.radians(yaw))])
@@ -376,6 +384,8 @@ def main():
             assert cv2.imwrite(str(out/(name+'_association.png')),roi.astype(np.uint8)*255)
             if args.contour_audit:
                 sam['component']=ag.component_check(roi,uv)
+                if joint and not (sam.get('passed',False) and sam['component']['ok']):
+                    return g,dict(update=False,reason='invalid_instance',sam=sam,seconds=time.monotonic()-start_t)
                 if args.method=='fixed':
                     return g,dict(update=False,reason='frozen',sam=sam,seconds=time.monotonic()-start_t)
                 if args.method=='dynamic':roi=np.ones_like(roi,dtype=bool)
@@ -426,6 +436,14 @@ def main():
         save('initial_geometry.json',g)
         pts=world_points(obs['depth'])
         hist,_,_=ag.strip_sample(g,pts,obs['depth'],mask)
+        if joint:
+            rounds=ReviewRounds(g['center'],threshold_m=args.joint_threshold_m)
+            # The initial support already contains t262. Keep it across rounds.
+            lo=100+round(10*g['span'][0])
+            counts=g['strip_support']
+            hist[:]=0
+            hist[lo:lo+len(counts)]=counts
+            assert np.allclose(ag.estimate(g,hist)[0]['center'],g['center'])
         vox=pts[::4,::4].reshape(-1,3)
         vox=vox[(vox[:,2]>.05)&(vox[:,2]<2)&(np.linalg.norm(vox[:,:2],axis=1)<5.)]
         predictor=None
@@ -464,14 +482,18 @@ def main():
         save('plan.json',dict(ideal=goals,stations=provisional,order=order,path_costs=costs,
                               n_support=len(surface),mask_pixels=int(mask.sum())))
         print('order',order,costs,flush=True)
-        for slot in order:
+        pending=list(order)
+        while pending:
+            slot=pending.pop(0)
             # Match the slot order, recompute the unvisited poses, keep the executed prefix.
             goals=tg.ideal(g)
             invalid=[]
             for attempt in range(1,route.ATTEMPTS+1):
                 rec=dict(slot=slot,attempt=attempt,begin=262+len(trace),start=here()[0],ideal=goals[slot])
                 probe=(args.probe_offset and attempt==2 and 'ray_audit' in trials[-1])
-                exact=args.exact_ray and not probe
+                exact=args.exact_ray and not probe and not (joint and attempt==2)
+                if joint:
+                    rec.update(round_id=rounds.round,selection='ray' if exact else 'minimum_deviation')
                 if probe:rec['offset_probe']=True
                 trials.append(rec)
                 wp,goal=choose(feasible(),slot,invalid)
@@ -485,6 +507,7 @@ def main():
                     pitch=rec['aim']['pitch']
                     if pitch:execute(5,'tilt')
                     name=slot+str(attempt)
+                    if joint:name='r%d_%s'%(rounds.round,name)
                     rec['frame_t']=262+len(trace)
                     rec['frame']=capture(name,obs)
                     rec['check']=checks(obs)
@@ -512,6 +535,19 @@ def main():
                         rec['failure']='off_ray_diagnostic_only'
                 rec['end']=262+len(trace)
                 print(slot,attempt,rec['failure'],rec.get('check'),rec.get('features'),at,yaw_at,flush=True)
+                if joint:
+                    ok=rec['failure'] is None
+                    frame=name if 'frame_t' in rec else None
+                    if ok:
+                        accepted[-1].update(round_id=rounds.round,track_id='t262_mask0',uid=uid,
+                                            station=slot,nominal_angle=goals[slot]['angle'])
+                    rec['outcome']=rounds.record(goals[slot]['angle'],frame,g['center'],
+                        reliable=ok and bool(rec['update'].get('update')),valid=ok)
+                    if rec['outcome']=='restart':
+                        accepted.clear()
+                        locked.clear()
+                        pending=list(order)
+                        break
                 if not rec['failure']:break
                 if goal is not None:invalid.append(goal)
                 if 'frame_t' in rec:invalid.append(at)
@@ -523,7 +559,7 @@ def main():
             gate=box is not None
             if args.contour_audit:
                 contour=next(t['update']['sam']['component'] for t in trials if t.get('frame_t')==item['t'])
-                gate=contour['ok']
+                gate=contour['ok'] and (not joint or box is not None)
                 if gate:item['bbox']=contour['bbox']
             item['valid']=gate
             validate.append(dict(name=item['name'],valid=gate,final_projection=box))
@@ -536,7 +572,17 @@ def main():
         save('poses.json',pose_records)
         save('trace.json',trace)
         save('pointnav.json',turns)
-        if not args.probe_offset and len(accepted)==3 and all(t['valid'] for t in accepted):
+        if joint:
+            names=[p['name'] for p in accepted if p['valid']]
+            certified=rounds.finish(names) if rounds.state=='recheck' else ()
+            ledger=dict(round_id=rounds.round,uid=uid,track_id='t262_mask0',state=rounds.state,
+                        threshold_m=rounds.threshold,events=rounds.log,certified=certified)
+            save('rounds.json',ledger)
+            if certified:
+                assert len(accepted)==3 and set(names)==set(certified)
+                save('review_manifest.json',dict(uid=uid,round_id=rounds.round,track_id='t262_mask0',views=accepted,
+                     rounds_sha256=geo.checksum(out/'rounds.json')))
+        elif not args.probe_offset and len(accepted)==3 and all(t['valid'] for t in accepted):
             save('review_manifest.json',dict(uid=uid,round_id=out.name,track_id='t262_mask0',views=accepted))
         save('result.json',dict(arm=args.method,map_mode=args.map,controller=args.arm,uid=uid,order=order,seed=0,fork=262,suffix=len(trace),prefix_m=prefix_m,
           duration_s=time.monotonic()-begin,travel_m=sum(e['travel'] for e in trace),collisions=sum(bool(e['collision']) for e in trace),
