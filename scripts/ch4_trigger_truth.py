@@ -45,6 +45,10 @@ def main():
         folder = args.base/'rescan'/name
         if not (folder/'scan.json').is_file():
             folder = args.base/('scan%d' % (i%2))/name
+        universe = folder.parent/'event_universe.json'
+        if universe.exists() and not read(universe)[uid]:
+            assert not folder.exists()
+            continue
         rec = read(folder/'scan.json')
         assert rec['uid'] == uid
         if rec['status'] == 'no_trigger':

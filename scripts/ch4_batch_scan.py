@@ -108,7 +108,12 @@ def main():
                 st=agent.get_state()
                 c=st.sensor_states['rgb']
                 eligible=r['mode'] in ('explore','navigate') and abs(c.rotation.x)<.0005 and abs(c.rotation.z)<.0005
-                if eligible and (not a.cloud_miss or miss(r)):
+                if eligible and a.cloud_miss and not miss(r):
+                    # Maintain the identical two-observation RGB buffer even when the
+                    # native check does not warrant a detector call on this frame.
+                    img=eng.get_sensor_observations()['rgb'][:,:,:3]
+                    poses.append((t,np.ascontiguousarray(img)))
+                elif eligible:
                     obs=eng.get_sensor_observations()
                     rgb=np.ascontiguousarray(obs['rgb'][:,:,:3])
                     h=digest(rgb)
