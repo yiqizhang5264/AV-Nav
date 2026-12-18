@@ -67,7 +67,7 @@ def check_shot(frame,points,f):
         y,x=np.mgrid[0:480,offset:offset+32]
         u=(x+.5-320)/f;v=(y+.5-240)/f
         depth=d[:,offset:offset+32]
-        h=pos[2]+depth*(R[2,0]*u+R[2,1]*v+R[2,2])
+        h=local.BODY_H+depth*(R[2,0]*u+R[2,1]*v+R[2,2])
         unknown=(depth<.5)|~np.isfinite(depth)
         near=(~unknown)&(np.abs(h)>.05)&(np.abs(depth*u)<.6)
         sides.append(dict(near=int(near.sum()),unknown=int(unknown.sum())))
@@ -135,6 +135,7 @@ class Controller:
         self.round_start=self.t
         self.tried=set()
         self.invalid=[]
+        self.failed_poses=[]
         self.attempt=1
         self.phase='plan'
 
@@ -173,6 +174,9 @@ class Controller:
         self.log('station_failure',station=name,attempt=self.attempt,reason=reason,xy=self.xy)
         if self.attempt>=2:return self.finish('station_retry_exhausted')
         self.invalid.append(self.plan_doc.goals['ABC'.index(name)].xy)
+        if reason in ('visibility','actual_stand'):
+            self.invalid.append(self.xy.copy())
+            self.failed_poses.append((self.xy.copy(),self.yaw,self.pitch))
         self.attempt+=1
         self.phase='repair'
         if self.level():return self.level()
@@ -204,7 +208,7 @@ class Controller:
             fl=np.stack([(u+.5-320)*z/self.f,(v+.5-240)*z/self.f,z],-1)@R.T
             fwd=fl[:,:,:2]@tg.unit(self.yaw)
             side=fl[:,:,:2]@tg.unit(self.yaw+90)
-            coll=(z>=.5)&(z<5.)&(p[2]+fl[:,:,2]>.04)&(p[2]+fl[:,:,2]<.88)&(fwd>0)&(np.maximum(fwd-.25,0)**2+side**2<.18**2)
+            coll=(z>=.5)&(z<5.)&(.88+fl[:,:,2]>.04)&(.88+fl[:,:,2]<.88)&(fwd>0)&(np.maximum(fwd-.25,0)**2+side**2<.18**2)
             if coll.any():return None
         self.log('control',suggestion=native,action=act,waypoint=pt)
         return act
@@ -216,7 +220,10 @@ class Controller:
         slot=self.queue[0]
         goal=self.plan_doc.goals['ABC'.index(slot)].xy
         def acceptable(x):
-            return all(math.dist(x,v['pose'][:2])>=.25-1e-10 for v in self.exposures) and local.aim(self.g,x) is not None
+            if any(math.dist(x,v['pose'][:2])<.25-1e-10 for v in self.exposures):return False
+            aim=local.aim(self.g,x)
+            return aim is not None and not any(math.dist(x,p)<.05 and abs(route.turn(aim['yaw']-y))<1
+                                               and abs(aim['pitch']-tilt)<1 for p,y,tilt in self.failed_poses)
         if math.dist(self.xy,goal)>=.25-1e-5 or not acceptable(self.xy):
             if self.level():return self.level()
             aim=local.aim(self.g,np.asarray(goal))
@@ -228,6 +235,15 @@ class Controller:
         orient=yaw_action(self.yaw,shot['yaw'])
         if orient:return orient
         if abs(self.pitch-shot['pitch'])>1:return 4 if self.pitch<shot['pitch'] else 5
+        # Certify the reached body centre in the updated measured room, even if the plan was valid.
+        vol=local._Volume(self.g,self.xy)
+        keys,trail=local._keys(self.frames,np.asarray(self.g['center']),self.g['height'])
+        for i in keys:vol.integrate(*self.frames[i])
+        proof={}
+        self.free,approved=vol.navigation(self.xy,trail,proof)
+        passed=bool(len(approved) and np.min(np.linalg.norm(approved-self.xy,axis=1))<=.036)
+        self.log('arrival',actual=self.xy,goal=goal,passed=passed,proof=proof)
+        if not passed:return self.failure('actual_stand')
         check=check_shot(self.frames[-1],self.points,self.f)
         proj=tg.frame(self.g,self.xy,self.yaw,self.pitch)
         name=f'{self.track}_r{self.round}_{slot}_{self.attempt}_t{self.t}'
@@ -320,7 +336,10 @@ class Controller:
             return self.advance()
         g,points,info=self.signal.propose(self.frames,self.rgb,self.boxes,self.t)
         if self.boxes:self.log('signal',info=info)
-        if info['status']=='prior_failed':self.failed+=1
+        if info['status']=='prior_failed':
+            self.failed+=1
+            if any('HTTP ' in str(r.get('error','')) for r in info['candidates']):
+                raise RuntimeError('geometry service failure, see signal log')
         if self.t>=497:return None
         if info.get('action') in (2,3):
             if self.t-self.last_yaw_probe>1:self.probe_turns=0
@@ -353,12 +372,14 @@ class Controller:
         self.pitch=float(p._pitch_angle)
         if self.floor is not p._obstacle_map:
             self.floor=p._obstacle_map
+            self.origin_z=float(cache['robot_height'])
             self.phase='native'
             self.frames=[]
             self.shelved=[];self.negative=[]
             self.signal=LiveSignal(self.target,self.port,self.dst)
         ext=np.asarray(cache['value_map_rgbd'][0][3])
-        frame=(np.r_[self.xy,float(p._camera_height)],ext[:3,:3].T.copy(),self.raw_depth)
+        frame=(np.r_[self.xy,float(p._camera_height)+float(cache['robot_height'])-self.origin_z],
+               ext[:3,:3].T.copy(),self.raw_depth)
         self.frames.append(frame)
         self.rgb=np.ascontiguousarray(obs['rgb'][0].detach().cpu().numpy()[:,:,:3])
         self.boxes=self.raw
