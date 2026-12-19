@@ -21,6 +21,7 @@ def main():
     parser.add_argument('root',type=Path)
     parser.add_argument('episode',type=Path)
     parser.add_argument('out',type=Path)
+    parser.add_argument('--frames',type=Path,help='Export byte-verified key RGBs absent from the review camera record')
     args=parser.parse_args()
     root,episode=args.root,args.episode
     src=root/'checkout/beliefmapnav_failure_research/scripts'
@@ -58,6 +59,10 @@ def main():
     steps=set(shots)|{0,len(actions)-1}|{o['t'] for o in obs if o['boxes']}
     entry=next((o['t']for o in obs if o['native_cloud']),None)
     if entry is not None:steps.add(entry)
+    if args.frames:
+        args.frames.mkdir(exist_ok=False)
+        steps.update(v['t'] for v in events if v['event'] in
+                     ('round','station_failure','return_to_native','orientation_device'))
     specs,cam,tilt=sem.camera_and_actions(hs,flat)
     assert cam['hfov']==79 and tilt=={4:30,5:-30}
     cfg,_=motion.create_config(hs,row,ep,mesh,run,flat)
@@ -81,6 +86,9 @@ def main():
         label=labels[t]
         image=np.ascontiguousarray(imgs[t][None])
         exact=sha(str((image.dtype.str,image.shape)).encode()+image.tobytes())==pre[t]['pre']['rgb']
+        if args.frames and exact and t not in shots:
+            with (args.frames/f"t{t}.png").open('xb') as out:
+                Image.fromarray(image[0]).save(out,format='PNG')
         diff=None
         if t in shots:
             with Image.open(shots[t])as f:original=np.asarray(f)

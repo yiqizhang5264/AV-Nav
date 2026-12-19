@@ -19,7 +19,7 @@ def sha(buf):
     return hashlib.sha256(buf).hexdigest()
 
 
-def frames(folder, sem=None):
+def frames(folder, sem=None, replay=None):
     active = folder/'active'
     run = json.loads((folder/'executed.json').read_bytes())
     files = {name: (folder/name).read_bytes() for name in ('prefix.jsonl', 'active/events.jsonl')}
@@ -97,7 +97,10 @@ def frames(folder, sem=None):
             note('拍摄检查通过' if e['check']['valid'] and e['projected'] else '拍摄检查未通过')
             photo(t, active/(e['name']+'.png'))
         elif key == 'station_failure':
+            label(e['station']+' 站未通过')
             note(f"{e['station']} 站第 {e['attempt']} 次未通过 · {e['reason']}")
+        elif key == 'deferred':
+            note('暂缓复看 · '+str(e['reason']))
         elif key == 'review_request':
             requests[t] = e['views']
         elif key == 'association':
@@ -128,6 +131,19 @@ def frames(folder, sem=None):
     steps[-1]['labels'].append(data['end'])
     for t in sent:
         steps[t]['notes'].append('已送入联合语义复核')
+    entry = next((t for t,v in enumerate(steps) if v['cloud']), None)
+    if entry is not None:
+        steps[entry]['labels'].append('首次建立原生对象点云')
+    if replay:
+        check(sem is not None and replay.is_dir(), 'missing replay audit')
+        for t, st in enumerate(steps):
+            path = replay/f't{t}.png'
+            if path.is_file() and 'photo' not in st:
+                check(st.get('audit',{}).get('exact'), 'unverified replay')
+                photo(t,path)
+                st['notes'].append('画面来自逐像素一致的独立回放')
+                if not st['labels'] and st['boxes']:
+                    st['labels'].append('检测')
     data['photos'] = sum('photo' in st for st in steps)
     data['missing'] = sum(bool(st.get('missing')) and 'photo' not in st for st in steps)
     return data
@@ -167,7 +183,7 @@ set('heading','BeliefMapNav　/　'+d.uid+'　/　'+d.run);
 set('title','从出生点到终局 · '+(m.success?'成功':'失败')+' · '+d.end);
 set('facts',n+' 个动作　·　SPL '+fmt(m.spl,5)+'　·　终点到合法视点 '+fmt(m.distance_to_goal,5)+' m'+
     (d.path===undefined?'':'　·　路程 '+fmt(d.path)+' m')+'　·　用时 '+fmt(d.seconds/60,1)+' 分钟');
-set('counts',(d.triggers?'启动复看 '+d.triggers+' 次':'未触发移动复看')+'　·　联合语义请求 '+d.reviews+' 次　·　已核对 '+d.photos+' 张实拍'+
+set('counts',(d.triggers?'启动复看 '+d.triggers+' 次':'未触发移动复看')+'　·　联合语义请求 '+d.reviews+' 次　·　已核对 '+d.photos+' 张画面'+
     (d.missing?'　·　缺少 '+d.missing+' 张实拍':'')+(d.checked===undefined?'':'　·　独立审计 RGB 一致 '+d.exact+'/'+d.checked+' 帧'));
 set('foot','坐标单位为米，原点为出生点，向上为 x 正向，向左为 y 正向。轨迹只连接连续动作前的位置。'+
     (d.checked===undefined?'':'实例像素与合法视点距离来自事后审计。')+'动作序列 SHA-256　'+d.actionSha);
@@ -214,8 +230,9 @@ def main():
     ap.add_argument('run_dir', type=Path)
     ap.add_argument('out', type=Path)
     ap.add_argument('--sem', type=Path, help='ch4_review_semantics.py output for this run')
+    ap.add_argument('--frames', type=Path, help='Optional matched camera export from the semantic audit')
     args = ap.parse_args()
-    data = frames(args.run_dir, args.sem)
+    data = frames(args.run_dir, args.sem, args.frames)
     raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False).replace('<', r'\u003c')
     with args.out.open('x', encoding='utf8') as f:
         f.write(PAGE.replace('TRAJECTORY_JSON', raw))

@@ -90,6 +90,27 @@ def check_run(p):
     dst.mkdir(exist_ok=False)
     active_t = {i['t'] for i in get('override')}
     motion = rows(p.replay/'motion.jsonl')
+    check([x['t'] for x in motion]==list(range(n)) and
+          [x['action'] for x in motion]==actions, 'wrong movement trace')
+    check(abs(sum(x['step_m'] for x in motion)-golden['path_m'])<1e-6,'motion length')
+    # Count actual review overrides per plan. Never charge native moves after a return.
+    slots = []
+    live = None
+    for event in events:
+        t=event['t']
+        if event['event']=='round':
+            live=dict(track=event['track'],rid=event['rid'],begin=t,actions=[],path_m=0.,hits=[])
+            slots.append(live)
+        if event['event']=='override' and live is not None:
+            live['actions'].append(t)
+            live['path_m']+=motion[t]['step_m']
+            if motion[t]['hit']:live['hits'].append(t)
+        if event['event']=='return_to_native':
+            live=None
+    standalone=sorted(active_t-set(t for s in slots for t in s['actions']))
+    save(dst/'control_cost.json',dict(per_round=slots,other_overrides=standalone,
+         outside_m=sum(motion[t]['step_m'] for t in standalone),
+         note='Other overrides include probe turns and leveling after return. Measured travel, not incremental cost.'))
     run = dict(uid=result['uid'],metrics=m,steps=n,stop_source=source,path_m=golden['path_m'],
         terminal=last,collisions=golden['collisions'],override_steps=len(active_t),
         override_path_m=sum(v['step_m'] for v in motion if v['t'] in active_t),
