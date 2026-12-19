@@ -124,7 +124,19 @@ def install(dst):
         def chunked(self, im, *args, **kwargs):
             if args or 'points_batch_size' in kwargs:
                 raise ValueError('SAM2 call changed')
-            return original(self, im, points_batch_size=batch, **kwargs)
+            import time
+            import gc
+            start = time.monotonic()
+            while True:
+                try:
+                    return original(self, im, points_batch_size=batch, **kwargs)
+                except torch.cuda.OutOfMemoryError:
+                    if time.monotonic()-start > 600:
+                        raise
+                gc.collect()
+                torch.cuda.empty_cache()
+                print('SAM2 retry on same input, free bytes',torch.cuda.mem_get_info()[0],flush=True)
+                time.sleep(10)
         SAM2Predictor.generate = chunked
     size.call = partial(size.call, timeout=780)
     assoc.live.call = partial(assoc.live.call, timeout=780)
@@ -143,7 +155,8 @@ def install(dst):
                     free = subprocess.check_output(['nvidia-smi','--query-gpu=memory.free',
                         '--format=csv,noheader,nounits'], text=True)
                     free = list(map(int,free.split()))
-                    best = max(range(len(free)), key=lambda j: free[j])
+                    policy_gpu = int(os.environ['CUDA_VISIBLE_DEVICES'])
+                    best = max((j for j in range(len(free)) if j != policy_gpu), key=lambda j: free[j])
                     if free[best] >= 2400:
                         os.environ['CH4_OA_GPU'] = str(best)
                         self.log('orientation_device',gpu=best, free=free, wait_s=time.monotonic()-before)
