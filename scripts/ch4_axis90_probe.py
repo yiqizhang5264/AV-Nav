@@ -5,7 +5,7 @@ import json, os, random, shutil, subprocess, sys, time
 from types import SimpleNamespace
 import numpy as np
 from ch4_first_plan import restore,read
-import ch4_axis90_live as hook
+import ch4_framing as hook
 import ch4_live_signal as signal
 from ch4_view_route import steer
 import ch4_sector_live as live
@@ -15,8 +15,13 @@ class Probe(hook.Controller):
     def verify(self):
         for v in self.exposures:
             x,y,az,pitch=v['pose']
-            if not live.tg.frame(self.g,np.array([x,y]),az,pitch):
+            proj=live.tg.frame(self.g,np.array([x,y]),az,pitch)
+            if not proj:
                 return self.finish('final_geometry_reject')
+            v.update(revalidated=True,bbox=proj['bbox'])
+        live.review.request(self.plan_doc,self.plan_doc.key,self.exposures,self.model)
+        manifest=[{k:x for k,x in v.items() if k!='png'} for v in self.exposures]
+        self.log('review_request',track=self.track,plan=self.plan_doc,views=manifest)
         return self.finish('ready_for_joint_review')
 
     def finish(self,reason):
@@ -114,7 +119,7 @@ def main(root,ep,archive,out):
         with (out/'report.json').open('x') as f:
             json.dump(dict(commit=commit,cmd=sys.argv,prefix_sha=prefix['archive_sha256'],
                            limits='diagnostic branch; shortest-path steering; no STOP or final review',
-                           budget=ctrl.available,rounds=ctrl.round,why=ctrl.why,n=len(actions),actions=actions,
+                           mode=ctrl.mode,budget=ctrl.available,rounds=ctrl.round,why=ctrl.why,n=len(actions),actions=actions,
                            collisions=collisions,device=torch.cuda.get_device_name(),seed=0,
                            seconds=time.monotonic()-stamp,torch=torch.__version__,
                            stamps={str(p):geo.checksum(p) for p in [weight,samweight,Path(__file__)]}),f,indent=1)

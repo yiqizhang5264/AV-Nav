@@ -153,7 +153,8 @@ def endpoint_action(proposed, yaw, offset, grid, xy, guarded, corridor=False):
     return None if unsafe else proposed
 
 
-def lattice(grid, start, yaw, goal, face, tolerance=.065, max_nodes=18000, terminal=None):
+def lattice(grid, start, yaw, goal, face, tolerance=.065, max_nodes=18000, terminal=None,
+            view_cost=None):
     """A* on native 25 cm / 30 degree controls. No pathfinder calls.
 
     Return turning points for PointNav, not actions to play back.
@@ -173,20 +174,21 @@ def lattice(grid, start, yaw, goal, face, tolerance=.065, max_nodes=18000, termi
     parent={start:None}
     q=[(heuristic(start),0,start)]
     checks={}
+    winner=None
+    best=math.inf
     while q and len(parent)<=max_nodes:
-        _,cost,s=heapq.heappop(q)
+        bound,cost,s=heapq.heappop(q)
+        if bound>=best:break
         if cost!=dist.get(s):
             continue
         if heuristic(s)==0 and (terminal is None or terminal(np.asarray(s[:2]))):
-            pts=[]
-            last=None
-            while parent[s] is not None:
-                old=parent[s]
-                if s[2]==old[2] and last!=s[2]:
-                    pts.append(np.array(s[:2]))
-                    last=s[2]
-                s=old
-            return pts[::-1] or [np.array(start[:2]) if terminal else np.array(goal)],cost,len(parent)
+            extra=0. if view_cost is None else view_cost(np.asarray(s[:2]))
+            if extra<0:raise ValueError('negative terminal cost')
+            if cost+extra<best:
+                winner=s
+                best=cost+extra
+            if extra==0:break
+            # A forward step from inside the tolerance may improve framing.
         h=s[2]
         options=[state(s,h+1), state(s,h-1)]
         r=math.radians(30*h)
@@ -200,4 +202,14 @@ def lattice(grid, start, yaw, goal, face, tolerance=.065, max_nodes=18000, termi
                 parent[u]=s
                 dist[u]=cost+1
                 heapq.heappush(q,(cost+1+heuristic(u),cost+1,u))
-    return [],None,len(parent)
+    if winner is None:return [],None,len(parent)
+    pts=[]
+    last=None
+    s=winner
+    while parent[s] is not None:
+        old=parent[s]
+        if s[2]==old[2] and last!=s[2]:
+            pts.append(np.array(s[:2]))
+            last=s[2]
+        s=old
+    return pts[::-1] or [np.array(start[:2]) if terminal else np.array(goal)],dist[winner],len(parent)

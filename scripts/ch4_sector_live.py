@@ -231,10 +231,20 @@ class Controller:
         if self.level():return self.level()
         return self.advance()
 
+    def endpoint_cost(self,goal,face):
+        return None
+
+    def arrived(self,goal,terminal):
+        return math.dist(self.xy,goal)<.25-1e-5 and terminal(self.xy)
+
+    def check_framing(self,check,projection):
+        return check
+
     def motor(self,goal,face,terminal):
         if not self.waypoints:
             pts,cost,n=route.lattice(self.free,self.xy,self.yaw,np.asarray(goal),face,
-                         tolerance=.24999,max_nodes=18000,terminal=terminal)
+                         tolerance=.24999,max_nodes=18000,terminal=terminal,
+                         view_cost=self.endpoint_cost(goal,face))
             self.log('route',goal=goal,points=pts,cost=cost,nodes=n)
             if not pts:return None
             self.waypoints=list(pts)
@@ -273,7 +283,7 @@ class Controller:
             aim=local.aim(self.g,x)
             return aim is not None and not any(math.dist(x,p)<.05 and abs(route.turn(aim['yaw']-y))<1
                                                and abs(aim['pitch']-tilt)<1 for p,y,tilt in self.failed_poses)
-        if math.dist(self.xy,goal)>=.25-1e-5 or not acceptable(self.xy):
+        if not self.arrived(goal,acceptable):
             if self.level():return self.level()
             aim=local.aim(self.g,np.asarray(goal))
             if not aim:return self.failure('geometry_changed')
@@ -295,6 +305,7 @@ class Controller:
         if not passed:return self.failure('actual_stand')
         check=check_shot(self.frames[-1],self.points,self.f)
         proj=tg.frame(self.g,self.xy,self.yaw,self.pitch)
+        check=self.check_framing(check,proj)
         name=f'{self.track}_r{self.round}_{slot}_{self.attempt}_t{self.t}'
         png=shot_data(self.rgb)
         (self.dst/(name+'.png')).write_bytes(png)
