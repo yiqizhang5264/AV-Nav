@@ -129,10 +129,10 @@ class Controller(live.Controller):
         return super().plan(repair)
 
 
-def install(dst):
+def install(dst, condition=None):
     original = live.Controller
     try:
         live.Controller = Controller
-        live.install(dst)
+        live.install(dst, condition)
     finally:
         live.Controller = original

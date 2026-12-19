@@ -49,18 +49,18 @@ def replay(k):
            root/('sem_'+k+'.json')], CUDA_VISIBLE_DEVICES='0')
     launch(root/('after_'+k+'.json'),[src/'ch4_oa_audit.py',root])
 
-log('waiting for G0')
-wait(lambda:(root/'G0/executed.json').exists() or
-     (root/'G0/exit.json').exists() and time.time()-(root/'G0/exit.json').stat().st_mtime>20)
-replay('G0')
-for k in ('G1','G2','G3'):
+log('conditioned on a frozen observation/action prefix')
+os.environ['CH4_OA_PREFIX']=str(root/'condition.json')
+for k in ('G0','G1','G2','G3'):
     if (root/k).exists() or (root/(k+'.log')).exists():
         raise RuntimeError('refusing to overwrite '+k)
     wait(lambda:room(0)>=14700 and room(1)>=(7900 if k=='G2' else 2700))
     if time.time()>end-1800:
         raise RuntimeError('insufficient remaining lease')
-    launch(root/(k+'.log'),[src/'ch4_single_env.py',root/k,'--services',services,'--gpu','0',
-            '--voxel','.15','--hook','ch4_oa_live:install'],CH4_OA_ARM=k, CH4_OA_GPU='1')
+    rc = launch(root/(k+'.log'),[src/'ch4_single_env.py',root/k,'--services',services,'--gpu','0',
+            '--voxel','.15','--hook','ch4_oa_condition:install'],CH4_OA_ARM=k, CH4_OA_GPU='1')
+    if rc and not (root/k/'executed.json').is_file():
+        raise RuntimeError('inspect failed arm '+k)
     replay(k)
 if all((root/k/'executed.json').is_file() for k in ('G0','G1','G2','G3')):
     (services/'release.request').touch(exist_ok=False)

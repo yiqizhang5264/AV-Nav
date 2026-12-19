@@ -456,7 +456,7 @@ class Controller:
         return None
 
 
-def install(dst):
+def install(dst, condition=None):
     from vlfm.policy.habitat_policies import HabitatMixin
     from vlfm.policy.base_objectnav_policy import BaseObjectNavPolicy as B
     control=Controller(dst)
@@ -500,6 +500,11 @@ def install(dst):
     b=body.index('    action_numpy = pointnav_action',a)
     body=body[:a]+'    pointnav_action = _sector_decide(self,observations)\n    if pointnav_action is None:\n'+textwrap.indent(body[a:b],'    ')+body[b:]
     ns=dict(B.act.__globals__,_sector_decide=control.step)
+    if condition is not None:
+        marker='    action_numpy = pointnav_action'
+        assert body.count(marker)==1
+        body=body.replace(marker,'    pointnav_action = _prefix_apply(self, pointnav_action)\n'+marker)
+        ns['_prefix_apply']=condition
     exec(compile(body,'<single-policy-sector-hook>','exec'),ns)
     B.act=ns['act']
     (control.dst/'hook_digest.json').write_text(json.dumps(dict(before=review.sha(src.encode()),after=review.sha(body.encode()))))
