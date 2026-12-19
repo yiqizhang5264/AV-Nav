@@ -19,7 +19,7 @@ def sha(buf):
     return hashlib.sha256(buf).hexdigest()
 
 
-def frames(folder, sem=None, replay=None):
+def frames(folder, sem=None, replay=None, envelope=None, golden=None):
     active = folder/'active'
     run = json.loads((folder/'executed.json').read_bytes())
     files = {name: (folder/name).read_bytes() for name in ('prefix.jsonl', 'active/events.jsonl')}
@@ -36,7 +36,8 @@ def frames(folder, sem=None, replay=None):
     if meta.exists():
         check(json.loads(meta.read_bytes())['control'] == 'live_from_reset', 'not a live run')
     steps = [dict(x=o['xy'][0], y=o['xy'][1], yaw=o['yaw'], pitch=o['pitch'], a=a,
-                  mode='原策略', labels=[], notes=[], boxes=len(o['boxes']), cloud=o['native_cloud'])
+                  mode='原策略', labels=[], notes=[], boxes=len(o['boxes']), cloud=o['native_cloud'],
+                  raw=[b[0] for b in o['boxes']])
              for o, a in zip(obs, actions)]
     metrics = run['metrics']['metrics']
     data = dict(uid=run['uid'], run=folder.name, metrics=metrics, seconds=run['seconds'], steps=steps,
@@ -52,6 +53,8 @@ def frames(folder, sem=None, replay=None):
         data.update(path=s['path_m'], exact=s['n_rgb_exact'], checked=s['n_checked'])
         for row in s['rows']:
             st = steps[row['t']]
+            if row['rgb_exact']:
+                st['bounds'] = [v['bounds'] for v in row['goal_instances']]
             st['audit'] = dict(exact=row['rgb_exact'], distance=row['distance'],
                                targets=[[v['sid'], v['pixels']] for v in row['goal_instances']])
 
@@ -94,6 +97,7 @@ def frames(folder, sem=None, replay=None):
         elif key == 'exposure':
             check(Path(e['name']).name == e['name'], 'exposure name')
             label(e['slot']+' 站')
+            st['initial'] = (e['projected'] or {}).get('bbox')
             note('拍摄检查通过' if e['check']['valid'] and e['projected'] else '拍摄检查未通过')
             photo(t, active/(e['name']+'.png'))
         elif key == 'station_failure':
@@ -134,6 +138,24 @@ def frames(folder, sem=None, replay=None):
     entry = next((t for t,v in enumerate(steps) if v['cloud']), None)
     if entry is not None:
         steps[entry]['labels'].append('首次建立原生对象点云')
+    if golden:
+        record = json.loads(golden.read_bytes())
+        check(record['actions']==actions and record['over'], 'wrong action replay')
+        for t in record['collisions']:
+            steps[t]['labels'].append('碰撞')
+    if envelope:
+        for group in json.loads(envelope.read_bytes()):
+            stop = group['t']
+            check(any(e['event']=='return_to_native' and e['t']==stop and
+                      e['reason']=='final_geometry_reject' for e in events), 'no rejection')
+            for v in group['views']:
+                st = steps[v['t']]
+                check(st['initial']==v['initial'], 'mismatched station')
+                st['final'] = v['final']['bbox']
+                if not v['final']['valid']:
+                    st['labels'].append('最终投影越界')
+                    st['notes'].append(f"t{stop} 更新后未通过整组几何检查")
+                    steps[stop]['notes'].append(f"整组复核前拒绝 {v['slot']} 站 t{v['t']}")
     if replay:
         check(sem is not None and replay.is_dir(), 'missing replay audit')
         for t, st in enumerate(steps):
@@ -163,6 +185,9 @@ button:hover{background:#e6f3f2}button.selected,#play{background:#116b67;color:w
 output{min-width:91px;text-align:right;font-weight:700}small,footer{display:block;font-size:13px;color:#516b75;margin-top:8px}#meta,#caption{margin-top:9px;font-weight:650}
 #keys{max-height:155px;overflow:auto;padding:2px}#facts{font-size:16px}#audit{font-size:14px;color:#825024;margin-top:5px}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px}
 footer{overflow-wrap:anywhere}@media(max-width:760px){section{grid-template-columns:1fr;gap:0}article{margin-top:10px;padding:12px}canvas{max-height:300px;object-fit:contain}input{order:5;flex-basis:100%}}
+.camera{position:relative}#overlay{position:absolute;inset:0;background:transparent;border-radius:0;pointer-events:none}
+#keys{max-height:212px}.legend{display:flex;flex-wrap:wrap;gap:1em;font-size:13px;margin:8px 0;color:#3c525d}
+.legend label{cursor:pointer}.legend input{min-width:0}
 </style>
 <main><header id="heading"></header><h1 id="title"></h1><div id="facts"></div>
 <article><div class="row"><button id="play">播放</button><button id="prev">上一步</button><button id="next">下一步</button>
@@ -172,9 +197,13 @@ footer{overflow-wrap:anywhere}@media(max-width:760px){section{grid-template-colu
 <canvas id="map" width="960" height="720" aria-label="出生点相对轨迹，箭头表示当前朝向"></canvas>
 <small><i style="background:#287679"></i>原策略　<i style="background:#b7561a"></i>复看与视角调整　<i style="background:#6444a4"></i>停靠　浅灰为后续轨迹</small>
 <div id="meta"></div><small id="position"></small></article>
-<article><h2>当前步原始 RGB</h2><div class="camera"><img id="photo" hidden alt="本步机器人相机原图"><span id="empty"></span></div>
+<article><h2>当前步 RGB 与独立核查</h2><div class="camera"><img id="photo" hidden alt="本步机器人相机原图"><span id="empty"></span><canvas id="overlay" width="640" height="480"></canvas></div>
+<div class="legend"><label><input type="checkbox" id="raw">橙 · 检测框</label>
+<label><input type="checkbox" id="bounds">绿 · 可见目标标注</label>
+<label><input type="checkbox" id="initial">蓝 · 拍摄时投影</label>
+<label><input type="checkbox" id="final">红 · 最终投影</label></div><small id="span"></small>
 <div id="caption"></div><div id="notes"></div><div id="audit"></div></article></section>
-<article><h2>关键时刻</h2><nav class="row" id="keys"></nav><small>单击任一时刻跳转。播放按动作序号前进，在关键时刻延长停留。仅展示与当前步散列匹配的原图。</small></article>
+<article><h2>关键时刻</h2><label><input type="checkbox" id="keysonly" checked style="min-width:0">隐藏仅含普通检测的时刻</label><nav class="row" id="keys"></nav><small>单击任一时刻跳转。播放按动作序号前进，在关键时刻延长停留。仅展示与当前步散列匹配的画面。绿色框为事后可见像素的外接框，不参与控制。</small></article>
 <footer id="foot"></footer></main>
 <script>
 const d=TRAJECTORY_JSON,s=d.steps,n=s.length,m=d.metrics,$=id=>document.getElementById(id);
@@ -205,12 +234,25 @@ function draw(t){
 }
 const names=['STOP','前进','左转','右转','抬头','低头'],slider=$('slider'),buttons=new Map();
 let i=0,timer=null;slider.max=n-1;
+function outline(p){
+ const g=$('overlay').getContext('2d');g.clearRect(0,0,640,480);
+ function box([x,y,r,b],color){
+  g.strokeStyle=color;g.lineWidth=3;g.strokeRect(x,y,r-x,b-y)
+ }
+ if(!p.photo)return;
+ if($('raw').checked)p.raw.forEach(z=>box(z,'#ff9400'));
+ if($('initial').checked&&p.initial)box(p.initial,'#1485ff');
+ if($('final').checked&&p.final)box(p.final,'#eb2655');
+ if($('bounds').checked)(p.bounds||[]).forEach(z=>box(z,'#00b569'));
+}
+for(const k of ['raw','bounds','initial','final'])$(k).onchange=()=>outline(s[i]);
 function show(t){
  i=Math.max(0,Math.min(n-1,t));const p=s[i];slider.value=i;set('index','t'+i+' / t'+(n-1));draw(i);
  set('meta',p.mode+' · '+names[p.a]+'　'+p.boxes+' 个候选框　'+(p.cloud?'已有原生对象点云':'暂无原生对象点云'));
  set('position','x '+fmt(p.x)+' m　y '+fmt(p.y)+' m　朝向 '+fmt(p.yaw,1)+'°　俯仰 '+fmt(p.pitch,1)+'°');
  const img=$('photo');img.hidden=!p.photo;$('empty').hidden=!!p.photo;
  if(p.photo){img.src=p.photo}else{img.removeAttribute('src');set('empty',p.missing?'该步照片文件缺失':'此步无可展示的实拍记录')}
+ outline(p);set('span',p.final?'水平投影范围（像素）　拍摄时 '+fmt(p.initial[0])+' ～ '+fmt(p.initial[2])+'　最终 '+fmt(p.final[0])+' ～ '+fmt(p.final[2]):'');
  set('caption',p.labels.join(' · '));set('notes',p.notes.join('。'));
  const q=p.audit;set('audit',!q?'':!q.exact?'审计画面未完全匹配，隐藏实例统计。':'事后核对 · 距合法视点 '+fmt(q.distance,4)+' m · '+
    (q.targets.length?q.targets.map(([id,num])=>'实例 '+id+' 可见 '+num.toLocaleString()+' 像素').join('，'):'目标实例可见 0 像素'));
@@ -219,7 +261,9 @@ function show(t){
 function pause(){clearTimeout(timer);timer=null;set('play','播放')}
 function jump(t){pause();show(t)}
 s.forEach((v,t)=>{if(v.labels.length){const b=document.createElement('button');b.textContent='t'+t+'  '+v.labels.join(' · ');b.onclick=()=>jump(t);$('keys').appendChild(b);buttons.set(t,b)}});
-function tick(){if(i===n-1)return pause();timer=setTimeout(()=>{show(i+1);tick()},buttons.has(i)?950:115)}
+$('keysonly').onchange=()=>buttons.forEach((b,k)=>b.hidden=$('keysonly').checked&&s[k].labels.join('')==='检测');
+$('keysonly').onchange();
+function tick(){if(i===n-1)return pause();timer=setTimeout(()=>{show(i+1);tick()},buttons.has(i)&&!buttons.get(i).hidden?950:115)}
 $('play').onclick=()=>{if(timer!==null)return pause();if(i===n-1)show(0);set('play','暂停');tick()};
 $('prev').onclick=()=>jump(i-1);$('next').onclick=()=>jump(i+1);slider.oninput=()=>jump(Number(slider.value));show(n-1);
 </script></html>"""
@@ -231,8 +275,10 @@ def main():
     ap.add_argument('out', type=Path)
     ap.add_argument('--sem', type=Path, help='ch4_review_semantics.py output for this run')
     ap.add_argument('--frames', type=Path, help='Optional matched camera export from the semantic audit')
+    ap.add_argument('--envelope',type=Path)
+    ap.add_argument('--golden',type=Path)
     args = ap.parse_args()
-    data = frames(args.run_dir, args.sem, args.frames)
+    data = frames(args.run_dir, args.sem, args.frames, args.envelope, args.golden)
     raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False).replace('<', r'\u003c')
     with args.out.open('x', encoding='utf8') as f:
         f.write(PAGE.replace('TRAJECTORY_JSON', raw))
