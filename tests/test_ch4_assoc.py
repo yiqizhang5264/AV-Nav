@@ -38,3 +38,14 @@ class Assoc(unittest.TestCase):
         self.assertEqual(assoc.decide('ABC',e),'conflict')
         self.assertEqual(assoc.decide('ABC',{('A','B'):'pass'}),'insufficient')
         self.assertEqual(assoc.evaluate(dict(A=self.make(0),B=self.make(.10)))[0]['status'],'insufficient')
+
+    def test_uncertain_veto_never_adds_correspondences(self):
+        a,b=self.make(0),self.make(.30)
+        b['depth'][:,::3]=3.
+        base,p=assoc.direction(a,b)
+        guarded,q=assoc.direction(a,b,guard=(.01,.25))
+        self.assertEqual(base['status'],'conflict')
+        self.assertTrue(np.array_equal(p,q))
+        self.assertEqual(guarded['ambiguous'],base['free'])
+        b['depth'][:]=3.
+        self.assertEqual(assoc.direction(a,b,guard=(.01,.25))[0]['status'],'conflict')

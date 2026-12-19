@@ -21,7 +21,7 @@ def photo_cloud(view):
     return (rays*d[j,i,None])@view['axes'].T+view['pose'], i,j
 
 
-def direction(a,b,tau=.08):
+def direction(a,b,tau=.08,*,guard=None):
     # Keep the closest projected point at each destination pixel.
     p,x,y=photo_cloud(a)
     q=(p-b['pose'])@b['axes']
@@ -40,6 +40,23 @@ def direction(a,b,tau=.08):
     agree=good&(np.abs(delta)<=tau)
     behind=good&(delta>tau)
     conflict=good&(delta < -tau)
+    ambiguous=0
+    if guard is not None:
+        # With bounded registration uncertainty, require free space along every nearby
+        # measured ray for a veto. No nearby pixel can create a positive match.
+        from scipy.ndimage import minimum_filter
+        metres,degrees=guard
+        d=b['depth']
+        known=np.where(np.isfinite(d)&(d>.5)&(d<5),d,0.)
+        selected=np.flatnonzero(conflict)
+        radius=np.ceil(f*(metres/z[k[selected]]+np.tan(np.deg2rad(degrees)))).astype(int)
+        for r in np.unique(radius):
+            indices=selected[radius==r]
+            nearest=minimum_filter(known,size=2*r+1,mode='constant',cval=0.)
+            l=k[indices]
+            uncertain=nearest[v[l],u[l]]<=z[l]+tau
+            conflict[indices[uncertain]]=False
+            ambiguous+=int(uncertain.sum())
     hit=agree&b['mask'][v[k],u[k]]
     h=k[hit]
     def cells(t):
@@ -58,6 +75,7 @@ def direction(a,b,tau=.08):
               unknown=int((~good).sum()),behind=int(behind.sum()),free=int(conflict.sum()),
               depth_matches=int(agree.sum()),mask_matches=len(h),matched_voxels=both,
               support=fraction,agreement=ratio,free_ratio=free,status=status)
+    if guard is not None:info['ambiguous']=ambiguous
     return info,uv
 
 
@@ -72,7 +90,7 @@ def decide(channels,edges):
     return 'linked' if group==set(channels) else 'insufficient'
 
 
-def evaluate(views,tau=.08):
+def evaluate(views,tau=.08,*,guard=None):
     details={}
     edges={}
     samples={}
@@ -82,7 +100,7 @@ def evaluate(views,tau=.08):
         votes=[]
         for src,dst in ((a,b),(b,a)):
             key=src+'__'+dst
-            details[key],samples[key]=direction(views[src],views[dst],tau)
+            details[key],samples[key]=direction(views[src],views[dst],tau,guard=guard)
             votes.append(details[key]['status'])
         edges[a,b]='conflict' if 'conflict' in votes else ('pass' if votes==['pass','pass'] else 'insufficient')
     return dict(status=decide(list(views),edges),edges={a+'__'+b:v for (a,b),v in edges.items()},
