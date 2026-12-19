@@ -19,6 +19,8 @@ class Controller(live.Controller):
         self.cached=None
         self.active_window=None
         self.last_check=None
+        self.reached=set()
+        self.pending=None
 
     def close(self):
         if self.net is not None:self.net.close()
@@ -75,7 +77,22 @@ class Controller(live.Controller):
         if not info['updated'] or self.phase!='trip':return False
         state=self.headings[self.track]
         if self.t<=state.trigger:return False
-        revised=self.observe(info['index'])
+        if self.track not in self.reached:
+            # Do not let an en-route crop cancel the first geometric acquisition.
+            self.pending=(self.track,self.t,info['index'])
+            return False
+        return self.consider(info['index'])
+
+    def reconsider_at_station(self):
+        if self.track in self.reached:return False
+        self.reached.add(self.track)
+        matched=self.pending is not None and self.pending[:2]==(self.track,self.t)
+        self.log('first_geometry_acquired',track=self.track,matched=matched)
+        return self.consider(self.pending[2] if matched else None)
+
+    def consider(self,index):
+        state=self.headings[self.track]
+        revised=self.observe(index) if index is not None else False
         if self.round>=3 or (self.round_cap and self.planned_rounds>=self.round_cap):
             return False
         center,prior=self.last_check

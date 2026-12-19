@@ -300,6 +300,10 @@ class Controller:
         (self.dst/(name+'.png')).write_bytes(png)
         self.log('exposure',name=name,slot=slot,goal=goal,check=check,projected=proj,actual=self.xy)
         if not (proj and check['valid']):return self.failure('visibility')
+        if self.reconsider_at_station():
+            self.round+=1
+            self.plan_round()
+            return self.advance()
         v=dict(uid=self.uid,track_id=self.track,round_id=self.round,plan_key=self.plan_doc.key,
                station=slot,t=self.t,name=name,valid=True,revalidated=False,designated=True,
                pose=[*map(float,self.xy),float(self.yaw),float(self.pitch)],bbox=proj['bbox'],
@@ -361,6 +365,9 @@ class Controller:
             if self.dock_goal is None:return self.finish('no_dock_region')
         act=self.motor(self.dock_goal,route.turn(30*round(face/30)),lambda p:.35<=tree.query(p)[0]<=.85)
         return act if act is not None else self.finish('dock_route_exhausted')
+
+    def reconsider_at_station(self):
+        return False
 
     def request_round(self,info,delta):
         return info['updated'] and max(delta,info['drift_m'])>=.15

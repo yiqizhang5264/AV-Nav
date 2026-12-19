@@ -58,3 +58,21 @@ class Axis90(unittest.TestCase):
         self.assertFalse(change(p,make([2,1,3.1]),shots,shots))
         self.assertTrue(change(p,make([1,2,3.25]),shots,shots))
         self.assertTrue(change(p,p,shots,dict(shots,A=dict(yaw=30,pitch=0))))
+
+    def test_en_route_crop_cannot_preempt_first_valid_station(self):
+        from ch4_axis90_live import Controller
+        from unittest.mock import Mock
+        c=Controller.__new__(Controller)
+        c.reached=set()
+        c.headings={'obj':Heading(12)}
+        c.phase,c.track,c.t='trip','obj',13
+        c.log=Mock()
+        c.consider=Mock(return_value=False)
+        self.assertFalse(c.request_round(dict(updated=True,index=1),.4))
+        c.consider.assert_not_called()
+        c.t=15
+        self.assertFalse(c.reconsider_at_station())
+        c.consider.assert_called_once_with(None)
+        c.t=16
+        c.request_round(dict(updated=True,index=0),0)
+        c.consider.assert_called_with(0)
