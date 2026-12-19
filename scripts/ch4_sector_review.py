@@ -60,10 +60,11 @@ def reference_angles(arcs):
     raise ValueError('bad angle union')
 
 
-def make_plan(uid,track_id,target,round_id,t0,arcs,range_at,candidates):
+def make_plan(uid,track_id,target,round_id,t0,arcs,range_at,candidates,*,ideal_refs=None):
     """Freeze K before acquisition. Three angular slots can share a planned station."""
     check(uid and track_id and target in LABELS and round_id in (1,2,3) and t0>=0,'identity')
-    refs = reference_angles(arcs)
+    refs = reference_angles(arcs) if ideal_refs is None else tuple(ideal_refs)
+    check(len(refs)==3 and all(map(math.isfinite,refs)), 'invalid sector references')
     pool = []
     for q in candidates:
         if q.eligible is not True:

@@ -25,7 +25,7 @@ def mask(folder):
     return m
 
 
-def main(ep,folder,out):
+def restore(ep,folder):
     audit=read(folder/'audit.json')
     assert audit['valid']
     t=audit['trigger']
@@ -59,6 +59,14 @@ def main(ep,folder,out):
     g['surface']=points
     start=frames[-1][0][:2]
     category=read(ep/'identity.json')['category']
+    return g,frames,obs,poses,category,trigger,audit
+
+
+def main(ep,folder,out):
+    g,frames,obs,poses,category,trigger,audit=restore(ep,folder)
+    t=trigger['t']
+    start=frames[-1][0][:2]
+    points=g['surface']
     stamp=time.perf_counter()
     chosen,info,rows=first.plan(g,frames,start,obs[t]['yaw'],poses,category)
     info.update(seconds=time.perf_counter()-stamp,raw_points=len(points),trigger=t,

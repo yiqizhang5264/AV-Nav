@@ -314,7 +314,7 @@ def _radius(g,theta):
     return None
 
 
-def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=()):
+def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=None):
     """Return a candidate plan, connected 5 cm route mask and JSON-compatible diagnostics."""
     info=dict(cell_m=G,voxel_m=G,radius_m=RADIUS,frames=len(frames),
               room_source='multi-height wall ends, provisional portal cuts',
@@ -361,7 +361,12 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=()):
     xy,edge=xy[valid],edge[valid]
     angles,arcs=_arcs(xy,g)
     info['arcs']=arcs
-    refs=review.reference_angles(arcs)
+    if sector is None:
+        refs=review.reference_angles(arcs)
+    else:
+        arcs,refs,detail=sector(g,arcs,angles,xy,start)
+        info['sector90']=detail
+        if not arcs:return fail('no_sector_support')
     radii={a:_radius(g,a) for a in refs}
     if None in radii.values():
         return fail('ideal_range_undefined')
@@ -369,7 +374,7 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=()):
     info['ideal_radii']=[radii[a]for a in refs]
     candidates=[review.Station(tuple(map(float,p)),float(a),math.dist(p,center),float(e),True)
                 for p,a,e in zip(xy,angles,edge)]
-    plan=review.make_plan(uid,track_id,target,round_id,t0,arcs,radii.get,candidates)
+    plan=review.make_plan(uid,track_id,target,round_id,t0,arcs,radii.get,candidates,ideal_refs=refs)
     info['shots']={k:aim(g,v.xy,float(g.get('yaw_offset',0)))for k,v in zip('ABC',plan.goals)}
     info['reason']='candidate_plan'
     return plan,grid,info

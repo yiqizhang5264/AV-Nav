@@ -185,10 +185,13 @@ class Controller:
         self.attempt=1
         self.phase='plan'
 
-    def plan(self,repair=False):
+    def proposal(self,repair):
         g=dict(self.g,surface=self.points)
-        plan,free,report=local.propose(g,self.frames,self.xy,self.uid,self.track,self.target,self.round,
-                                       self.t,invalid=self.invalid)
+        return local.propose(g,self.frames,self.xy,self.uid,self.track,self.target,self.round,
+                             self.t,invalid=self.invalid)
+
+    def plan(self,repair=False):
+        plan,free,report=self.proposal(repair)
         self.log('proposal',track=self.track,rid=self.round,repair=repair,plan=plan,
                  geometry=compact(self.g),report=report)
         if plan is None:return False
@@ -359,6 +362,9 @@ class Controller:
         act=self.motor(self.dock_goal,route.turn(30*round(face/30)),lambda p:.35<=tree.query(p)[0]<=.85)
         return act if act is not None else self.finish('dock_route_exhausted')
 
+    def request_round(self,info,delta):
+        return info['updated'] and max(delta,info['drift_m'])>=.15
+
     def decide(self):
         p=self.policy
         if not p._climb_stair_over or getattr(p._obstacle_map,'_look_for_downstair_flag',False):
@@ -376,7 +382,7 @@ class Controller:
                     self.g,self.points=g,points
                     delta=math.dist(self.anchor,self.g['center'])
                     self.log('update',info=info,drift=delta,geometry=compact(self.g))
-                    if info['updated'] and max(delta,info['drift_m'])>=.15 and self.round<3 and (
+                    if self.request_round(info,delta) and self.round<3 and (
                             not self.round_cap or self.planned_rounds<self.round_cap):
                         self.round+=1
                         self.plan_round()
@@ -466,10 +472,10 @@ class Controller:
         return None
 
 
-def install(dst, condition=None):
+def install(dst, condition=None, *, controller_type=None):
     from vlfm.policy.habitat_policies import HabitatMixin
     from vlfm.policy.base_objectnav_policy import BaseObjectNavPolicy as B
-    control=Controller(dst)
+    control=(controller_type or Controller)(dst)
     atexit.register(control.close)
     src=inspect.getsource(B.act)
     old_cache=HabitatMixin._cache_observations

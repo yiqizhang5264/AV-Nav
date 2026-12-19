@@ -62,7 +62,11 @@ def install(dst):
         if a==0:
             p._called_stop=False
         return torch.full_like(action,b)
-    (ch4_sector_live if arm=='G0' else ch4_oa_live).install(dst,apply)
+    if arm=='axis90':
+        import ch4_axis90_live
+        ch4_axis90_live.install(dst,apply)
+    else:
+        (ch4_sector_live if arm=='G0' else ch4_oa_live).install(dst,apply)
     HabitatMixin.act=check
 
 if __name__=='__main__':
