@@ -1,0 +1,132 @@
+{
+ "geometry": {
+  "yaw": -99.12346488832145,
+  "low": 0.4381810029586562,
+  "high": 0.6846089054210698,
+  "counts": [
+   34863,
+   43962,
+   58360
+  ],
+  "files": {
+   "poses.json": "2ea839b35321c693bc2c175e262055f27cab0f3ce89eed215bf9fceb82c5e31a",
+   "r1_A1.npz": "1c5cac8914424ebfb9530bce730f133e4802a6b16429752dff189c3916058777",
+   "r1_C1.npz": "a78ab741ad92b81421c986372ca717a220f167bfdb541a8200c20a93ce3c17a2",
+   "r1_B2.npz": "e0e220382f4f3258c31257c6374a4a402fec5aa9f28b064493b16a95d13305f8"
+  },
+  "leave_one_out": [
+   -96.25737105532016,
+   -101.75656290638562,
+   -99.16158203967821
+  ],
+  "voxel5": -97.81018566101834
+ },
+ "obs_hash": "962e5ac8002d679e80b6af55aabdb8979e55e3c0fdcb5281b214bd3668ac1092",
+ "shard": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+ "sam": {
+  "jpeg": 90,
+  "sam_weight": "6dbb90523a35330fedd7f1d3dfc66f995213d81b29a5ca8108dbcdd4e37d6c2f",
+  "module": "50ddf28f2ad0f37a1dee7319d2df115f32eeec24fec1f35cce9a8025d2031d6c",
+  "seed": 0,
+  "script": "a87334be459e6e682c1f658fd56c67ed3b52a199ba993ee034388ef37c4702f8",
+  "commit": "e137cf2b0364e5a472c036505652fe36db908281"
+ },
+ "source_data": [
+  {
+   "commit": "d0bd3cff92b18eea75e4a78b1aca13c22faa93fb",
+   "SUNRGBD_test.tar.gz": "a79fe8038197eb56adec657ece9dfed868755e5114dc6e8f61137658d01a96d0",
+   "counts": {
+    "sun": 1500
+   }
+  },
+  {
+   "commit": "45d2102d7c95d120faf680e3b0772eac42f50c7e",
+   "ori_COCO.tar.gz": "53d1ef357ef5538a0c8af94540dda220c97766e2e733b5e75b30e477fb75183d",
+   "counts": {
+    "coco": 120
+   }
+  }
+ ],
+ "scores": {
+  "paired/scored.jsonl": "0fcc7d354757272ff26412f9f0c7dd6e2ecdae281984cb7c7c7367a48da73f10",
+  "paired/summary.json": "290e78ff2e96ce9df9aeac1b917fdb3d273e5e0a6adf4e10bd77cbe5fc30e157",
+  "mask_compare.json": "02a1af3563791b70a3b0715c035170870b9ffa059686a7dc846ac5e580b72589",
+  "paired/per_image.csv": "58e1dd71f23edc4fb937ec6063ba53fe36723d9c5123a75d35841f0c8b59bbbc",
+  "mask_float/labels.json": "5433ee6ecb0301280c6ce813a9068db2e65cc9726744e6581594bf1512d9ba03",
+  "prep_hm_a/labels.json": "f0e5cbd4ea1de086aa8b7db47a278998c6cb940c3d8feba7c455df4dee5b22d9",
+  "prep_coco/labels.json": "c977f06215b99997381a1e3f5af5fff5f7ecab009e17887209268f6ec5e48df7",
+  "prep_sun/labels.json": "51cf324afa658a7a5bb14157ee96aa2cc5bf6ca6af55d099e325d3b3f6d55886"
+ },
+ "masked": {
+  "v1": {
+   "model": "v1",
+   "commit": "e137cf2b0364e5a472c036505652fe36db908281",
+   "torch": "2.6.0+cu124",
+   "transformers": "4.37.0",
+   "cuda": "12.4",
+   "gpu": "NVIDIA RTX 6000 Ada Generation",
+   "gpu_index": "3",
+   "seed": 425,
+   "precision": "fp32",
+   "batch": 1,
+   "weights": "821cadf5cf85b09696c816dd5c0f04481cff661b256c2d95a941905ac4b2ac82",
+   "upstream": "759282c26e924988c952d6d33212c48349dc9aff",
+   "strict": true,
+   "setup_seconds": 6.94546992983669,
+   "parameters": 306111304,
+   "input_sha": {
+    "mask_float": "02ab9690d363bb2f5d94f98f61901818edefff2864e27c924befa659cbad9539"
+   },
+   "cmd": [
+    "diagnostics/scripts/oa_predict.py",
+    "/home/zyq/AV-Nav/runs/ch4_orient_paired_20261219a",
+    "v1",
+    "masked_v1",
+    "mask_float"
+   ],
+   "python": "/home/zyq/miniconda3/envs/vlfm/bin/python",
+   "tf32": false,
+   "median_ms": 17.775547225028276,
+   "p95_ms": 19.697836926206946,
+   "peak_GiB": 1.1660547256469727,
+   "count": 66,
+   "elapsed_s": 10.242294048890471,
+   "output_sha": "d2ee32ee516ee172ea9a0b7738632f0d6499152e709c032cf8ba1ca918f2d690"
+  },
+  "v2": {
+   "model": "v2",
+   "commit": "e137cf2b0364e5a472c036505652fe36db908281",
+   "torch": "2.6.0+cu124",
+   "transformers": "4.37.0",
+   "cuda": "12.4",
+   "gpu": "NVIDIA RTX 6000 Ada Generation",
+   "gpu_index": "3",
+   "seed": 425,
+   "precision": "bf16 autocast",
+   "batch": 1,
+   "weights": "7b6b7f258d32b95123b9d023005ecca357d8ab944fb83476f532d3cf7a2295eb",
+   "upstream": "73b11c9dc83e84daeb563d0c766831f2c66b0a18",
+   "strict": true,
+   "setup_seconds": 21.70078142825514,
+   "parameters": 1261854716,
+   "input_sha": {
+    "mask_float": "02ab9690d363bb2f5d94f98f61901818edefff2864e27c924befa659cbad9539"
+   },
+   "cmd": [
+    "diagnostics/scripts/oa_predict.py",
+    "/home/zyq/AV-Nav/runs/ch4_orient_paired_20261219a",
+    "v2",
+    "masked_v2",
+    "mask_float"
+   ],
+   "python": "/home/zyq/miniconda3/envs/vlfm/bin/python",
+   "tf32": false,
+   "median_ms": 67.49666854739189,
+   "p95_ms": 71.53195315040648,
+   "peak_GiB": 6.711991786956787,
+   "count": 66,
+   "elapsed_s": 33.105551863089204,
+   "output_sha": "f23a86de213de584aca8a95408792fd85e73adc0bd85539330ab26bf85d750ea"
+  }
+ }
+}
