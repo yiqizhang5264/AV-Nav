@@ -136,6 +136,8 @@ class Controller:
         self.floor=None
         self.phase='native'
         self.started=0
+        self.planned_rounds=0
+        self.round_cap=int(os.getenv("CH4_OA_GLOBAL_ROUNDS","0"))
         self.by_floor={}
         self.negative=[]
         self.history=[]
@@ -171,6 +173,9 @@ class Controller:
         return 5 if self.pitch>1 else 4 if self.pitch< -1 else None
 
     def plan_round(self):
+        self.planned_rounds+=1
+        if self.round_cap and self.planned_rounds>self.round_cap:
+            raise RuntimeError("round budget exceeded")
         self.anchor=np.array(self.g['center'])
         self.exposures=[]
         self.round_start=self.t
@@ -371,7 +376,8 @@ class Controller:
                     self.g,self.points=g,points
                     delta=math.dist(self.anchor,self.g['center'])
                     self.log('update',info=info,drift=delta,geometry=compact(self.g))
-                    if info['updated'] and max(delta,info['drift_m'])>=.15 and self.round<3:
+                    if info['updated'] and max(delta,info['drift_m'])>=.15 and self.round<3 and (
+                            not self.round_cap or self.planned_rounds<self.round_cap):
                         self.round+=1
                         self.plan_round()
             return self.advance()
@@ -390,6 +396,10 @@ class Controller:
                 previous.boxes.add((self.t,info['index']))
             self.log('deferred',reason=reason,track=previous.track if previous else None,
                      rounds=previous.rounds if previous else None)
+            return None
+        if self.round_cap and self.planned_rounds>=self.round_cap:
+            self.log('deferred',reason='episode_round_limit',rounds=self.planned_rounds,
+                     matching_track=previous.track if previous else None)
             return None
         if info.get('action') in (2,3):
             if self.t-self.last_yaw_probe>1:self.probe_turns=0
