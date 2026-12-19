@@ -62,6 +62,15 @@ class Heading:
         self.trigger=trigger
         self.records=[]
         self.yaw=None
+        self.seen=[]
+
+    def fresh(self,xy,yaw,pitch):
+        """An already-seen camera pose is not a new view after returning from a turn."""
+        if any(math.dist(p,xy)<.05 and abs(turn(yaw-y))<1 and abs(pitch-t)<1
+               for p,y,t in self.seen):
+            return False
+        self.seen.append((tuple(xy),yaw,pitch))
+        return True
 
     def add(self,t,xy,yaw,quality):
         if t<=self.trigger or yaw is None or not math.isfinite(yaw) or not quality>0:

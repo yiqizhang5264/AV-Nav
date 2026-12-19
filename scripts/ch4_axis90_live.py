@@ -27,7 +27,9 @@ class Controller(live.Controller):
         super().close()
 
     def plan_round(self):
-        self.headings.setdefault(self.track,arc.Heading(self.t))
+        if self.track not in self.headings:
+            self.headings[self.track]=arc.Heading(self.t)
+            self.headings[self.track].fresh(self.xy,self.yaw,self.pitch)
         self.active_window=None
         self.last_check=None
         super().plan_round()
@@ -77,6 +79,10 @@ class Controller(live.Controller):
         if not info['updated'] or self.phase!='trip':return False
         state=self.headings[self.track]
         if self.t<=state.trigger:return False
+        fresh=state.fresh(self.xy,self.yaw,self.pitch)
+        if not fresh:
+            self.log('same_orientation_view',track=self.track)
+            return self.consider(None) if self.track in self.reached else False
         if self.track not in self.reached:
             # Do not let an en-route crop cancel the first geometric acquisition.
             self.pending=(self.track,self.t,info['index'])

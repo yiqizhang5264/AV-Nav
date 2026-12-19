@@ -66,6 +66,7 @@ class Axis90(unittest.TestCase):
         c.reached=set()
         c.headings={'obj':Heading(12)}
         c.phase,c.track,c.t='trip','obj',13
+        c.xy,c.yaw,c.pitch=(1.,0.),-90.,0.
         c.log=Mock()
         c.consider=Mock(return_value=False)
         self.assertFalse(c.request_round(dict(updated=True,index=1),.4))
@@ -74,5 +75,8 @@ class Axis90(unittest.TestCase):
         self.assertFalse(c.reconsider_at_station())
         c.consider.assert_called_once_with(None)
         c.t=16
+        c.request_round(dict(updated=True,index=0),0)
+        c.consider.assert_called_with(None)
+        c.xy=(1.25,0.)
         c.request_round(dict(updated=True,index=0),0)
         c.consider.assert_called_with(0)
