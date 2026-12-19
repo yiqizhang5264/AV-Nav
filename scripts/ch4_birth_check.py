@@ -1,0 +1,134 @@
+"""Post-hoc checks for a complete from-reset policy execution. Never imported by navigation."""
+import argparse
+import json
+import math
+from pathlib import Path
+from PIL import Image
+from ch4_assoc_env import load, save, sha, digest, check
+from ch4_assoc_terminal import audit_surfaces
+
+
+def rows(path):
+    return list(map(json.loads, path.read_bytes().splitlines()))
+
+
+def compare(run, reference):
+    check(load(run/'identity.json') == load(reference/'identity.json'), 'incompatible datasets')
+    a, b = rows(run/'prefix.jsonl'), rows(reference/'prefix.jsonl')
+    first = {}
+    for key in ('pre','action','gps'):
+        first[key] = next((i for i,(x,y) in enumerate(zip(a,b)) if x[key] != y[key]), None)
+    return dict(compared=min(len(a),len(b)), first_diff=first, source=str(reference))
+
+
+def check_run(p):
+    r, dst = p.run, p.out
+    active = r/'active'
+    logs = rows(r/'prefix.jsonl')
+    events = rows(active/'events.jsonl')
+    def get(k):
+        return [e for e in events if e['event']==k]
+    result = load(r/'executed.json')
+    actions = [v['action'] for v in logs]
+    n = len(logs)
+    last = n-1
+    check(load(r/'exit.json')['returncode']==0 and result['agrees_with_native_print'], 'worker')
+    check(load(r/'single_env.json')['hook']=='ch4_birth:install', 'wrong hook')
+    check([v['t'] for v in logs] == [v['t'] for v in get('obs')] ==
+          [v['t'] for v in get('allocation')] == list(range(n)), 'not contiguous')
+    check(actions==result['actions'] and sha(bytes(actions))==result['executed_sha256'], 'action trace')
+    check(0<n<=500 and (actions[-1]==0 or n==500) and 0 not in actions[:-1], 'terminal')
+    check(all(a['action']==actions[a['t']] for a in get('override')), 'control mismatch')
+    check(not (r/'failed_requests.jsonl').exists(), 'failed native requests')
+    failures = [v['t'] for v in get('signal') if v['info']['status']=='prior_failed']
+    m = result['metrics']['metrics']
+    golden = load(p.replay/'golden.json')
+    check(golden['actions']==actions and golden['over'] and all(
+          abs(v-m[k])<1e-5 for k,v in golden['metrics'].items()), 'replay')
+    sem = load(p.sem)
+    check(sem['uid']==result['uid'] and sem['steps']==n and abs(sem['path_m']-golden['path_m'])<.001 and
+          sem['n_rgb_exact']==sem['n_checked'] and abs(sem['terminal']-m['distance_to_goal'])<.0001, 'semantic replay')
+    check(bool(m['success']) == (actions[-1]==0 and m['distance_to_goal']<.1),'evaluation')
+    checks = []
+    for req in get('review_request'):
+        v = req['views']
+        check(len(v)==len(req['plan']['groups']) and len(set(it['t'] for it in v))==len(v), 'view count')
+        hashes = []
+        for it in v:
+            path = active/(it['name']+'.png')
+            with Image.open(path) as photo:
+                check(sha(photo.tobytes())==it['rgb_sha256'], 'recorded RGB')
+            check(it['round_id']==req['plan']['round_id'] and it['track_id']==req['track'] and
+                  it['valid'] and it['revalidated'] and it['designated'], 'invalid station')
+            hashes.append(digest(path))
+        associations = [a['evidence'] for a in get('association') if a['t']==req['t']]
+        check(len(associations)==1, 'missing geometry')
+        query = [a for a in get('semantic_request') if a['t']==req['t']]
+        if query:
+            check(associations[0]['status']=='linked', 'unlinked photos')
+            calls = [load(f) for f in p.service.glob('call_*.json')]
+            matches = [c for c in calls if c['request_sha']==query[0]['request_sha']]
+            check(len(matches)==1 and matches[0]['images']==hashes, 'wrong model inputs')
+            check(matches[0]['reply']==next(x['answer'] for x in get('semantic_response') if x['t']==req['t']), 'reply')
+        checks.append(dict(t=req['t'], stations=[(i['station'],i['t']) for i in v],
+                  geometry=associations[0]['status'], sent=bool(query),
+                  review=[i['verdict'] for i in get('review') if i['t']==req['t']]))
+    approved = get('stop_approved')
+    source = 'native' if actions[-1]==0 else 'budget'
+    if approved:
+        check(actions[-1]==0 and len(approved)==1 and approved[0]['t']==last and
+              get('override')[-1]['action']==0 and get('override')[-1]['phase']=='dock', 'stop source')
+        check(get('review')[-1]['verdict']=='positive' and get('review')[-1]['result']['conflict']=='no' and
+              get('review_request')[-1]['track']==approved[0]['track'] and
+              all(x['plan_key']==approved[0]['plan_key'] for x in get('review_request')[-1]['views']), 'unbound stop')
+        state = get('stand_check')[-1]
+        check(state['t']==last and all(state[k]['valid'] for k in ('legacy','shared')), 'unsafe stop')
+        check(last-get('trigger')[-1]['t'] < 96, 'over local budget')
+        source = 'verified_dock'
+    else:
+        check(not any(a['action']==0 for a in get('override')), 'unapproved stop')
+    dst.mkdir(exist_ok=False)
+    active_t = {i['t'] for i in get('override')}
+    motion = rows(p.replay/'motion.jsonl')
+    run = dict(uid=result['uid'],metrics=m,steps=n,stop_source=source,path_m=golden['path_m'],
+        terminal=last,collisions=golden['collisions'],override_steps=len(active_t),
+        override_path_m=sum(v['step_m'] for v in motion if v['t'] in active_t),
+        override_hits=[t for t in golden['collisions'] if t in active_t],
+        action_sha=result['executed_sha256'],seconds=result['seconds'],review=checks,
+        semantic_frames=sem['n_rgb_exact'],prior_failed=failures,
+        first_native_cloud=next((o['t'] for o in get('obs') if o['native_cloud']),None),
+        triggers=[v['t'] for v in get('trigger')],rounds=get('round'),returns=get('return_to_native'),
+        allocation_max=[max(v['maps'][i][0] for v in get('allocation')) for i in (0,1)],
+        comparison=compare(r,p.reference),commit=load(r/'launch.json')['commit'])
+    if approved:
+        trigger = run['triggers'][-1]
+        save(dst/'branches.json',dict(t=trigger,branches={'final':actions[trigger:-1]}))
+    save(dst/'audit.json',run)
+    print(json.dumps(run,ensure_ascii=False))
+
+
+def terminal(run, out, poses):
+    r = load(out/'audit.json')
+    results = load(poses/'results.json')
+    spot = results['branches']['final']
+    check(spot['exposure_t']==r['terminal'],'exposure')
+    with Image.open(run/'active/stop.png') as raw, Image.open(poses/spot['image']) as rep:
+        check(raw.tobytes()==rep.tobytes(),'image mismatch')
+    last = [v for v in rows(run/'active/events.jsonl') if v['event']=='stand_check'][-1]
+    check(math.dist(spot['actual']['xy'],last['xy'])<.001,'terminal position')
+    support = audit_surfaces(run/'active',poses,spot,results['instance'],last)
+    save(out/'terminal.json',dict(sid=results['instance'],pixels=spot['target_pixels'],
+          edges=spot['edge_pixels_LRTB'],support=support,final_stand=last))
+    print(support)
+
+
+if __name__ == '__main__':
+    cli=argparse.ArgumentParser()
+    for name in ('run','reference','service','replay','sem','out'):
+        cli.add_argument(name, type=Path)
+    cli.add_argument('--poses',type=Path)
+    p=cli.parse_args()
+    if p.poses:
+        terminal(p.run,p.out,p.poses)
+    else:
+        check_run(p)
