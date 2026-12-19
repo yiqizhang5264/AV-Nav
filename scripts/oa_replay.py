@@ -9,7 +9,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def replay(runs, research, dest):
+def replay(runs, research, dest, semantic_id=None):
     episode = runs / 'ch4_full_s42_20261218_a/run03'
     uid = 'p53SfW6mjZe:42'
     ident = read(episode/'identity.json')
@@ -45,7 +45,8 @@ def replay(runs, research, dest):
     dest.mkdir(exist_ok=False)
     sim = hs.Simulator(hs.Configuration(cfg.sim_cfg, cfg.agents))
     try:
-        imgs, _, _, _, _ = sem.observe(hs, sim, ep, actions, steps, views, tilt, retain_labels={})
+        labels = {}
+        imgs, _, _, _, _ = sem.observe(hs, sim, ep, actions, steps, views, tilt, retain_labels=labels)
         ledger = {}
         for t in sorted(steps):
             rgb = np.ascontiguousarray(imgs[t][None])
@@ -53,12 +54,14 @@ def replay(runs, research, dest):
             if pre[t]['pre']['rgb'] != h:
                 raise ValueError('RGB mismatch at step '+str(t))
             Image.fromarray(rgb[0]).save(dest/('%04d.png' % t))
+            if semantic_id is not None:
+                np.save(dest/('%04d_offline.npy' % t), labels[t] == semantic_id)
             ledger[t] = h
         print('Verified', len(ledger), 'RGB frames', flush=True)
     finally:
         sim.close()
     (dest/'manifest.json').write_text(json.dumps(dict(uid=uid, shard=ds, habitat=hs.__version__,
-        events=geo.checksum(episode/'active/events.jsonl'), frames=ledger), indent=2))
+        events=geo.checksum(episode/'active/events.jsonl'), frames=ledger, sid=semantic_id), indent=2))
 
 
 if __name__ == '__main__':
