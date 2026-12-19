@@ -24,11 +24,15 @@ def main():
     for arg in ('root', 'episode', 'plans_json', 'outdir'):
         parser.add_argument(arg, type=Path)
     parser.add_argument('--instance', type=int, default=561, help='Offline semantic ID only')
+    parser.add_argument('--all-poses',action='store_true',help='Audit every previously scored pose instead of only selected branches')
     args = parser.parse_args()
     root, episode, out = args.root, args.episode, args.outdir
     plan_bytes = args.plans_json.read_bytes()
     plan = json.loads(plan_bytes)
     t, branches, sid = plan['t'], plan['branches'], args.instance
+    if args.all_poses:
+        candidates=args.plans_json.with_name('candidates.json')
+        branches={'pose_%03d'%i:v['actions'] for i,v in enumerate(read(candidates))}
     if not isinstance(branches, dict) or not branches or not 0 < t < 500:
         raise ValueError('Expected a pre-action trigger step and nonempty branch dictionary')
     for name, actions in branches.items():
@@ -146,6 +150,10 @@ def main():
         filename = name + '.png'
         with (out / filename).open('xb') as fp:
             Image.fromarray(rgb).save(fp, format='PNG')
+        if args.all_poses:
+            # Kept apart from RGB; read only in post-hoc scoring.
+            (out/'offline').mkdir(exist_ok=True)
+            np.save(out/'offline'/(name+'.npy'),np.packbits(mask))
         return dict(image=filename, rgb_hash=rgb_digest(rgb), target_pixels=int(mask.sum()),
                     valid_depth_pixels=int(valid.sum()), bbox_xyxy_inclusive=bounds, bbox_top5=top,
                     edge_pixels_LRTB=edge, touches_edge=any(edge), sides_LR=sides,
@@ -163,6 +171,7 @@ def main():
                           episode/'active/events.jsonl', hist, src/'probe_action_geometry.py',
                           src/'probe_habitat_motion.py', src/'probe_semantic_windows.py']},
                   baseline={}, branches={})
+    if args.all_poses:result['candidates_sha256']=geo.checksum(candidates)
     engine = hs.Simulator(hs.Configuration(cfg.sim_cfg, cfg.agents))
     try:
         agent = engine.get_agent(0)
