@@ -19,8 +19,17 @@ class Trial(link.Controller):
 
 
 def detector(root,work):
+    # The reference deployment uses a separately pinned service for perception.
+    # Resolve just this package against the frozen service, not the policy tree.
+    import vlfm.vlm
+    service=load(root/'experiments/aa_wave1_20261203_01/services/yolov7.json')
+    package=Path(service['weight']).parents[1]/'vlfm/vlm'
+    check((Path(service['cwd'])/'yolov7').resolve()==(work/'yolov7').resolve(),'YOLO modules')
+    vlfm.vlm.__path__=[str(package)]
     from vlfm.vlm import yolov7,sam
     from vlfm.vlm.server_wrapper import str_to_image,image_to_str
+    check(digest(sys.modules['vlfm.vlm.server_wrapper'].__file__)==
+          '519b3680ba6d34d27dccdcc17544884e195d2b6bfd5b01357c6a39096d2a8e2b','image codec')
     models=[]
     paths={}
     for k,mod,cls in [('yolov7',yolov7,yolov7.YOLOv7),('sam',sam,sam.MobileSAM)]:
@@ -48,6 +57,8 @@ def nav(work,cfg,ctrl,native):
     path=work/cfg.pointnav_policy_path
     check(digest(path)==WEIGHT,'PointNav weights')
     fn=original_method(work,torch,np)
+    for mod in ['vlfm.policy.utils.pointnav_policy','vlfm.obs_transformers.utils','vlfm.utils.geometry_utils']:
+        check(digest(sys.modules[mod].__file__)==PINNED[mod.replace('.','/')+'.py'],'pointnav import')
     p=SimpleNamespace(_climb_stair_over=True,_obstacle_map=None,_called_stop=False,
         _depth_image_shape=tuple(cfg.depth_image_shape),_pointnav_stop_radius=cfg.pointnav_stop_radius,
         _policy_info={},_stop_action=torch.tensor([[0]],device='cuda'),_last_goal=np.zeros(2),
