@@ -85,11 +85,12 @@ class Controller(axis.Controller):
     def __init__(self,dst):
         super().__init__(dst)
         self.mode=os.environ.get('CH4_FRAMING','baseline')
-        if self.mode not in ('baseline','fit','land','both','anchored','anchored_fit'):
+        if self.mode not in ('baseline','fit','land','both','anchored','anchored_fit','stable','stable_fit'):
             raise ValueError(self.mode)
         self.histories={}
         self.fitted=set()
         self.last_forward=None
+        self.envelopes={}
 
     def plan_round(self):
         if self.track not in self.histories:
@@ -97,6 +98,10 @@ class Controller(axis.Controller):
         super().plan_round()
 
     def request_round(self,info,delta):
+        if self.mode.startswith('stable') and self.track in self.envelopes:
+            # The tracker may expand its raw support every frame. Only the
+            # independent-view estimator can commit a new planning envelope.
+            self.g=self.envelopes[self.track]
         if info['updated'] and self.mode not in ('land','baseline'):
             # Retain the depth-connected mask before clipping to the old OBB.
             mask=signal._surface(self.frames[-1],self.boxes[info['index']])
@@ -110,11 +115,22 @@ class Controller(axis.Controller):
         ok=super().observe(i)
         if not ok or self.mode in ('land','baseline'):return ok
         s=self.headings[self.track]
-        anchored=self.mode.startswith('anchored')
+        anchored=self.mode.startswith(('anchored','stable'))
         if anchored and self.partial:
             self.log('envelope',fit=dict(reason='censored'),geometry=None)
             return ok
         g,meta=estimate(self.g,self.histories[self.track],s.records,s.yaw,anchored=anchored)
+        if g is not None and self.mode.startswith('stable'):
+            if self.track in self.envelopes:
+                # Fuse complete horizontal boundaries only, downweight near duplicates.
+                old=self.envelopes[self.track]
+                w=1./(1.+len(s.records))
+                angle=turn(old['front_yaw_deg']+w*turn(g['front_yaw_deg']-old['front_yaw_deg']))
+                g.update(center=old['center']*(1-w)+g['center']*w,
+                         size=(np.asarray(old['size'])*(1-w)+np.asarray(g['size'])*w).tolist(),
+                         front_yaw_deg=angle,front=unit(angle),tangent=unit(angle+90))
+                g.update(anchor=g['center']@g['tangent'],near=g['center']@g['front']+.5*g['size'][1])
+            self.envelopes[self.track]=g
         self.log('envelope',fit=meta,geometry=live.compact(g) if g else None)
         if g is not None:
             self.g=g
@@ -122,7 +138,7 @@ class Controller(axis.Controller):
         return ok
 
     def refined(self):
-        return self.mode in ('both','land','anchored') and self.phase=='trip' and (
+        return self.mode in ('both','land','anchored','stable') and self.phase=='trip' and (
             self.track in self.fitted or (self.mode=='land' and len(self.headings[self.track].records)>=2))
 
     def endpoint_cost(self,goal,face):
@@ -136,7 +152,7 @@ class Controller(axis.Controller):
         return True
 
     def motor(self,goal,face,terminal):
-        if self.mode.startswith('anchored') and self.last_forward is not None:
+        if self.mode.startswith(('anchored','stable')) and self.last_forward is not None:
             t,p=self.last_forward
             self.last_forward=None
             if self.t==t+1 and math.dist(p,self.xy)<.20:
