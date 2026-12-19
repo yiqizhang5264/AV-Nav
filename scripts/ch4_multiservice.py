@@ -15,5 +15,5 @@ if __name__=='__main__':
         # Single request, same weights, precision, prompt and three images.
         # Limit vLLM profiling overhead on a shared GPU.
         code=code.replace(key,key+'\n                cmd.extend(["--max-num-batched-tokens","4096",'
-                               '"--kv-cache-memory-bytes","805306368","--cpu-offload-gb","2"])')
+                               '"--kv-cache-memory-bytes","805306368","--skip-mm-profiling"])')
     exec(compile(code,str(src),'exec'),dict(__name__='__main__',__file__=str(src)))
