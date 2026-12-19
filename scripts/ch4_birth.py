@@ -112,15 +112,47 @@ def install(dst):
         state.o3c = Core(state.o3c, cap)
     if os.getenv('CH4_SAM2_GPU'):
         slam.SAM = SplitSAM
+    if os.getenv('CH4_SAM2_BATCH'):
+        if os.getenv('CH4_SAM2_GPU'):
+            raise ValueError('microbatching only in process')
+        from ultralytics.models.sam.predict import SAM2Predictor
+        original = SAM2Predictor.generate
+        batch = int(os.environ['CH4_SAM2_BATCH'])
+        if batch not in (16,32):
+            raise ValueError('unknown microbatch')
+
+        def chunked(self, im, *args, **kwargs):
+            if args or 'points_batch_size' in kwargs:
+                raise ValueError('SAM2 call changed')
+            return original(self, im, points_batch_size=batch, **kwargs)
+        SAM2Predictor.generate = chunked
     size.call = partial(size.call, timeout=780)
     assoc.live.call = partial(assoc.live.call, timeout=780)
     write(dst/'birth.json', dict(backend='BeliefMapNav', control='live_from_reset',
         budget=96, parameters={k:os.getenv(k) for k in ['CH4_SAM2_GPU','CH4_OA_GPU','CH4_FRAMING',
-        'CH4_GLOBAL_VOXEL_M','CUDA_VISIBLE_DEVICES','PYTORCH_CUDA_ALLOC_CONF']},
+        'CH4_GLOBAL_VOXEL_M','CUDA_VISIBLE_DEVICES','PYTORCH_CUDA_ALLOC_CONF','CH4_SAM2_BATCH']},
         sam2=digest(Path(os.environ['BELIEFMAPNAV_SAM2_WEIGHTS'])), initial_capacity=cap,
         sources={p.name:digest(p) for p in Path(__file__).parent.glob('ch4_*.py')}))
 
     class Online(assoc.Controller):
+        def observe(self, i):
+            if self.net is None and os.getenv('CH4_OA_GPU') == 'auto':
+                import time
+                before = time.monotonic()
+                while True:
+                    free = subprocess.check_output(['nvidia-smi','--query-gpu=memory.free',
+                        '--format=csv,noheader,nounits'], text=True)
+                    free = list(map(int,free.split()))
+                    best = max(range(len(free)), key=lambda j: free[j])
+                    if free[best] >= 2400:
+                        os.environ['CH4_OA_GPU'] = str(best)
+                        self.log('orientation_device',gpu=best, free=free, wait_s=time.monotonic()-before)
+                        break
+                    if time.monotonic()-before > 480:
+                        raise RuntimeError('orientation out of headroom')
+                    time.sleep(5)
+            return super().observe(i)
+
         def plan_round(self):
             self.available = min(self.available, 96)
             self.authorized = False
