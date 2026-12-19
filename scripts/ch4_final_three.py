@@ -173,8 +173,8 @@ and unknown if the identity or association is uncertain. Do not infer a stopping
     return body, sent, [item["png_sha256"] for item in urls]
 
 
-def call(port, path, body=None):
-    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=180)
+def call(port, path, body=None, *, timeout=180):
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=timeout)
     try:
         conn.request("POST" if body else "GET", path, body, {"Content-Type": "application/json"})
         response = conn.getresponse()
