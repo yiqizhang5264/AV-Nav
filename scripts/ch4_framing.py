@@ -11,7 +11,7 @@ from ch4_view_route import turn
 from ch4_trip_geometry import unit
 
 
-def estimate(g, history, records, semantic):
+def estimate(g, history, records, semantic, *, anchored=False):
     """Constrain the horizontal support rectangle with two independent semantic directions."""
     if len(records)<2 or semantic is None:
         return None,dict(reason='needs_multiple_views')
@@ -32,6 +32,13 @@ def estimate(g, history, records, semantic):
         axes=np.column_stack((unit(yaw+90),unit(yaw)))
         uv=points[:,:2]@axes
         lo,hi=np.quantile(uv,[.01,.99],axis=0)
+        if anchored:
+            # Censored histories can add surface evidence but do not determine
+            # both ends of an object. Bound expansion by the prior's uncertainty.
+            a,b=np.quantile(history[-1][:,:2]@axes,[.01,.99],axis=0)
+            uncertainty=(prior[:2,2]-prior[:2,1])*.5
+            lo=np.maximum(lo,a-uncertainty)
+            hi=np.minimum(hi,b+uncertainty)
         extent=hi-lo
         if np.any(extent>1.25*prior[:2,2]):continue
         # Penalize excess volume, heading disagreement and implausible dimensions.
@@ -78,10 +85,11 @@ class Controller(axis.Controller):
     def __init__(self,dst):
         super().__init__(dst)
         self.mode=os.environ.get('CH4_FRAMING','baseline')
-        if self.mode not in ('baseline','fit','land','both'):
+        if self.mode not in ('baseline','fit','land','both','anchored','anchored_fit'):
             raise ValueError(self.mode)
         self.histories={}
         self.fitted=set()
+        self.last_forward=None
 
     def plan_round(self):
         if self.track not in self.histories:
@@ -89,19 +97,24 @@ class Controller(axis.Controller):
         super().plan_round()
 
     def request_round(self,info,delta):
-        if info['updated'] and self.mode in ('both','fit'):
+        if info['updated'] and self.mode not in ('land','baseline'):
             # Retain the depth-connected mask before clipping to the old OBB.
             mask=signal._surface(self.frames[-1],self.boxes[info['index']])
             if mask is not None:
                 raw=signal._reduced(signal._points(self.frames[-1],mask))
                 self.histories[self.track].append(raw)
+                self.partial=info['bbox'][0]<=1 or info['bbox'][2]>=639
         return super().request_round(info,delta)
 
     def observe(self,i):
         ok=super().observe(i)
-        if not ok or self.mode not in ('both','fit'):return ok
+        if not ok or self.mode in ('land','baseline'):return ok
         s=self.headings[self.track]
-        g,meta=estimate(self.g,self.histories[self.track],s.records,s.yaw)
+        anchored=self.mode.startswith('anchored')
+        if anchored and self.partial:
+            self.log('envelope',fit=dict(reason='censored'),geometry=None)
+            return ok
+        g,meta=estimate(self.g,self.histories[self.track],s.records,s.yaw,anchored=anchored)
         self.log('envelope',fit=meta,geometry=live.compact(g) if g else None)
         if g is not None:
             self.g=g
@@ -109,7 +122,7 @@ class Controller(axis.Controller):
         return ok
 
     def refined(self):
-        return self.mode in ('both','land') and self.phase=='trip' and (
+        return self.mode in ('both','land','anchored') and self.phase=='trip' and (
             self.track in self.fitted or (self.mode=='land' and len(self.headings[self.track].records)>=2))
 
     def endpoint_cost(self,goal,face):
@@ -121,6 +134,17 @@ class Controller(axis.Controller):
         if self.refined() and self.waypoints and math.dist(self.xy,self.waypoints[-1])>.06:
             return False
         return True
+
+    def motor(self,goal,face,terminal):
+        if self.mode.startswith('anchored') and self.last_forward is not None:
+            t,p=self.last_forward
+            self.last_forward=None
+            if self.t==t+1 and math.dist(p,self.xy)<.20:
+                self.log('short_forward',distance=math.dist(p,self.xy))
+                return None
+        act=super().motor(goal,face,terminal)
+        if act==1:self.last_forward=(self.t,self.xy.copy())
+        return act
 
     def check_framing(self,check,projection):
         if self.mode!='baseline':
