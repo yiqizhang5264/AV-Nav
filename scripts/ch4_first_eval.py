@@ -146,7 +146,10 @@ def main():
             height = float(cam['position'][1]) + z * (rays[:, band] @ R[1, :])
             unknown = ~np.isfinite(z) | (z < .5)
             near = ~unknown & (np.abs(height) > .05) & (np.abs(z*rays[:, band, 0]) < .6)
-            sides.append(dict(near=int(near.sum()), unknown=int(unknown.sum())))
+            # Attribute the existing gate only in the frozen-action evaluator.
+            sides.append(dict(near=int(near.sum()), unknown=int(unknown.sum()),
+                              near_target=int((near & mask[:, band]).sum()),
+                              near_other_or_unlabelled=int((near & ~mask[:, band]).sum())))
         filename = name + '.png'
         with (out / filename).open('xb') as fp:
             Image.fromarray(rgb).save(fp, format='PNG')
