@@ -40,6 +40,9 @@ def prepare(root,research,name):
     cv2.setNumThreads(1)
     net=sam.MobileSAM(str(w))
     orig=read(base/'images.json')
+    events=list(map(json.loads,(runs/'ch4_full_s42_20261218_a/run03/active/events.jsonl').read_bytes().splitlines()))
+    obs={v['t']:v for v in events if v['event']=='obs'}
+    reviewed={s['t']:s for v in events if v['event']=='review_request' for s in v['views']}
     manifest,labels={},{}
     for key,r in read(base/'labels.json').items():
         if r['group'] not in ['hm','review'] or not r['target_pixels'] or not r['unique']:
@@ -52,7 +55,9 @@ def prepare(root,research,name):
         clip=np.s_[u:b,l:h]
         assert np.array_equal(rgb[clip],np.asarray(Image.open(base/'crops'/(key+'.png'))))
         assert truth[clip].sum()==r['target_pixels']
-        mask=net.segment_bbox(str_to_image(image_to_str(rgb,quality=90)),[l,u,h,b])>0
+        prompt=obs[t]['boxes'][int(key.split('_')[-1])][0] if r['group']=='hm' else reviewed[t]['bbox']
+        assert list(map(round,prompt))==[l,u,h,b]
+        mask=net.segment_bbox(str_to_image(image_to_str(rgb,quality=90)),prompt)>0
         a=mask[clip]
         y=truth[clip]
         inter=int((a & y).sum())
