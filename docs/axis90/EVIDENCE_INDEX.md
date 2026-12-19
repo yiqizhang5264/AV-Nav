@@ -1,0 +1,9 @@
+# 第四章复看证据索引
+
+|结论|可核查资料|
+|---|---|
+|C 的画幅边界与新旧落点|[旧版几何](c_framing.csv)、[取景对照](pose_fit.csv)、[决策链](pose_fit.md)|
+|历史写入拒绝以及 5,245 个未命中点|服务器 ch4_assoc_20261219a/seeds09/trace.json 和 ablation.json，见[复现命令](association.md)|
+|末轮三站空间关联|[六向数据](association.csv)、[关联实现](../../scripts/ch4_assoc.py)、[真值审计](../../scripts/ch4_assoc_audit.py)|
+|模型职责对照|[8 个请求与结论](association_review.csv)、服务器 cpu01 目录的每组原始回答、[构造脚本](../../scripts/ch4_assoc_review.py)|
+|配准误差|服务器 sensitivity.json、guard.json 及[诊断脚本](../../scripts/ch4_assoc_guard.py)|
