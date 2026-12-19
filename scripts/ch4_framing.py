@@ -85,7 +85,7 @@ class Controller(axis.Controller):
     def __init__(self,dst):
         super().__init__(dst)
         self.mode=os.environ.get('CH4_FRAMING','baseline')
-        if self.mode not in ('baseline','fit','land','both','anchored','anchored_fit','stable','stable_fit'):
+        if self.mode not in ('baseline','fit','land','both','anchored','anchored_fit','stable','stable_fit','stable_clearance'):
             raise ValueError(self.mode)
         self.histories={}
         self.fitted=set()
@@ -138,11 +138,21 @@ class Controller(axis.Controller):
         return ok
 
     def refined(self):
-        return self.mode in ('both','land','anchored','stable') and self.phase=='trip' and (
+        return self.mode in ('both','land','anchored','stable','stable_clearance') and self.phase=='trip' and (
             self.track in self.fitted or (self.mode=='land' and len(self.headings[self.track].records)>=2))
 
     def endpoint_cost(self,goal,face):
         if not self.refined():return None
+        if self.mode=='stable_clearance':
+            # Room to correct a measured landing error, on top of the normal
+            # body clearance already required by the 3-D occupancy layer.
+            from scipy.ndimage import distance_transform_edt
+            free_radius=distance_transform_edt(self.free)*live.route.CELL
+            def score(xy):
+                slack=float(free_radius[live.route.cell(xy)])
+                risk=max(0.,1.-slack/live.local.RADIUS)
+                return penalty(live.local.aim(self.g,xy),goal,xy,face)+4*risk
+            return score
         return lambda xy:penalty(live.local.aim(self.g,xy),goal,xy,face)
 
     def arrived(self,goal,terminal):
@@ -167,3 +177,9 @@ class Controller(axis.Controller):
             cut=clipped(self.boxes,projection)
             check=dict(check,detector_clipped=cut,valid=check['valid'] and not cut)
         return check
+
+
+def install(dst,condition=None):
+    if 'CH4_OA_GPU' not in os.environ:
+        os.environ['CH4_OA_GPU']=os.environ['CUDA_VISIBLE_DEVICES']
+    live.install(dst,condition,controller_type=Controller)
