@@ -85,7 +85,7 @@ class Controller(axis.Controller):
     def __init__(self,dst):
         super().__init__(dst)
         self.mode=os.environ.get('CH4_FRAMING','baseline')
-        if self.mode not in ('baseline','fit','land','both','anchored','anchored_fit','stable','stable_fit','stable_clearance'):
+        if self.mode not in ('baseline','fit','land','both','anchored','anchored_fit','stable','stable_fit','stable_clearance','stable_route'):
             raise ValueError(self.mode)
         self.histories={}
         self.fitted=set()
@@ -138,12 +138,12 @@ class Controller(axis.Controller):
         return ok
 
     def refined(self):
-        return self.mode in ('both','land','anchored','stable','stable_clearance') and self.phase=='trip' and (
+        return self.mode in ('both','land','anchored','stable','stable_clearance','stable_route') and self.phase=='trip' and (
             self.track in self.fitted or (self.mode=='land' and len(self.headings[self.track].records)>=2))
 
     def endpoint_cost(self,goal,face):
         if not self.refined():return None
-        if self.mode=='stable_clearance':
+        if self.mode in ('stable_clearance','stable_route'):
             # Room to correct a measured landing error, on top of the normal
             # body clearance already required by the 3-D occupancy layer.
             from scipy.ndimage import distance_transform_edt
@@ -154,6 +154,13 @@ class Controller(axis.Controller):
                 return penalty(live.local.aim(self.g,xy),goal,xy,face)+4*risk
             return score
         return lambda xy:penalty(live.local.aim(self.g,xy),goal,xy,face)
+
+    def travel_risk(self):
+        if self.mode!='stable_route' or not self.refined():return None
+        from scipy.ndimage import distance_transform_edt
+        slack=distance_transform_edt(self.free)*live.route.CELL
+        # The endpoint preference alone does not penalize intermediate steps.
+        return 4*np.maximum(0.,1.-slack/live.local.RADIUS)
 
     def arrived(self,goal,terminal):
         if not super().arrived(goal,terminal):return False

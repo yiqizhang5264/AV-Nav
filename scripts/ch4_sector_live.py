@@ -234,6 +234,9 @@ class Controller:
     def endpoint_cost(self,goal,face):
         return None
 
+    def travel_risk(self):
+        return None
+
     def arrived(self,goal,terminal):
         return math.dist(self.xy,goal)<.25-1e-5 and terminal(self.xy)
 
@@ -244,7 +247,7 @@ class Controller:
         if not self.waypoints:
             pts,cost,n=route.lattice(self.free,self.xy,self.yaw,np.asarray(goal),face,
                          tolerance=.24999,max_nodes=18000,terminal=terminal,
-                         view_cost=self.endpoint_cost(goal,face))
+                         view_cost=self.endpoint_cost(goal,face),travel_risk=self.travel_risk())
             self.log('route',goal=goal,points=pts,cost=cost,nodes=n)
             if not pts:return None
             self.waypoints=list(pts)

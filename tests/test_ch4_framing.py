@@ -33,3 +33,11 @@ class Geometry(unittest.TestCase):
         b=route.lattice(*args,tolerance=.24999,view_cost=lambda xy:2*(np.linalg.norm(xy-[.46,0])/.25)**2)
         self.assertAlmostEqual(a[0][-1][0],.25)
         self.assertAlmostEqual(b[0][-1][0],.50)
+
+    def test_intermediate_risk_preserves_legality(self):
+        grid=np.ones((route.N,route.N),bool)
+        risk=np.zeros_like(grid,dtype=float)
+        risk[route.cell([.25,0])]=3
+        pts,cost,_=route.lattice(grid,[0.,0.],0,[.50,0],0,travel_risk=risk)
+        self.assertAlmostEqual(cost,5.)
+        np.testing.assert_allclose(pts[-1],[.5,0.])
