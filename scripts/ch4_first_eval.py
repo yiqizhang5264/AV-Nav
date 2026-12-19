@@ -24,6 +24,8 @@ def main():
     for arg in ('root', 'episode', 'plans_json', 'outdir'):
         parser.add_argument(arg, type=Path)
     parser.add_argument('--instance', type=int, default=561, help='Offline semantic ID only')
+    parser.add_argument('--save-instances', action='store_true',
+                        help='Write post-hoc instance IDs and depths of scored branches only')
     parser.add_argument('--all-poses',action='store_true',help='Audit every previously scored pose instead of only selected branches')
     args = parser.parse_args()
     root, episode, out = args.root, args.episode, args.outdir
@@ -125,6 +127,17 @@ def main():
 
     def analyze(name, rgb, labels, d, pos, rot):
         assert labels.shape == d.shape == rgb.shape[:2] == (480, 640)
+        extra = {}
+        if args.save_instances and not name.startswith('baseline_'):
+            # Never written to or read from an online capture directory.
+            folder = out / 'offline_instances'
+            folder.mkdir(exist_ok=True)
+            dest = folder / (name + '.npz')
+            with dest.open('xb') as fp:
+                np.savez_compressed(fp, labels=labels, depth=d)
+            extra['instance_archive_sha256'] = sha(dest.read_bytes())
+            extra['visible_categories'] = {
+                str(int(k)): table.get(int(k), {}).get('category') for k in np.unique(labels)}
         mask = labels == sid
         v, u = np.nonzero(mask)
         valid = mask & np.isfinite(d) & (d > dp['min_depth']) & (d < dp['max_depth'])
@@ -161,7 +174,7 @@ def main():
                     valid_depth_pixels=int(valid.sum()), bbox_xyxy_inclusive=bounds, bbox_top5=top,
                     edge_pixels_LRTB=edge, touches_edge=any(edge), sides_LR=sides,
                     side_bands_clear=not any(s['near'] + s['unknown'] for s in sides),
-                    target_voxels_5cm=len(voxels)), voxels
+                    target_voxels_5cm=len(voxels), **extra), voxels
 
     result = dict(uid=uid, trigger_t=t, history_steps=history, instance=sid, shard_sha256=ds,
                   episode_sha256=ident['episode_sha256'], plans_sha256=sha(plan_bytes),
