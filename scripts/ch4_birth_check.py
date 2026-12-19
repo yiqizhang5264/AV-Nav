@@ -66,7 +66,7 @@ def check_run(p):
         query = [a for a in get('semantic_request') if a['t']==req['t']]
         if query:
             check(associations[0]['status']=='linked', 'unlinked photos')
-            calls = [load(f) for f in p.service.glob('call_*.json')]
+            calls = [load(f) for src in [p.service]+p.extra_service for f in src.glob('call_*.json')]
             matches = [c for c in calls if c['request_sha']==query[0]['request_sha']]
             check(len(matches)==1 and matches[0]['images']==hashes, 'wrong model inputs')
             check(matches[0]['reply']==next(x['answer'] for x in get('semantic_response') if x['t']==req['t']), 'reply')
@@ -127,6 +127,7 @@ if __name__ == '__main__':
     for name in ('run','reference','service','replay','sem','out'):
         cli.add_argument(name, type=Path)
     cli.add_argument('--poses',type=Path)
+    cli.add_argument('--extra-service',type=Path,action='append',default=[])
     p=cli.parse_args()
     if p.poses:
         terminal(p.run,p.out,p.poses)

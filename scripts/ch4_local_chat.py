@@ -132,7 +132,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def main(out, model):
     out.mkdir(exist_ok=False)
-    with HTTPServer(('127.0.0.1', 0), Handler) as srv:
+    # A replacement lease can reuse this experiment's own loopback port.
+    with HTTPServer(('127.0.0.1', int(os.environ.get('CH4_LOOPBACK_PORT', '0'))), Handler) as srv:
         port = srv.server_port
         srv.engine = Engine(model)
         srv.n = 0
