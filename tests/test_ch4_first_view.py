@@ -50,6 +50,16 @@ class FirstView(unittest.TestCase):
             np.testing.assert_allclose(xy,[0.,0.])
             self.assertNotIn(1,actions)
 
+    def test_room_coordinates_and_path_grid_share_an_origin(self):
+        # Only one forward step is possible. The start is outside the candidate room.
+        cells=np.ones(fv.room.FULL,bool)
+        self.vol.clear[:]=True
+        g=dict(self.g,surface=self.pts)
+        v=fv.poses(cells,g,self.vol,[-2.25,0.],0,np.array([[-2.,0.]]),3)
+        self.assertTrue(v)
+        self.assertEqual(v[0]['actions'][0],1)
+        np.testing.assert_allclose(v[0]['xy'],[-2.,0.])
+
     def test_no_false_gain_from_centered_silhouette_or_small_difference(self):
         np.testing.assert_array_equal(fv.distinct(np.array([1,1,1.,.3]),np.array([1.08,np.inf,1.2,.9])),
                                       [False,False,True,False])

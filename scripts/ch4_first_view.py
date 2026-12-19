@@ -34,7 +34,7 @@ def reachable(grid, start, yaw, budget):
 
 def poses(grid,g,vol,start,yaw0,allowed,budget=BUDGET):
     """Intersect lattice endpoints with observed room & standing cells, including turns."""
-    region=set(map(tuple,np.rint(allowed/G).astype(int)))
+    region={route.cell(p) for p in allowed}
     # Choose a single feasible orientation per endpoint with the same camera as the planner.
     opts={}
     for xy,h,actions in reachable(grid,start,yaw0,budget):
