@@ -66,6 +66,21 @@ def main(root, output):
         meta['release_to_terminal_m']=test['replay']['path_m']-sum(
             math.dist(u['gps'],v['gps']) for u,v in zip(b[:T0],b[1:T0+1]))
         meta['path_xy']=[[x['t'],*x['xy']]for x in ev if x['event']=='obs' and x['t']>=T0]
+        t=meta['diff_from_main']['first_action_t']
+        meta['at_divergence']={}
+        for label,base in [('standard',root),('strict',cap)]:
+            res=base/'G3'
+            details=[r for r in lines(res/'active/events.jsonl') if r['t']==t]
+            selected=next(r for r in details if r['event']=='signal')
+            sample=next(r for r in read(base/'sem_G3.json')['rows'] if r['t']==t)
+            geometry=[]
+            for folder in sorted((res/'active/signal').glob(f't{t:04d}_box*')):
+                prior=read(folder/'prior.json')['raw']['choices'][0]['message']['content']
+                bounds=read(folder/'measurement.json')['robust_bounds_along_tangent_front_up']
+                geometry.append(dict(box=folder.name, answer=json.loads(prior),
+                                     measured=[hi-lo for hi,lo in zip(bounds[1],bounds[0])]))
+            meta['at_divergence'][label]=dict(events=details,observed=sample,geometry=geometry,
+                action=lines(res/'prefix.jsonl')[t]['action'])
         out['cap3']=meta
     with output.open('x') as fp:
         json.dump(out,fp,indent=1,allow_nan=False)
