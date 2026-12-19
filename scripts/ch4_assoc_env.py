@@ -70,11 +70,19 @@ class Lab:
         dataset=habitat.make_dataset(id_dataset=h.dataset.type,config=h.dataset)
         shard=Path(h.dataset.data_path).parent/'content'/(ident['scene']+'.json.gz')
         check(digest(shard)==ident['shard_sha256'],'changed dataset')
+        import gzip
+        with gzip.open(shard) as f:
+            raw=json.load(f)['episodes'][ident['row_index']]
+        def canonical(x):
+            return sha(json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode())
+        check(canonical(raw)==ident['episode_sha256'],'source episode')
         chosen=[e for e in dataset.episodes if e.object_category==ident['category']
-                and Path(e.scene_id).stem.endswith(ident['scene'])
+                and e.episode_id==str(ident['row_index']) and e.scene_id.endswith(raw['scene_id'])
                 and np.allclose(e.start_position,ident['start_position'],rtol=0,atol=1.e-7)
                 and np.allclose(e.start_rotation,ident['start_rotation'],rtol=0,atol=1.e-7)]
         check(len(chosen)==1,'ambiguous episode '+str(len(chosen)))
+        goals=[[str(g.object_id),[v.agent_state.position for v in g.view_points]] for g in chosen[0].goals]
+        check(canonical(goals)==ident['goal_views_sha'],'goal views')
         dataset.episodes=chosen
         self.env=habitat.Env(config=cfg,dataset=dataset)
         self.env.seed(h.seed)
@@ -135,6 +143,7 @@ class Lab:
 
     def replay(self,n):
         for t,ref in enumerate(self.records[:n]):
+            if t==0:self.observe()
             check(t==ref['t'],'noncontiguous')
             for k in ('rgb','depth','gps','compass'):
                 v=self.obs[k][None]
