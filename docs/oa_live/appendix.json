@@ -1,0 +1,2078 @@
+{
+ "G0": {
+  "obs_sha": "a42dacfb806e8daddd739edbdc8d0ce3e2e3af165642e1b40af4ba28b8272cbe",
+  "geometry_sha": "94363324be3ed0e064e7f9588df242ba7cb04997ac5e55172c13007f220e9dc0",
+  "original_answers": [
+   {
+    "t": 302,
+    "association": "uncertain",
+    "verdict": "positive"
+   }
+  ],
+  "tracks": [
+   {
+    "t": 190,
+    "track": "instance1",
+    "rid": 1,
+    "sources": [
+     [
+      186,
+      0
+     ],
+     [
+      190,
+      0
+     ]
+    ],
+    "previous_delta_m": null,
+    "target_hits": 9250,
+    "dominant": [
+     [
+      561,
+      "couch",
+      9250
+     ],
+     [
+      553,
+      "bed",
+      8452
+     ],
+     [
+      545,
+      "carpet",
+      6879
+     ],
+     [
+      565,
+      "pillow",
+      480
+     ]
+    ]
+   }
+  ],
+  "events": [
+   {
+    "kind": "trigger",
+    "t": 190,
+    "frame_target_pixels": 9989,
+    "distance": 0.9736631512641907,
+    "action": 2
+   },
+   {
+    "kind": "exposure",
+    "t": 198,
+    "frame_target_pixels": 13150,
+    "distance": 0.6825230717658997,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 211,
+    "frame_target_pixels": 11470,
+    "distance": 0.9060088396072388,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 226,
+    "frame_target_pixels": 26752,
+    "distance": 0.6658915281295776,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 260,
+    "frame_target_pixels": 70534,
+    "distance": 0.03184768930077553,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 281,
+    "frame_target_pixels": 34520,
+    "distance": 0.24694198369979858,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 302,
+    "frame_target_pixels": 13607,
+    "distance": 0.7468219995498657,
+    "action": 4
+   }
+  ],
+  "conditional_deferrals": []
+ },
+ "G1": {
+  "obs_sha": "a42dacfb806e8daddd739edbdc8d0ce3e2e3af165642e1b40af4ba28b8272cbe",
+  "geometry_sha": "94363324be3ed0e064e7f9588df242ba7cb04997ac5e55172c13007f220e9dc0",
+  "original_answers": [
+   {
+    "t": 293,
+    "association": "uncertain",
+    "verdict": "positive"
+   }
+  ],
+  "tracks": [
+   {
+    "t": 190,
+    "track": "instance1",
+    "rid": 1,
+    "sources": [
+     [
+      186,
+      0
+     ],
+     [
+      190,
+      0
+     ]
+    ],
+    "previous_delta_m": null,
+    "target_hits": 9250,
+    "dominant": [
+     [
+      561,
+      "couch",
+      9250
+     ],
+     [
+      553,
+      "bed",
+      8452
+     ],
+     [
+      545,
+      "carpet",
+      6879
+     ],
+     [
+      565,
+      "pillow",
+      480
+     ]
+    ]
+   },
+   {
+    "t": 236,
+    "track": "instance2",
+    "rid": 1,
+    "sources": [
+     [
+      236,
+      0
+     ]
+    ],
+    "previous_delta_m": 1.0313211093096213,
+    "target_hits": 21252,
+    "dominant": [
+     [
+      561,
+      "couch",
+      21252
+     ],
+     [
+      564,
+      "pillow",
+      3741
+     ],
+     [
+      539,
+      "wall",
+      2975
+     ],
+     [
+      562,
+      "pillow",
+      1847
+     ]
+    ]
+   }
+  ],
+  "events": [
+   {
+    "kind": "trigger",
+    "t": 190,
+    "frame_target_pixels": 9989,
+    "distance": 0.9736631512641907,
+    "action": 2
+   },
+   {
+    "kind": "orientation",
+    "t": 190,
+    "frame_target_pixels": 9989,
+    "distance": 0.9736631512641907,
+    "action": 2
+   },
+   {
+    "kind": "exposure",
+    "t": 197,
+    "frame_target_pixels": 12566,
+    "distance": 0.8245723247528076,
+    "action": 4
+   },
+   {
+    "kind": "orientation",
+    "t": 200,
+    "frame_target_pixels": 12484,
+    "distance": 0.6225335001945496,
+    "action": 2
+   },
+   {
+    "kind": "exposure",
+    "t": 207,
+    "frame_target_pixels": 16263,
+    "distance": 0.4794367253780365,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 218,
+    "frame_target_pixels": 13752,
+    "distance": 0.5998968482017517,
+    "action": 4
+   },
+   {
+    "kind": "trigger",
+    "t": 236,
+    "frame_target_pixels": 22201,
+    "distance": 0.018524058163166046,
+    "action": 3
+   },
+   {
+    "kind": "orientation",
+    "t": 236,
+    "frame_target_pixels": 22201,
+    "distance": 0.018524058163166046,
+    "action": 3
+   },
+   {
+    "kind": "exposure",
+    "t": 249,
+    "frame_target_pixels": 46167,
+    "distance": 0.0574532188475132,
+    "action": 3
+   },
+   {
+    "kind": "exposure",
+    "t": 259,
+    "frame_target_pixels": 40052,
+    "distance": 0.10520414263010025,
+    "action": 3
+   },
+   {
+    "kind": "exposure",
+    "t": 293,
+    "frame_target_pixels": 44239,
+    "distance": 0.27426767349243164,
+    "action": 4
+   }
+  ],
+  "conditional_deferrals": []
+ },
+ "G2": {
+  "obs_sha": "a42dacfb806e8daddd739edbdc8d0ce3e2e3af165642e1b40af4ba28b8272cbe",
+  "geometry_sha": "94363324be3ed0e064e7f9588df242ba7cb04997ac5e55172c13007f220e9dc0",
+  "original_answers": [],
+  "tracks": [
+   {
+    "t": 190,
+    "track": "instance1",
+    "rid": 1,
+    "sources": [
+     [
+      186,
+      0
+     ],
+     [
+      190,
+      0
+     ]
+    ],
+    "previous_delta_m": null,
+    "target_hits": 9250,
+    "dominant": [
+     [
+      561,
+      "couch",
+      9250
+     ],
+     [
+      553,
+      "bed",
+      8452
+     ],
+     [
+      545,
+      "carpet",
+      6879
+     ],
+     [
+      565,
+      "pillow",
+      480
+     ]
+    ]
+   }
+  ],
+  "events": [
+   {
+    "kind": "trigger",
+    "t": 190,
+    "frame_target_pixels": 9989,
+    "distance": 0.9736631512641907,
+    "action": 2
+   },
+   {
+    "kind": "orientation",
+    "t": 190,
+    "frame_target_pixels": 9989,
+    "distance": 0.9736631512641907,
+    "action": 2
+   },
+   {
+    "kind": "exposure",
+    "t": 198,
+    "frame_target_pixels": 13150,
+    "distance": 0.6825230717658997,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 211,
+    "frame_target_pixels": 11470,
+    "distance": 0.9060088396072388,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 226,
+    "frame_target_pixels": 21256,
+    "distance": 0.922042727470398,
+    "action": 4
+   },
+   {
+    "kind": "orientation",
+    "t": 229,
+    "frame_target_pixels": 10272,
+    "distance": 0.922042727470398,
+    "action": 2
+   },
+   {
+    "kind": "exposure",
+    "t": 247,
+    "frame_target_pixels": 11470,
+    "distance": 0.9060088396072388,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 263,
+    "frame_target_pixels": 26409,
+    "distance": 0.6260327100753784,
+    "action": 4
+   },
+   {
+    "kind": "orientation",
+    "t": 270,
+    "frame_target_pixels": 21904,
+    "distance": 0.1568634808063507,
+    "action": 3
+   },
+   {
+    "kind": "exposure",
+    "t": 278,
+    "frame_target_pixels": 38634,
+    "distance": 0.1221952810883522,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 297,
+    "frame_target_pixels": 14558,
+    "distance": 0.666928231716156,
+    "action": 4
+   }
+  ],
+  "conditional_deferrals": []
+ },
+ "G3": {
+  "obs_sha": "a42dacfb806e8daddd739edbdc8d0ce3e2e3af165642e1b40af4ba28b8272cbe",
+  "geometry_sha": "94363324be3ed0e064e7f9588df242ba7cb04997ac5e55172c13007f220e9dc0",
+  "original_answers": [],
+  "tracks": [
+   {
+    "t": 190,
+    "track": "instance1",
+    "rid": 1,
+    "sources": [
+     [
+      186,
+      0
+     ],
+     [
+      190,
+      0
+     ]
+    ],
+    "previous_delta_m": null,
+    "target_hits": 9250,
+    "dominant": [
+     [
+      561,
+      "couch",
+      9250
+     ],
+     [
+      553,
+      "bed",
+      8452
+     ],
+     [
+      545,
+      "carpet",
+      6879
+     ],
+     [
+      565,
+      "pillow",
+      480
+     ]
+    ]
+   },
+   {
+    "t": 256,
+    "track": "instance2",
+    "rid": 1,
+    "sources": [
+     [
+      255,
+      0
+     ],
+     [
+      256,
+      0
+     ]
+    ],
+    "previous_delta_m": 0.4963345321750109,
+    "target_hits": 26087,
+    "dominant": [
+     [
+      561,
+      "couch",
+      26087
+     ],
+     [
+      564,
+      "pillow",
+      8999
+     ],
+     [
+      563,
+      "pillow",
+      7280
+     ],
+     [
+      567,
+      "pillow",
+      4751
+     ]
+    ]
+   }
+  ],
+  "events": [
+   {
+    "kind": "trigger",
+    "t": 190,
+    "frame_target_pixels": 9989,
+    "distance": 0.9736631512641907,
+    "action": 2
+   },
+   {
+    "kind": "orientation",
+    "t": 190,
+    "frame_target_pixels": 9989,
+    "distance": 0.9736631512641907,
+    "action": 2
+   },
+   {
+    "kind": "exposure",
+    "t": 197,
+    "frame_target_pixels": 12566,
+    "distance": 0.8245723247528076,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 211,
+    "frame_target_pixels": 29839,
+    "distance": 0.5890108942985535,
+    "action": 4
+   },
+   {
+    "kind": "orientation",
+    "t": 225,
+    "frame_target_pixels": 58139,
+    "distance": 0.05310523509979248,
+    "action": 3
+   },
+   {
+    "kind": "orientation",
+    "t": 226,
+    "frame_target_pixels": 30006,
+    "distance": 0.05310523509979248,
+    "action": 3
+   },
+   {
+    "kind": "exposure",
+    "t": 242,
+    "frame_target_pixels": 83957,
+    "distance": 0.01602039858698845,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 254,
+    "frame_target_pixels": 106633,
+    "distance": 0.03937261551618576,
+    "action": 4
+   },
+   {
+    "kind": "trigger",
+    "t": 256,
+    "frame_target_pixels": 26449,
+    "distance": 0.03937261551618576,
+    "action": 2
+   },
+   {
+    "kind": "orientation",
+    "t": 256,
+    "frame_target_pixels": 26449,
+    "distance": 0.03937261551618576,
+    "action": 2
+   },
+   {
+    "kind": "exposure",
+    "t": 269,
+    "frame_target_pixels": 43273,
+    "distance": 0.12898243963718414,
+    "action": 4
+   }
+  ],
+  "conditional_deferrals": []
+ },
+ "cap3": {
+  "obs_sha": "a42dacfb806e8daddd739edbdc8d0ce3e2e3af165642e1b40af4ba28b8272cbe",
+  "geometry_sha": "94363324be3ed0e064e7f9588df242ba7cb04997ac5e55172c13007f220e9dc0",
+  "original_answers": [],
+  "tracks": [
+   {
+    "t": 190,
+    "track": "instance1",
+    "rid": 1,
+    "sources": [
+     [
+      186,
+      0
+     ],
+     [
+      190,
+      0
+     ]
+    ],
+    "previous_delta_m": null,
+    "target_hits": 9250,
+    "dominant": [
+     [
+      561,
+      "couch",
+      9250
+     ],
+     [
+      553,
+      "bed",
+      8452
+     ],
+     [
+      545,
+      "carpet",
+      6879
+     ],
+     [
+      565,
+      "pillow",
+      480
+     ]
+    ]
+   }
+  ],
+  "events": [
+   {
+    "kind": "trigger",
+    "t": 190,
+    "frame_target_pixels": 9989,
+    "distance": 0.9736631512641907,
+    "action": 2
+   },
+   {
+    "kind": "orientation",
+    "t": 190,
+    "frame_target_pixels": 9989,
+    "distance": 0.9736631512641907,
+    "action": 2
+   },
+   {
+    "kind": "exposure",
+    "t": 197,
+    "frame_target_pixels": 12566,
+    "distance": 0.8245723247528076,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 211,
+    "frame_target_pixels": 29839,
+    "distance": 0.5890108942985535,
+    "action": 4
+   },
+   {
+    "kind": "orientation",
+    "t": 225,
+    "frame_target_pixels": 58139,
+    "distance": 0.05310523509979248,
+    "action": 3
+   },
+   {
+    "kind": "orientation",
+    "t": 226,
+    "frame_target_pixels": 30006,
+    "distance": 0.05310523509979248,
+    "action": 3
+   },
+   {
+    "kind": "exposure",
+    "t": 242,
+    "frame_target_pixels": 83957,
+    "distance": 0.01602039858698845,
+    "action": 4
+   },
+   {
+    "kind": "exposure",
+    "t": 254,
+    "frame_target_pixels": 106633,
+    "distance": 0.03937261551618576,
+    "action": 4
+   }
+  ],
+  "conditional_deferrals": [
+   255
+  ],
+  "diff_from_main": {
+   "first_action_t": 255,
+   "first_observation_t": null,
+   "overlap_steps": 256,
+   "length_delta": -31
+  },
+  "corrections": 15,
+  "metrics": {
+   "steps": 256,
+   "success": 1.0,
+   "seconds": 1952.745520557277,
+   "spl": 0.27226827223774586,
+   "distance_m": 0.03937261551618576,
+   "replay": {
+    "checked": 37,
+    "path_m": 25.871936798095703,
+    "distance_m": 0.03937261551618576,
+    "version": "0.2.5",
+    "commit": "e4bb97b53720aea10e2eced7d8b7faf0aefdecc1",
+    "sha256": "0d33228e8bd91db67eb072b99f99d5458241b6b77b2e18b0d4a73f56eaa6c746"
+   },
+   "counts": {
+    "exposures": 4,
+    "accepted": 2,
+    "reviewed": 0
+   },
+   "last_mode": "navigate",
+   "override_steps": 68,
+   "last_displacement_unobserved": false,
+   "environment": {
+    "launch": {
+     "cmd": [
+      "/home/zyq/miniconda3/envs/vlfm/bin/python",
+      "-u",
+      "/home/zyq/AV-Nav/runs/ch4_oa_live_20261219b/cap3/code/scripts/ch4_single_env.py",
+      "worker",
+      "/home/zyq/AV-Nav/runs/ch4_oa_live_20261219b/cap3/G3",
+      "sector_live",
+      "500"
+     ],
+     "commit": "e4bb97b53720aea10e2eced7d8b7faf0aefdecc1",
+     "cwd": "/home/zyq/AV-Nav/runs/ch4_oa_live_20261219b/cap3/G3/workspace",
+     "gpu": 3,
+     "render_gpu": null,
+     "arm": "sector_live",
+     "step_budget": 500,
+     "source_manifest": "18de0bca5659e1d19e4fce109ef86d1a9d2a978000a580088a9e29db06ee6b4b",
+     "runtime": "dcb025b05ebbbf73558039ef37d4f8b4434b8dad9d961914af3569647380e54c",
+     "ports": {
+      "YOLOV7_PORT": "17841",
+      "GROUNDING_DINO_PORT": "14181",
+      "SAM_PORT": "17842",
+      "OPENAI_BASE_URL": "http://127.0.0.1:17830/v1"
+     },
+     "policy_sha256": "c2e2e89429adff7d9dff88646612b09a66606cde574fae798d9b31e24f3d7a0d"
+    },
+    "single": {
+     "hook": "ch4_oa_condition:install",
+     "hook_sha256": "0c861958dee7d403c5be88f6526c1a7b0558983c0142b5def2890fe87c970d68",
+     "wrapper_sha256": "1c3bc61ae0192d9e8d0160498c0ba952af547a92b1deedab0c0af435c42af964",
+     "python": "/home/zyq/miniconda3/envs/vlfm/bin/python",
+     "harness": {
+      "source_pair.py": "25af55fdee328265cb088be7ed9aabca8d90e4124769c5096339ef1aadcd436d",
+      "paired_trace.py": "df50808460ae41ec71572b22019ef6d900553020c3c4bc3a9bd72e6ccb70af69",
+      "voxel_memory.py": "87e253975f4d0824688eac8384cc182a945deed7101e9bc22b5a982cf21c69b8",
+      "services.py": "de939c755299c1c33df08a838f4518c531aa6a40b131d6efd7af2661b4cd5dd2"
+     },
+     "spec_sha256": "c79ffbde698e8ed8d8fa18eb8883b53291353413e2c818245b07ead6384795e7",
+     "trace": "prefix.jsonl",
+     "voxel_memory": "bounded",
+     "voxel_m": 0.15,
+     "budget": 500,
+     "seed": 100,
+     "qwen_port": "17830",
+     "service_snapshots": {
+      "/home/zyq/AV-Nav/runs/ch4_oa_live_20261219a/services": "12969bcdf614e1f9a9b17232e0980159d416e7b5bb2095e8b29988f341160551",
+      "/home/zyq/AV-Nav/runs/ch4_oa_live_20261219b/visionG2": "e5ee35da4292ef4696c7935fdf26656629083f1816802ada87f2c0ecca734a5e"
+     },
+     "gpu": "3",
+     "sha256_episode": "2d374308637a96fc3cc39c53e42055cf3b9cada949d83d0f5b1264f4e261c998"
+    },
+    "slam": {
+     "previous": 0.25,
+     "effective": 0.15,
+     "depth_range": [
+      0.5,
+      5.0
+     ],
+     "shape": [
+      640,
+      480
+     ]
+    },
+    "dataset": "0ec2b96c1d1c048f1ffd1f24a10c97872ace7b6688cdc9f98c51e06527a87fc2",
+    "hook_digest": {
+     "before": "d6bec4fe246dd20c0fc0048529ac9f10d0f46d5a608ba9cd8026f4a791c73803",
+     "after": "2cdd455915e1fc2736284d0527884c72b597afe826de695a68453f484caa22f6"
+    },
+    "hydra": [
+     "habitat.dataset.data_path=/home/zyq/AV-Nav/runs/ch4_oa_live_20261219b/cap3/G3/workspace/hm3d_source/val.json.gz",
+     "habitat.dataset.split=val",
+     "habitat_baselines.eval.split=val",
+     "habitat_baselines.test_episode_count=1",
+     "habitat.environment.max_episode_steps=500",
+     "habitat_baselines.eval.video_option=[]",
+     "habitat_baselines.torch_gpu_id=0",
+     "habitat_baselines.rl.policy.use_vqa=true",
+     "hydra.run.dir=/home/zyq/AV-Nav/runs/ch4_oa_live_20261219b/cap3/G3/hydra"
+    ]
+   },
+   "failures_or_handoffs": [
+    {
+     "t": 200,
+     "event": "station_failure",
+     "phase": "trip",
+     "station": "B",
+     "attempt": 1,
+     "reason": "geometry_changed",
+     "xy": [
+      -3.071964979171753,
+      -4.6071624755859375
+     ]
+    },
+    {
+     "t": 242,
+     "event": "station_failure",
+     "phase": "trip",
+     "station": "C",
+     "attempt": 1,
+     "reason": "visibility",
+     "xy": [
+      -0.5474449396133423,
+      -7.613729000091553
+     ]
+    },
+    {
+     "t": 254,
+     "event": "station_failure",
+     "phase": "trip",
+     "station": "C",
+     "attempt": 2,
+     "reason": "visibility",
+     "xy": [
+      -0.11443250626325607,
+      -7.113729476928711
+     ]
+    },
+    {
+     "t": 254,
+     "event": "return_to_native",
+     "phase": "trip",
+     "reason": "station_retry_exhausted"
+    }
+   ],
+   "matched_t190": true,
+   "action_sha256": "cd1dc5f8eea879cb703fcabf10b3c701abea14b2c78a126a39776e7d6f0c8e75",
+   "orientations": [
+    {
+     "t": 190,
+     "event": "orientation",
+     "phase": "plan",
+     "rid": 1,
+     "method": "G3",
+     "track": "instance1",
+     "source_t": 190,
+     "keys": [
+      [
+       186,
+       0
+      ],
+      [
+       190,
+       0
+      ]
+     ],
+     "yaw": 17.0,
+     "before": -169.61165829028374,
+     "estimate": {
+      "yaw": 17.0,
+      "reason": "fused",
+      "support": [
+       190,
+       186
+      ],
+      "resultant": 0.9999731515489777,
+      "geometry_weight": 0.28744093676254023,
+      "semantic_weight": 0.1951074925548826,
+      "axis_deg": -172.70807485086235,
+      "opposite_margin": 0.06615516341548638,
+      "coverage": 0.4297826638944673,
+      "anisotropy": 0.6688053309500661
+     }
+    },
+    {
+     "t": 225,
+     "event": "orientation",
+     "phase": "plan",
+     "rid": 2,
+     "method": "G3",
+     "track": "instance1",
+     "source_t": 225,
+     "keys": [
+      [
+       186,
+       0
+      ],
+      [
+       190,
+       0
+      ],
+      [
+       200,
+       1
+      ],
+      [
+       201,
+       0
+      ],
+      [
+       208,
+       0
+      ],
+      [
+       214,
+       0
+      ],
+      [
+       215,
+       0
+      ],
+      [
+       225,
+       0
+      ]
+     ],
+     "yaw": -127.0,
+     "before": 17.0,
+     "estimate": {
+      "yaw": -127.0,
+      "reason": "fused",
+      "support": [
+       225,
+       201,
+       200,
+       190,
+       214,
+       215,
+       186
+      ],
+      "resultant": 0.36850090270318714,
+      "geometry_weight": 0.5343722444543383,
+      "semantic_weight": 1.1288166036045237,
+      "axis_deg": -131.5233648092475,
+      "opposite_margin": 0.764747525878008,
+      "coverage": 0.960889185915262,
+      "anisotropy": 0.556122654190702
+     }
+    },
+    {
+     "t": 226,
+     "event": "orientation",
+     "phase": "plan",
+     "rid": 3,
+     "method": "G3",
+     "track": "instance1",
+     "source_t": 226,
+     "keys": [
+      [
+       186,
+       0
+      ],
+      [
+       190,
+       0
+      ],
+      [
+       200,
+       1
+      ],
+      [
+       201,
+       0
+      ],
+      [
+       208,
+       0
+      ],
+      [
+       214,
+       0
+      ],
+      [
+       215,
+       0
+      ],
+      [
+       225,
+       0
+      ],
+      [
+       226,
+       0
+      ]
+     ],
+     "yaw": -117.0,
+     "before": -127.0,
+     "estimate": {
+      "yaw": -117.0,
+      "reason": "fused",
+      "support": [
+       225,
+       201,
+       200,
+       190,
+       214,
+       215,
+       186
+      ],
+      "resultant": 0.36850090270318714,
+      "geometry_weight": 0.5601278381171294,
+      "semantic_weight": 1.1288166036045237,
+      "axis_deg": -119.65267937682258,
+      "opposite_margin": 0.8100067391357508,
+      "coverage": 1.0,
+      "anisotropy": 0.5601278381171294
+     }
+    }
+   ]
+  },
+  "last_action": 0,
+  "xy": [
+   -0.11443250626325607,
+   -7.113729476928711
+  ],
+  "release_to_terminal_m": 6.749998911769879,
+  "path_xy": [
+   [
+    190,
+    -3.321965217590332,
+    -4.3571624755859375
+   ],
+   [
+    191,
+    -3.321965217590332,
+    -4.3571624755859375
+   ],
+   [
+    192,
+    -3.321965217590332,
+    -4.3571624755859375
+   ],
+   [
+    193,
+    -3.321965217590332,
+    -4.3571624755859375
+   ],
+   [
+    194,
+    -3.071964979171753,
+    -4.3571624755859375
+   ],
+   [
+    195,
+    -3.071964979171753,
+    -4.3571624755859375
+   ],
+   [
+    196,
+    -3.071964979171753,
+    -4.3571624755859375
+   ],
+   [
+    197,
+    -3.071964979171753,
+    -4.3571624755859375
+   ],
+   [
+    198,
+    -3.071964979171753,
+    -4.3571624755859375
+   ],
+   [
+    199,
+    -3.071964979171753,
+    -4.3571624755859375
+   ],
+   [
+    200,
+    -3.071964979171753,
+    -4.6071624755859375
+   ],
+   [
+    201,
+    -3.071965217590332,
+    -4.857161998748779
+   ],
+   [
+    202,
+    -3.071965217590332,
+    -4.857161998748779
+   ],
+   [
+    203,
+    -3.196964979171753,
+    -5.073668479919434
+   ],
+   [
+    204,
+    -3.321964979171753,
+    -5.29017448425293
+   ],
+   [
+    205,
+    -3.446964740753174,
+    -5.506680965423584
+   ],
+   [
+    206,
+    -3.571964740753174,
+    -5.72318696975708
+   ],
+   [
+    207,
+    -3.571964740753174,
+    -5.72318696975708
+   ],
+   [
+    208,
+    -3.571964740753174,
+    -5.72318696975708
+   ],
+   [
+    209,
+    -3.571964740753174,
+    -5.72318696975708
+   ],
+   [
+    210,
+    -3.571964740753174,
+    -5.72318696975708
+   ],
+   [
+    211,
+    -3.571964740753174,
+    -5.72318696975708
+   ],
+   [
+    212,
+    -3.571964740753174,
+    -5.72318696975708
+   ],
+   [
+    213,
+    -3.571964740753174,
+    -5.72318696975708
+   ],
+   [
+    214,
+    -3.571964740753174,
+    -5.72318696975708
+   ],
+   [
+    215,
+    -3.446964740753174,
+    -5.939693450927734
+   ],
+   [
+    216,
+    -3.321964740753174,
+    -6.1561994552612305
+   ],
+   [
+    217,
+    -3.196964740753174,
+    -6.372705936431885
+   ],
+   [
+    218,
+    -3.071964740753174,
+    -6.589211940765381
+   ],
+   [
+    219,
+    -2.946964740753174,
+    -6.805718421936035
+   ],
+   [
+    220,
+    -2.821964740753174,
+    -7.022224426269531
+   ],
+   [
+    221,
+    -2.6969645023345947,
+    -7.2387309074401855
+   ],
+   [
+    222,
+    -2.5719645023345947,
+    -7.455236911773682
+   ],
+   [
+    223,
+    -2.5719645023345947,
+    -7.455236911773682
+   ],
+   [
+    224,
+    -2.5719645023345947,
+    -7.455236911773682
+   ],
+   [
+    225,
+    -2.5719645023345947,
+    -7.455236911773682
+   ],
+   [
+    226,
+    -2.5719645023345947,
+    -7.455236911773682
+   ],
+   [
+    227,
+    -2.5719645023345947,
+    -7.455236911773682
+   ],
+   [
+    228,
+    -2.3554580211639404,
+    -7.58023738861084
+   ],
+   [
+    229,
+    -2.1389517784118652,
+    -7.70523738861084
+   ],
+   [
+    230,
+    -1.9224454164505005,
+    -7.830237865447998
+   ],
+   [
+    231,
+    -1.9224454164505005,
+    -7.830237865447998
+   ],
+   [
+    232,
+    -1.672445297241211,
+    -7.830236911773682
+   ],
+   [
+    233,
+    -1.4224451780319214,
+    -7.830236911773682
+   ],
+   [
+    234,
+    -1.1724451780319214,
+    -7.830236434936523
+   ],
+   [
+    235,
+    -0.9224450588226318,
+    -7.830235958099365
+   ],
+   [
+    236,
+    -0.6724449992179871,
+    -7.830235481262207
+   ],
+   [
+    237,
+    -0.6724449992179871,
+    -7.830235481262207
+   ],
+   [
+    238,
+    -0.6724449992179871,
+    -7.830235481262207
+   ],
+   [
+    239,
+    -0.5474449396133423,
+    -7.613729000091553
+   ],
+   [
+    240,
+    -0.5474449396133423,
+    -7.613729000091553
+   ],
+   [
+    241,
+    -0.5474449396133423,
+    -7.613729000091553
+   ],
+   [
+    242,
+    -0.5474449396133423,
+    -7.613729000091553
+   ],
+   [
+    243,
+    -0.5474449396133423,
+    -7.613729000091553
+   ],
+   [
+    244,
+    -0.5474449396133423,
+    -7.613729000091553
+   ],
+   [
+    245,
+    -0.5474449396133423,
+    -7.613729000091553
+   ],
+   [
+    246,
+    -0.5474449396133423,
+    -7.613729000091553
+   ],
+   [
+    247,
+    -0.3309386968612671,
+    -7.488729000091553
+   ],
+   [
+    248,
+    -0.11443248391151428,
+    -7.363729476928711
+   ],
+   [
+    249,
+    -0.11443248391151428,
+    -7.363729476928711
+   ],
+   [
+    250,
+    -0.11443248391151428,
+    -7.363729476928711
+   ],
+   [
+    251,
+    -0.11443250626325607,
+    -7.113729476928711
+   ],
+   [
+    252,
+    -0.11443250626325607,
+    -7.113729476928711
+   ],
+   [
+    253,
+    -0.11443250626325607,
+    -7.113729476928711
+   ],
+   [
+    254,
+    -0.11443250626325607,
+    -7.113729476928711
+   ],
+   [
+    255,
+    -0.11443250626325607,
+    -7.113729476928711
+   ]
+  ],
+  "at_divergence": {
+   "standard": {
+    "events": [
+     {
+      "t": 255,
+      "event": "obs",
+      "phase": "native",
+      "xy": [
+       -0.11443250626325607,
+       -7.113729476928711
+      ],
+      "yaw": 150.00002466469778,
+      "pitch": 0.0,
+      "boxes": [
+       [
+        [
+         172.00000762939453,
+         202.00000762939453,
+         640.0,
+         478.0000305175781
+        ],
+        0.8583984375
+       ],
+       [
+        [
+         0.0,
+         242.00002670288086,
+         103.00000190734863,
+         350.00000953674316
+        ],
+        0.767578125
+       ]
+      ],
+      "native_cloud": true,
+      "floor": 1,
+      "step": 255
+     },
+     {
+      "t": 255,
+      "event": "signal",
+      "phase": "native",
+      "info": {
+       "t": 255,
+       "status": "turn_only",
+       "candidates": [
+        {
+         "index": 0,
+         "box": [
+          172,
+          202,
+          640,
+          478
+         ],
+         "score": 0.8583984375,
+         "sam": true,
+         "cue": {
+          "edges": [
+           "right"
+          ],
+          "runs": {
+           "left": 0,
+           "right": 187,
+           "top": 0,
+           "bottom": 127
+          },
+          "valid_runs": {
+           "left": 0,
+           "right": 187,
+           "top": 0,
+           "bottom": 127
+          },
+          "solid": {
+           "left": 0,
+           "right": 187,
+           "top": 0,
+           "bottom": 127
+          },
+          "actions": [
+           3
+          ],
+          "backed": true
+         },
+         "valid_depth": 58834,
+         "reason": "prior_failed",
+         "error": "invalid_size_intervals"
+        },
+        {
+         "index": 1,
+         "box": [
+          0,
+          242,
+          103,
+          350
+         ],
+         "score": 0.767578125,
+         "sam": true,
+         "cue": {
+          "edges": [
+           "left"
+          ],
+          "runs": {
+           "left": 96,
+           "right": 0,
+           "top": 0,
+           "bottom": 0
+          },
+          "valid_runs": {
+           "left": 96,
+           "right": 0,
+           "top": 0,
+           "bottom": 0
+          },
+          "solid": {
+           "left": 96,
+           "right": 0,
+           "top": 0,
+           "bottom": 0
+          },
+          "actions": [
+           2
+          ],
+          "backed": true
+         },
+         "valid_depth": 7767,
+         "history_views": 126,
+         "history_fused": true,
+         "strip_extent_m": 1.0999999999999996,
+         "associated_steps": [
+          47,
+          49,
+          53,
+          64,
+          66,
+          185,
+          187,
+          188,
+          189
+         ],
+         "associated_boxes": [
+          [
+           47,
+           0
+          ],
+          [
+           49,
+           0
+          ],
+          [
+           53,
+           0
+          ],
+          [
+           64,
+           0
+          ],
+          [
+           66,
+           0
+          ],
+          [
+           185,
+           0
+          ],
+          [
+           187,
+           0
+          ],
+          [
+           188,
+           0
+          ],
+          [
+           189,
+           0
+          ]
+         ],
+         "points": 6948,
+         "size": [
+          1.1199999999999997,
+          1.1853471089425227,
+          0.8702818093478376
+         ],
+         "center": [
+          -4.063164502143883,
+          -7.397388751878744
+         ],
+         "current_range": 3.958907293629971,
+         "reason": "turn_only",
+         "aim": {
+          "bbox": [
+           221.10601515993423,
+           243.93166691332,
+           372.00784621826466,
+           352.01111151593085
+          ],
+          "edge": 0.26664351767514405,
+          "center_error": 0.12620631997577608,
+          "yaw": 180.00002466469778,
+          "pitch": 0.0
+         }
+        }
+       ],
+       "index": 1,
+       "folder": "/home/zyq/AV-Nav/runs/ch4_oa_live_20261219b/G3/active/signal/t0255_box01",
+       "action": 2
+      }
+     },
+     {
+      "t": 255,
+      "event": "override",
+      "phase": "native",
+      "action": 2
+     }
+    ],
+    "observed": {
+     "t": 255,
+     "rgb_exact": true,
+     "mae": 0.0,
+     "goal_instances": [
+      {
+       "sid": 561,
+       "pixels": 58947,
+       "bounds": [
+        181,
+        256,
+        639,
+        479
+       ],
+       "edge_pixels_LRTB": [
+        0,
+        188,
+        0,
+        442
+       ]
+      }
+     ],
+     "raw_boxes": [
+      {
+       "xyxy": [
+        172,
+        202,
+        640,
+        478
+       ],
+       "n": 129168,
+       "hits": {
+        "561": 58063
+       },
+       "top": [
+        [
+         561,
+         "couch",
+         58063
+        ],
+        [
+         562,
+         "pillow",
+         13317
+        ],
+        [
+         563,
+         "pillow",
+         10792
+        ],
+        [
+         536,
+         "wall",
+         9373
+        ]
+       ]
+      },
+      {
+       "xyxy": [
+        0,
+        242,
+        103,
+        350
+       ],
+       "n": 11124,
+       "hits": {},
+       "top": [
+        [
+         549,
+         "chair",
+         5660
+        ],
+        [
+         536,
+         "wall",
+         2361
+        ],
+        [
+         552,
+         "pillow",
+         1685
+        ],
+        [
+         545,
+         "carpet",
+         1314
+        ]
+       ]
+      }
+     ],
+     "review_box": null,
+     "distance": 0.03937261551618576
+    },
+    "geometry": [
+     {
+      "box": "t0255_box00",
+      "answer": {
+       "length_m": [
+        2.37,
+        2.6,
+        2.8
+       ],
+       "depth_m": [
+        0.62,
+        0.88,
+        1.0
+       ],
+       "height_m": [
+        0.46,
+        0.46,
+        0.46
+       ],
+       "missing_toward": "LOW",
+       "partial": false,
+       "size_confidence": 0.85,
+       "uncertainty": "medium"
+      },
+      "measured": [
+       2.7656555497349355,
+       1.4715655661677203,
+       0.45565862750053243
+      ]
+     },
+     {
+      "box": "t0255_box01",
+      "answer": {
+       "length_m": [
+        1.0,
+        1.3,
+        1.6
+       ],
+       "depth_m": [
+        0.6,
+        0.8,
+        1.0
+       ],
+       "height_m": [
+        0.6,
+        0.7,
+        0.9
+       ],
+       "missing_toward": "LOW",
+       "partial": false,
+       "size_confidence": 0.75,
+       "uncertainty": "moderate"
+      },
+      "measured": [
+       1.0270096608658417,
+       0.7280897576583918,
+       0.8240207331483148
+      ]
+     }
+    ],
+    "action": 2
+   },
+   "strict": {
+    "events": [
+     {
+      "t": 255,
+      "event": "obs",
+      "phase": "native",
+      "xy": [
+       -0.11443250626325607,
+       -7.113729476928711
+      ],
+      "yaw": 150.00002466469778,
+      "pitch": 0.0,
+      "boxes": [
+       [
+        [
+         172.00000762939453,
+         202.00000762939453,
+         640.0,
+         478.0000305175781
+        ],
+        0.8583984375
+       ],
+       [
+        [
+         0.0,
+         242.00002670288086,
+         103.00000190734863,
+         350.00000953674316
+        ],
+        0.767578125
+       ]
+      ],
+      "native_cloud": true,
+      "floor": 1,
+      "step": 255
+     },
+     {
+      "t": 255,
+      "event": "signal",
+      "phase": "native",
+      "info": {
+       "t": 255,
+       "status": "turn_only",
+       "candidates": [
+        {
+         "index": 0,
+         "box": [
+          172,
+          202,
+          640,
+          478
+         ],
+         "score": 0.8583984375,
+         "sam": true,
+         "cue": {
+          "edges": [
+           "right"
+          ],
+          "runs": {
+           "left": 0,
+           "right": 187,
+           "top": 0,
+           "bottom": 127
+          },
+          "valid_runs": {
+           "left": 0,
+           "right": 187,
+           "top": 0,
+           "bottom": 127
+          },
+          "solid": {
+           "left": 0,
+           "right": 187,
+           "top": 0,
+           "bottom": 127
+          },
+          "actions": [
+           3
+          ],
+          "backed": true
+         },
+         "valid_depth": 58834,
+         "reason": "prior_failed",
+         "error": "invalid_size_intervals"
+        },
+        {
+         "index": 1,
+         "box": [
+          0,
+          242,
+          103,
+          350
+         ],
+         "score": 0.767578125,
+         "sam": true,
+         "cue": {
+          "edges": [
+           "left"
+          ],
+          "runs": {
+           "left": 96,
+           "right": 0,
+           "top": 0,
+           "bottom": 0
+          },
+          "valid_runs": {
+           "left": 96,
+           "right": 0,
+           "top": 0,
+           "bottom": 0
+          },
+          "solid": {
+           "left": 96,
+           "right": 0,
+           "top": 0,
+           "bottom": 0
+          },
+          "actions": [
+           2
+          ],
+          "backed": true
+         },
+         "valid_depth": 7767,
+         "history_views": 126,
+         "history_fused": true,
+         "strip_extent_m": 1.0999999999999996,
+         "associated_steps": [
+          47,
+          49,
+          53,
+          64,
+          66,
+          185,
+          187,
+          188,
+          189
+         ],
+         "associated_boxes": [
+          [
+           47,
+           0
+          ],
+          [
+           49,
+           0
+          ],
+          [
+           53,
+           0
+          ],
+          [
+           64,
+           0
+          ],
+          [
+           66,
+           0
+          ],
+          [
+           185,
+           0
+          ],
+          [
+           187,
+           0
+          ],
+          [
+           188,
+           0
+          ],
+          [
+           189,
+           0
+          ]
+         ],
+         "points": 6948,
+         "size": [
+          1.1199999999999997,
+          1.1853471089425227,
+          0.8702818093478376
+         ],
+         "center": [
+          -4.063164502143883,
+          -7.397388751878744
+         ],
+         "current_range": 3.958907293629971,
+         "reason": "turn_only",
+         "aim": {
+          "bbox": [
+           221.10601515993423,
+           243.93166691332,
+           372.00784621826466,
+           352.01111151593085
+          ],
+          "edge": 0.26664351767514405,
+          "center_error": 0.12620631997577608,
+          "yaw": 180.00002466469778,
+          "pitch": 0.0
+         }
+        }
+       ],
+       "index": 1,
+       "folder": "/home/zyq/AV-Nav/runs/ch4_oa_live_20261219b/cap3/G3/active/signal/t0255_box01",
+       "action": 2
+      }
+     },
+     {
+      "t": 255,
+      "event": "deferred",
+      "phase": "native",
+      "reason": "episode_round_limit",
+      "rounds": 3,
+      "matching_track": null
+     }
+    ],
+    "observed": {
+     "t": 255,
+     "rgb_exact": true,
+     "mae": 0.0,
+     "goal_instances": [
+      {
+       "sid": 561,
+       "pixels": 58947,
+       "bounds": [
+        181,
+        256,
+        639,
+        479
+       ],
+       "edge_pixels_LRTB": [
+        0,
+        188,
+        0,
+        442
+       ]
+      }
+     ],
+     "raw_boxes": [
+      {
+       "xyxy": [
+        172,
+        202,
+        640,
+        478
+       ],
+       "n": 129168,
+       "hits": {
+        "561": 58063
+       },
+       "top": [
+        [
+         561,
+         "couch",
+         58063
+        ],
+        [
+         562,
+         "pillow",
+         13317
+        ],
+        [
+         563,
+         "pillow",
+         10792
+        ],
+        [
+         536,
+         "wall",
+         9373
+        ]
+       ]
+      },
+      {
+       "xyxy": [
+        0,
+        242,
+        103,
+        350
+       ],
+       "n": 11124,
+       "hits": {},
+       "top": [
+        [
+         549,
+         "chair",
+         5660
+        ],
+        [
+         536,
+         "wall",
+         2361
+        ],
+        [
+         552,
+         "pillow",
+         1685
+        ],
+        [
+         545,
+         "carpet",
+         1314
+        ]
+       ]
+      }
+     ],
+     "review_box": null,
+     "distance": 0.03937261551618576
+    },
+    "geometry": [
+     {
+      "box": "t0255_box00",
+      "answer": {
+       "length_m": [
+        2.37,
+        2.6,
+        2.8
+       ],
+       "depth_m": [
+        0.62,
+        0.88,
+        1.0
+       ],
+       "height_m": [
+        0.46,
+        0.46,
+        0.46
+       ],
+       "missing_toward": "LOW",
+       "partial": false,
+       "size_confidence": 0.85,
+       "uncertainty": "medium"
+      },
+      "measured": [
+       2.7656555497349355,
+       1.4715655661677203,
+       0.45565862750053243
+      ]
+     },
+     {
+      "box": "t0255_box01",
+      "answer": {
+       "length_m": [
+        1.0,
+        1.3,
+        1.6
+       ],
+       "depth_m": [
+        0.6,
+        0.8,
+        1.0
+       ],
+       "height_m": [
+        0.6,
+        0.7,
+        0.9
+       ],
+       "missing_toward": "LOW",
+       "partial": false,
+       "size_confidence": 0.75,
+       "uncertainty": "moderate"
+      },
+      "measured": [
+       1.0270096608658417,
+       0.7280897576583918,
+       0.8240207331483148
+      ]
+     }
+    ],
+    "action": 0
+   }
+  }
+ }
+}
