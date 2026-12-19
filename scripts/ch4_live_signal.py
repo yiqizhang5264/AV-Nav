@@ -178,17 +178,17 @@ def update(g,points,frame,rgb,boxes):
     stats=dict(matched=False,updated=False,drift_m=0.,n_projected=int(len(u)))
     if len(u)<6:return g,points,dict(stats,reason='no_visible_seeds')
     matches=[]
-    for box in boxes:
+    for index,box in enumerate(boxes):
         if box.get('mask') is None:continue
         mask=_surface(frame,box)
         if mask is None:continue
         ratio=float(mask[v,u].mean())
-        if ratio>=.60:matches.append((ratio,mask))
+        if ratio>=.60:matches.append((ratio,mask,index))
     if not matches:return g,points,dict(stats,reason='no_consistent_mask')
-    ratio,mask=max(matches,key=lambda x:x[0])
+    ratio,mask,index=max(matches,key=lambda x:x[0])
     new,p,r=_merge(g,points,_points(frame,mask))
     yy,xx=np.where(mask)
-    return new,p,dict(r,recall=ratio,n_projected=len(u),bbox=[int(xx.min()),int(yy.min()),int(xx.max()+1),int(yy.max()+1)])
+    return new,p,dict(r,index=index,recall=ratio,n_projected=len(u),bbox=[int(xx.min()),int(yy.min()),int(xx.max()+1),int(yy.max()+1)])
 
 
 class LiveSignal:
