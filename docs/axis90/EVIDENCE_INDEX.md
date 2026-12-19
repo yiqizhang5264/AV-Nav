@@ -2,6 +2,7 @@
 
 |结论|可核查资料|
 |---|---|
+|三站关联、语义确认、原生停靠和错误实例拒绝|[闭环报告](docking.md)、[分支指标](docking.csv)、[接入代码](../../scripts/ch4_assoc_policy.py)、[终点审计](../../scripts/ch4_assoc_terminal.py)|
 |C 的画幅边界与新旧落点|[旧版几何](c_framing.csv)、[取景对照](pose_fit.csv)、[决策链](pose_fit.md)|
 |历史写入拒绝以及 5,245 个未命中点|服务器 ch4_assoc_20261219a/seeds09/trace.json 和 ablation.json，见[复现命令](association.md)|
 |末轮三站空间关联|[六向数据](association.csv)、[关联实现](../../scripts/ch4_assoc.py)、[真值审计](../../scripts/ch4_assoc_audit.py)|
