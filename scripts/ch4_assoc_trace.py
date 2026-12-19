@@ -16,7 +16,7 @@ import ch4_live_signal as signal
 from ch4_sector_live import check_shot
 
 
-def explain(g, cloud, frame, boxes):
+def explain(g, cloud, frame, boxes, save=None):
     c, axes, z = signal._coordinates(frame)
     q = (cloud-c) @ axes
     u = np.floor(320+signal.F*q[:, 0]/np.maximum(q[:, 2], .01)).astype(int)
@@ -25,6 +25,8 @@ def explain(g, cloud, frame, boxes):
     inside = int(ok.sum())
     ok[ok] = abs(z[v[ok],u[ok]]-q[ok,2])<=.08
     u, v = u[ok], v[ok]
+    if save is not None:
+        np.savez_compressed(save, u=u, v=v, residual=q[ok,2]-z[v,u])
     result = dict(previous_points=len(cloud), in_frame=inside, depth_seeds=len(u),
                   unique_seed_pixels=len(np.unique(v*640+u)), candidates=[])
     for b in boxes:
@@ -106,7 +108,8 @@ def trace(probe,cap,out):
             assert np.allclose([*frame[0][:2],yaw,pitch],[*event['xy'],event['yaw'],event['pitch']],atol=1.e-4),t
             im = str_to_image(image_to_str(rgb,quality=90))
             boxes = [dict(box=b,score=s,mask=seg.segment_bbox(im.copy(),b)>0) for b,s in event['boxes']]
-            row = dict(t=t,station=stations.get(t),**explain(g,cloud,frame,boxes))
+            archive=out/('seeds_'+stations[t]+'.npz') if t in stations else None
+            row = dict(t=t,station=stations.get(t),**explain(g,cloud,frame,boxes,archive))
             new,pts,info = signal.update(g,cloud,frame,rgb,boxes)
             row['legacy'] = info
             assert row['depth_seeds']==info['n_projected']
