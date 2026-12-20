@@ -179,6 +179,9 @@ def surface_check(g,history,views):
 
 
 class Controller(policy.Controller):
+    # Initial goal plus at most two replacements per station per round.
+    max_station_replacements = 2
+
     def prior_budget(self,candidate):
         if not self.shelved:
             return None,None

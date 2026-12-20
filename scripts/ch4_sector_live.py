@@ -121,6 +121,9 @@ def continue_track(ledger, candidate, xy, t):
 
 
 class Controller:
+    # Legacy entry points retain one replacement after the initial attempt.
+    max_station_replacements = 1
+
     def __init__(self,dst):
         self.dst=dst/'active'
         self.dst.mkdir()
@@ -220,8 +223,12 @@ class Controller:
 
     def failure(self,reason):
         name=self.queue[0]
-        self.log('station_failure',station=name,attempt=self.attempt,reason=reason,xy=self.xy)
-        if self.attempt>=2:return self.finish('station_retry_exhausted')
+        # attempt is one-based. Each station shares its quota across all failure
+        # reasons. A replacement cannot change the round or its action budget.
+        remaining=self.max_station_replacements-(self.attempt-1)
+        self.log('station_failure',station=name,attempt=self.attempt,reason=reason,xy=self.xy,
+                 track=self.track,rid=self.round,replacements_left=remaining)
+        if remaining<=0:return self.finish('station_retry_exhausted')
         self.invalid.append(self.plan_doc.goals['ABC'.index(name)].xy)
         if reason in ('visibility','actual_stand'):
             self.invalid.append(self.xy.copy())
