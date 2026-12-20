@@ -93,7 +93,7 @@ class SplitSAM:
         self.child.stdout.close()
 
 
-def install(dst):
+def install(dst, *, controller_type=None):
     import torch
     import ch4_assoc_policy as assoc
     from vlfm.mapping.openfusion import state, slam
@@ -146,7 +146,9 @@ def install(dst):
         sam2=digest(Path(os.environ['BELIEFMAPNAV_SAM2_WEIGHTS'])), initial_capacity=cap,
         sources={p.name:digest(p) for p in Path(__file__).parent.glob('ch4_*.py')}))
 
-    class Online(assoc.Controller):
+    base = controller_type or assoc.Controller
+
+    class Online(base):
         def observe(self, i):
             if self.net is None and os.getenv('CH4_OA_GPU') == 'auto':
                 import time

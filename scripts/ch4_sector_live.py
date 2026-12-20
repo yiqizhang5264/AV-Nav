@@ -386,6 +386,9 @@ class Controller:
     def request_round(self,info,delta):
         return info['updated'] and max(delta,info['drift_m'])>=.15
 
+    def prior_budget(self,candidate):
+        return continue_track(self.shelved,candidate,self.xy,self.t)
+
     def decide(self):
         p=self.policy
         if not p._climb_stair_over or getattr(p._obstacle_map,'_look_for_downstair_flag',False):
@@ -417,7 +420,7 @@ class Controller:
         if self.t>=497:return None
         if info['status'] not in ('turn_only','review'):return None
         candidate=info['candidates'][info['index']]
-        previous,reason=continue_track(self.shelved,candidate,self.xy,self.t)
+        previous,reason=self.prior_budget(candidate)
         if reason:
             if previous and not previous.boxes.isdisjoint(map(tuple,candidate['associated_boxes'])):
                 previous.boxes.add((self.t,info['index']))

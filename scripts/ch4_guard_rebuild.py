@@ -18,7 +18,7 @@ from ch4_assoc_env import Lab, check, digest, load, save, setup, sha
 from ch4_live_signal import F, H, _surface
 
 
-def segmenter(run):
+def segmenter(run,service):
     # Exact service and JPEG transport used at collection, no detector rerun.
     import cv2
     import torch
@@ -47,13 +47,20 @@ def segmenter(run):
     # deterministic convolutions changes a few pixels near weak boundaries.
     torch.backends.cudnn.deterministic = False
     cv2.setNumThreads(1)
-    net = sam.MobileSAM(spec['weights'])
+    if service:
+        active=load(service/'plan.json')['ports']['sam']
+        check(all(active[k]==spec[k] for k in ('weight_sha','module_sha','weights','module')),
+              'service differs from the recorded one')
+        check((service/'ready.json').is_file() and not (service/'released.json').exists(),'service state')
+        net=sam.MobileSAMClient(active['port'])
+    else:
+        net = sam.MobileSAM(spec['weights'])
 
     def masks(rgb, frame, boxes):
         raw = np.zeros((len(boxes), 480, 640), bool)
         clean = np.zeros_like(raw)
         if len(boxes):
-            pic = server_wrapper.str_to_image(server_wrapper.image_to_str(rgb, quality=90))
+            pic = rgb if service else server_wrapper.str_to_image(server_wrapper.image_to_str(rgb, quality=90))
             for i, b in enumerate(boxes):
                 raw[i] = net.segment_bbox(pic.copy(), b.tolist()) > 0
                 m = _surface(frame, dict(box=b, mask=raw[i]))
@@ -62,7 +69,7 @@ def segmenter(run):
         return raw, clean
 
     provenance = dict(weights=spec['weight_sha'], module=spec['module_sha'], codec=codec,
-                      cv2=cv2.__version__, torch=torch.__version__, device=str(net.device),
+                      cv2=cv2.__version__, torch=torch.__version__, device=str(net.device) if not service else str(service),
                       deterministic=torch.backends.cudnn.deterministic,benchmark=torch.backends.cudnn.benchmark,
                       gpu_name=torch.cuda.get_device_name() if torch.cuda.is_available() else None)
     return masks, provenance
@@ -82,7 +89,7 @@ def camera(obs, logged, origin_z, transform):
     return pose, axes, depth
 
 
-def rebuild(root, run, out, every):
+def rebuild(root, run, out, every, service):
     events = list(map(json.loads, (run/'active/events.jsonl').read_bytes().splitlines()))
     obs = [e for e in events if e['event']=='obs']
     original = load(run/'executed.json')
@@ -95,7 +102,7 @@ def rebuild(root, run, out, every):
     transform = geometry_utils.xyz_yaw_pitch_roll_to_extrinsic
     geometry_sha = digest(geometry_utils.__file__)
     check(geometry_sha == '3e7e65ed108bcb58b42aa88c17caeb8e5723f27c1443617e568cd706a38c13ea', 'geometry code')
-    masks, source = segmenter(run)
+    masks, source = segmenter(run,service)
     lab = Lab(run, out)
     rows, differences = [], []
     try:
@@ -164,5 +171,6 @@ if __name__ == '__main__':
     for k in ['root','run','out']:
         cli.add_argument(k, type=Path)
     cli.add_argument('--all',action='store_true')
+    cli.add_argument('--service',type=Path)
     p = cli.parse_args()
-    rebuild(p.root.resolve(),p.run.resolve(),p.out.resolve(),p.all)
+    rebuild(p.root.resolve(),p.run.resolve(),p.out.resolve(),p.all,p.service.resolve() if p.service else None)

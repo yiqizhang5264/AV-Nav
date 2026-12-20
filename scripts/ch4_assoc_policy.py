@@ -74,18 +74,22 @@ class Controller(framing.Controller):
                                     depth=frame[2],mask=mask,f=self.f))
         return checked
 
+    def final_views(self,views):
+        for n,v in enumerate(self.exposures):
+            x,y,yaw,pitch=v['pose']
+            projection=live.tg.frame(self.g,np.array([x,y]),yaw,pitch)
+            if not projection:return 'final_geometry_reject'
+            v.update(revalidated=True,bbox=projection['bbox'])
+            capture=self.captures.get(v['t'])
+            if not capture or capture[0]!=v['rgb_sha256']:return 'unbound_surface'
+            views['ABC'[n]]=capture[1]  # match IDs refer to image order, never angular slot order
+
     def verify(self):
         self.verification_t=self.t
         self.authorized=False
         views={}
-        for n,v in enumerate(self.exposures):
-            x,y,yaw,pitch=v['pose']
-            projection=live.tg.frame(self.g,np.array([x,y]),yaw,pitch)
-            if not projection:return self.finish('final_geometry_reject')
-            v.update(revalidated=True,bbox=projection['bbox'])
-            capture=self.captures.get(v['t'])
-            if not capture or capture[0]!=v['rgb_sha256']:return self.finish('unbound_surface')
-            views['ABC'[n]]=capture[1]  # match IDs refer to image order, never angular slot order
+        rejection=self.final_views(views)
+        if rejection:return self.finish(rejection)
         body=live.review.request(self.plan_doc,self.plan_doc.key,self.exposures,self.model)
         manifest=[{k:z for k,z in v.items() if k!='png'} for v in self.exposures]
         self.log('review_request',track=self.track,plan=self.plan_doc,views=manifest)
