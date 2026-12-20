@@ -76,6 +76,22 @@ def evidence(a, goal, output):
     check(cert is not None,'no supported alternative')
     save(output/'certificate.json',dict(goal=goal,**cert['trace']))
     np.savez_compressed(output/'evidence.npz',old=cert['opposed'],new=cert['preferred'])
+    if a.arm in ('single','shared'):
+        import ch4_assoc
+        from ch4_assoc_policy import shared_cloud
+        trace=cert['trace']
+        prior,current=trace['pos_t'],trace['t']
+        old,=[r for r in groups[prior] if r['vote']=='yes']
+        new,=[r for r in groups[current] if r['vote']=='yes']
+        views={'a':old['view'],'b':new['view']}
+        if a.arm=='single':
+            cert['preferred']=ch4_assoc.photo_cloud(views['b'])[0]
+        else:
+            meta,pairs=ch4_assoc.evaluate(views)
+            check(meta['status']=='linked','inconsistent positive evidence')
+            cert['preferred']=shared_cloud(views,meta,pairs)
+        check(len(cert['preferred'])>=24,'missing positive support')
+        np.savez_compressed(output/'selected.npz',cloud=cert['preferred'])
     return cert
 
 
@@ -114,7 +130,7 @@ def run(a):
             arm=a.arm,seed=0,torch=torch.__version__,script=digest(__file__),reset=True))
         m=ObjectPointCloudMap(erosion_size=0)
         m.reset()
-        pts=cert['preferred'] if a.arm=='reselect' else old.reshape(1,2)
+        pts=cert['preferred'] if a.arm!='keep' else old.reshape(1,2)
         m.clouds['hypothesis']=np.column_stack((pts,np.ones(len(pts))))
         prev=np.inf
         while not env.env.episode_over and len(env.actions)-a.t < a.cap:
@@ -152,5 +168,5 @@ if __name__=='__main__':
     p.add_argument('--end',type=int,required=True)
     p.add_argument('--t',type=int,required=True)
     p.add_argument('--cap',type=int,default=80)
-    p.add_argument('--arm',choices=('keep','reselect'),required=True)
+    p.add_argument('--arm',choices=('keep','reselect','shared','single'),required=True)
     run(p.parse_args())
