@@ -146,6 +146,7 @@ def bundle(events,arm,frames):
 def evaluate(events,arm,frames,args,kind):
     class Probe(base.Controller if kind=='original' else change.Controller):
         def __init__(self):
+            self.mode=load(args.run/'birth.json')['parameters']['CH4_FRAMING']
             self.captures={}
             self.exposures=[]
             self.account=[]
