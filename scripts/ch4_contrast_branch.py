@@ -85,7 +85,16 @@ def evidence(a, goal, output):
         new,=[r for r in groups[current] if r['vote']=='yes']
         views={'a':old['view'],'b':new['view']}
         if a.arm=='single':
+            if a.erode:
+                from scipy.ndimage import binary_erosion
+                views['b']=dict(views['b'],mask=binary_erosion(views['b']['mask'],
+                                structure=np.ones((3,3),bool),iterations=a.erode))
             cert['preferred']=ch4_assoc.photo_cloud(views['b'])[0]
+            if a.min_neighbors:
+                from scipy.spatial import cKDTree
+                pts=cert['preferred']
+                n=cKDTree(pts).query_ball_point(pts,.05,return_length=True)
+                cert['preferred']=pts[n>=a.min_neighbors]
         else:
             meta,pairs=ch4_assoc.evaluate(views)
             check(meta['status']=='linked','inconsistent positive evidence')
@@ -168,5 +177,11 @@ if __name__=='__main__':
     p.add_argument('--end',type=int,required=True)
     p.add_argument('--t',type=int,required=True)
     p.add_argument('--cap',type=int,default=80)
+    g=p.add_mutually_exclusive_group()
+    g.add_argument('--erode',type=int,choices=(1,2))
+    g.add_argument('--min-neighbors',type=int,choices=(8,16))
     p.add_argument('--arm',choices=('keep','reselect','shared','single'),required=True)
-    run(p.parse_args())
+    args=p.parse_args()
+    if (args.erode or args.min_neighbors) and args.arm!='single':
+        p.error('sensitivity analysis applies only to the single surface')
+    run(args)
