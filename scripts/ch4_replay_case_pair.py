@@ -30,6 +30,7 @@ def main():
     ap.add_argument("batch", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("indices", nargs="+")
+    ap.add_argument("--anchor", type=int)
     args = ap.parse_args()
     root = args.research
     src = root / "checkout/beliefmapnav_failure_research/scripts"
@@ -100,6 +101,66 @@ def main():
             def hist(labels):
                 k,n = np.unique(labels,return_counts=True)
                 return [[int(k[i]),table.get(int(k[i]),{}).get("category"),int(n[i])] for i in np.argsort(-n)[:6]]
+            if args.anchor is not None:
+                anchor=args.anchor
+                assert max(check_start(sim,ep))<1e-5
+                for action in out["actions"][:anchor]:
+                    apply(agent,action,tilt)
+                def capture():
+                    ss=sim.get_sensor_observations()
+                    rgb=ss["rgb"][:,:,:3].copy()
+                    lab=ss["semantic"].reshape(rgb.shape[:2])
+                    hit={k:int(np.count_nonzero(lab==k)) for k in ids}
+                    return rgb,{k:v for k,v in hit.items() if v},lab
+                base=agent.get_state()
+                def reset():
+                    agent.set_state(base,reset_sensors=False,infer_sensor_states=False)
+                rgb0,_,_=capture()
+                def verify():
+                    rgb=capture()[0]
+                    assert hashlib.sha256(str((rgb.dtype.str,rgb[None].shape)).encode()+rgb.tobytes()).hexdigest()==trace[anchor]["pre"]["rgb"]
+                verify()
+                cv2.imwrite(str(dest/"before.png"),rgb0[:,:,::-1])
+                def turn(j):
+                    return [2]*j if j<=6 else [3]*(12-j)
+                def scan(seq,label):
+                    best=-1
+                    probes=[]
+                    for j in range(12):
+                        for tiltset in [[],[5],[4]]:
+                            reset()
+                            for cmd in seq+turn(j)+tiltset:apply(agent,cmd,tilt)
+                            rgb,hit,semim=capture()
+                            total=sum(hit.values())
+                            probes.append(dict(cmds=seq+turn(j)+tiltset,hit=hit,n=total,d=dist(agent.get_state().position)))
+                            if total>best:
+                                best=total
+                                cv2.imwrite(str(dest/(label+".png")),rgb[:,:,::-1])
+                                np.savez_compressed(dest/(label+".npz"),labels=semim)
+                    return probes
+                start=scan([],"start")
+                reset()
+                verify()
+                cand=[]
+                for j in range(12):
+                    reset()
+                    for cmd in turn(j):apply(agent,cmd,tilt)
+                    path=[]
+                    for steps in range(1,7):
+                        apply(agent,1,tilt)
+                        pos=agent.get_state().position
+                        path.append([pos.tolist(),dist(pos)])
+                        cand.append(dict(cmds=turn(j)+[1]*steps,d=path[-1][1],path=list(path)))
+                best=min(cand,key=lambda k:k["d"])
+                test=scan(best["cmds"],"near")
+                candidates=[]
+                for _,sid,vs in groups:
+                    k=int(np.linalg.norm(vs-base.position,axis=1).argmin())
+                    candidates.append(dict(id=sid,at=vs[k].tolist(),distance=geo.distance_query(hs,sim.pathfinder,vs)(base.position),
+                      heights=collections.Counter(round(float(v[1]),1) for v in vs)))
+                save(dest/"scans.json",dict(anchor=anchor,start=start,best=best,near=test,options=cand,goals=candidates))
+                print(anchor,best,max(v["n"]for v in start),max(v["n"]for v in test),flush=True)
+                continue
             for tag,cmds in [("live",out["actions"]),("historical",orig[uid])]:
                 assert max(check_start(sim,ep))<1e-5
                 data = []
