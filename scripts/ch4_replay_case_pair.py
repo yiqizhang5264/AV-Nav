@@ -160,7 +160,32 @@ def main():
                     k=int(np.linalg.norm(vs-base.position,axis=1).argmin())
                     candidates.append(dict(id=sid,at=vs[k].tolist(),distance=geo.distance_query(hs,sim.pathfinder,vs)(base.position),
                       heights=collections.Counter(round(float(v[1]),1) for v in vs)))
-                save(dest/"scans.json",dict(anchor=anchor,start=start,best=best,near=test,options=cand,goals=candidates))
+                reference=[]
+                for goal in goals:
+                    sid=int(goal["object_id"])
+                    views=goal["view_points"]
+                    nearest=min(views,key=lambda v:np.linalg.norm(np.asarray(v["agent_state"]["position"])-base.position))
+                    largest=max(views,key=lambda v:v["iou"])
+                    for model,v in [("nearest",nearest),("largest",largest)]:
+                        pose=v["agent_state"]
+                        check_start(sim,dict(start_position=pose["position"],start_rotation=pose["rotation"]))
+                        pos=agent.get_state().position
+                        testpoints=[]
+                        for adjust in [[],[4],[5]]:
+                            check_start(sim,dict(start_position=pose["position"],start_rotation=pose["rotation"]))
+                            for k in adjust:apply(agent,k,tilt)
+                            rgb,hits,lab=capture()
+                            testpoints.append(dict(tilt=adjust,hits=hits))
+                            if not adjust:
+                                cv2.imwrite(str(dest/f"ref_{sid}_{model}.png"),rgb[:,:,::-1])
+                        path=hs.ShortestPath()
+                        path.requested_start=base.position
+                        path.requested_end=pos
+                        ok=sim.pathfinder.find_path(path)
+                        reference.append(dict(id=sid,selection=model,pose=v,checks=testpoints,
+                                              route_length=float(path.geodesic_distance) if ok else None,
+                                              path=[np.asarray(x).tolist() for x in path.points] if ok else None))
+                save(dest/"scans.json",dict(anchor=anchor,start=start,best=best,near=test,options=cand,goals=candidates,reference=reference))
                 print(anchor,best,max(v["n"]for v in start),max(v["n"]for v in test),flush=True)
                 continue
             for tag,cmds in [("live",out["actions"]),("historical",orig[uid])]:
