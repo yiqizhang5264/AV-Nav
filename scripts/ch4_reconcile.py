@@ -108,7 +108,7 @@ def install(dst):
             if getattr(self,'bank_floor',None) is not self.floor:
                 self.bank_floor = self.floor
                 self.bank = deque(maxlen=24)
-                self.pending = None
+                self._pending_reconciliation = None
             raw = getattr(p,'_reconcile_records',[])
             if raw:
                 votes = answers(self.rgb,self.boxes,raw)
@@ -123,25 +123,25 @@ def install(dst):
                 self.log('native_bound',n=len(raw),votes=votes,usable=len(rows),goal=coord)
                 cert = reconcile(self.bank,rows,coord) if self.phase=='trip' else None
                 if cert is not None:
-                    if self.pending is None:
-                        self.pending = cert
+                    if self._pending_reconciliation is None:
+                        self._pending_reconciliation = cert
                         self.log('contradiction',goal=coord,detail=cert['trace'])
-                if self.pending is not None and self.pending['trace']['t']<self.t:
-                    rejected = self.pending['opposed']
+                if self._pending_reconciliation is not None and self._pending_reconciliation['trace']['t']<self.t:
+                    rejected = self._pending_reconciliation['opposed']
                     from scipy.spatial import cKDTree
                     for row in rows:
                         # A new affirmative that visibly backs the disputed surface voids the handback.
                         if row['vote']=='yes' and np.mean(cKDTree(rejected).query(points(row['view']))[0]<=.08)>.5:
                             self.log('contradiction_revoked')
-                            self.pending = None
+                            self._pending_reconciliation = None
                             break
                 self.bank.extend(rows)
             before = self.phase
             act = super().decide()
-            if self.pending is not None and (self.phase=='dock' or before=='dock' or self.t-self.pending['trace']['t']>96):
-                self.pending = None
-            if self.phase=='native' and act is None and self.pending is not None:
-                cert,self.pending = self.pending,None
+            if self._pending_reconciliation is not None and (self.phase=='dock' or before=='dock' or self.t-self._pending_reconciliation['trace']['t']>96):
+                self._pending_reconciliation = None
+            if self.phase=='native' and act is None and self._pending_reconciliation is not None:
+                cert,self._pending_reconciliation = self._pending_reconciliation,None
                 m = p._object_map
                 name = p._target_object
                 if m.has_object(name):

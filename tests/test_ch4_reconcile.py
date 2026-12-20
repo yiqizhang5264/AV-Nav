@@ -8,6 +8,17 @@ import ch4_reconcile as r
 
 
 class Corrections(unittest.TestCase):
+    def test_disjoint_state(self):
+        import ast
+        def writes(name):
+            source=Path(r.__file__).with_name(name+'.py').read_text(encoding='utf8')
+            return {a.attr for a in ast.walk(ast.parse(source)) if isinstance(a,ast.Attribute)
+                    and isinstance(a.value,ast.Name) and a.value.id=='self' and isinstance(a.ctx,ast.Store)}
+        attrs=writes('ch4_reconcile')
+        self.assertIn('_pending_reconciliation',attrs)
+        for name in ('ch4_axis90_live','ch4_evidence','ch4_sector_live','ch4_birth'):
+            self.assertFalse(attrs & writes(name))
+
     @staticmethod
     def sample(t,x,offset,vote):
         u = np.arange(640)[None,:]
