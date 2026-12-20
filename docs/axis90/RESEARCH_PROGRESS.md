@@ -1,5 +1,13 @@
 # 第四章复看实验进展
 
+## 2026-12-20　两个目录自然终局评估前核验
+
+[核验工具](../../scripts/ch4_ready_inventory.py) 版本 0f95f87。本地两目录的视频文件长度、SHA-256、标签和联合键均与 12 月 18 日清单匹配。服务器从主索引独立筛选两类失败，逐一核对 92 份 spec、实际数据分片及行、类别、起始位姿、场景文件、导航网格与非空合法视点。两端八列身份及分层字段的 SHA-256 同为 cbceee1d466278bd161511a4683717e1f3789a602b2b209f3a5f072cf0cea084。没有逐帧解码、启动导航或占用 GPU。
+
+12 个 bad_stop_true_positive 和 80 个 false_negative，合计 13 场景，6 类目标。6s7QHgap2fW:6 原始策略哈希与此次部署不同。逐集清单在本机 D:/zyq/AV_nav/runs/ch4_ready92_20261220a/local/ 和服务器 /home/zyq/AV-Nav/runs/ch4_ready92_20261220a/server/。pilot=1 共 9 行，覆盖全部非空标签与类别组合、9 个场景，仅首批排除已开发的 p53SfW6mjZe:42。这批属于历史发现样本，不用于独立测试。未运行首批。
+
+本地从此工作树根目录运行 `python scripts/ch4_ready_inventory.py --videos D:/BeliefMapNav/hm3dv1_failure_videos_4plus3.BDHE6J --exclude-pilot p53SfW6mjZe:42 ../../runs/ch4_pair92_20261218/inventory/roster.csv ../../runs/ch4_ready92_20261220a/local`。服务器从 axis90-0f95f87 运行 `/home/zyq/miniconda3/envs/vlfm/bin/python -B scripts/ch4_ready_inventory.py --specs /home/zyq/AV-Nav/runs/ch4_canonical_2000_20261212/specs --exclude-pilot p53SfW6mjZe:42 /home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research/data/episode_master_index.csv /home/zyq/AV-Nav/runs/ch4_ready92_20261220a/server`。如复核须使用新输出目录。本地 210 项单测，209 通过，1 缺 OpenCV 跳过，对应文件在服务器补测 2 项通过。
+
 ## 2026-12-20　原生确认、替代站与历史表面
 
 [离线核验](boundary.md)定位 live01 t219 原生单图确认和 t237 替代 B 站取景失败。实到位置 60 种姿态均无法完整入画。旧三站借助两个其他位置的历史表面恢复几何关联，保留原正确像素对的 71.04%。混入整床仍有通过案例。未更改在线控制、未调用联合复核。下一步区分身份、边界、停靠点，并在相邻同类实例上检验。
