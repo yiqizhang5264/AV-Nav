@@ -20,12 +20,15 @@ import threading
 import time
 import traceback
 
-from ch4_live92_metrics import collect
+from ch4_live92_metrics import collect, ORIGINAL, LATEST, LATEST_SHA
 
 AV=Path('/home/zyq/AV-Nav')
 SPECS=AV/'runs/ch4_canonical_2000_20261212/specs'
 COMMIT='683d46a09ef006cd7d0cae89ff012063883b058a'
 POLICY=AV/'runs/worktrees/axis90-683d46a'
+HOOK=ORIGINAL
+RECONCILE_COMMIT='fb577fc2da8c146b4555735e0ab5a5a65a805f4b'
+RECONCILE_POLICY=AV/'runs/worktrees/axis90-live92-fb577fc'
 HARNESS=AV/'runs/worktrees/ch4-p02-split-2c75afd/research/chapter4'
 QREF=AV/'runs/ch4_evidence_guard_20261220a/chat01/plan.json'
 MIRROR=AV/'runs/ch4_assoc_20261219a/cpu_mirror'
@@ -157,7 +160,7 @@ class Slot:
         first=1+max([0]+[int(p.stem[5:]) for p in self.chat.glob('call_*.json')])
         run=dst/'run'
         cmd=[PY,'-Bu','scripts/ch4_single_env.py',run,'--spec',spec,'--services',self.chat,
-             '--vision-services',self.vision,'--gpu',self.gpu,'--voxel','.15','--hook','ch4_evidence:install']
+             '--vision-services',self.vision,'--gpu',self.gpu,'--voxel','.15','--hook',HOOK]
         write(dst/'launch.json',dict(uid=uid,gpu=self.gpu,t=time.time(),cmd=list(map(str,cmd)),
               chat=str(self.chat),vision=str(self.vision),first_call=first,commit=COMMIT))
         proc=launch(cmd,self.env,dst/'launch.log')
@@ -165,7 +168,7 @@ class Slot:
         code=proc.wait()
         write(dst/'exit.json',dict(t=time.time(),code=code))
         require(not code,'worker exit '+str(code))
-        result=collect(run,row,COMMIT,self.chat,first)
+        result=collect(run,row,COMMIT,self.chat,first,expected_hook=HOOK)
         result.update(path=str(run),gpu=self.gpu,global_index=int(row['global_index']),
                       category=row['target_category'],source_tag=row['failure_reason'],
                       baseline_policy_diff=int(row['policy_diff']))
@@ -192,6 +195,10 @@ class Batch:
         status=dict(updated=time.time(),total=92,verified=len(rows),success=sum(r['success'] for r in rows),
                     pending=len(self.todo),workers=self.live,unresolved=self.unresolved,
                     groups=dict(Counter(r['source_tag'] for r in rows)))
+        if HOOK==LATEST:
+            status.update(hook=HOOK,with_contradictions=sum(r['contradictions']>0 for r in rows),
+                          switched_episodes=sum(r['switches']>0 for r in rows),
+                          switched_successes=sum(r['success'] for r in rows if r['switches']))
         tmp=self.root/'progress.tmp'
         tmp.write_text(json.dumps(status,indent=1))
         tmp.replace(self.root/'progress.json')
@@ -276,7 +283,12 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('root',type=Path)
     parser.add_argument('--gpus',nargs='+',type=int,required=True)
+    parser.add_argument('--reconcile-latest',action='store_true',
+                        help='Use the pinned history check and latest verified navigation surface from reset')
     a=parser.parse_args()
+    if a.reconcile_latest:
+        POLICY,COMMIT,HOOK=RECONCILE_POLICY,RECONCILE_COMMIT,LATEST
+        require(sha(POLICY/'scripts/ch4_reconcile.py')==LATEST_SHA,'reconciliation source changed')
     root=a.root.resolve()
     require(sys.executable==PY and len(set(a.gpus))==len(a.gpus),'python or duplicate GPU')
     require(head(POLICY)==COMMIT and not sp.check_output(['git','-C',str(POLICY),'status','--porcelain']),'policy')
@@ -287,5 +299,6 @@ if __name__=='__main__':
     rows=inventory(root)
     require(not (root/'episodes').exists() and not (root/'progress.json').exists(),'new queue directory required')
     write(root/'queue.json',dict(rows=rows,env=ENV,commit=COMMIT,supervisor=head(Path(__file__).resolve().parent),
-        gpus=a.gpus,started=time.time(),pid=os.getpid(),roster_sha=ROSTER,requested='active_only'))
+        gpus=a.gpus,started=time.time(),pid=os.getpid(),roster_sha=ROSTER,requested='active_only',
+        hook=HOOK,policy_path=str(POLICY),hook_sha256=sha(POLICY/'scripts'/(HOOK.split(':')[0]+'.py'))))
     Batch(root,rows,a.gpus).run()

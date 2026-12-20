@@ -4,21 +4,25 @@ import json
 import math
 from pathlib import Path
 
+ORIGINAL = 'ch4_evidence:install'
+LATEST = 'ch4_reconcile:latest'
+LATEST_SHA = '268995602a817a48f5d617ccf3b6abcc989d9baf51f4c9b68fa206b564c3fc4e'
+
 
 def check(ok, why):
     if not ok:
         raise ValueError(why)
 
 
-def collect(run: Path, row: dict, commit: str, chat: Path, first_call: int) -> dict:
+def collect(run: Path, row: dict, commit: str, chat: Path, first_call: int, *, expected_hook=ORIGINAL) -> dict:
     """Run between episodes on a dedicated lane, before its next model request."""
     try:
-        return _collect(run, row, commit, chat, first_call)
+        return _collect(run, row, commit, chat, first_call, expected_hook)
     except (OSError, KeyError, IndexError, TypeError, AttributeError, OverflowError) as exc:
         raise ValueError(f'incomplete terminal artifacts: {exc}') from exc
 
 
-def _collect(run, row, commit, chat, first_call):
+def _collect(run, row, commit, chat, first_call, expected_hook):
     def read(name):
         return json.loads((run / (name+'.json')).read_bytes())
     def lines(name):
@@ -27,8 +31,10 @@ def _collect(run, row, commit, chat, first_call):
     uid = row['episode_uid']
     check(read('exit')['returncode']==0 and not (run/'failed_requests.jsonl').exists(), 'worker or model failure')
     check(launch['commit']==commit and launch['policy_sha256']==row['active_policy_sha256']
-          and cfg['hook']=='ch4_evidence:install' and cfg['budget']==500 and cfg['seed']==100
+          and cfg['hook']==expected_hook and expected_hook in (ORIGINAL,LATEST) and cfg['budget']==500 and cfg['seed']==100
           and read('birth')['control']=='live_from_reset' and cfg['voxel_m']==.15, 'wrong live policy')
+    if expected_hook==LATEST:
+        check(cfg['hook_sha256']==LATEST_SHA,'wrong reconciliation implementation')
     check(uid==out['uid']==f"{ident['scene']}:{ident['row_index']}" and ident['split']=='val'
           and ident['category']==row['target_category'] and cfg['spec_sha256']==row['spec_sha256']
           and ident['episode_sha256']==cfg['sha256_episode']==row['canonical_sha256']
@@ -50,6 +56,20 @@ def _collect(run, row, commit, chat, first_call):
     calls = {int(p.stem[5:]):json.loads(p.read_bytes()) for p in chat.glob('call_*.json')
              if p.stem[5:].isdigit() and int(p.stem[5:])>=first_call}
     at = lambda key: {e['t']:e for e in get(key)}
+    counters={}
+    if expected_hook==LATEST:
+        assertions=at('contradiction')
+        changes=at('switched')
+        filters=at('handback_filter')
+        check(all(f['geometry']=='latest' for f in filters.values()), 'wrong handback geometry')
+        check(set(changes)=={t for t,f in filters.items() if f['kept']>0},'missing handback record')
+        for t,v in changes.items():
+            prev=v['t_evidence']
+            check(0<=prev<=t<n and prev in assertions and (run/'active'/f'switch_{t}.npz').is_file(),
+                  'missing spatial evidence')
+        counters=dict(hook=expected_hook,native_bindings=len(get('native_bound')),
+                      contradictions=len(assertions),revoked=len(get('contradiction_revoked')),
+                      handback_checks=len(filters),switches=len(changes),switch_steps=sorted(changes))
     req, geom, answers, reviews = map(at, ['review_request','association','semantic_response','review'])
     confirmed = {}
     used = set()
@@ -97,4 +117,4 @@ def _collect(run, row, commit, chat, first_call):
                 distance_to_goal=m['distance_to_goal'] if math.isfinite(m['distance_to_goal']) else None,
                 agrees_with_native_print=out['agrees_with_native_print'], seconds=out['seconds'],
                 prior_failures=sum(e['info'].get('status')=='prior_failed' for e in get('signal')),
-                action_sha256=out['executed_sha256'])
+                action_sha256=out['executed_sha256'],**counters)

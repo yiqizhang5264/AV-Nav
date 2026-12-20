@@ -52,3 +52,25 @@ class TestLiveBatch(unittest.TestCase):
             self.assertEqual((res['success'],res['triggers'],res['stop_source']),(0,0,source))
             with self.assertRaises(ValueError):
                 batch.collect(root,self.row,'changed',root,1)
+        def audit():
+            return batch.collect(root,self.row,'fixed',root,1,expected_hook=batch.LATEST)
+        with self.assertRaises(ValueError):
+            audit()
+        cfg=batch.read(root/'single_env.json')
+        cfg.update(hook=batch.LATEST,hook_sha256='invalid')
+        (root/'single_env.json').write_text(json.dumps(cfg))
+        with self.assertRaises(ValueError):
+            audit()
+        cfg['hook_sha256']=batch.LATEST_SHA
+        (root/'single_env.json').write_text(json.dumps(cfg))
+        self.assertEqual(audit()['switches'],0)
+        with self.assertRaises(ValueError):
+            batch.collect(root,self.row,'fixed',root,1)
+        with (root/'active/events.jsonl').open('a') as f:
+            for ev in (dict(event='contradiction',t=0),dict(event='handback_filter',t=1,geometry='latest',kept=38),
+                       dict(event='switched',t=1,t_evidence=0)):
+                f.write(json.dumps(ev)+'\n')
+        with self.assertRaises(ValueError):
+            audit()
+        (root/'active/switch_1.npz').touch()
+        self.assertEqual(audit()['switch_steps'],[1])
