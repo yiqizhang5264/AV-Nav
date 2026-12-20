@@ -114,7 +114,9 @@ def main():
                     return rgb,{k:v for k,v in hit.items() if v},lab
                 base=agent.get_state()
                 def reset():
-                    agent.set_state(base,reset_sensors=False,infer_sensor_states=False)
+                    assert max(check_start(sim,ep))<1e-5
+                    for a in out["actions"][:anchor]:
+                        apply(agent,a,tilt)
                 rgb0,_,_=capture()
                 def verify():
                     rgb=capture()[0]
@@ -204,7 +206,9 @@ def main():
                     for length in range(1,5):
                         for seq in itertools.product([1,2,3],repeat=length):
                             if seq[-1]!=1: continue
-                            agent.set_state(original,reset_sensors=False,infer_sensor_states=False)
+                            assert max(check_start(sim,ep))<1e-5
+                            for a in cmds[:-1]:
+                                apply(agent,a,tilt)
                             assert np.linalg.norm(agent.get_state().position-original.position)<1e-5
                             path=[]
                             for k in seq:
