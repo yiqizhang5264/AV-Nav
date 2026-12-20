@@ -43,7 +43,9 @@ def segmenter(run):
     torch.manual_seed(0)
     torch.cuda.manual_seed_all(0)
     torch.backends.cudnn.benchmark = False
-    torch.backends.cudnn.deterministic = True
+    # The standalone MobileSAM service uses the cuDNN default. Forcing
+    # deterministic convolutions changes a few pixels near weak boundaries.
+    torch.backends.cudnn.deterministic = False
     cv2.setNumThreads(1)
     net = sam.MobileSAM(spec['weights'])
 
@@ -61,6 +63,7 @@ def segmenter(run):
 
     provenance = dict(weights=spec['weight_sha'], module=spec['module_sha'], codec=codec,
                       cv2=cv2.__version__, torch=torch.__version__, device=str(net.device),
+                      deterministic=torch.backends.cudnn.deterministic,benchmark=torch.backends.cudnn.benchmark,
                       gpu_name=torch.cuda.get_device_name() if torch.cuda.is_available() else None)
     return masks, provenance
 
