@@ -75,7 +75,7 @@ def audit(a):
         check(dist.max()<(.01 if factual else 1e-7),'untraceable point')
         ids=labels[ix]
         changes=[[v['t'],int(ids[i])] for i,v in enumerate(dec) if i==0 or ids[i]!=ids[i-1]]
-        valid=[x['t']+1 for x in line if x['phase']=='branch' and x['action']!=0 and x['after']['distance_to_goal']<.1]
+        valid=[x['t']+1 for x in line if x['t']+1>=result['prefix'] and not x['over'] and x['after']['distance_to_goal']<.1]
         all_results[folder]=dict(metrics=result['metrics'],aborted=not result['over'],stop=result['called_stop'],
             prefix=result['prefix'],total_actions=result['steps'],path_m=result['path_m'],additional_m=result['branch_m'],
             hit=result['branch_hits'],first_valid_pose=min(valid,default=None),eligible_steps=len(valid),
