@@ -103,6 +103,20 @@ def frames(folder, sem=None, replay=None, envelope=None, golden=None):
         elif key == 'station_failure':
             label(e['station']+' 站未通过')
             note(f"{e['station']} 站第 {e['attempt']} 次未通过 · {e['reason']}")
+        elif key == 'budget_check':
+            label('核对实例预算')
+            track=e['track']
+            if track:
+                proof=e['proof'][track]
+                note(f"{track} 已用 {proof['rounds']} 轮，中心差 {proof['gap']*100:.2f} cm")
+                for h in proof['scores']:
+                    if h['status']=='linked':
+                        note(f"匹配 {h['matches']} 个历史单元，反向覆盖 {100*h['coverage'][1]:.1f}%")
+            else:
+                note('未唯一匹配历史实例')
+        elif key == 'surface_certificate':
+            label('复验取景')
+            note(e['reason'] or '实测取景通过，仍需空间关联')
         elif key == 'deferred':
             note('暂缓复看 · '+str(e['reason']))
         elif key == 'review_request':
