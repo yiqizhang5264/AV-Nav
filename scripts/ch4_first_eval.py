@@ -117,7 +117,16 @@ def main():
         for kind in ('depth', 'semantic'):
             other = pose.sensor_states[kind]
             assert np.allclose(c.position, other.position, atol=1e-6, rtol=0)
-            assert abs(np.dot(sem.q_wxyz(c.rotation), sem.q_wxyz(other.rotation))) >= 1.-1e-6
+            q,r = map(np.asarray,(sem.q_wxyz(c.rotation),sem.q_wxyz(other.rotation)))
+            # Sensor quaternions can accumulate common float32 scale drift.
+            # Compare the sensor components as well as the normalized rotation.
+            assert np.isfinite([q,r]).all() and min(np.linalg.norm(q-r),np.linalg.norm(q+r))<=1.e-6
+            nq,nr = np.linalg.norm(q),np.linalg.norm(r)
+            assert max(abs(nq-1.),abs(nr-1.))<1.e-5
+            assert abs(np.dot(q/nq,r/nr)) >= 1.-1e-6
+            result.setdefault('sensor_alignment',[]).append(
+                dict(kind=kind,norm=[float(nq),float(nr)],dot=float(abs(np.dot(q,r))),
+                     normalized=float(abs(np.dot(q/nq,r/nr)))))
         obs = engine.get_sensor_observations()
         return (np.ascontiguousarray(obs['rgb'][:, :, :3]), obs['semantic'].copy(),
                 obs['depth'].copy(), c.position.copy(), sem.q_wxyz(c.rotation))
