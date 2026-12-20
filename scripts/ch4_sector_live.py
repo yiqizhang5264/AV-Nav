@@ -61,6 +61,9 @@ def visible(frame,points,f):
     return ok,supported
 
 
+SIDE_UNKNOWN_FRACTION = 0.005
+
+
 def check_shot(frame,points,f):
     pos,R,d=frame
     sides=[]
@@ -76,7 +79,8 @@ def check_shot(frame,points,f):
     med=np.median(points[:,2])
     bands=[points[:,2]<=med,points[:,2]>=med]
     ratios=[float(support[m].mean()) for m in bands]
-    ok=not any(s['near']+s['unknown'] for s in sides) and bool(inframe.all()) and support.mean()>=.25 and min(ratios)>=.2
+    clear=all(s['near']==0 and s['unknown']<=SIDE_UNKNOWN_FRACTION*32*480 for s in sides)
+    ok=clear and bool(inframe.all()) and support.mean()>=.25 and min(ratios)>=.2
     return dict(valid=bool(ok),sides=sides,in_frame=float(inframe.mean()),supported=float(support.mean()),bands=ratios)
 
 
