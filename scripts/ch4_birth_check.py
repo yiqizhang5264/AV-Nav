@@ -12,6 +12,35 @@ def rows(path):
     return list(map(json.loads, path.read_bytes().splitlines()))
 
 
+def audit_prefix(req,events):
+    """Bind an early decision to this round's actual ordered, completed stations."""
+    order=req['prefix_order']
+    views=req['views']
+    plan=req['plan']
+    taken=[s['station'] for s in views]
+    k=len(taken)
+    t=req['t']
+    orders=[e for e in events if e['event']=='station_order' and plan['t0']<=e['t']<=t]
+    check(req['phase']=='trip' and 0<k<len(order)==len(plan['groups'])
+          and sorted(order)==sorted(plan['representatives'])
+          and orders and orders[0]['queue']==order and taken==order[:k]
+          and views[-1]['t']==t and all(v['plan_key']==orders[-1]['plan_key'] for v in views),
+          'not an active prefix')
+    for v in views:
+        check(any(e['event']=='exposure' and e['t']==v['t'] and e['name']==v['name']
+                  and e['slot']==v['station'] and e['check']['valid'] for e in events),
+              'prefix exposure')
+    approved=[e for e in events if e['event']=='early_confirmed' and e['t']==t]
+    reviews=[e for e in events if e['event']=='review' and e['t']==t and e['verdict']=='positive']
+    check(len(approved)==len(reviews)<=1,'prefix verdict')
+    if approved:
+        a=approved[0]
+        check(a['track']==req['track']==plan['track_id'] and a['rid']==plan['round_id']
+              and a['completed']==taken and a['remaining']==order[k:]
+              and a['plan_key']==orders[-1]['plan_key'] and reviews[0]['result']['conflict']=='no'
+              and any(e['event']=='stand_check' and e['t']==t for e in events),'unbound early approach')
+
+
 def compare(run, reference):
     check(load(run/'identity.json') == load(reference/'identity.json'), 'incompatible datasets')
     a, b = rows(run/'prefix.jsonl'), rows(reference/'prefix.jsonl')
@@ -62,7 +91,12 @@ def check_run(p):
     checks = []
     for req in get('review_request'):
         v = req['views']
-        check(len(v)==len(req['plan']['groups']) and len(set(it['t'] for it in v))==len(v), 'view count')
+        early=req.get('prefix_order') is not None
+        check(len(set(it['t'] for it in v))==len(v), 'duplicate exposure')
+        if early:
+            audit_prefix(req,events)
+        else:
+            check(len(v)==len(req['plan']['groups']), 'view count')
         hashes = []
         for it in v:
             path = active/(it['name']+'.png')
@@ -88,7 +122,8 @@ def check_run(p):
                 g=associations[0]
                 triggers=[e for e in get('trigger') if e['track']==req['track'] and e['t']<=req['t']]
                 check(g.get('mode')=='single_history' and matches[0]['kind']=='active_single'
-                      and req['plan']['groups']==['ABC'] and req['plan']['representatives']==[v[0]['station']]
+                      and (early or (req['plan']['groups']==['ABC'] and
+                                     req['plan']['representatives']==[v[0]['station']]))
                       and g['source_t']<v[0]['t']==req['t'] and triggers
                       and triggers[-1]['t']==g['source_t']
                       and [g['source_t'],g['source_index']] in triggers[-1]['lineage']
@@ -98,7 +133,8 @@ def check_run(p):
                       and all(g['details'][k]['status']=='pass' for k in ('H__A','A__H')),
                       'single review origin or association')
             check(matches[0]['reply']==next(x['answer'] for x in get('semantic_response') if x['t']==req['t']), 'reply')
-        checks.append(dict(t=req['t'], stations=[(i['station'],i['t']) for i in v],
+        checks.append(dict(t=req['t'], early=early, planned=len(req['plan']['groups']),
+                  stations=[(i['station'],i['t']) for i in v],
                   geometry=associations[0]['status'], sent=bool(query),
                   review=[i['verdict'] for i in get('review') if i['t']==req['t']]))
     approved = get('stop_approved')
@@ -117,6 +153,8 @@ def check_run(p):
             source='verified_single_dock'
         else:
             source = 'verified_dock'
+        if get('review_request')[-1].get('prefix_order') is not None:
+            source='early_'+source
     else:
         check(not any(a['action']==0 for a in get('override')), 'unapproved stop')
     dst.mkdir(exist_ok=False)
@@ -152,6 +190,7 @@ def check_run(p):
         semantic_frames=sem['n_rgb_exact'],prior_failed=failures,
         first_native_cloud=next((o['t'] for o in get('obs') if o['native_cloud']),None),
         triggers=[v['t'] for v in get('trigger')],rounds=get('round'),returns=get('return_to_native'),
+        early_confirmed=get('early_confirmed'),early_deferred=get('early_deferred'),
         allocation_max=[max(v['maps'][i][0] for v in get('allocation')) for i in (0,1)],
         comparison=compare(r,p.reference),commit=load(r/'launch.json')['commit'])
     if approved:

@@ -110,12 +110,20 @@ def schema(k):
     return dict(type='object',properties=props,required=list(props),additionalProperties=False)
 
 
-def request(plan,final_plan_key,views,model):
+def request(plan,final_plan_key,views,model,*,prefix_order=None):
     """Call with the active ledger key after final geometry revalidation. RGB bytes stay in memory."""
     check(plan.key==final_plan_key,'superseded plan')
     k = len(plan.groups)
-    check(len(views)==k and set(v['station'] for v in views)==set(plan.representatives),
-          'missing or undesignated station')
+    if prefix_order is None:
+        check(len(views)==k and set(v['station'] for v in views)==set(plan.representatives),
+              'missing or undesignated station')
+    else:
+        # Preserve the original plan and key. Only a contiguous, in-order set
+        # starting at the first station is eligible while the trip is active.
+        check(len(prefix_order)==k and set(prefix_order)==set(plan.representatives)
+              and 0<len(views)<k and [v['station'] for v in views]==list(prefix_order[:len(views)]),
+              'invalid review prefix')
+        k=len(views)
     single = ('This is a single-view review. Report association as single. Do not infer consistency '
               'across views. If the object lacks identifying features, return unknown.')
     multi = ('Check the same physical instance across views using geometry, landmarks, and material. '

@@ -269,17 +269,38 @@ class Controller(policy.Controller):
         if self.t==self.begin:
             self.trigger_geometry=trigger_view(self)
         self.single_plan=None
+        self.station_order=()
         super().plan_round()
 
     def plan(self,repair=False):
         ok=super().plan(repair)
         if ok and not repair:
             p=self.plan_doc
+            self.station_order=tuple(self.queue)
             self.single_plan=(p.track_id,p.round_id,p.t0,p.representatives) if p.groups==('ABC',) else None
         return ok
 
+    def accept_station(self,v):
+        # Check the live, successfully reached prefix *before* an orientation
+        # update can replace this plan. Never invoke this after a failed station.
+        if len(self.queue)>1 and getattr(self,'station_order',()):
+            photos=[dict(s) for s in (*self.exposures,v)]
+            reason=self.assess(photos,prefix_order=self.station_order)
+            detail=dict(track=self.track,rid=self.round,plan_key=self.plan_doc.key,
+                        completed=[s['station'] for s in photos],remaining=self.queue[1:])
+            if reason is None:
+                self.log('early_confirmed',**detail)
+                self.exposures=photos
+                self.queue=[]
+                self.pending=self.cached=None
+                return self.begin_dock()
+            # A partial non-positive is not a final negative. Keep the original
+            # images and route intact, including the normal replanning decision.
+            self.log('early_deferred',reason=reason,**detail)
+        return super().accept_station(v)
+
     def correspondence(self,views):
-        if len(self.plan_doc.groups)==1:
+        if len(views)==1:
             if set(views)!={'A'} or views['A'] is None:
                 return dict(status='insufficient',reason='missing_single_surface'),{},{}
             return history_link(self.trigger_geometry,views['A'])
@@ -318,15 +339,25 @@ class Controller(policy.Controller):
                 return dict(verdict,valid=False,measured_edge=True)
         return verdict
 
-    def final_views(self,views):
+    def final_views(self,views,*,prefix=None):
         # Run after arrival, safety, station separation and actual exposure checks.
         p=self.plan_doc
-        if len(self.exposures)!=len(p.groups):
+        photos=self.exposures if prefix is None else prefix
+        if prefix is not None:
+            order=self.station_order
+            k=len(photos)
+            if (self.phase!='trip' or not 0<k<len(p.groups) or len(order)!=len(p.groups)
+                    or set(order)!=set(p.representatives) or tuple(self.queue)!=order[k-1:]
+                    or tuple(v['station'] for v in photos)!=order[:k] or photos[-1]['t']!=self.t
+                    or (p.uid,p.track_id,p.target,p.round_id)!=(self.uid,self.track,self.target,self.round)
+                    or any(s['plan_key']!=p.key or not s['designated'] or not s['valid'] for s in photos)):
+                return 'invalid_active_prefix'
+        elif len(photos)!=len(p.groups):
             return 'insufficient_views'
         ref=None
-        if len(p.groups)==1:
-            s=self.exposures[0]
-            if (p.groups!=('ABC',) or len(p.representatives)!=1 or
+        if len(photos)==1:
+            s=photos[0]
+            if prefix is None and (p.groups!=('ABC',) or len(p.representatives)!=1 or
                     (p.uid,p.track_id,p.target,p.round_id)!=(self.uid,self.track,self.target,self.round) or
                     getattr(self,'single_plan',None)!=(self.track,self.round,p.t0,p.representatives)
                     or s['station']!=p.representatives[0] or s['t']!=self.t):
@@ -336,7 +367,7 @@ class Controller(policy.Controller):
                     or a.t!=self.begin or not a.t<=p.t0 or a.t>=s['t']):
                 return 'missing_trigger_geometry'
             ref=a.view
-        for i,s in enumerate(self.exposures):
+        for i,s in enumerate(photos):
             capture = self.captures.get(s['t'])
             if not capture or capture[0]!=s['rgb_sha256']:
                 return 'unbound_surface'
@@ -344,10 +375,10 @@ class Controller(policy.Controller):
             views[key]=capture[1]
         why,details = surface_check(self.g,self.points,views,single_reference=ref)
         self.log('surface_certificate',reason=why,details=details,
-                 order=[v['station'] for v in self.exposures])
+                 order=[v['station'] for v in photos])
         if why:
             return why
-        for k,s in zip(views,self.exposures):
+        for k,s in zip(views,photos):
             # An observed mask box, never a clipped extrapolation of an OBB.
             s.update(revalidated=True,bbox=details[k]['box'])
         return None

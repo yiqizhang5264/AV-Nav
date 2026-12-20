@@ -93,30 +93,43 @@ class Controller(framing.Controller):
         return evidence,pairs,views
 
     def verify(self):
+        rejection=self.assess(self.exposures)
+        if rejection:return self.finish(rejection)
+        return self.begin_dock()
+
+    def assess(self,photos,*,prefix_order=None):
+        """Evaluate evidence without abandoning the trip or issuing any action."""
         self.verification_t=self.t
         self.authorized=False
+        self.accepted=None
         views={}
-        rejection=self.final_views(views)
-        if rejection:return self.finish(rejection)
-        body=live.review.request(self.plan_doc,self.plan_doc.key,self.exposures,self.model)
-        manifest=[{k:z for k,z in v.items() if k!='png'} for v in self.exposures]
-        self.log('review_request',track=self.track,plan=self.plan_doc,views=manifest)
+        rejection=(self.final_views(views) if prefix_order is None
+                   else self.final_views(views,prefix=photos))
+        if rejection:return rejection
+        try:
+            body=live.review.request(self.plan_doc,self.plan_doc.key,photos,self.model,prefix_order=prefix_order)
+        except ValueError:
+            if prefix_order is None:raise
+            return 'invalid_prefix_manifest'
+        manifest=[{k:z for k,z in v.items() if k!='png'} for v in photos]
+        self.log('review_request',track=self.track,plan=self.plan_doc,views=manifest,
+                 prefix_order=prefix_order)
         if self.fault is not None:views=self.fault(views,manifest)
         g,pairs,geometry_views=self.correspondence(views)
         self.log('association',evidence=g,order=[v['station'] for v in manifest],
                  mask_sha=[sha(v['mask'].tobytes()) for v in views.values()],
                  depth_sha=[sha(v['depth'].tobytes()) for v in views.values()])
-        if g['status']!='linked':return self.finish('association_'+g['status'])
-        self.shared=shared_cloud(geometry_views,g,pairs)
-        if len(self.shared)<24:return self.finish('too_few_shared_points')
+        if g['status']!='linked':return 'association_'+g['status']
+        shared=shared_cloud(geometry_views,g,pairs)
+        if len(shared)<24:return 'too_few_shared_points'
         if len(manifest)==1:
-            if g.get('mode')!='single_history':return self.finish('missing_single_history')
+            if g.get('mode')!='single_history':return 'missing_single_history'
             body=semantic.single_request(body,self.plan_doc.target)
         else:
             body=semantic.variant(body,'linked_semantics',g)
         raw=json.dumps(body,allow_nan=False).encode()
         self.log('semantic_request',request_sha=sha(raw),instructions=body['messages'][0]['content'][0]['text'],
-                 points=len(self.shared),original_points=len(self.points))
+                 points=len(shared),original_points=len(self.points))
         if self.sender is None:
             response=live.call(self.port,'/v1/chat/completions',raw)
         else:
@@ -125,11 +138,14 @@ class Controller(framing.Controller):
         try:
             ans,state=verdict(response,body)
         except (KeyError,ValueError,TypeError):
-            return self.finish('untrusted_model_response')
+            return 'untrusted_model_response'
         self.log('review',result=ans,verdict=state)
-        if state!='positive':return self.finish('semantic_'+state)
+        if state!='positive':return 'semantic_'+state
+        self.shared=shared
         self.accepted=(self.track,self.plan_doc.key,self.round)
         self.authorized=True
+
+    def begin_dock(self):
         self.phase='dock'
         self.waypoints=[]
         self.visited={}

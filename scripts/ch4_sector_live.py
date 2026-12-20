@@ -321,14 +321,17 @@ class Controller:
         (self.dst/(name+'.png')).write_bytes(png)
         self.log('exposure',name=name,slot=slot,goal=goal,check=check,projected=proj,actual=self.xy)
         if not (proj and check['valid']):return self.failure('visibility')
-        if self.reconsider_at_station():
-            self.round+=1
-            self.plan_round()
-            return self.advance()
         v=dict(uid=self.uid,track_id=self.track,round_id=self.round,plan_key=self.plan_doc.key,
                station=slot,t=self.t,name=name,valid=True,revalidated=False,designated=True,
                pose=[*map(float,self.xy),float(self.yaw),float(self.pitch)],bbox=proj['bbox'],
                png=png,rgb_sha256=review.sha(self.rgb.tobytes()))
+        return self.accept_station(v)
+
+    def accept_station(self,v):
+        if self.reconsider_at_station():
+            self.round+=1
+            self.plan_round()
+            return self.advance()
         self.exposures.append(v)
         self.queue.pop(0)
         if self.queue:

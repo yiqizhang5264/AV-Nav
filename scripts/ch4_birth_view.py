@@ -134,6 +134,11 @@ def frames(folder, sem=None, replay=None, envelope=None, golden=None):
         elif key == 'review':
             label('单图复核' if len(requests[t])==1 else '联合复核')
             note('语义判定 '+e['verdict'])
+        elif key == 'early_confirmed':
+            label('提前结束复看')
+            note('转入目标接近，取消剩余站点 '+'、'.join(e['remaining']))
+        elif key == 'early_deferred':
+            note('尚未确认，继续原计划或重新规划 · '+e['reason'])
         elif key == 'return_to_native':
             label('交还原策略')
             note('原因 '+e['reason'])
