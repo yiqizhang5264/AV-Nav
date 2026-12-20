@@ -2,6 +2,7 @@
 
 |结论|可核查资料|
 |---|---|
+|旧 92 集停止并从头切换至近期可靠表面版|ch4_reconcile92_20261220a 下 previous_stop.json、queue.json、inventory/roster.csv，逐集 run/single_env.json、run/active/events.jsonl、run/active/switch_*.npz 和 verified.json。策略 fb577fc，验收 a99fbf5|
 |DYehNKdT76V:75 只重置缓存仍误停，t84 的实例反证改变了 t97 可选对象表面|[反证、来源与分支](dy75_reconcile.md) · ch4_instance_contradiction_20261220a 下的 replay_guards.json、native_controls.json、branch_audit02.json、sensitivity.json|
 |同一反证下原生历史子集超时，近期表面从出生点执行成功|[完整导航](dy75_reconcile.md) · online_final.json、fresh_final.json、live02 和 live03 的 active/events.jsonl、golden_final 和 golden_fresh 的 motion.jsonl|
 |DYehNKdT76V:75 原生停止所用的点来自扶手椅，后续反证未使目标切换|[单集审计](dy75.md)、ch4_dy75_audit_20261220a/point_audit01.json、poses01/results.json、ch4_live92_20261220b/episodes/0590/attempt_01/run/worker.log|

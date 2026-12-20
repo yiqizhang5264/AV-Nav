@@ -1,5 +1,18 @@
 # 第四章复看实验进展
 
+## 2026-12-20 16:27　92 集切换到反证纠错版并全部从出生点重评
+
+按用户要求在 16:25 停止旧目录 `/home/zyq/AV-Nav/runs/ch4_live92_20261220b` 的调度器、两条轨迹和两组专属服务。旧进度文件留在最后运行状态。9 集完成（2 成功），qyAac8rV8Zk:39 和 TEEsavR23oF:79 两条部分轨迹不参与统计，81 集未启动。停止清单存于新目录的 previous_stop.json。
+
+新目录 `/home/zyq/AV-Nav/runs/ch4_reconcile92_20261220a`，独立调度器 a99fbf5、独立策略 fb577fc，使用 `ch4_reconcile:latest`，即先用跨视角反证和正证确认改选，再用最近的可靠表面引导接近。名单和逐集配置与旧批次逐条相同，92 集全部重新运行。Qwen3.5-9B 保持 CPU BF16 现场推理，未使用单集调试时的请求缓存。GPU 2 当时已有高负载，改用同型号的 0 和 3。启动命令如下，已有目录不得再次提交。
+
+```bash
+cd /home/zyq/AV-Nav/runs/worktrees/axis90-live92-a99fbf5
+/home/zyq/miniconda3/envs/vlfm/bin/python -Bu scripts/ch4_live92.py /home/zyq/AV-Nav/runs/ch4_reconcile92_20261220a --gpus 0 3 --reconcile-latest
+```
+
+启动时 PID 3620211，首两集为 zt1RVoi7PcG:84 和 6s7QHgap2fW:6。查看新目录 progress.json、events.jsonl 和各集 run/prefix.jsonl 判断实时进度。批次尚未完成。只对执行和来源验收通过的终局统计，区分复看触发、反证成立、实际改选和改选后成功。不得把改选后的成功直接解释为改选导致的恢复。
+
 ## 2026-12-20　DYehNKdT76V:75 反证纠错与从出生点验证
 
 独立原型从 t84 识别相反证据，t97 交还原生控制时生效。原策略 99 动作误停；只筛选原生历史点云的完整策略 t130 撤销沙发，500 步超时；以近期可靠表面引导接近的完整策略 t135 成功，136 动作、9.087 m、SPL 0.43734。回放指标一致。视点联合复核没有完成。额外分支分离了坐标清缓存、反证剔除与表面选择，另有四项几何扰动和输入反事实。live01 在干预前中止，不纳入结果。各运行命令、哈希、原型限制和服务续启记录见[完整报告](dy75_reconcile.md)。数据在服务器 `/home/zyq/AV-Nav/runs/ch4_instance_contradiction_20261220a/`。下一步用未参与开发的多实例样本与成功对照检验误撤销率，保持原 92 集策略不变。
