@@ -2,6 +2,7 @@
 
 |结论|可核查资料|
 |---|---|
+|单图 t234 存在床点占多数的共享点云，最终控制器拒绝。t269、t271 同站两次接口通过，未运行新终局|[单站实验](single.md)、[控制器](../../scripts/ch4_evidence.py)、[单测](../../tests/test_ch4_active_single.py)、服务器 ch4_active_single_20261220a 下的 orders.json、match_01.json、match_02.json、dry03、dry04、infer02、infer03 和 chat02、chat03|
 |t237 实拍截断后，第二次 B 替代触发并找到新路径，仅验证至控制请求|[当前控制器](../../scripts/ch4_evidence.py)、[重规划](../../scripts/ch4_sector_live.py)、[回放](../../scripts/ch4_station_retry_probe.py)、[单测](../../tests/test_ch4_station_retries.py)、服务器 ch4_station_retry_20261220a/probe01/result.json|
 |t219 原生通过，t237 实到点无法离散取全，另一轨迹历史核恢复空间连接|[离线报告](boundary.md)、[角度](../../scripts/ch4_boundary_aim.py)、[边界检验](../../scripts/ch4_boundary_probe.py)、本机 ch4_evidence_guard_20261220a/angle_01.json、boundary_02.json|
 |t258 继承三轮，t295 取景通过、空间关联仍不足|[报告](guard.md)、[新控制器](../../scripts/ch4_evidence.py)、[固定回放](../../scripts/ch4_guard_check.py)、服务器 ch4_evidence_guard_20261220a/check03|
