@@ -2,6 +2,7 @@
 
 |结论|可核查资料|
 |---|---|
+|t237 实拍截断后，第二次 B 替代触发并找到新路径，仅验证至控制请求|[当前控制器](../../scripts/ch4_evidence.py)、[重规划](../../scripts/ch4_sector_live.py)、[回放](../../scripts/ch4_station_retry_probe.py)、[单测](../../tests/test_ch4_station_retries.py)、服务器 ch4_station_retry_20261220a/probe01/result.json|
 |t219 原生通过，t237 实到点无法离散取全，另一轨迹历史核恢复空间连接|[离线报告](boundary.md)、[角度](../../scripts/ch4_boundary_aim.py)、[边界检验](../../scripts/ch4_boundary_probe.py)、本机 ch4_evidence_guard_20261220a/angle_01.json、boundary_02.json|
 |t258 继承三轮，t295 取景通过、空间关联仍不足|[报告](guard.md)、[新控制器](../../scripts/ch4_evidence.py)、[固定回放](../../scripts/ch4_guard_check.py)、服务器 ch4_evidence_guard_20261220a/check03|
 |抱枕归属控制及 243 动作自然终局|[离线干预](../../scripts/ch4_guard_overlap.py)、服务器 overlap03/leave_class_out.json、audit_live01/audit.json 和 live01/active/events.jsonl|

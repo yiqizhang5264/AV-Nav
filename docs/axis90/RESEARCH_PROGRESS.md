@@ -1,5 +1,16 @@
 # 第四章复看实验进展
 
+## 2026-12-20　当前在线版本每站至多两次替代
+
+4abcc7c 在 ch4_evidence:install 中启用每轮每站最多两次替代，原站计为第 1 次尝试，两个替代依次计为第 2、3 次。失败事件 replacements_left 为本次失败后可供选择的位置数上限。换站或新轮重置，重新取景不扩充三轮和 96 步上限。无候选、站间距不合格或无剩余预算仍可能提前退出。历史入口保留原上限。没有接入边界原型。单站无法跨位置关联，原生单图确认仍按自身条件执行。
+
+服务器 T=/home/zyq/AV-Nav/runs/ch4_station_retry_20261220a，G=/home/zyq/AV-Nav/runs/ch4_evidence_guard_20261220a，R=/home/zyq/BeliefMapNav-repro/beliefmapnav_failure_research，P=/home/zyq/miniconda3/envs/vlfm/bin/python。工作树在 /home/zyq/AV-Nav/runs/worktrees/ 下。T/vision/plan.json 为临时视觉服务记录，MobileSAM 初始化期间有 HTTP 超时重试，最终成功，已释放。
+
+- 在 axis90-0f95f87 用 GPU 2 运行 `"$P" -Bu scripts/ch4_guard_rebuild.py "$R" "$G/live01" "$T/rebuild" --all --service "$T/vision"`。Habitat 复现原 243 步的四类传感器逐步散列，记录的掩膜指标差异为 0，未重跑策略。参见 T/rebuild/rebuild.json。
+- 在 axis90-4abcc7c 用 CPU 运行 `"$P" -Bu scripts/ch4_station_retry_probe.py "$G/live01" "$T/rebuild" "$T/probe01"`。重建已记录的 7 次更新和 10,757 个跟踪点，复现了 t222 第一次替代的计划键与路径，以及 t237 被拒照片的完整文件散列和取景检查。t237 调平，t238 新 B 点 (−2.15,−8.10) m，路线终点 (−2.339915,−8.005848) m，剩余接管 48 步。此时仍待 B、C。检查截于首次新 PointNav 动作请求。未产生新照片、联合复核或新导航终局。
+- 用本地 ch4_c_framing_20261219a/instance.json 的 1,165 顶点、[原网格投影](../../scripts/ch4_guard_audit_mesh.py)与 local.aim 事后核查上述两处。yaw 60°、pitch −30° 时水平边界分别为 [77.56,506.40] 和 [138.15,550.71] px，均无越界，不代表已证实无外部遮挡。真值未用于选点。
+- 首次单测夹具漏填 height，补齐后本地 `python -m unittest discover -s tests -v` 共 216 项，215 通过，1 项缺 OpenCV 跳过。服务器复测受影响的原有两项和新增 6 项通过。未启动两目录批量评估。复查时使用新输出路径。
+
 ## 2026-12-20　两个目录自然终局评估前核验
 
 [核验工具](../../scripts/ch4_ready_inventory.py) 版本 0f95f87。本地两目录的视频文件长度、SHA-256、标签和联合键均与 12 月 18 日清单匹配。服务器从主索引独立筛选两类失败，逐一核对 92 份 spec、实际数据分片及行、类别、起始位姿、场景文件、导航网格与非空合法视点。两端八列身份及分层字段的 SHA-256 同为 cbceee1d466278bd161511a4683717e1f3789a602b2b209f3a5f072cf0cea084。没有逐帧解码、启动导航或占用 GPU。
