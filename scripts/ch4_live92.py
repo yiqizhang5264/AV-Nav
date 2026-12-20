@@ -129,13 +129,16 @@ class Slot:
         path.mkdir(parents=True)
         self.chat,self.vision=path/'qwen',path/'vision'
         ref=read(QREF)
-        qenv=dict(self.env,PYTHONPATH=str(MIRROR),CUDA_VISIBLE_DEVICES='',
+        # The frozen vision services use an older torch than the policy runtime.
+        # Keep the policy allocator setting local to the Habitat process tree.
+        service_env={k:v for k,v in self.env.items() if k!='PYTORCH_CUDA_ALLOC_CONF'}
+        qenv=dict(service_env,PYTHONPATH=str(MIRROR),CUDA_VISIBLE_DEVICES='',
                   OMP_NUM_THREADS='16',MKL_NUM_THREADS='16')
         self.procs[self.chat]=launch(['timeout','--kill-after=20',str(LEASE),ref['python'],'-Bu',
                    'scripts/ch4_local_chat.py',self.chat,ref['model']],qenv,path/'qwen.log')
         self.procs[self.vision]=launch([PY,'-Bu',HARNESS/'services.py',self.vision,'--kind','vision',
             '--base',pair_port(),'--qgpu',0 if self.gpu else 2,'--vision-gpu',self.gpu,
-            '--seconds',LEASE],self.env,path/'vision.log')
+            '--seconds',LEASE],service_env,path/'vision.log')
         write(path/'pids.json',{k.name:v.pid for k,v in self.procs.items()})
         while time.time()-self.start<660:
             require(all(p.poll() is None for p in self.procs.values()),'service startup exit')
