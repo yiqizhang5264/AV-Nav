@@ -33,7 +33,17 @@ def check_run(p):
     n = len(logs)
     last = n-1
     check(load(r/'exit.json')['returncode']==0 and result['agrees_with_native_print'], 'worker')
-    check(load(r/'single_env.json')['hook']=='ch4_birth:install', 'wrong hook')
+    hook=load(r/'single_env.json')['hook']
+    check(hook in ('ch4_birth:install','ch4_evidence:install'), 'wrong hook')
+    if hook=='ch4_evidence:install':
+        check(load(r/'birth.json')['control']=='live_from_reset','guarded run')
+        check(all(1<=v['rid']<=3 for v in get('round')), 'round cap')
+        for k in {v['track'] for v in get('round')}:
+            ids=[v['rid'] for v in get('round') if v['track']==k]
+            check(ids==list(range(1,len(ids)+1)), 'budget reuse')
+        for v in get('budget_check'):
+            if v['reason']:
+                check(all(x['t']!=v['t'] for x in get('trigger')),'ignored budget refusal')
     check([v['t'] for v in logs] == [v['t'] for v in get('obs')] ==
           [v['t'] for v in get('allocation')] == list(range(n)), 'not contiguous')
     check(actions==result['actions'] and sha(bytes(actions))==result['executed_sha256'], 'action trace')
@@ -66,6 +76,11 @@ def check_run(p):
         query = [a for a in get('semantic_request') if a['t']==req['t']]
         if query:
             check(associations[0]['status']=='linked', 'unlinked photos')
+            if hook=='ch4_evidence:install':
+                cert=[x for x in get('surface_certificate') if x['t']==req['t']]
+                check(len(cert)==1 and cert[0]['reason'] is None and
+                      cert[0]['order']==[x['station'] for x in v] and
+                      all(z['outside']==0 for z in cert[0]['details'].values()),'unverified surface')
             calls = [load(f) for src in [p.service]+p.extra_service for f in src.glob('call_*.json')]
             matches = [c for c in calls if c['request_sha']==query[0]['request_sha']]
             check(len(matches)==1 and matches[0]['images']==hashes, 'wrong model inputs')
@@ -112,6 +127,7 @@ def check_run(p):
          outside_m=sum(motion[t]['step_m'] for t in standalone),
          note='Other overrides include probe turns and leveling after return. Measured travel, not incremental cost.'))
     run = dict(uid=result['uid'],metrics=m,steps=n,stop_source=source,path_m=golden['path_m'],
+        hook=hook,continued_budgets=get('budget_check'),surface_checks=get('surface_certificate'),
         terminal=last,collisions=golden['collisions'],override_steps=len(active_t),
         override_path_m=sum(v['step_m'] for v in motion if v['t'] in active_t),
         override_hits=[t for t in golden['collisions'] if t in active_t],
