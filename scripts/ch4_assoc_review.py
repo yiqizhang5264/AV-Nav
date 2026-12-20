@@ -33,6 +33,33 @@ def metadata(result):
             'not the category. '+json.dumps(pairs))
 
 
+def single_request(original,target):
+    """One validated RGB, pose and measured box. History never enters the prompt."""
+    body=copy.deepcopy(original)
+    spec=body['response_format']['json_schema']
+    parts=body['messages'][0]['content']
+    check(spec['name']=='review_1' and len(body['messages'])==1 and
+          [p['type'] for p in parts]==['text','text','image_url'],'single view composition')
+    parts[0]['text']=(
+        f'Inspect the object in the indicated box for category {target} in this one RGB image. '
+        'The box is in pixel left, top, right, bottom order. Use context to distinguish adjacent '
+        'objects. Describe the visible object in view_1, its distinctive parts in diagnostic_features, '
+        'the strongest alternative and the limitations. Judge only from visible structure. '
+        'Use basis target_parts and verdict positive only when identifying features clearly support '
+        'the target. Use other_parts and negative only if the indicated object is clearly a different '
+        'category. If the region mixes competing objects or cues, set conflict to yes. '
+        'For conflict, ambiguous identity or insufficient parts, use uncertain and unknown. '
+        'Do not infer other views, robot actions or navigation success.')
+    props=spec['schema']['properties']
+    del props['association']
+    props['basis']=dict(type='string',enum=['target_parts','other_parts','uncertain'])
+    props['conflict']=dict(type='string',enum=['yes','no'])
+    props['verdict']=props.pop('verdict')
+    spec['schema']['required']=list(props)
+    spec['name']='active_single'
+    return body
+
+
 def variant(original,arm,result):
     check(arm in ARMS,'arm')
     body=copy.deepcopy(original)

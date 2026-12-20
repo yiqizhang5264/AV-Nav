@@ -84,6 +84,17 @@ def check_run(p):
             calls = [load(f) for src in [p.service]+p.extra_service for f in src.glob('call_*.json')]
             matches = [c for c in calls if c['request_sha']==query[0]['request_sha']]
             check(len(matches)==1 and matches[0]['images']==hashes, 'wrong model inputs')
+            if len(v)==1:
+                g=associations[0]
+                triggers=[e for e in get('trigger') if e['track']==req['track'] and e['t']<=req['t']]
+                check(g.get('mode')=='single_history' and matches[0]['kind']=='active_single'
+                      and req['plan']['groups']==['ABC'] and req['plan']['representatives']==[v[0]['station']]
+                      and g['source_t']<v[0]['t']==req['t'] and triggers
+                      and triggers[-1]['t']==g['source_t']
+                      and [g['source_t'],g['source_index']] in triggers[-1]['lineage']
+                      and (g['distance_m']>=.25-1e-5 or g['angle_deg']>=30.-1e-3)
+                      and all(g['details'][k]['status']=='pass' for k in ('H__A','A__H')),
+                      'single review origin or association')
             check(matches[0]['reply']==next(x['answer'] for x in get('semantic_response') if x['t']==req['t']), 'reply')
         checks.append(dict(t=req['t'], stations=[(i['station'],i['t']) for i in v],
                   geometry=associations[0]['status'], sent=bool(query),
@@ -99,7 +110,11 @@ def check_run(p):
         state = get('stand_check')[-1]
         check(state['t']==last and all(state[k]['valid'] for k in ('legacy','shared')), 'unsafe stop')
         check(last-get('trigger')[-1]['t'] < 96, 'over local budget')
-        source = 'verified_dock'
+        if len(get('review_request')[-1]['views'])==1:
+            check(get('review')[-1]['result']['basis']=='target_parts','single stop without parts')
+            source='verified_single_dock'
+        else:
+            source = 'verified_dock'
     else:
         check(not any(a['action']==0 for a in get('override')), 'unapproved stop')
     dst.mkdir(exist_ok=False)

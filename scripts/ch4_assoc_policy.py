@@ -18,6 +18,10 @@ def gate(views):
 def verdict(reply,body):
     ans,result=semantic.parse(reply,body)
     if ans.get('conflict')!='no':return ans,'unknown'
+    if body['response_format']['json_schema'].get('name')=='active_single':
+        required={'positive':'target_parts','negative':'other_parts','unknown':'uncertain'}
+        if ans['basis']!=required[result]:
+            return ans,'unknown'
     # An explicit contrary single-view decision must not be overridden by a majority.
     votes={str(v).lower().strip().strip('.') for k,v in ans.items() if k.startswith('view_')}
     if (result=='positive' and 'negative' in votes) or (result=='negative' and 'positive' in votes):
@@ -84,6 +88,10 @@ class Controller(framing.Controller):
             if not capture or capture[0]!=v['rgb_sha256']:return 'unbound_surface'
             views['ABC'[n]]=capture[1]  # match IDs refer to image order, never angular slot order
 
+    def correspondence(self,views):
+        evidence,pairs=gate(views)
+        return evidence,pairs,views
+
     def verify(self):
         self.verification_t=self.t
         self.authorized=False
@@ -94,14 +102,18 @@ class Controller(framing.Controller):
         manifest=[{k:z for k,z in v.items() if k!='png'} for v in self.exposures]
         self.log('review_request',track=self.track,plan=self.plan_doc,views=manifest)
         if self.fault is not None:views=self.fault(views,manifest)
-        g,pairs=gate(views)
+        g,pairs,geometry_views=self.correspondence(views)
         self.log('association',evidence=g,order=[v['station'] for v in manifest],
                  mask_sha=[sha(v['mask'].tobytes()) for v in views.values()],
                  depth_sha=[sha(v['depth'].tobytes()) for v in views.values()])
         if g['status']!='linked':return self.finish('association_'+g['status'])
-        self.shared=shared_cloud(views,g,pairs)
+        self.shared=shared_cloud(geometry_views,g,pairs)
         if len(self.shared)<24:return self.finish('too_few_shared_points')
-        body=semantic.variant(body,'linked_semantics',g)
+        if len(manifest)==1:
+            if g.get('mode')!='single_history':return self.finish('missing_single_history')
+            body=semantic.single_request(body,self.plan_doc.target)
+        else:
+            body=semantic.variant(body,'linked_semantics',g)
         raw=json.dumps(body,allow_nan=False).encode()
         self.log('semantic_request',request_sha=sha(raw),instructions=body['messages'][0]['content'][0]['text'],
                  points=len(self.shared),original_points=len(self.points))

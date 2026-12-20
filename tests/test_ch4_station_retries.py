@@ -127,7 +127,7 @@ class StationRetries(unittest.TestCase):
             self.assertIsNone(c.failure('visibility'))
         self.assertEqual(c.logbook[-1]['reason'],'infeasible')
 
-    def test_single_station_cannot_send_joint_or_dock(self):
+    def test_incomplete_three_station_plan_cannot_downgrade_or_dock(self):
         c=self.c
         c.points=np.zeros((2,3))
         c.exposures[0]['rgb_sha256']='picture'

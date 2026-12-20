@@ -73,7 +73,7 @@ def frames(folder, sem=None, replay=None, envelope=None, golden=None):
 
     steps[0]['labels'].append('出生点')
     approved = False
-    sent = set()
+    sent = {}
     requests = {}
     for e in events:
         key, t = e['event'], e['t']
@@ -130,9 +130,9 @@ def frames(folder, sem=None, replay=None, envelope=None, golden=None):
             note('本次语义复核输入 '+ '、'.join(f"t{v['t']}" for v in views))
             for v in views:
                 check(v['uid'] == run['uid'] and v['t'] <= t, 'view identity')
-                sent.add(v['t'])
+                sent[v['t']]=len(views)
         elif key == 'review':
-            label('联合复核')
+            label('单图复核' if len(requests[t])==1 else '联合复核')
             note('语义判定 '+e['verdict'])
         elif key == 'return_to_native':
             label('交还原策略')
@@ -147,8 +147,8 @@ def frames(folder, sem=None, replay=None, envelope=None, golden=None):
     check(approved == (actions[-1] == 0 and steps[-1]['mode'] == '停靠'), 'inconsistent stop source')
     data['end'] = ('复看分支 STOP' if approved else '原策略 STOP') if actions[-1] == 0 else '预算耗尽'
     steps[-1]['labels'].append(data['end'])
-    for t in sent:
-        steps[t]['notes'].append('已送入联合语义复核')
+    for t,k in sent.items():
+        steps[t]['notes'].append('已送入单图语义复核' if k==1 else '已送入联合语义复核')
     entry = next((t for t,v in enumerate(steps) if v['cloud']), None)
     if entry is not None:
         steps[entry]['labels'].append('首次建立原生对象点云')
@@ -226,7 +226,7 @@ set('heading','BeliefMapNav　/　'+d.uid+'　/　'+d.run);
 set('title','从出生点到终局 · '+(m.success?'成功':'失败')+' · '+d.end);
 set('facts',n+' 个动作　·　SPL '+fmt(m.spl,5)+'　·　终点到合法视点 '+fmt(m.distance_to_goal,5)+' m'+
     (d.path===undefined?'':'　·　路程 '+fmt(d.path)+' m')+'　·　用时 '+fmt(d.seconds/60,1)+' 分钟');
-set('counts',(d.triggers?'启动复看 '+d.triggers+' 次':'未触发移动复看')+'　·　联合语义请求 '+d.reviews+' 次　·　已核对 '+d.photos+' 张画面'+
+set('counts',(d.triggers?'启动复看 '+d.triggers+' 次':'未触发移动复看')+'　·　主动语义请求 '+d.reviews+' 次　·　已核对 '+d.photos+' 张画面'+
     (d.missing?'　·　缺少 '+d.missing+' 张实拍':'')+(d.checked===undefined?'':'　·　独立审计 RGB 一致 '+d.exact+'/'+d.checked+' 帧'));
 set('foot','坐标单位为米，原点为出生点，向上为 x 正向，向左为 y 正向。轨迹只连接连续动作前的位置。'+
     (d.checked===undefined?'':'实例像素与合法视点距离来自事后审计。')+'动作序列 SHA-256　'+d.actionSha);

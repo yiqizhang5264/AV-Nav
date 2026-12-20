@@ -120,12 +120,13 @@ def edge(mask):
     return bool(mask[0].any() or mask[-1].any() or mask[:,0].any() or mask[:,-1].any())
 
 
-def surface_check(g,history,views):
+def surface_check(g,history,views,*,single_reference=None):
     """Only x/y overrun of a *hypothesized* corner is revisable. Require the
     independently measured union in-frame, confirmed depth, and a closed mask.
     The original all-pairs association gate is still required before inference."""
     result = {}
-    if len(views)<2:
+    single=single_reference is not None
+    if (single and len(views)!=1) or (not single and len(views)<2):
         return 'insufficient_views',result
     clouds = []
     for v in views.values():
@@ -140,7 +141,10 @@ def surface_check(g,history,views):
         clouds.append(spatial.photo_cloud(v)[0])
     if not len(history) or not np.isfinite(history).all():
         return 'missing_history',result
-    measured = np.vstack([history,*clouds])
+    # The live tracker may have incorporated the current exposure already.
+    # It can veto bad framing, but cannot provide identity support for itself.
+    reference=spatial.photo_cloud(single_reference)[0] if single else history
+    measured = np.vstack([history,reference,*clouds] if single else [history,*clouds])
     anchored = 0
     for name,v in views.items():
         uv,z,inside = project(measured,v)
@@ -152,7 +156,7 @@ def surface_check(g,history,views):
             return 'invalid_projected_depth',result
         if not inside.all():
             return 'measured_truncation',result
-        link = info['link'] = support(history,v)
+        link = info['link'] = support(reference,v)
         if link['status']=='linked':
             anchored+=1
         rows,cols = np.nonzero(v['mask'])
@@ -168,19 +172,88 @@ def surface_check(g,history,views):
                 rim = np.roll(mask,-shift,axis=axis)&~mask
                 if not rim.any() or not known[rim].all():
                     return 'unknown_boundary',result
-    # The history is a union of partial surfaces. A single station can see
-    # only a subset. Require two independent anchors, no contradictory edge,
-    # and support for every mask. The unmodified directed pairwise test must
-    # still connect ALL stations before any model call.
-    if anchored<2 or any(i['link']['status']=='conflict' or not i['link']['possible']
+    # Multi-station review still needs two anchors. A planned single requires
+    # a strong link to its frozen trigger plus both directed checks below.
+    if anchored<(1 if single else 2) or any(i['link']['status']=='conflict' or not i['link']['possible']
                          for i in result.values()):
         return 'unlinked_history',result
     return None,result
 
 
+@dataclass(frozen=True)
+class TriggerView:
+    track: str
+    floor_id: int
+    t: int
+    index: int
+    view: dict
+
+
+def trigger_view(c):
+    indices=[i for t,i in c.lineage if t==c.t]
+    if len(indices)!=1 or not 0<=indices[0]<len(c.boxes):
+        return None
+    i=indices[0]
+    v=observation(c.frames[-1],c.boxes[i],c.f)
+    if v is None:
+        return None
+    # One copy per activation. Keep no historical RGB and no mutable references.
+    saved={k:np.array(v[k],copy=True) for k in ('pose','axes','depth','mask')}
+    for a in saved.values():
+        a.setflags(write=False)
+    saved['f']=float(c.f)
+    return TriggerView(c.track,id(c.floor),c.t,i,saved)
+
+
+def history_link(anchor,current):
+    """Single-image semantics, with an earlier geometric observation only."""
+    ref=anchor.view
+    distance=math.dist(ref['pose'][:2],current['pose'][:2])
+    def orientation(v):
+        x,y,z=v['axes'][:,2]
+        return math.degrees(math.atan2(y,x)),math.degrees(math.atan2(z,math.hypot(x,y)))
+    a,b=orientation(ref),orientation(current)
+    angle=max(abs(live.route.turn(a[0]-b[0])),abs(a[1]-b[1]))
+    pair={'H':ref,'A':current}
+    meta=dict(mode='single_history',source_t=anchor.t,source_index=anchor.index,
+              source_mask_sha=policy.sha(ref['mask'].tobytes()),source_depth_sha=policy.sha(ref['depth'].tobytes()),
+              distance_m=distance,angle_deg=angle)
+    # H is not a second designated station. A one-step turn may expose a
+    # truncated object, but repeating the original pose adds no observation.
+    if distance<.25-1e-5 and angle<30.-1e-3:
+        return dict(meta,status='insufficient',reason='no_new_pose'),{},pair
+    stats,pairs={},{}
+    for key,src,dst in [('H__A',ref,current),('A__H',current,ref)]:
+        stats[key],pairs[key]=spatial.direction(src,dst)
+    votes=[s['status'] for s in stats.values()]
+    state='conflict' if 'conflict' in votes else ('pass' if votes==['pass','pass'] else 'insufficient')
+    return dict(meta,status='linked' if state=='pass' else state,
+                edges={'H__A':state},details=stats,tau_m=.08),pairs,pair
+
+
 class Controller(policy.Controller):
     # Initial goal plus at most two replacements per station per round.
     max_station_replacements = 2
+
+    def plan_round(self):
+        if self.t==self.begin:
+            self.trigger_geometry=trigger_view(self)
+        self.single_plan=None
+        super().plan_round()
+
+    def plan(self,repair=False):
+        ok=super().plan(repair)
+        if ok and not repair:
+            p=self.plan_doc
+            self.single_plan=(p.track_id,p.round_id,p.t0,p.representatives) if p.groups==('ABC',) else None
+        return ok
+
+    def correspondence(self,views):
+        if len(self.plan_doc.groups)==1:
+            if set(views)!={'A'} or views['A'] is None:
+                return dict(status='insufficient',reason='missing_single_surface'),{},{}
+            return history_link(self.trigger_geometry,views['A'])
+        return super().correspondence(views)
 
     def prior_budget(self,candidate):
         if not self.shelved:
@@ -217,13 +290,28 @@ class Controller(policy.Controller):
 
     def final_views(self,views):
         # Run after arrival, safety, station separation and actual exposure checks.
+        p=self.plan_doc
+        if len(self.exposures)!=len(p.groups):
+            return 'insufficient_views'
+        ref=None
+        if len(p.groups)==1:
+            s=self.exposures[0]
+            if (p.groups!=('ABC',) or len(p.representatives)!=1 or
+                    getattr(self,'single_plan',None)!=(self.track,self.round,p.t0,p.representatives)
+                    or s['station']!=p.representatives[0] or s['t']!=self.t):
+                return 'unplanned_single'
+            a=getattr(self,'trigger_geometry',None)
+            if (a is None or a.track!=self.track or a.floor_id!=id(self.floor)
+                    or a.t!=self.begin or not a.t<=p.t0 or a.t>=s['t']):
+                return 'missing_trigger_geometry'
+            ref=a.view
         for i,s in enumerate(self.exposures):
             capture = self.captures.get(s['t'])
             if not capture or capture[0]!=s['rgb_sha256']:
                 return 'unbound_surface'
             key = 'ABC'[i]
             views[key]=capture[1]
-        why,details = surface_check(self.g,self.points,views)
+        why,details = surface_check(self.g,self.points,views,single_reference=ref)
         self.log('surface_certificate',reason=why,details=details,
                  order=[v['station'] for v in self.exposures])
         if why:
