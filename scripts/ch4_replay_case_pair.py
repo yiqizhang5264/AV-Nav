@@ -94,8 +94,9 @@ def main():
             save(dest/"input.json",dict(uid=uid, mapping=mapping, source=str(p), measurements=meas,
                 source_commit=read(p/"launch.json")["commit"], dataset_sha256=ds, actions_sha256=out["action_sha256"],
                 mesh=str(mesh), metrics=out["metrics"], conditions=run, history_sha=hashlib.sha256(bytes(orig[uid])).hexdigest()))
-            selected = {a["t"] for a in events if a["event"] in ("trigger","native_bound","exposure")}
+            selected = {a["t"] for a in events if a["event"] in ("trigger","native_bound","exposure","return_to_native")}
             selected.update(range(max(0,len(trace)-10),len(trace)))
+            selected.update(t for t in obs if obs[t]['boxes'])
             def hist(labels):
                 k,n = np.unique(labels,return_counts=True)
                 return [[int(k[i]),table.get(int(k[i]),{}).get("category"),int(n[i])] for i in np.argsort(-n)[:6]]
@@ -109,10 +110,11 @@ def main():
                     sensors=sim.get_sensor_observations()
                     rgb=sensors["rgb"][:,:,:3].copy()
                     label=sensors["semantic"].reshape(rgb.shape[:2])
-                    digest=hashlib.sha256(rgb.tobytes()).hexdigest()
+                    digest=hashlib.sha256(str((rgb.dtype.str,rgb[None].shape)).encode()+rgb.tobytes()).hexdigest()
                     if tag=="live":
                         assert digest==trace[t]["pre"]["rgb"],(uid,t,digest,trace[t]["pre"]["rgb"])
-                    pix={str(k):int(np.count_nonzero(label==k)) for k in ids}
+                    totals=np.bincount(label[(label>=0)&(label<=max(ids))].astype(np.int64),minlength=max(ids)+1)
+                    pix={str(k):int(totals[k]) for k in ids}
                     pix={k:n for k,n in pix.items() if n}
                     rec=dict(t=t,act=a,xyz=xyz.tolist(),d=d,goal_px=pix,rgb=digest,any_labels=int(np.count_nonzero(label>0)))
                     if tag=="live":
