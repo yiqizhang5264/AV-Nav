@@ -13,7 +13,10 @@ def extract(a):
     order=[(v['station'],v['t']) for v in req['views']]
     actions=load(a.run/'executed.json')['actions']
     steps=[t for _,t in order]
-    return order,dict(t=min(steps),branches={f't{t}':actions[min(steps):t] for t in steps})
+    events=map(json.loads,(a.run/'active/events.jsonl').read_bytes().splitlines())
+    start=max(e['t'] for e in events if e['event']=='trigger' and e['track']==req['track'] and
+              e['t']<=min(steps))
+    return order,dict(t=start,branches={f't{t}':actions[start:t] for t in steps})
 
 
 def audit(a):
