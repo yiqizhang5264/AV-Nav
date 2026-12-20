@@ -92,6 +92,9 @@ def probe(a):
                 for j,c in enumerate([p]+centers)]
     goals=panels(i)
     prior=np.array(panels(i-1)[0]['xy'])
+    if a.primary:
+        assert np.linalg.norm(np.asarray(a.primary)-goals[0]["xy"])<.05
+        goals[0]['xy']=a.primary
     trace=list(map(json.loads,open(a.run/'prefix.jsonl')))
     obs={d["t"]:d for d in map(json.loads,open(a.run/'active/events.jsonl')) if d["event"]=="obs"}
     dep=a.run/'workspace'
@@ -133,8 +136,10 @@ def probe(a):
                   ids=ids,source=str(a.run),dataset=ds,pointnav=PINNED,limit=a.limit))
         for target in goals:
             goal=np.array(target['xy'])
-            assert np.linalg.norm(goal-prior)>.18
-            state._last_goal=prior.copy()
+            # Use an identical fresh recurrent state in every arm, including the selected point.
+            # Panel quantization alone cannot tell whether the root originally reset PointNav.
+            model.reset()
+            state._last_goal=np.array([np.inf,np.inf])
             assert max(check_start(sim,ep))<1e-5
             for f in trace[:i]:apply(ag,f['action'],tilt)
             rows=[]
@@ -177,6 +182,7 @@ if __name__=='__main__':
     for key in ('root','run','dst'):p.add_argument(key,type=Path)
     p.add_argument('--flips',type=Path)
     p.add_argument('--at',type=int)
+    p.add_argument('--primary',nargs=2,type=float)
     p.add_argument('--limit',type=int,default=60)
     a=p.parse_args()
     a.dst.mkdir(parents=True)
