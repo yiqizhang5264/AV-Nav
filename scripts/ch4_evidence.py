@@ -141,6 +141,7 @@ def surface_check(g,history,views):
     if not len(history) or not np.isfinite(history).all():
         return 'missing_history',result
     measured = np.vstack([history,*clouds])
+    anchored = 0
     for name,v in views.items():
         uv,z,inside = project(measured,v)
         corners,cz,_ = project(geometry.corners(g),v)
@@ -152,8 +153,8 @@ def surface_check(g,history,views):
         if not inside.all():
             return 'measured_truncation',result
         link = info['link'] = support(history,v)
-        if link['status']!='linked':
-            return 'unlinked_history',result
+        if link['status']=='linked':
+            anchored+=1
         rows,cols = np.nonzero(v['mask'])
         info['box'] = [int(cols.min()),int(rows.min()),int(cols.max()+1),int(rows.max()+1)]
         if overflow.any():
@@ -167,6 +168,13 @@ def surface_check(g,history,views):
                 rim = np.roll(mask,-shift,axis=axis)&~mask
                 if not rim.any() or not known[rim].all():
                     return 'unknown_boundary',result
+    # The history is a union of partial surfaces. A single station can see
+    # only a subset. Require two independent anchors, no contradictory edge,
+    # and support for every mask. The unmodified directed pairwise test must
+    # still connect ALL stations before any model call.
+    if anchored<2 or any(i['link']['status']=='conflict' or not i['link']['possible']
+                         for i in result.values()):
+        return 'unlinked_history',result
     return None,result
 
 

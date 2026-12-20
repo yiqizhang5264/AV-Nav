@@ -118,9 +118,10 @@ def make_plan(doc):
 
 def bundle(events,arm,frames):
     last=arm['stop']
-    rid=arm['rounds']
-    epoch=max(v['t'] for v in events if v['event']=='round' and v['t']<=last)
-    ev=[x for x in events if epoch<=x['t']<=last]
+    # An exposure can cause a new round at the same t. Only events AFTER
+    # that transition belong to the last round.
+    epoch=max(j for j,v in enumerate(events) if v['event']=='round' and v['t']<=last)
+    ev=[x for x in events[epoch:] if x['t']<=last]
     snapshots=[]
     for v in ev:
         if v['event']=='station_failure':
@@ -213,6 +214,8 @@ def evaluate(events,arm,frames,args,kind):
 def controls(args,events,frames,runs):
     a,b=sorted(runs)[:2]
     trials={}
+    other=next(x['t'] for x in events if x['event']=='exposure' and x['check']['valid']
+               and len(frames(x['t']).boxes)==1)
     # Use each actually failed exposure, with its original envelope and original checks.
     for v in events:
         if v['event']=='exposure' and not v['check']['valid']:
@@ -220,8 +223,7 @@ def controls(args,events,frames,runs):
             m=f.measure(0)
             trials['edge_'+str(v['t'])]=dict(original=v['check'],edge=change.edge(m['mask']),
                     measured_gate=change.surface_check(runs[a]['g'],runs[a]['points'],
-                              {'X':m,'Y':frames(next(x['t'] for x in events if x['event']=='exposure' and
-                              x['check']['valid'] and len(frames(x['t']).boxes)==1)).measure(0)})[0])
+                              {'X':m,'Y':frames(other).measure(0)})[0])
     final=runs[b]
     plan,shots=bundle(events,final,frames)
     views={k:frames(x['t']).measure(0) for k,x in zip('ABC',shots)}
