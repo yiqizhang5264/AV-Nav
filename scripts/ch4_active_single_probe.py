@@ -69,6 +69,7 @@ def test_shot(args,events,frames,trigger,shot):
     # Clip the frozen history at this timestamp. This marker ends the reader only.
     snapshot=rebuild.history(args.run,frames,section+[dict(event='return_to_native',t=t)],part)[trigger['t']]
     c=Diagnostic.__new__(Diagnostic)
+    c.mode=load(args.run/'birth.json')['parameters']['CH4_FRAMING']
     c.records=[]
     c.floor=object()
     c.track=trigger['track']
