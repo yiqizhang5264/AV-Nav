@@ -56,7 +56,8 @@ def reconcile(history, current, goal):
     a,b = rejections[0], supports[0]
     def pair(old,now):
         return np.concatenate([points(old[0]['view']),points(now['view'])])
-    return dict(opposed=pair(a,neg), preferred=pair(b,pos), old_goal=np.array(goal).copy(),
+    return dict(opposed=pair(a,neg), preferred=pair(b,pos), latest=points(pos['view']),
+                old_goal=np.array(goal).copy(),
                 trace=dict(neg_t=a[0]['t'],pos_t=b[0]['t'],t=pos['t'],negative=neg['idx'],
                            positive=pos['idx'],negative_link=a[1],positive_link=b[1],
                            negative_cross=a[2],positive_cross=b[2]))
@@ -77,7 +78,21 @@ def restrict(cloud, certificate, goal):
     return selected.copy()
 
 
-def install(dst):
+def recent_cloud(cert):
+    """Use the recent positive surface only, under the same opposing evidence veto."""
+    from scipy.spatial import cKDTree
+    pts=cert['latest']
+    pts=pts[cKDTree(cert['opposed']).query(pts)[0]>.08]
+    if len(np.unique(np.rint(pts/.05),axis=0))<24:
+        return None
+    return np.column_stack((pts,np.ones(len(pts))))
+
+
+def latest(dst):
+    install(dst,use_latest=True)
+
+
+def install(dst,*,use_latest=False):
     from ch4_birth import install as birth
     from ch4_evidence import Controller
     from ch4_live_signal import _surface
@@ -148,7 +163,10 @@ def install(dst):
                     cloud = m.get_target_cloud(name)
                     xy = m.last_target_coord
                     keep = restrict(cloud,cert,xy)
-                    self.log('handback_filter',old=xy,n=len(cloud),kept=0 if keep is None else len(keep))
+                    if use_latest and keep is not None:
+                        keep = recent_cloud(cert)
+                    self.log('handback_filter',old=xy,n=len(cloud),kept=0 if keep is None else len(keep),
+                             geometry='latest' if use_latest else 'native_subset')
                     if keep is not None:
                         np.savez_compressed(self.dst/f'switch_{self.t}.npz',cloud=cloud,keep=keep,
                             old_goal=xy,preferred=cert['preferred'],opposed=cert['opposed'])
