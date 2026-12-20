@@ -76,6 +76,23 @@ def evidence(a, goal, output):
     check(cert is not None,'no supported alternative')
     save(output/'certificate.json',dict(goal=goal,**cert['trace']))
     np.savez_compressed(output/'evidence.npz',old=cert['opposed'],new=cert['preferred'])
+    if a.arm.startswith('native_'):
+        from ch4_reconcile import restrict
+        from scipy.spatial import cKDTree
+        # Pin the same pre-intervention cloud to the reconstructed evidence.
+        with np.load(a.native_snapshot) as snapshot:
+            check(np.linalg.norm(snapshot['old_goal']-goal)<1e-5,'wrong goal')
+            for key in ('preferred','opposed'):
+                check(np.array_equal(snapshot[key],cert[key]),'evidence mismatch')
+            cloud=snapshot['cloud']
+        check(cloud.shape[1]==4 and np.all(cloud[:,3]==1),'requires native in-range cloud')
+        if a.arm=='native_veto':
+            cloud=cloud[cKDTree(cert['opposed']).query(cloud[:,:3])[0]>.08]
+        elif a.arm=='native_subset':
+            cloud=restrict(cloud,cert,goal)
+        check(cloud is not None and len(cloud)>0,'empty subset')
+        cert['preferred']=cloud[:,:3]
+        np.savez_compressed(output/'selected.npz',cloud=cert['preferred'])
     if a.arm in ('single','shared'):
         import ch4_assoc
         from ch4_assoc_policy import shared_cloud
@@ -136,7 +153,9 @@ def run(a):
         c.phase='navigate'
         p,model=nav(a.run/'workspace',env.cfg.habitat_baselines.rl.policy,c,True)
         save(a.out/'settings.json',dict(pointnav=model,prefix_sha=sha(bytes(env.actions)),fork=a.t,
-            arm=a.arm,seed=0,torch=torch.__version__,script=digest(__file__),reset=True))
+            arm=a.arm,seed=0,torch=torch.__version__,script=digest(__file__),reset=True,
+            snapshot_sha=digest(a.native_snapshot) if a.native_snapshot else None,
+            erode=a.erode,min_neighbors=a.min_neighbors))
         m=ObjectPointCloudMap(erosion_size=0)
         m.reset()
         pts=cert['preferred'] if a.arm!='keep' else old.reshape(1,2)
@@ -180,8 +199,12 @@ if __name__=='__main__':
     g=p.add_mutually_exclusive_group()
     g.add_argument('--erode',type=int,choices=(1,2))
     g.add_argument('--min-neighbors',type=int,choices=(8,16))
-    p.add_argument('--arm',choices=('keep','reselect','shared','single'),required=True)
+    p.add_argument('--arm',choices=('keep','reselect','shared','single',
+                                    'native_reset','native_veto','native_subset'),required=True)
+    p.add_argument('--native-snapshot',type=lambda x:Path(x).resolve())
     args=p.parse_args()
+    if args.arm.startswith('native_')!=bool(args.native_snapshot):
+        p.error('supply --native-snapshot only for native_* arms')
     if (args.erode or args.min_neighbors) and args.arm!='single':
         p.error('sensitivity analysis applies only to the single surface')
     run(args)

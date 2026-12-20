@@ -52,7 +52,7 @@ def semantic_support(before,after,archive,stamps,cloud,goals):
     return report
 
 
-def audit(base,new,chat,archive,out):
+def audit(base,new,chat,archive,out,*extra_services):
     a,b=[rows(root/'prefix.jsonl') for root in (base,new)]
     events=rows(new/'active/events.jsonl')
     checks=[x for x in events if x['event']=='switched']
@@ -62,7 +62,7 @@ def audit(base,new,chat,archive,out):
                 lengths=[len(a),len(b)],counts=dict(Counter(x['event'] for x in events)),
                 switches=checks)
     calls=[]
-    for p in sorted(chat.glob('call_*.json')):
+    for p in (file for svc in (chat,*extra_services) for file in sorted(svc.glob('call_*.json'))):
         row=load(p)
         if row['cache_hit']:
             prev=row['cache_sources'][0]
@@ -72,6 +72,7 @@ def audit(base,new,chat,archive,out):
             check(row['request_sha']==record['request_sha'] and row['reply']==record['reply'],'receipt drift')
         calls.append([row['request_sha'],row['cache_hit'],row['kind']])
     report['receipts']=calls
+    report['services']=[str(svc) for svc in (chat,*extra_services)]
     old_draws,new_draws=[rows(r/'draws.jsonl') for r in (base,new)]
     def comparison(l):
         return [(r['t'],r['request'],r['seed'],r['answer_sha256']) for r in l]
