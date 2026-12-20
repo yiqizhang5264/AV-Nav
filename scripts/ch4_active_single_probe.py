@@ -1,6 +1,6 @@
 """Forced single-station interface diagnostic on real frozen RGB-D.
 
-Every exposure of the first activation is tested in its own synthetic K=1
+Every exposure of the selected activation is tested in its own synthetic K=1
 plan. No online strategy can shorten its original plan this way. Never report
 these calls as natural K=1 triggers, newly reached sites or recovered episodes.
 """
@@ -121,12 +121,15 @@ def run(args):
         check(digest(fp)==hashes[t],'frozen hash')
         return rebuild.Camera(fp)
     events=list(map(json.loads,path.read_bytes().splitlines()))
-    trigger=next(e for e in events if e['event']=='trigger')
+    triggers=[e for e in events if e['event']=='trigger']
+    check(1<=args.activation<=len(triggers),'no such historical activation')
+    trigger=triggers[args.activation-1]
     end=next(e['t'] for e in events if e['t']>=trigger['t'] and e['event']=='return_to_native')
     shots=[e for e in events if e['event']=='exposure' and trigger['t']<=e['t']<=end]
     check(shots,'no source photos')
     result=[test_shot(args,events,frames,trigger,s) for s in shots]
-    save(args.out/'summary.json',dict(diagnostic=True,script=digest(__file__),source=digest(path),
+    save(args.out/'summary.json',dict(diagnostic=True,activation=args.activation,
+         script=digest(__file__),controller=digest(active.__file__),source=digest(path),
          trigger=trigger['t'],samples=result,service=str(args.service) if args.service else None))
 
 
@@ -135,4 +138,5 @@ if __name__=='__main__':
     for key in ('run','frames','out'):
         cli.add_argument(key,type=Path)
     cli.add_argument('--service',type=Path)
+    cli.add_argument('--activation',type=int,default=1)
     run(cli.parse_args())

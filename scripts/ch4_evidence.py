@@ -205,6 +205,31 @@ def trigger_view(c):
     return TriggerView(c.track,id(c.floor),c.t,i,saved)
 
 
+def image_support(mask,pairs):
+    """Veto purely peripheral overlap, without trimming either mask or adding votes.
+
+    Compare the middle half of the measured object and of each directional
+    correspondence in the *current* photo. A projected fringe can correspond
+    to adjacent furniture even when agreement and free-space tests pass.
+    """
+    y,x=np.nonzero(mask)
+    pixels=np.column_stack((x,y))
+    def band(points):
+        return np.percentile(points,[25,75],axis=0)
+    extent=band(pixels)
+    result=dict(mask_xy=extent.tolist(),passed=True)
+    for key,uv in [('H__A',pairs['H__A'][:,2:]),('A__H',pairs['A__H'][:,:2])]:
+        inner=band(uv)
+        low=np.maximum(extent[0],inner[0])
+        high=np.minimum(extent[1],inner[1])
+        # Require an actual match in the intersection, not just overlapping
+        # bounding rectangles of two disjoint lobes.
+        count=int(((uv>=low)&(uv<=high)).all(axis=1).sum())
+        result[key]=dict(matched_xy=inner.tolist(),in_both=count)
+        result['passed'] &= count>0
+    return result
+
+
 def history_link(anchor,current):
     """Single-image semantics, with an earlier geometric observation only."""
     ref=anchor.view
@@ -227,6 +252,11 @@ def history_link(anchor,current):
         stats[key],pairs[key]=spatial.direction(src,dst)
     votes=[s['status'] for s in stats.values()]
     state='conflict' if 'conflict' in votes else ('pass' if votes==['pass','pass'] else 'insufficient')
+    if state=='pass':
+        check=meta['image_support']=image_support(current['mask'],pairs)
+        if not check['passed']:
+            meta['reason']='peripheral_overlap'
+            state='insufficient'
     return dict(meta,status='linked' if state=='pass' else state,
                 edges={'H__A':state},details=stats,tau_m=.08),pairs,pair
 
@@ -297,6 +327,7 @@ class Controller(policy.Controller):
         if len(p.groups)==1:
             s=self.exposures[0]
             if (p.groups!=('ABC',) or len(p.representatives)!=1 or
+                    (p.uid,p.track_id,p.target,p.round_id)!=(self.uid,self.track,self.target,self.round) or
                     getattr(self,'single_plan',None)!=(self.track,self.round,p.t0,p.representatives)
                     or s['station']!=p.representatives[0] or s['t']!=self.t):
                 return 'unplanned_single'

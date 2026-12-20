@@ -93,6 +93,8 @@ def check_run(p):
                       and triggers[-1]['t']==g['source_t']
                       and [g['source_t'],g['source_index']] in triggers[-1]['lineage']
                       and (g['distance_m']>=.25-1e-5 or g['angle_deg']>=30.-1e-3)
+                      and g['image_support']['passed']
+                      and all(g['image_support'][k]['in_both']>0 for k in ('H__A','A__H'))
                       and all(g['details'][k]['status']=='pass' for k in ('H__A','A__H')),
                       'single review origin or association')
             check(matches[0]['reply']==next(x['answer'] for x in get('semantic_response') if x['t']==req['t']), 'reply')

@@ -143,6 +143,28 @@ class SingleTest(unittest.TestCase):
         self.c.single_plan=None
         self.reject('unplanned_single')
 
+    def test_cross_instance_plan_not_authorized(self):
+        self.c.plan_doc=replace(self.c.plan_doc,track_id='other')
+        self.reject('unplanned_single')
+
+    def test_peripheral_matches_are_not_enough(self):
+        # An adjacent sliver can match in both directions, even with full
+        # depth agreement. Either direction out of alignment must veto.
+        ok=np.array([[310,230,310,230]]*30)
+        edge=np.array([[212,230,212,230]]*30)
+        s=dict(status='pass')
+        for first,second in [(edge,ok),(ok,edge),(edge,edge)]:
+            with patch.object(ev.spatial,'direction',side_effect=[(s,first),(s,second)]):
+                d,_,_=ev.history_link(self.anchor,self.current)
+                self.assertEqual(d['status'],'insufficient')
+                self.assertEqual(d['reason'],'peripheral_overlap')
+        with patch.object(ev.spatial,'direction',side_effect=[(s,edge),(s,edge)]):
+            self.reject('association_insufficient')
+
+    def test_central_gap_cannot_be_covered_by_rectangle(self):
+        gap=np.array([[x,230,x,230] for x in [211,429]]*25)
+        self.assertFalse(ev.image_support(self.current['mask'],{'H__A':gap,'A__H':gap})['passed'])
+
     def test_conflict_is_not_positive(self):
         self.c.sender.return_value=reply(conflict='yes')
         self.reject('semantic_unknown')
