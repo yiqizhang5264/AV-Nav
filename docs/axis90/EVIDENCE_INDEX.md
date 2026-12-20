@@ -2,6 +2,7 @@
 
 |结论|可核查资料|
 |---|---|
+|DYehNKdT76V:75 原生停止所用的点来自扶手椅，后续反证未使目标切换|[单集审计](dy75.md)、ch4_dy75_audit_20261220a/point_audit01.json、poses01/results.json、ch4_live92_20261220b/episodes/0590/attempt_01/run/worker.log|
 |两目录 12+80 集清单逐一匹配，已开始执行|[运行记录](live92.md)、服务器 ch4_live92_20261220b/inventory/roster.csv、queue.json、progress.json、episodes/ 下的每集轨迹|
 |t269 条件分支在首站确认并转入接近，t271 安全 STOP。前 269 个动作与旧轨迹相同|[报告](early.md)、[代码](../../scripts/ch4_evidence.py)、[测试](../../tests/test_ch4_early_review.py)、服务器 ch4_early_review_20261220a/fork01 下的 active/events.jsonl、qwen.json、result.json 和上级目录 terminal.json|
 |单图 t234 存在床点占多数的共享点云，最终控制器拒绝。t269、t271 同站两次接口通过，未运行新终局|[单站实验](single.md)、[控制器](../../scripts/ch4_evidence.py)、[单测](../../tests/test_ch4_active_single.py)、服务器 ch4_active_single_20261220a 下的 orders.json、match_01.json、match_02.json、dry03、dry04、infer02、infer03 和 chat02、chat03|
