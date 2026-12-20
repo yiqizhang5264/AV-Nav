@@ -29,6 +29,7 @@ def audit(a):
     check(load(a.run/'identity.json')['episode_sha256']==e['episode_sha256'],'identity')
     source={x['t']:x for x in load(a.frames/'rebuild.json')['frames']}
     measured,oracle,labels,rows={},{},{},{}
+    removed={name:{} for name in ('pillow','bed')}
     trace=list(map(json.loads,open(a.run/'prefix.jsonl')))
     for k,t in order:
         b=e['branches'][f't{t}']
@@ -46,11 +47,23 @@ def audit(a):
             valid=(z>.5)&(z<5)
             measured[k]=dict(mask=m,depth=z,f=ar['f'],pose=ar['pose'],axes=ar['axes'])
             oracle[k]=dict(measured[k],mask=gt&valid)
+            counts={}
+            for category,variant in removed.items():
+                ids=[int(i) for i,label in b['visible_categories'].items() if label==category]
+                drop=m & np.isin(labels[k],ids)
+                counts[category]=int(drop.sum())
+                variant[k]=dict(measured[k],mask=m&~drop)
             rows[k]=dict(t=t,pixels=int(gt.sum()),measured=int(m.sum()),
-                         intersection=int((gt&m).sum()),valid_target=int((gt&valid).sum()))
+                         intersection=int((gt&m).sum()),valid_target=int((gt&valid).sum()),extras=counts)
     summary={}
-    for name,subset in [('original',[])]+[('oracle_'+k,[k]) for k,t in order]+[('all_oracle',list(measured))]:
-        variants={k:oracle[k] if k in subset else view for k,view in measured.items()}
+    variants_by_name={'original':measured,'all_oracle':oracle}
+    for k,t in order:
+        variants_by_name['oracle_'+k]={**measured,k:oracle[k]}
+    for category,d in removed.items():
+        variants_by_name['remove_'+category]=d
+        for k,t in order:
+            variants_by_name['remove_'+category+'_'+k]={**measured,k:d[k]}
+    for name,variants in variants_by_name.items():
         evidence,matches=geom.evaluate(variants)
         fractions={}
         for tag,pairs in matches.items():
@@ -73,13 +86,14 @@ if __name__=='__main__':
     for name in ['run','frames','check','destination']:
         parser.add_argument(name,type=Path)
     parser.add_argument('--analyze',action='store_true')
+    parser.add_argument('--result',type=Path,help='New file for the offline ablation summary')
     a=parser.parse_args()
     if not a.analyze:
         a.destination.mkdir(exist_ok=False)
         save(a.destination/'plan.json',extract(a)[1])
     else:
         result=audit(a)
-        save(a.destination/'mask_effect.json',result)
+        save(a.result or a.destination/'mask_effect.json',result)
         print(result['views'])
         for k,v in result['conditions'].items():
             print(k,v['status'],{p:round(f,4) for p,f in v['agreement'].items()})
