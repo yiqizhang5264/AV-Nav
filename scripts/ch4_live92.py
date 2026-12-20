@@ -180,6 +180,8 @@ class Batch:
     def __init__(self,root,rows,gpus):
         self.root=root
         self.todo=deque(rows)
+        self.total=len(self.todo)
+        self.previous=None
         self.live={}
         self.results={}
         self.unresolved={}
@@ -192,9 +194,13 @@ class Batch:
         self.live[gpu]=obj
         with (self.root/'events.jsonl').open('a') as f:f.write(json.dumps(obj)+'\n')
         rows=list(self.results.values())
-        status=dict(updated=time.time(),total=92,verified=len(rows),success=sum(r['success'] for r in rows),
+        status=dict(updated=time.time(),total=self.total,verified=len(rows),success=sum(r['success'] for r in rows),
                     pending=len(self.todo),workers=self.live,unresolved=self.unresolved,
                     groups=dict(Counter(r['source_tag'] for r in rows)))
+        if self.previous is not None:
+            status.update(previous=self.previous,side_unknown_fraction=0.005,
+                          overall_verified=self.previous['verified']+len(rows),
+                          overall_total=self.previous['verified']+self.total)
         if HOOK==LATEST:
             status.update(hook=HOOK,with_contradictions=sum(r['contradictions']>0 for r in rows),
                           switched_episodes=sum(r['switches']>0 for r in rows),
@@ -272,7 +278,7 @@ class Batch:
         with ThreadPoolExecutor(max_workers=len(self.gpus)) as pool:
             fs=[pool.submit(self.work,gpu) for gpu in self.gpus]
             for f in fs:f.result()
-        ok=len(self.results)==92 and not self.unresolved and not self.todo
+        ok=len(self.results)==self.total and not self.unresolved and not self.todo
         self.event('batch','complete' if ok else 'incomplete')
         write(self.root/'final.json',dict(complete=ok,results=self.results,unresolved=self.unresolved,
              pending=[r['episode_uid'] for r in self.todo]))
