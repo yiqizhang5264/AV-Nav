@@ -182,6 +182,7 @@ class Batch:
         self.todo=deque(rows)
         self.total=len(self.todo)
         self.previous=None
+        self.prior_attempts={}
         self.live={}
         self.results={}
         self.unresolved={}
@@ -240,7 +241,7 @@ class Batch:
                     row=self.todo.popleft()
                     uid=row['episode_uid']
                     d=self.root/'episodes'/Path(row['spec']).stem
-                    n=len(list(d.glob('attempt_*')))+1
+                    n=self.prior_attempts.get(uid,0)+len(list(d.glob('attempt_*')))+1
                     dst=d/f'attempt_{n:02d}'
                     dst.mkdir(parents=True)
                     self.event(gpu,'running',uid=uid,attempt=n,run=str(dst/'run'))
