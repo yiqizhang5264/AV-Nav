@@ -84,8 +84,8 @@ def inventory(root):
     return sorted(rows,key=lambda r:(-int(r['pilot']),int(r['global_index'])))
 
 
-def pair_port():
-    for port in random.SystemRandom().sample(range(18000,30000,3),150):
+def pair_port(pool=range(18000,30000,3)):
+    for port in random.SystemRandom().sample(pool,150):
         try:
             with socket.socket() as a,socket.socket() as b:
                 a.bind(('127.0.0.1',port+1))
@@ -100,7 +100,29 @@ def launch(cmd,env,log):
         return sp.Popen(list(map(str,cmd)),env=env,cwd=POLICY,stdin=sp.DEVNULL,stdout=out,stderr=sp.STDOUT)
 
 
+def terminal_evidence(run):
+    # Habitat opens an empty final_result.txt at reset, including on OOM exits.
+    if any((run/name).exists() for name in ('executed.json','outcome.json')):
+        return True
+    result=run/'final_result.txt'
+    if result.exists() and result.stat().st_size:
+        return True
+    trace=run/'prefix.jsonl'
+    if not trace.exists():
+        return False
+    steps=trace.read_bytes().splitlines()
+    if len(steps)>=500:
+        return True
+    try:
+        return any(json.loads(s)['action']==0 for s in steps)
+    except (ValueError,KeyError,TypeError):
+        return True  # ambiguous tail: inspect rather than risk rerunning a STOP
+
+
 class Slot:
+    def vision_base(self):
+        return pair_port()
+
     def __init__(self,root,gpu):
         self.gpu=gpu
         self.root=root
@@ -140,7 +162,7 @@ class Slot:
         self.procs[self.chat]=launch(['timeout','--kill-after=20',str(LEASE),ref['python'],'-Bu',
                    'scripts/ch4_local_chat.py',self.chat,ref['model']],qenv,path/'qwen.log')
         self.procs[self.vision]=launch([PY,'-Bu',HARNESS/'services.py',self.vision,'--kind','vision',
-            '--base',pair_port(),'--qgpu',0 if self.gpu else 2,'--vision-gpu',self.gpu,
+            '--base',self.vision_base(),'--qgpu',0 if self.gpu else 2,'--vision-gpu',self.gpu,
             '--seconds',LEASE],service_env,path/'vision.log')
         write(path/'pids.json',{k.name:v.pid for k,v in self.procs.items()})
         while time.time()-self.start<660:
@@ -177,6 +199,15 @@ class Slot:
 
 
 class Batch:
+    slot_type=Slot
+
+    def resources(self,slot,free):
+        return (free>=(11500 if not slot.procs else 8500) and
+                shutil.disk_usage(self.root).free>=40*2**30 and services.ready(14181,'gdino'))
+
+    def extra_status(self,rows,stage):
+        return {}
+
     def __init__(self,root,rows,gpus):
         self.root=root
         self.todo=deque(rows)
@@ -206,12 +237,13 @@ class Batch:
             status.update(hook=HOOK,with_contradictions=sum(r['contradictions']>0 for r in rows),
                           switched_episodes=sum(r['switches']>0 for r in rows),
                           switched_successes=sum(r['success'] for r in rows if r['switches']))
+        status.update(self.extra_status(rows,stage))
         tmp=self.root/'progress.tmp'
         tmp.write_text(json.dumps(status,indent=1))
         tmp.replace(self.root/'progress.json')
 
     def work(self,gpu):
-        slot=Slot(self.root,gpu)
+        slot=self.slot_type(self.root,gpu)
         failures=0
         row=None
         try:
@@ -220,8 +252,7 @@ class Batch:
                     if not self.todo:break
                 try:
                     free=services.free(gpu)
-                    if (free<(11500 if not slot.procs else 8500) or shutil.disk_usage(self.root).free<40*2**30
-                            or not services.ready(14181,'gdino')):
+                    if not self.resources(slot,free):
                         with self.lock:self.event(gpu,'waiting_resources',free_mib=free)
                         if slot.procs and time.time()-slot.start>LEASE-3*3600:slot.stop()
                         time.sleep(60)
@@ -229,6 +260,10 @@ class Batch:
                     if not slot.procs:
                         with self.lock:self.event(gpu,'starting_services',free_mib=free)
                     slot.ready()
+                    if not self.after_ready(slot):
+                        slot.stop()
+                        time.sleep(60)
+                        continue
                 except Exception as exc:
                     failures+=1
                     with self.lock:self.event(gpu,'service_failure',error=repr(exc),count=failures)
@@ -252,7 +287,7 @@ class Batch:
                     (dst/'failure.log').write_text(traceback.format_exc())
                     # Never repeat an episode because its terminal result is unfavorable
                     # or an independent provenance check needs manual investigation.
-                    again=n<3 and not (dst/'run/executed.json').exists()
+                    again=n<3 and not terminal_evidence(dst/'run')
                     with self.lock:
                         if again:self.todo.append(row)
                         else:self.unresolved[uid]=str(dst)
@@ -274,6 +309,9 @@ class Batch:
                 self.event(gpu,'releasing_services')
             slot.stop()
             with self.lock:self.event(gpu,'released')
+
+    def after_ready(self,slot):
+        return True
 
     def run(self):
         with ThreadPoolExecutor(max_workers=len(self.gpus)) as pool:
