@@ -1,4 +1,4 @@
-"""Hand over the single 1908 queue to a scheduler with a second logical lane on GPU 3.
+"""Hand over a single HM3Dv1 queue to add a second lane on GPU 3 or GPU 1.
 
 Only the dispatcher and its dedicated tmux monitor are frozen. Episode processes, Habitat, and private services
 continue in their original worktrees. No task is dispatched until the exact
@@ -24,7 +24,69 @@ SOURCE = r.RUNS / "ch4_hm3dv1_remaining1908_20261222a"
 SOURCE_REV = "bc910a4708b5975930a53159fd60d8d855830abb"
 EXTRA = "3b"
 PHYSICAL = {3:3, 1:1, 0:0, 2:2, EXTRA:3}
+NEW = "1b"
+DUAL13 = {**PHYSICAL, NEW:1}
+DUAL3_ROOT = r.RUNS / "ch4_hm3dv1_dual3_20261223b"
+DUAL3_REV = "9fee6677371095f508db9952f2898a02497806ad"
 GAP = 90
+
+
+def extending(args):
+    return getattr(args, "extend_gpu1", False)
+
+
+def source(args):
+    return DUAL3_ROOT if extending(args) else SOURCE
+
+
+def headroom(samples, now):
+    """Require two minutes of measurements before adding GPU 1's second lane."""
+    window = samples[-41:]
+    require(len(window) == 41 and 0 <= now-window[-1]["t"] <= 15 and
+            window[-1]["t"]-window[0]["t"] >= 115 and
+            all(0 < b0["t"]-a["t"] < 8 for a,b0 in zip(window,window[1:])),
+            "stale or incomplete GPU 1 samples")
+    free = min(x["stats"][0] for x in window)
+    busy = sum(x["stats"][2] for x in window)/len(window)
+    return dict(start=window[0]["t"],end=window[-1]["t"],min_free_mib=free,mean_util=busy,
+                ready=free>=limits(NEW,False,False) and busy<90)
+
+
+def await_headroom(args):
+    """Read-only watcher until the original dispatcher is ready for a handoff."""
+    require(extending(args) and args.observe.parent == r.RUNS and not args.out.exists()
+            and not args.check, "waiter needs a fresh run and sample log")
+    q=read(DUAL3_ROOT/"queue.json")
+    supervisor(q,args,False)
+    dedicated_monitor(args,False)
+    recent=[]
+    with args.observe.open("x") as stream:
+        while True:
+            state=process(args.pid)
+            require(state["ticks"] == args.ticks and state["state"] in ("S","R","D")
+                    and not args.out.exists(), "source has changed")
+            progress=read(DUAL3_ROOT/"progress.json")
+            if not progress["pending"] or progress["unresolved"]:
+                print("no further safe admission",flush=True)
+                return False
+            output=subprocess.check_output(["nvidia-smi","-i","1",
+                "--query-gpu=memory.free,memory.used,utilization.gpu,utilization.memory",
+                "--format=csv,noheader,nounits"],text=True,timeout=6)
+            row=dict(t=time.time(),stats=list(map(int,output.strip().split(","))))
+            if recent and row["t"]-recent[-1]["t"] >= 8:
+                recent=[]
+            recent=(recent+[row])[-41:]
+            print(json.dumps(row),file=stream,flush=True)
+            if len(recent)==41:
+                obs=headroom(recent,time.time())
+                workers=progress["workers"]
+                stable=(workers["1"]["stage"]=="running" and
+                        time.time()-workers["1"]["t"]>=GAP and
+                        all(workers[str(k)]["stage"] in ("waiting_resources","running") for k in PHYSICAL))
+                if obs["ready"] and stable and r.ready(row["stats"][0],False,r.machine()):
+                    print("admission window",obs,flush=True)
+                    return True
+            time.sleep(max(0,3-(time.time()-row["t"])))
 
 
 def procdir(pid):
@@ -38,11 +100,20 @@ def command(pid):
 def supervisor(q, args, frozen):
     pid = q["pid"]
     s = process(pid)
+    if extending(args):
+        m = read(DUAL3_ROOT / "migration.json")
+        expected = ["scripts/ch4_dual3.py", str(DUAL3_ROOT), "--pid", str(m["old_pid"]),
+                    "--ticks", str(m["ticks"]), "--monitor", str(m["monitor"]),
+                    "--monitor-ticks", str(m["monitor_ticks"])]
+        rev = DUAL3_REV
+    else:
+        expected = ["scripts/ch4_remaining.py", str(SOURCE), "--gpus", "3","1","0","2"]
+        rev = SOURCE_REV
     require(pid == args.pid and s["ticks"] == args.ticks and
             (s["state"] == "T" if frozen else s["state"] in ("S","R","D")) and
             command(pid) == [os.fsencode(x) for x in [b.PY, "-Bu"]+q["argv"]] and
-            q["argv"] == ["scripts/ch4_remaining.py", str(SOURCE), "--gpus", "3","1","0","2"] and
-            head((procdir(pid)/"cwd").resolve()) == SOURCE_REV, "source dispatcher identity/state")
+            q["argv"] == expected and q["supervisor"] == rev and
+            head((procdir(pid)/"cwd").resolve()) == rev, "source dispatcher identity/state")
     return pid
 
 
@@ -55,18 +126,19 @@ def dedicated_monitor(args, stopped):
     # tmux automatically sends SIGCONT to a stopped pane leader. This is the
     # dedicated, detached, log-to-file session created for the source batch only.
     pid=args.monitor
+    name="ch4dual3b" if extending(args) else "ch4rem1908a"
     st=process(pid)
     require(st["ticks"]==args.monitor_ticks and st["parent"]==1 and
             st["state"] in (("T",) if stopped else ("R","S")) and
             (procdir(pid)/"exe").resolve()==Path("/usr/bin/tmux") and
             process(args.pid)["parent"]==pid and children(pid)=={args.pid} and
-            all((procdir(args.pid)/"fd"/str(fd)).resolve()==Path(str(SOURCE)+".supervisor.log")
+            all((procdir(args.pid)/"fd"/str(fd)).resolve()==Path(str(source(args))+".supervisor.log")
                 for fd in (1,2)),"not the sole log-to-file session")
     if not stopped:
         def tmux(*cmd):
-            return subprocess.check_output(["tmux","-L","ch4rem1908a",*cmd],text=True,timeout=5).strip()
+            return subprocess.check_output(["tmux","-L",name,*cmd],text=True,timeout=5).strip()
         require(tmux("list-panes","-a","-F","#{pid} #{session_name} #{pane_pid}")==
-                f"{pid} ch4rem1908a {args.pid}" and not tmux("list-clients","-F","#{client_pid}"),
+                f"{pid} {name} {args.pid}" and not tmux("list-clients","-F","#{client_pid}"),
                 "shared or attached tmux server")
     return pid
 
@@ -101,40 +173,80 @@ def retire_dispatcher(args,q):
     raise TimeoutError("old dispatcher has not exited")
 
 
-def partition(rows, events, results, status):
+def partition(rows, events, results, status, dual=False):
     by_id = {row["episode_uid"]:row for row in rows}
     require(len(rows) == len(by_id), "nonunique roster")
     pending, active, done, attempts = replay(list(by_id),events)
     require({s["uid"] for s in results} == done and len(done) == len(results) == status["verified"]
             and len(pending) == status["pending"] and not status["unresolved"] and pending,
             "inconsistent progress")
-    for lane in (0,1,2,3):
+    lanes = set(PHYSICAL) if dual else {0,1,2,3}
+    for lane in lanes:
         w = status["workers"][str(lane)]
+        if dual:
+            require(w["physical_gpu"] == PHYSICAL[lane] and w["gpu"] == lane, "physical GPU mismatch")
         if lane in active:
             require(w["stage"] == "running" and w["uid"] == active[lane]
                     and w["attempt"] == attempts[w["uid"]], "inflight mismatch")
         else:
             require(w["stage"] == "waiting_resources", "transition in progress")
-    require(3 in active and set(active) <= {0,1,2,3}, "primary GPU 3 must be running")
+    require((1 if dual else 3) in active and set(active) <= lanes, "expected primary must be running")
     return [by_id[u] for u in pending], active, attempts
+
+
+def lineage(rows, prior, lookup):
+    """Verify the sealed first batch and reconstruct the second batch's exact roster."""
+    m = read(DUAL3_ROOT/"migration.json")
+    first = read(SOURCE/"queue.json")
+    old = lines(SOURCE/"results.jsonl")
+    require(m["source"] == str(SOURCE) and m["old_pid"] == first["pid"] ==
+            read(DUAL3_ROOT/"retired.json")["pid"] and first["supervisor"] == SOURCE_REV and
+            first["rows"] == rows and read(SOURCE/"carryover.json") == prior and
+            all(sha(SOURCE/k) == m["receipts"][k] for k in
+                ("queue.json","progress.json","events.jsonl","results.jsonl")), "predecessor changed")
+    pending, active, attempts = partition(rows, lines(SOURCE/"events.jsonl"), old, read(SOURCE/"progress.json"))
+    held = m["held"]
+    require({str(k):v for k,v in active.items()} == {k:h["event"]["uid"] for k,h in held.items()}
+            and attempts == m["attempts"], "inherited roster changed")
+    for rec in old:
+        run = Path(rec["path"])
+        require(run.is_relative_to(SOURCE/"episodes") and read(run.parent/"verified.json")==rec,
+                "missing first receipt")
+        r.terminal(run,rec,lookup[rec["uid"]],NEW_SHA)
+    return [lookup[x["event"]["uid"]] for x in held.values()]+pending, prior+old
 
 
 def snapshot(args, q, rows, prior, lookup, frozen):
     pid = supervisor(q,args,frozen)
-    status = read(SOURCE/"progress.json")
-    results = lines(SOURCE/"results.jsonl")
-    pending, active, attempts = partition(rows, lines(SOURCE/"events.jsonl"), results, status)
+    src = source(args)
+    status = read(src/"progress.json")
+    results = lines(src/"results.jsonl")
+    pending, active, attempts = partition(rows,lines(src/"events.jsonl"),results,status,extending(args))
+    inherited = {}
+    older = {}
+    if extending(args):
+        m = read(src/"migration.json")
+        inherited = {h["event"]["uid"]:(k,h["event"]["run"]) for k,h in m["held"].items()}
+        older = m["attempts"]
+        require(set(inherited) <= {x["uid"] for x in results}, "older handoff not finished")
     require(status["overall"] == r.compare(prior+results,lookup), "incorrect accumulated metrics")
     for rec in results:
         run = Path(rec["path"])
-        require(run.is_relative_to(SOURCE/"episodes") and read(run.parent/"verified.json")==rec,
-                "missing completed receipt")
+        if rec["uid"] in inherited:
+            key, path = inherited[rec["uid"]]
+            require(str(run)==path and read(src/f"retained_verified_{key}.json")==rec, "retained receipt")
+        else:
+            require(run.is_relative_to(src/"episodes") and read(run.parent/"verified.json")==rec,
+                    "missing completed receipt")
         r.terminal(run,rec,lookup[rec["uid"]],NEW_SHA)
     # A previously interrupted, nonterminal attempt can only occur once at the
     # back of the queue. Never retry a recorded STOP, timeout or ambiguous exit.
     paths = set()
     for uid,count in attempts.items():
-        folder = SOURCE/"episodes"/Path(lookup[uid]["spec"]).stem
+        if uid in inherited:
+            require(count == 1, "inherited episode repeated")
+            continue
+        folder = src/"episodes"/Path(lookup[uid]["spec"]).stem
         for i in range(1,count+1):
             path = folder/f"attempt_{i:02d}"
             paths.add(path)
@@ -142,24 +254,38 @@ def snapshot(args, q, rows, prior, lookup, frozen):
             if (i < count or uid not in active.values()) and not (path/"verified.json").exists():
                 require((path/"failure.log").is_file() and not b.terminal_evidence(path/"run"),
                         "unresolved old terminal")
-    require(paths == set((SOURCE/"episodes").glob("*/attempt_*")),"unstable dispatch")
+    require(paths == set((src/"episodes").glob("*/attempt_*")),"unstable dispatch")
+    # Preserve the attempt number of any failed, nonterminal trial still queued
+    # at the tail. Its earlier attempt lives in the first worktree.
+    for row in pending:
+        uid = row["episode_uid"]
+        if uid in older:
+            require(uid not in attempts and 0 < older[uid] < 3, "ambiguous earlier retry")
+            for n in range(1, older[uid]+1):
+                loc = SOURCE/"episodes"/Path(row["spec"]).stem/f"attempt_{n:02d}"
+                require(read(loc/"launch.json")["uid"] == uid and (loc/"failure.log").is_file()
+                        and not (loc/"verified.json").exists() and not b.terminal_evidence(loc/"run"),
+                        "prior terminal or ambiguous retry")
+            attempts[uid] = older[uid]
     held = {}
     supervised = set()
     for lane,uid in active.items():
         w = status["workers"][str(lane)]
         row = lookup[uid]
-        loc = SOURCE/"episodes"/Path(row["spec"]).stem/f"attempt_{w['attempt']:02d}"
+        gpu = PHYSICAL[lane]
+        loc = src/"episodes"/Path(row["spec"]).stem/f"attempt_{w['attempt']:02d}"
         require(loc/"run"==Path(w["run"]) and not (loc/"exit.json").exists(),"active path")
         launch = read(loc/"launch.json")
         child = read(loc/"pid.json")["pid"]
         state = process(child)
         require(launch["commit"]==POLICY_COMMIT and launch["uid"]==uid and
-                launch["gpu"]==lane and launch["cmd"][-1]==b.LATEST and
+                launch["gpu"]==gpu and launch["cmd"][-1]==b.LATEST and
+                launch["cmd"][launch["cmd"].index("--gpu")+1]==str(gpu) and
                 str(loc/"run") in launch["cmd"] and str(b.check_spec(row)) in launch["cmd"] and
                 state["parent"]==pid and state["state"] not in ("Z","T") and
                 command(child)==[os.fsencode(x) for x in launch["cmd"]], "worker identity changed")
         service_dir = Path(launch["chat"]).parent
-        require(service_dir.parent == SOURCE/"services" and service_dir.name.startswith(f"gpu{lane}_")
+        require(service_dir.parent == src/"services" and service_dir.name.startswith(f"gpu{gpu}_")
                 and service_dir/"vision" == Path(launch["vision"])
                 and service_dir/"qwen" == Path(launch["chat"]),"leases not private")
         pids = read(service_dir/"pids.json")
@@ -182,17 +308,19 @@ def snapshot(args, q, rows, prior, lookup, frozen):
 
 class DualLane(r.Lane):
     def __init__(self,root,lane):
-        super().__init__(root,PHYSICAL[lane])
+        super().__init__(root,DUAL13[lane])
         self.lane=lane
 
     def vision_base(self):
+        if self.lane == NEW:
+            return b.pair_port(range(15000,17997,3))
         if self.lane == EXTRA:
             return b.pair_port(range(30000,32697,3))
         return super().vision_base()
 
 
 def limits(lane, warm, degraded):
-    if lane != EXTRA:
+    if lane not in (EXTRA, NEW):
         return r.LIMITS["warm_mib" if warm else "cold_mib"]
     return ((12 if warm else 18) + (4 if degraded else 0))*1024
 
@@ -203,26 +331,31 @@ class Expanded(r.Remaining):
     def __init__(self, root, args, q, prior, lookup, snap):
         pending, self.held, attempts, complete = snap
         self.old_args,self.old = args,q
-        self.admission = threading.Lock()
+        lanes = DUAL13 if extending(args) else PHYSICAL
+        self.admission = {g:threading.Lock() for g in (1,3)}
         self.departed = set()
-        self.last_start = 0.
-        self.degraded = False
+        self.last_start = {1:0.,3:0.}
+        self.degraded = set()
         self.shifted = len(complete)
         # Keep inherited wrappers outside the dispatchable deque at all times.
-        super().__init__(root,pending,list(PHYSICAL),prior+complete,lookup)
+        super().__init__(root,pending,list(lanes),prior+complete,lookup)
         self.total += len(self.held)
         self.prior_attempts = attempts
         for lane,info in self.held.items():
             w = info["event"]
+            gpu = DUAL13[lane]
+            if gpu in self.last_start:
+                age = max(0., time.time()-info.get("launch",{}).get("t",w["t"]))
+                self.last_start[gpu] = max(self.last_start[gpu], time.monotonic()-age)
             self.event(lane,"running",uid=w["uid"],attempt=w["attempt"],run=w["run"],
                        inherited=True,original_start=w["t"],child=info["child"])
         require(self.total+self.previous["verified"]==2000,"coverage mismatch")
 
     def event(self,gpu,stage,**fields):
-        if gpu in PHYSICAL:
-            fields["physical_gpu"]=PHYSICAL[gpu]
-            if PHYSICAL[gpu]==3 and stage=="infrastructure_or_audit_error":
-                self.degraded=True
+        if gpu in DUAL13:
+            fields["physical_gpu"]=DUAL13[gpu]
+            if stage=="infrastructure_or_audit_error":
+                self.degraded.add(DUAL13[gpu])
         return super().event(gpu,stage,**fields)
 
     def extra_status(self,rows,stage):
@@ -235,25 +368,26 @@ class Expanded(r.Remaining):
         ok=super().resources(slot,free)
         if not ok:
             return False
-        if slot.lane==EXTRA and free<limits(EXTRA,bool(slot.procs),self.degraded):
+        if slot.lane in (EXTRA,NEW) and free<limits(slot.lane,bool(slot.procs),slot.gpu in self.degraded):
             if slot.procs:
                 slot.stop()
             return False
         return True
 
     def admit(self,slot):
-        if slot.gpu!=3:
+        gpu=slot.gpu
+        if gpu!=3 and not (gpu==1 and NEW in self.gpus):
             return super().admit(slot)
         # Serialize allocation, including a grace period for the first Habitat step.
-        with self.admission:
-            if time.monotonic()-self.last_start >= GAP and self.resources(slot,b.services.free(3)):
+        with self.admission[gpu]:
+            if time.monotonic()-self.last_start[gpu] >= GAP and self.resources(slot,b.services.free(gpu)):
                 slot.ready()
-                free=b.services.free(3)
-                if free>=limits(slot.lane,True,self.degraded) and r.ready(free,True,r.machine()):
-                    self.last_start=time.monotonic()
+                free=b.services.free(gpu)
+                if free>=limits(slot.lane,True,gpu in self.degraded) and r.ready(free,True,r.machine()):
+                    self.last_start[gpu]=time.monotonic()
                     return True
             with self.lock:
-                self.event(slot.lane,"waiting_after_service_start",free_mib=b.services.free(3))
+                self.event(slot.lane,"waiting_after_service_start",free_mib=b.services.free(gpu))
             return False
 
     def await_exit(self,info):
@@ -288,7 +422,7 @@ class Expanded(r.Remaining):
             self.departed.add(lane)
             if self.departed==set(self.held):
                 parent=retire_dispatcher(self.old_args,self.old)
-                write(self.root/"retired.json",dict(pid=parent,t=time.time(),lanes=sorted(self.departed)))
+                write(self.root/"retired.json",dict(pid=parent,t=time.time(),lanes=sorted(self.departed,key=str)))
 
     def inherit(self,lane,info):
         w=info["event"]
@@ -308,7 +442,7 @@ class Expanded(r.Remaining):
                 self.event(lane,"infrastructure_or_audit_error",uid=uid,retry=retry,status=code)
         else:
             record=checked(run,row,POLICY_COMMIT,Path(launch["chat"]),launch["first_call"],expected_hook=b.LATEST)
-            record.update(path=str(run),gpu=lane,global_index=int(row["global_index"]),
+            record.update(path=str(run),gpu=DUAL13[lane],global_index=int(row["global_index"]),
                           category=row["target_category"],source_tag=row["failure_reason"],
                           baseline_policy_diff=int(row["policy_diff"]))
             r.terminal(run,record,row,NEW_SHA)
@@ -338,12 +472,19 @@ class Expanded(r.Remaining):
 
 def prepare(args):
     rows,prior,lookup,info=r.preflight([3,1,0,2])
-    q=read(SOURCE/"queue.json")
-    require(q["supervisor"]==SOURCE_REV and q["commit"]==POLICY_COMMIT and
+    src = source(args)
+    q=read(src/"queue.json")
+    if extending(args):
+        rows, prior = lineage(rows,prior,lookup)
+        require(q["gpus"] == list(PHYSICAL) and q["physical_gpu"] == {str(k):v for k,v in PHYSICAL.items()}
+                and q["side_unknown_fraction"] == .005 and q["per_band_max_unknown"] == 76
+                and q["hook_sha256"] == b.LATEST_SHA, "incompatible dual3 queue")
+    lanes = DUAL13 if extending(args) else PHYSICAL
+    require(q["commit"]==POLICY_COMMIT and
             q["env"]==b.ENV and q["rows"]==rows and q["sector_sha256"]==NEW_SHA and
             q["hook"]==b.LATEST and q["policy_path"]==str(b.POLICY) and
-            read(SOURCE/"carryover.json")==prior and
-            read(SOURCE/"comparison_reference.json")==lookup, "different evaluation")
+            read(src/"carryover.json")==prior and
+            read(src/"comparison_reference.json")==lookup, "different evaluation")
     out=args.out
     require(not out.exists() and out.parent==r.RUNS,"use a fresh sibling")
     snap=snapshot(args,q,rows,prior,lookup,False)
@@ -352,6 +493,13 @@ def prepare(args):
           {k:(v["child"],v["event"]["uid"]) for k,v in snap[1].items()},flush=True)
     if args.check:
         return
+    if extending(args):
+        sample_bytes = args.observe.read_bytes().split(b"\n")[:-1]
+        obs = headroom([json.loads(x) for x in sample_bytes[-41:] if b'"stats"' in x],time.time())
+        print("GPU 1 admission",obs,flush=True)
+        info["gpu1_admission"]=dict(obs,samples=str(args.observe))
+        require(obs["ready"] and info["gdino"] and r.ready(b.services.free(1),False,r.machine())
+                and b.services.free(1)>=limits(NEW,False,False), "GPU1 no longer available")
     # No signal is sent to a process group, worker, or inference service.
     pid=supervisor(q,args,False)
     try:
@@ -362,17 +510,18 @@ def prepare(args):
         pending,held,attempts,complete=snap
         out.mkdir()
         previous=prior+complete
-        write(out/"migration.json",dict(source=str(SOURCE),old_pid=pid,ticks=args.ticks,
+        write(out/"migration.json",dict(source=str(src),old_pid=pid,ticks=args.ticks,
               monitor=monitor,monitor_ticks=args.monitor_ticks,
-              held=held,attempts=attempts,receipts={f:sha(SOURCE/f) for f in
+              held=held,attempts=attempts,receipts={f:sha(src/f) for f in
               ("events.jsonl","progress.json","results.jsonl","queue.json")},at=time.time()))
         write(out/"carryover.json",previous)
         write(out/"comparison_reference.json",lookup)
         write(out/"queue.json",dict(q,rows=[lookup[h["event"]["uid"]] for h in held.values()]+pending,
-              gpus=list(PHYSICAL),physical_gpu=PHYSICAL,previous=r.metrics(previous),
+              gpus=list(lanes),physical_gpu=lanes,previous=r.metrics(previous),
               supervisor=head(HERE),argv=sys.argv,pid=os.getpid(),started=time.time(),host=info,
               extra_cold_mib=limits(EXTRA,False,False),extra_warm_mib=limits(EXTRA,True,False),
-              launch_gap_s=GAP,requested="retain_all_add_second_worker_gpu3"))
+              launch_gap_s=GAP,requested="retain_all_add_second_worker_gpu1" if extending(args)
+              else "retain_all_add_second_worker_gpu3"))
         batch=Expanded(out,args,q,prior,lookup,snap)
         supervisor(q,args,True)
         dedicated_monitor(args,True)
@@ -397,4 +546,9 @@ if __name__=="__main__":
     parser.add_argument("--monitor",type=int,required=True)
     parser.add_argument("--monitor-ticks",type=int,required=True)
     parser.add_argument("--check",action="store_true")
-    prepare(parser.parse_args())
+    parser.add_argument("--extend-gpu1", action="store_true",help="keep dual GPU3 and enable GPU1 lane 1b")
+    parser.add_argument("--observe",type=Path,help="GPU1 three-second samples (JSONL)")
+    parser.add_argument("--wait-for-gpu1",action="store_true",help="monitor before preflight, without pausing the source")
+    opts=parser.parse_args()
+    if not opts.wait_for_gpu1 or await_headroom(opts):
+        prepare(opts)

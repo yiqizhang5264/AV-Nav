@@ -41,6 +41,50 @@ class Dual(unittest.TestCase):
             self.assertGreater(d.limits(d.EXTRA,False,False),d.limits(3,False,False))
             self.assertGreater(d.limits(d.EXTRA,False,True),d.limits(d.EXTRA,False,False))
 
+    def test_gpu1_samples(self):
+        samples = [dict(t=i*3,stats=[21000,27500,70,20]) for i in range(41)]
+        self.assertTrue(d.headroom(samples,121)["ready"])
+        with self.assertRaises(ValueError):
+            d.headroom(samples,150)
+        samples[3]["stats"][0] = 17500
+        self.assertFalse(d.headroom(samples,121)["ready"])
+        for x in samples:
+            x["stats"] = [22000,26000,98,40]
+        self.assertFalse(d.headroom(samples,121)["ready"])
+
+    def test_1b_isolation(self):
+        with patch.object(d.b,"pair_port",side_effect=lambda pool:set(pool)):
+            extra=d.DualLane(None,d.NEW)
+            self.assertEqual(extra.gpu,1)
+            self.assertEqual(extra.env["CUDA_VISIBLE_DEVICES"],"1")
+            for lane in d.PHYSICAL:
+                self.assertFalse(extra.vision_base() & d.DualLane(None,lane).vision_base())
+            self.assertEqual(d.limits(d.NEW,False,False),18432)
+            self.assertEqual(d.limits(d.NEW,True,False),12288)
+
+    def test_dual_3_handoff(self):
+        from types import SimpleNamespace
+        for k,w in self.workers.items():
+            w["physical_gpu"]=int(k)
+            w["gpu"]=int(k)
+        self.events.append(dict(gpu="3b",stage="running",uid="f",attempt=1))
+        self.workers["3b"]=dict(gpu="3b",physical_gpu=3,stage="running",uid="f",attempt=1,t=35.,run="old/f")
+        self.status["pending"]=2
+        todo,active,attempts=d.partition(self.rows,self.events,self.done,self.status,True)
+        self.assertEqual(active,{0:"a",1:"e",3:"d","3b":"f"})
+        held={g:dict(event=self.workers[str(g)],child=i+10) for i,g in enumerate(active)}
+        prior=[dict(uid="test:%d"%i,success=0,spl=0.) for i in range(1993)]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(d.Expanded,'event'):
+            batch=d.Expanded(Path(tmp),SimpleNamespace(extend_gpu1=True),None,prior,{},
+                             (todo,held,attempts,self.done))
+            self.assertEqual(batch.gpus,[3,1,0,2,"3b","1b"])
+            self.assertEqual([r["episode_uid"] for r in batch.todo],["g","c"])
+            self.assertEqual(batch.total+batch.previous["verified"],2000)
+            self.assertIsNot(batch.admission[1],batch.admission[3])
+        self.workers["3b"]["physical_gpu"]=1
+        with self.assertRaises(ValueError):
+            d.partition(self.rows,self.events,self.done,self.status,True)
+
     def test_retained_never_dispatched(self):
         pending,active,attempts=d.partition(self.rows,self.events,self.done,self.status)
         snapshot=(pending,{g:dict(event=self.workers[str(g)],child=10+g) for g in active},attempts,self.done)
