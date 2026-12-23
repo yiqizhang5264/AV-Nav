@@ -67,7 +67,7 @@ def run(source,rebuild,out,t,compare=False):
     # checks below independently verify the logged final geometry and voxel map.
     offsets=[]
     old=probe.check
-    def compare(ok,name):
+    def record_drift(ok,name):
         if not ok:
             if not name.startswith(('geometry ','cloud at ')):
                 raise ValueError(name)
@@ -76,7 +76,7 @@ def run(source,rebuild,out,t,compare=False):
             if name.startswith('geometry '):
                 row['abs_max']=float(np.max(np.abs(np.array(state['g'][state['k']])-state['z'])))
             offsets.append(row)
-    probe.check=compare
+    probe.check=record_drift
     try:
         updates=probe.reconstruct(source,ev,c,tr,t)
     finally:
