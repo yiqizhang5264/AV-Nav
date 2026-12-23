@@ -162,7 +162,7 @@ class _Volume:
             ids.append(idx)
         self.clear[tuple(i[keep] for i in ids)] = True
 
-    def navigation(self, start, trail, report):
+    def navigation(self, start, trail, report, *, regional=False):
         """Use a robot-height band plus real surfaces below it and explicit support."""
         cells = np.rint((trail-self.origin[:2])/G).astype(int)
         cells = cells[((cells>=0)&(cells<self.shape[:2])).all(1)]
@@ -198,6 +198,24 @@ class _Volume:
         report.update(road_cells=int(road.sum()),wall_cells=int(wall.sum()),door_cells=int(cuts.sum()),
                       possible_rooms=int(nroom),body_supported=int(len(candidate)),
                       observed_surfaces=int(self.hit.sum()),observed_clear=int(self.clear.sum()))
+        if regional:
+            # A doorway partitions the map for preference only. Keep the
+            # original support, obstacle inflation and connected-road tests.
+            self.regions=split
+            self.preferred=0
+            if len(candidate):
+                nearest=candidate[np.argmin(np.linalg.norm(candidate-self.n,axis=1))]
+                self.preferred=int(split[tuple(nearest)])
+            report.update(preferred_region=self.preferred,current_region=int(split[tuple(here)]))
+            # A measured standing pose may be on a provisional cut itself.
+            # Never open an untraversed portal or override a body collision.
+            if cuts[tuple(here)] and supported[tuple(here)] and unblocked[tuple(here)]:
+                candidate=np.vstack((candidate,here))
+            xy=self.origin[:2]+candidate*G
+            at_start=(candidate==here).all(1)
+            xy[at_start]=start
+            report['current_supported']=bool(at_start.any())
+            return grid,xy
         if len(candidate) and nroom>1:
             # Nearest supported region to the estimated object. The path may cross its door.
             which = np.argmin(np.linalg.norm(candidate-self.n,axis=1))
@@ -256,7 +274,7 @@ class _Volume:
         unknown=(check&(~valid|~self.clear[I])&~self.hit[I]).any(1)
         return blocked,unknown
 
-    def visibility(self,g,xy,yaw,pitch,support):
+    def visibility(self,g,xy,yaw,pitch,support,*,strength=None):
         n=len(xy)
         cam=np.column_stack((xy,np.full(n,self.h)))
         hits=np.zeros(n,bool)
@@ -266,6 +284,8 @@ class _Volume:
             h,u=self.trace(np.repeat(cam,len(samples),0),rays,g)
             hits |= h.reshape(n,-1).all(1)
             unknown |= (h|u).reshape(n,-1).all(1)
+            if strength is not None:
+                strength[:]=np.minimum(strength,(~(h|u)).reshape(n,-1).mean(1))
         # Trace both 32 px lateral bands to a 60 cm horizontal side clearance.
         y,p=np.radians(yaw),np.radians(pitch)
         s,c,sp,cp=np.sin(y),np.cos(y),np.sin(p),np.cos(p)
@@ -314,7 +334,8 @@ def _radius(g,theta):
     return None
 
 
-def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=None):
+def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=None,
+            regional=False,held=()):
     """Return a candidate plan, connected 5 cm route mask and JSON-compatible diagnostics."""
     info=dict(cell_m=G,voxel_m=G,radius_m=RADIUS,frames=len(frames),
               room_source='multi-height wall ends, provisional portal cuts',
@@ -333,15 +354,17 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=N
     for i in indices:
         vol.integrate(*frames[i])
     info.update(integrated_indices=indices,shape=vol.shape.tolist())
-    grid,xy=vol.navigation(start,trail,info)
+    grid,xy=vol.navigation(start,trail,info,regional=regional)
     r=np.linalg.norm(xy-center,axis=1)
     use=(r>.5)&(r<=LIMIT)
     for pt in invalid:
         use &= np.linalg.norm(xy-pt,axis=1)>=.15-1e-10
+    for pt in held:
+        use &= np.linalg.norm(xy-pt,axis=1)>=.25-1e-10
     xy=xy[use]
     info['room_candidates']=len(xy)
     if not len(xy):
-        return fail('no_same_room_support')
+        return fail('no_supported_position' if regional else 'no_same_room_support')
     fit,yaw,pitch,edge=_framing(g,xy,float(g.get('yaw_offset',0)))
     xy,yaw,pitch,edge=xy[fit],yaw[fit],pitch[fit],edge[fit]
     info['framed']=len(xy)
@@ -351,14 +374,31 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=N
     info['surface_proxy']=bool(proxy)
     if not support:
         return fail('no_measured_surface')
-    reasons=np.concatenate([vol.visibility(g,xy[k:k+192],yaw[k:k+192],pitch[k:k+192],support)
+    strength=np.ones(len(xy))
+    reasons=np.concatenate([vol.visibility(g,xy[k:k+192],yaw[k:k+192],pitch[k:k+192],support,
+                                          strength=strength[k:k+192] if regional else None)
                             for k in range(0,len(xy),192)])
     for k,reason in enumerate(('eligible','support_blocked','support_unknown','side_blocked','side_unknown')):
         info[reason]=int(np.count_nonzero(reasons==k))
     valid=reasons==0
+    if regional:
+        here=np.flatnonzero(np.linalg.norm(xy-start,axis=1)<1e-7)
+        info['current_check']=int(reasons[here[0]]) if len(here) else None
+        labels=vol.regions[tuple(np.rint((xy-vol.origin[:2])/G).astype(int).T)]
+        info['regions']={str(int(j)):[int((labels==j).sum()),int(((labels==j)&valid).sum())]
+                         for j in np.unique(labels)}
     if not valid.any():
         return fail('no_observed_clear_view')
     xy,edge=xy[valid],edge[valid]
+    rank=None
+    if regional:
+        from ch4_region_cost import options, station_rank
+        options_by_xy=options(grid,start,xy,labels[valid],strength[valid],vol.preferred)
+        reachable=np.array([tuple(p) in options_by_xy for p in xy])
+        xy,edge=xy[reachable],edge[reachable]
+        if not len(xy):return fail('no_connected_landing')
+        info['landing_cells']=[list(map(int,route.cell(p))) for p in xy]
+        rank=station_rank(options_by_xy)
     angles,arcs=_arcs(xy,g)
     info['arcs']=arcs
     if sector is None:
@@ -374,7 +414,11 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=N
     info['ideal_radii']=[radii[a]for a in refs]
     candidates=[review.Station(tuple(map(float,p)),float(a),math.dist(p,center),float(e),True)
                 for p,a,e in zip(xy,angles,edge)]
-    plan=review.make_plan(uid,track_id,target,round_id,t0,arcs,radii.get,candidates,ideal_refs=refs)
+    plan=review.make_plan(uid,track_id,target,round_id,t0,arcs,radii.get,candidates,ideal_refs=refs,
+                          station_rank=rank)
+    if regional:
+        info['selected']={slot:dict(options_by_xy[q.xy],loss=rank(q,a,radii[a]))
+                          for slot,q,a in zip('ABC',plan.goals,refs)}
     info['shots']={k:aim(g,v.xy,float(g.get('yaw_offset',0)))for k,v in zip('ABC',plan.goals)}
     info['reason']='candidate_plan'
     return plan,grid,info

@@ -60,7 +60,7 @@ def reference_angles(arcs):
     raise ValueError('bad angle union')
 
 
-def make_plan(uid,track_id,target,round_id,t0,arcs,range_at,candidates,*,ideal_refs=None):
+def make_plan(uid,track_id,target,round_id,t0,arcs,range_at,candidates,*,ideal_refs=None,station_rank=None):
     """Freeze K before acquisition. Three angular slots can share a planned station."""
     check(uid and track_id and target in LABELS and round_id in (1,2,3) and t0>=0,'identity')
     refs = reference_angles(arcs) if ideal_refs is None else tuple(ideal_refs)
@@ -84,6 +84,8 @@ def make_plan(uid,track_id,target,round_id,t0,arcs,range_at,candidates,*,ideal_r
         r = range_at(a)
         check(r is not None and math.isfinite(r) and r>0,'no ideal radius')
         def rank(q):
+            if station_rank is not None:
+                return station_rank(q,a,r),-q.margin,q.xy
             return math.hypot(q.radius-r,r*math.radians(delta(q.theta,a))),-q.margin,q.xy
         selected[slot] = min(group or pool,key=rank)
     def dist(a,b):
@@ -94,6 +96,12 @@ def make_plan(uid,track_id,target,round_id,t0,arcs,range_at,candidates,*,ideal_r
             continue
         reps = tuple(max(group,key=lambda s:(selected[s].margin,-sum(dist(s,t) for t in group),-ord(s)))
                      for group in parts)
+        if station_rank is not None:
+            def merged_cost(s,group):
+                q=selected[s]
+                return sum(station_rank(q,refs['ABC'.index(k)],range_at(refs['ABC'.index(k)]))
+                           for k in group),-q.margin,s
+            reps=tuple(min(group,key=lambda s:merged_cost(s,group)) for group in parts)
         separation = min((dist(a,b) for a,b in combinations(reps,2)),default=0)
         choices.append((len(parts),-separation,-sum(selected[k].margin for k in reps),parts,reps))
     _,_,_,groups,reps = min(choices)

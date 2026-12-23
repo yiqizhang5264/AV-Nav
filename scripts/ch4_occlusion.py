@@ -231,3 +231,11 @@ class Controller(evidence.Controller):
 
 def install(dst):
     reconcile.install(dst,use_latest=True,controller_type=Controller)
+
+
+class RegionalController(Controller):
+    region_priority=True
+
+
+def install_regions(dst):
+    reconcile.install(dst,use_latest=True,controller_type=RegionalController)

@@ -38,9 +38,14 @@ class Controller(live.Controller):
         state=self.headings[self.track]
         frozen=self.active_window if repair else None
         select=partial(arc.select_window,semantic=state.yaw,frozen=frozen)
+        held=[]
+        if repair and self.region_priority:
+            held=[v['pose'][:2] for v in self.exposures]
+            held.extend(self.plan_doc.goals['ABC'.index(s)].xy for s in self.queue[1:])
         return live.local.propose(dict(self.g,surface=self.points),self.frames,self.xy,
                                   self.uid,self.track,self.target,self.round+int(trial),self.t,
-                                  invalid=self.invalid if repair else (),sector=select)
+                                  invalid=self.invalid if repair else (),sector=select,
+                                  regional=self.region_priority,held=held)
 
     def proposal(self,repair):
         if not repair and self.cached is not None and self.cached[:2]==(self.track,self.t):

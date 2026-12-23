@@ -52,7 +52,7 @@ def frame_stats(lab,objects):
     return rec
 
 
-def run(source,rebuild,out,t):
+def run(source,rebuild,out,t,compare=False):
     out.mkdir(exist_ok=False)
     events=source/'active/events.jsonl'
     doc=load(rebuild/'rebuild.json')
@@ -88,6 +88,23 @@ def run(source,rebuild,out,t):
     start=np.array(obs['xy'])
     _,_,info=loc.propose(g,frames,start,'audit','audit','audit',tr['rid'],t)
     check(info==prop['report'],str(info))
+    if compare:
+        import ch4_axis90
+        from ch4_sector_live import floor_route
+        from dataclasses import asdict
+        from time import perf_counter
+        then=perf_counter()
+        plan,free,new=loc.propose(g,frames,start,'audit','audit','audit',tr['rid'],t,
+                                  sector=ch4_axis90.select_window,regional=True)
+        elapsed=perf_counter()-then
+        order=None if plan is None else floor_route(free,start,plan)
+        result=dict(input_sha=digest(events),t=t,mask_delta=doc['mask_differences'],
+                    update_deltas=offsets,old=info,new=new,elapsed_s=elapsed,order=order,
+                    plan=None if plan is None else asdict(plan))
+        save(out/'comparison.json',result)
+        print(t,'eligible before/after',info['eligible'],new['eligible'],'order',order,
+              new.get('selected'),new.get('regions'),flush=True)
+        return
     keys,trail=loc._keys(frames,g['center'],g['height'])
     vol=loc._Volume(g,start)
     for i in keys:vol.integrate(*frames[i])
@@ -217,4 +234,4 @@ def run(source,rebuild,out,t):
 
 
 if __name__=='__main__':
-    run(*[Path(s).resolve() for s in sys.argv[1:4]],int(sys.argv[4]))
+    run(*[Path(s).resolve() for s in sys.argv[1:4]],int(sys.argv[4]),'--compare-regions' in sys.argv[5:])

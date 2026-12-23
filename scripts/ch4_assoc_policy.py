@@ -161,7 +161,7 @@ class Controller(framing.Controller):
         keys,trail=live.local._keys(self.frames,np.asarray(self.g['center']),self.g['height'])
         for i in keys:vol.integrate(*self.frames[i])
         proof={}
-        grid,approved=vol.navigation(self.xy,trail,proof)
+        grid,approved=self.stand_grid(vol,trail,proof)
         self.free=self.free & grid
         clearance=float(np.min(np.linalg.norm(approved-self.xy,axis=1))) if len(approved) else 1.e6
         delta=live.route.turn(live.heading(*(self.g['center']-self.xy))-self.yaw)

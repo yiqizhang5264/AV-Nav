@@ -47,7 +47,9 @@ def main():
     parser.add_argument('root', type=Path)
     parser.add_argument('--spec', type=Path, required=True)
     parser.add_argument('--gpu', type=int, required=True)
+    parser.add_argument('--region-priority', action='store_true')
     args = parser.parse_args()
+    hook='ch4_occlusion:install_regions' if args.region_priority else HOOK
     root, spec = args.root.resolve(), args.spec.resolve(strict=True)
     data = batch.read(spec)
     uid = f"{data['scene']}:{data['row_index']}"
@@ -61,7 +63,7 @@ def main():
     batch.require(not any(root.iterdir()), 'trial directory must be empty')
     batch.write(root / 'trial.json', dict(uid=uid, started=time.time(), pid=os.getpid(),
                 cmd=[sys.executable, '-Bu', *sys.argv], commit=commit, spec=str(spec),
-                spec_sha256=digest, hook=HOOK, hook_sha256=hook_sha, env=batch.ENV,
+                spec_sha256=digest, hook=hook, hook_sha256=hook_sha, env=batch.ENV,
                 gpu=args.gpu, episode_sha256=data['canonical_episode_sha256'],
                 shard_sha256=data['shard_sha256']))
     slot = batch.Slot(root, args.gpu)
@@ -73,7 +75,7 @@ def main():
         check_resources(root, args.gpu, warm=True)
         cmd = [batch.PY, '-Bu', 'scripts/ch4_single_env.py', str(run), '--spec', str(spec),
                '--services', str(slot.chat), '--vision-services', str(slot.vision),
-               '--gpu', str(args.gpu), '--voxel', '.15', '--hook', HOOK]
+               '--gpu', str(args.gpu), '--voxel', '.15', '--hook', hook]
         batch.write(root / 'launch.json', dict(t=time.time(), cmd=cmd, commit=commit))
         proc = batch.launch(cmd, slot.env, root / 'launch.log')
         batch.write(root / 'pid.json', dict(pid=proc.pid))
@@ -82,7 +84,7 @@ def main():
         receipt = batch.read(run / 'single_env.json')
         result = batch.read(run / 'executed.json')
         batch.require(result['uid'] == uid and receipt['spec_sha256'] == digest and
-                      receipt['hook_sha256'] == hook_sha and receipt['hook'] == HOOK and
+                      receipt['hook_sha256'] == hook_sha and receipt['hook'] == hook and
                       batch.head(batch.POLICY) == commit, 'trial identity changed')
         status.update(terminal=True, steps=result['steps'], metrics=result['metrics'],
                       executed_sha256=result['executed_sha256'])

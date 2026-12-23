@@ -125,6 +125,7 @@ def continue_track(ledger, candidate, xy, t):
 
 
 class Controller:
+    region_priority = False
     signal_type = LiveSignal
     # Legacy entry points retain one replacement after the initial attempt.
     max_station_replacements = 1
@@ -200,6 +201,9 @@ class Controller:
 
     def plan(self,repair=False):
         plan,free,report=self.proposal(repair)
+        if self.region_priority and plan is not None:
+            eligible={tuple(x) for x in report.pop('landing_cells')}
+            report['connected_count']=len(eligible)
         self.log('proposal',track=self.track,rid=self.round,repair=repair,plan=plan,
                  geometry=compact(self.g),report=report)
         if plan is None:return False
@@ -220,6 +224,10 @@ class Controller:
             if order is None:return False
             self.queue=list(order)
         self.free=free
+        if self.region_priority:
+            if not repair:self.landing_cells={}
+            for name in self.queue[:1] if repair else self.queue:
+                self.landing_cells[name]=eligible
         self.phase='trip'
         self.waypoints=[]
         self.visited={}
@@ -245,6 +253,11 @@ class Controller:
 
     def endpoint_cost(self,goal,face):
         return None
+
+    def stand_grid(self,vol,trail,proof):
+        if self.region_priority:
+            return vol.navigation(self.xy,trail,proof,regional=True)
+        return vol.navigation(self.xy,trail,proof)
 
     def travel_risk(self):
         return None
@@ -295,6 +308,10 @@ class Controller:
         goal=self.plan_doc.goals['ABC'.index(slot)].xy
         def acceptable(x):
             if any(math.dist(x,v['pose'][:2])<.25-1e-10 for v in self.exposures):return False
+            if self.region_priority:
+                # A tolerance disk must not turn a rejected pose into a valid
+                # substitute. Apply identically in arrived() and lattice().
+                if route.cell(x) not in self.landing_cells[slot]:return False
             aim=local.aim(self.g,x)
             return aim is not None and not any(math.dist(x,p)<.05 and abs(route.turn(aim['yaw']-y))<1
                                                and abs(aim['pitch']-tilt)<1 for p,y,tilt in self.failed_poses)
@@ -314,7 +331,7 @@ class Controller:
         keys,trail=local._keys(self.frames,np.asarray(self.g['center']),self.g['height'])
         for i in keys:vol.integrate(*self.frames[i])
         proof={}
-        self.free,approved=vol.navigation(self.xy,trail,proof)
+        self.free,approved=self.stand_grid(vol,trail,proof)
         passed=bool(len(approved) and np.min(np.linalg.norm(approved-self.xy,axis=1))<=.036)
         self.log('arrival',actual=self.xy,goal=goal,passed=passed,proof=proof)
         if not passed:return self.failure('actual_stand')

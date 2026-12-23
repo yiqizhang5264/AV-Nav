@@ -1,0 +1,67 @@
+import json
+import sys
+import unittest
+from pathlib import Path
+import numpy as np
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from test_ch4_local_sector import room,geometry
+import ch4_local_sector as local
+import ch4_region_cost as region
+import ch4_sector_review as review
+import ch4_view_route as route
+import ch4_occlusion as oc
+
+
+class RegionPreference(unittest.TestCase):
+    def test_soft_not_exclusive(self):
+        a,b=(0.,0.),(1.,0.)
+        opts={a:dict(preferred=True,travel_m=1.,clear_band_fraction=1.),
+              b:dict(preferred=False,travel_m=1.,clear_band_fraction=1.)}
+        def pick():
+            choices=[review.Station(p,0.,1.,.1,True) for p in (b,a)]
+            return review.make_plan('u','t','chair',1,1,[(0.,0.)],lambda t:1.,choices,
+                                    station_rank=region.station_rank(opts)).goals[0].xy
+        self.assertEqual(pick(),a)
+        opts[b]['travel_m']=0.
+        self.assertEqual(pick(),b)
+        opts[b]['clear_band_fraction']=.2
+        self.assertEqual(pick(),a)
+
+    def test_connectivity(self):
+        grid=np.zeros(local.FULL,bool)
+        grid[10,10]=grid[11,11]=True
+        self.assertFalse(region.path_lengths(grid,(10,10),[(11,11)]))
+        grid[10,11]=True
+        self.assertEqual(region.path_lengths(grid,(10,10),[(11,11)])[(11,11)],.1)
+
+    def test_two_regions_same_road_and_exact_start(self):
+        from unittest.mock import patch
+        g=geometry()
+        start=np.array([.013,-.004])
+        v=local._Volume(g,start)
+        v.clear[:]=True
+        v.floor[:]=True
+        cut=np.zeros_like(v.floor)
+        cut[v.n-20,:]=True
+        with patch.object(local,'_doors',return_value=cut):
+            free,old=v.navigation(start,start[None],{})
+            again,new=v.navigation(start,start[None],{},regional=True)
+        self.assertTrue(np.array_equal(free,again))
+        self.assertLess(len(old),len(new))
+        self.assertTrue((new==start).all(1).any())
+        self.assertFalse((old[:,0]<1.).any())
+        self.assertGreater(v.preferred,0)
+        self.assertFalse(oc.Controller.region_priority)
+        self.assertTrue(oc.RegionalController.region_priority)
+
+    def test_integrated_and_unknown(self):
+        g=geometry()
+        plan,grid,info=local.propose(g,room(g),[0.,0.],'x','t','chair',1,1,regional=True)
+        self.assertIsNotNone(plan,info)
+        self.assertTrue(json.dumps(info,allow_nan=False))
+        for goal in plan.goals:
+            self.assertIn(list(route.cell(goal.xy)),info['landing_cells'])
+        empty=(np.array([0.,0.,.88]),np.eye(3),np.zeros((480,640)))
+        p,_,_=local.propose(g,[empty],[0.,0.],'x','t','chair',1,1,regional=True)
+        self.assertIsNone(p)
