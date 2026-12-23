@@ -99,6 +99,13 @@ def main():
  for t,k in enumerate(actions):
   entry,im,z,l,o=frame(t)
   n=np.bincount(l.ravel());det=obs[t]['boxes'];rows=[]
+  entry['boxes']=[]
+  for xyxy,score in det:
+   x0,y0,x1,y1=map(int,np.rint(xyxy))
+   ids,counts=np.unique(l[y0:y1,x0:x1],return_counts=True)
+   labels={str(i):dict(label=table.get(int(i),table.get(str(i),{})).get('category','unknown'),
+                       pixels=int(npx)) for i,npx in zip(ids,counts)}
+   entry['boxes'].append(dict(rect=[x0,y0,x1,y1],score=score,labels=labels))
   for sid in targets:
    if sid>=len(n) or n[sid]<1:continue
    y,x=np.where(l==sid);box=[int(x.min()),int(y.min()),int(x.max()+1),int(y.max()+1)]
