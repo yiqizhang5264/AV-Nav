@@ -251,7 +251,7 @@ class Batch:
                 with self.lock:
                     if not self.todo:break
                 try:
-                    free=services.free(gpu)
+                    free=services.free(slot.gpu)
                     if not self.resources(slot,free):
                         with self.lock:self.event(gpu,'waiting_resources',free_mib=free)
                         if slot.procs and time.time()-slot.start>LEASE-3*3600:slot.stop()
@@ -259,8 +259,7 @@ class Batch:
                         continue
                     if not slot.procs:
                         with self.lock:self.event(gpu,'starting_services',free_mib=free)
-                    slot.ready()
-                    if not self.after_ready(slot):
+                    if not self.admit(slot):
                         slot.stop()
                         time.sleep(60)
                         continue
@@ -312,6 +311,10 @@ class Batch:
 
     def after_ready(self,slot):
         return True
+
+    def admit(self,slot):
+        slot.ready()
+        return self.after_ready(slot)
 
     def run(self):
         with ThreadPoolExecutor(max_workers=len(self.gpus)) as pool:
