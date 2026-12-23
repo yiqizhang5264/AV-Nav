@@ -86,7 +86,9 @@ def run(source,rebuild,out,t,compare=False):
     g=dict(geometry(prop['geometry']),surface=c.points,focal=cameras[t].f)
     frames=[cam.frame for cam in cameras]
     start=np.array(obs['xy'])
-    _,_,info=loc.propose(g,frames,start,'audit','audit','audit',tr['rid'],t)
+    args=(g,frames,start,load(source/'executed.json')['uid'],tr['track'],
+          load(source/'identity.json')['category'],tr['rid'],t)
+    _,_,info=loc.propose(*args)
     check(info==prop['report'],str(info))
     if compare:
         import ch4_axis90
@@ -94,8 +96,7 @@ def run(source,rebuild,out,t,compare=False):
         from dataclasses import asdict
         from time import perf_counter
         then=perf_counter()
-        plan,free,new=loc.propose(g,frames,start,'audit','audit','audit',tr['rid'],t,
-                                  sector=ch4_axis90.select_window,regional=True)
+        plan,free,new=loc.propose(*args,sector=ch4_axis90.select_window,regional=True)
         elapsed=perf_counter()-then
         order=None if plan is None else floor_route(free,start,plan)
         result=dict(input_sha=digest(events),t=t,mask_delta=doc['mask_differences'],
