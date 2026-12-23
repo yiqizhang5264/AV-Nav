@@ -92,7 +92,7 @@ def latest(dst):
     install(dst,use_latest=True)
 
 
-def install(dst,*,use_latest=False):
+def install(dst,*,use_latest=False,controller_type=None):
     from ch4_birth import install as birth
     from ch4_evidence import Controller
     from ch4_live_signal import _surface
@@ -117,7 +117,7 @@ def install(dst,*,use_latest=False):
         finally:
             client.detection_refinement = original
 
-    class Correct(Controller):
+    class Correct(controller_type or Controller):
         def decide(self):
             p = self.policy
             if getattr(self,'bank_floor',None) is not self.floor:

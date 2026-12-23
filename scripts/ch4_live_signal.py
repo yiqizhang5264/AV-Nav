@@ -194,6 +194,7 @@ def update(g,points,frame,rgb,boxes):
 class LiveSignal:
     """One instance per episode. Call on every normal observation, including empty box lists."""
     update=staticmethod(update)
+    interior_cue = None  # opt-in alternative source of geometric proposals
 
     def __init__(self,target,port,output):
         self.target=target
@@ -250,9 +251,12 @@ class LiveSignal:
             if row['sam'] and len(p)>=6:
                 self.bank.append((int(t),k,p))
             if not edges:
-                row['reason']='interior'
-                continue
-            cue=online(xyxy,mask,mask)
+                cue = self.interior_cue(row,mask,z) if self.interior_cue else None
+                if cue is None:
+                    row['reason']='interior'
+                    continue
+            else:
+                cue=online(xyxy,mask,mask)
             row.update(cue=cue,valid_depth=int(mask.sum()))
             if not cue['backed']:
                 row['reason']='unsupported_boundary'
@@ -268,7 +272,7 @@ class LiveSignal:
             choices.append((k,row,mask,p,center))
         if not choices:
             return None,None,report
-        for idx,row,mask,p,centroid in sorted(choices,key=lambda o:-o[1]['score']):
+        for idx,row,mask,p,centroid in sorted(choices,key=lambda o:('occlusion' in o[1]['cue'],-o[1]['score'])):
             m=measure(dict(target=self.target,box_xyxy=row['box'],score=row['score']),z,mask)
             if m['status']!='measured':
                 row['reason']=m['status']
@@ -283,6 +287,8 @@ class LiveSignal:
                 continue
             g=_geometry(m,prior,frame)
             g,hist=_history_span(g,frames)
+            if 'occlusion' in row['cue']:
+                g['occlusion']=row['cue']['occlusion']
             # Depth strips may refine geometry; only verified masks are instance points.
             full=_points(frame,mask)
             points=_bounded(g,full)

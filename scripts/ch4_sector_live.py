@@ -125,6 +125,7 @@ def continue_track(ledger, candidate, xy, t):
 
 
 class Controller:
+    signal_type = LiveSignal
     # Legacy entry points retain one replacement after the initial attempt.
     max_station_replacements = 1
 
@@ -488,7 +489,7 @@ class Controller:
             # Keep the map reference so an unrelated floor cannot reuse its object id.
             self.shelved=self.by_floor.setdefault(id(self.floor),(self.floor,{}))[1]
             self.negative=[]
-            self.signal=LiveSignal(self.target,self.port,self.dst)
+            self.signal=self.signal_type(self.target,self.port,self.dst)
         ext=np.asarray(cache['value_map_rgbd'][0][3])
         frame=(np.r_[self.xy,float(p._camera_height)+float(cache['robot_height'])-self.origin_z],
                ext[:3,:3].T.copy(),self.raw_depth)
