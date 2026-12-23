@@ -92,7 +92,8 @@ def run(source,rebuild,out,t,compare=False):
     check(info==prop['report'],str(info))
     if compare:
         import ch4_axis90
-        from ch4_sector_live import floor_route
+        from ch4_sector_live import floor_route,check_shot
+        from ch4_framing import clipped
         from dataclasses import asdict
         from time import perf_counter
         then=perf_counter()
@@ -114,7 +115,11 @@ def run(source,rebuild,out,t,compare=False):
                                              tolerance=.24999,max_nodes=18000,terminal=acceptable)
             first_route=dict(waypoints=pts,discrete_cost=cost,nodes=nodes,
                              note='First route on the logged grid only. No PointNav or action execution.')
-        result=dict(input_sha=digest(events),t=t,mask_delta=doc['mask_differences'],
+        live_proj=loc.tg.frame(g,start,obs['yaw'],obs['pitch'])
+        reached=dict(estimated_view=loc.aim(g,start),actual_projection=live_proj,
+                     clipped=clipped(cameras[t].boxes,live_proj),
+                     measured=check_shot(frames[-1],c.points,cameras[t].f))
+        result=dict(input_sha=digest(events),t=t,mask_delta=doc['mask_differences'],actual=reached,
                     update_deltas=offsets,old=info,new=new,elapsed_s=elapsed,order=order,
                     first_route=first_route,plan=None if plan is None else asdict(plan))
         save(out/'comparison.json',result)
