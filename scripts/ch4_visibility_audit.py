@@ -101,14 +101,20 @@ def run(source,rebuild,out,t):
     samples=np.vstack(support)
     reasons,vis=capture(vol.visibility,g,xy,yaw,pitch,support)
     # Only remove the same-region gate for a screen-count diagnostic.
-    def stats(cells):
+    alternatives=[]
+    def stats(cells,keep=False):
         z=vol.origin[:2]+cells*loc.G
         dist=np.linalg.norm(z-g['center'],axis=1)
         z=z[(dist>.5)&(dist<=loc.LIMIT)]
         fit,ya,pi,_=loc._framing(g,z)
         a=vol.visibility(g,z[fit],ya[fit],pi[fit],support)
+        if keep:
+            for pos,y,p in zip(z[fit][a==0],ya[fit][a==0],pi[fit][a==0]):
+                tile=tuple(np.rint((pos-vol.origin[:2])/loc.G).astype(int))
+                alternatives.append(dict(id=len(alternatives)+1,xy=pos,yaw=y,pitch=p,
+                    robot_dist_m=np.linalg.norm(pos-start),region=region['split'][tile]))
         return dict(in_range=len(z),framed=int(fit.sum()),reasons=summary(a),eligible=int((a==0).sum()))
-    all_regions=stats(np.argwhere(region['ok']))
+    all_regions=stats(np.argwhere(region['ok']),True)
     here=region['here']
     here_id=region['split'][tuple(here)]
     same_as_robot=stats(np.argwhere(region['ok']&(region['split']==here_id))) if here_id else None
@@ -129,11 +135,13 @@ def run(source,rebuild,out,t):
     b,u,_=trace(vol,cam,samples,g)
     here_fit,here_y,here_p,_=loc._framing(g,start[None])
     here_codes,here_vis=capture(vol.visibility,g,start[None],here_y,here_p,support)
+    actual_codes,actual_vis=capture(vol.visibility,g,start[None],np.array([obs['yaw']]),np.array([obs['pitch']]),support)
     data=dict(source=str(source),source_sha=digest(events),policy=doc['source_commit'],script=digest(__file__),
               t=t,updates=updates,verified_sensor_steps=doc['verified_sensor_steps'],
               mask_delta=doc['mask_differences'],update_deltas=offsets,proposal_equal=True,
               proposal=info,g=prop['geometry'],points=len(c.points),filtered=len(dense),samples=samples,
-              views=views,span_m=float(np.linalg.norm(xy[:,None]-xy[None,:],axis=2).max()),
+              views=views,alternatives=alternatives,actual_codes=actual_codes,actual_side_hit=actual_vis['side_hit'],
+              span_m=float(np.linalg.norm(xy[:,None]-xy[None,:],axis=2).max()),
               selected_region=region.get('rid'),robot_region=here_id,
               robot_obs=obs,robot_fit=here_fit,robot_proposed_yaw=here_y,robot_proposed_pitch=here_p,
               robot_visibility=here_codes,robot_hit=b,robot_unknown=u,robot_side_hit=here_vis['side_hit'],
@@ -173,7 +181,7 @@ def run(source,rebuild,out,t):
             return rp.table.get(int(sid),rp.table.get(str(sid),{})).get('category','unknown')
         data['hit_sources']=[dict(cell=list(idx),xyz=vol.origin+np.array(idx)*loc.G,
                                  sources={str(s):[name(s),n] for s,n in counter.items()}) for idx,counter in hist.items()]
-        for row in views:
+        for row in views+alternatives:
             pos=world(row['xy'])
             pos[1]=rec['xyz'][1]
             st=rp.agent.get_state()
@@ -186,6 +194,9 @@ def run(source,rebuild,out,t):
             entry,im,z,lab,_=rp.frame(None,False)
             row.update(world=entry,navigable=bool(rp.eng.pathfinder.is_navigable(pos)),
                        visible_goals=frame_stats(lab,rp.targets))
+            if 'region' in row:
+                Image.fromarray(im).save(out/('alt_%d.png'%row['id']))
+                continue
             Image.fromarray(im).save(out/('virtual_%d.png'%row['id']))
             # Project all sampled support points using the actual simulated sensor transform.
             q=quaternion.as_rotation_matrix(np.quaternion(*entry['q']))
