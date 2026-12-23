@@ -1,6 +1,6 @@
 """Hand over the single 1908 queue to a scheduler with a second logical lane on GPU 3.
 
-Only the dispatcher is frozen. Child processes, Habitat, and private services
+Only the dispatcher and its dedicated tmux monitor are frozen. Episode processes, Habitat, and private services
 continue in their original worktrees. No task is dispatched until the exact
 partition and the identities of all running wrappers have been validated.
 """
@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import signal
+import subprocess
 import sys
 import threading
 import time
@@ -48,6 +49,56 @@ def supervisor(q, args, frozen):
 def children(pid):
     return {int(item) for f in (procdir(pid)/"task").glob("*/children")
             for item in f.read_text().split()}
+
+
+def dedicated_monitor(args, stopped):
+    # tmux automatically sends SIGCONT to a stopped pane leader. This is the
+    # dedicated, detached, log-to-file session created for the source batch only.
+    pid=args.monitor
+    st=process(pid)
+    require(st["ticks"]==args.monitor_ticks and st["parent"]==1 and
+            st["state"] in (("T",) if stopped else ("R","S")) and
+            (procdir(pid)/"exe").resolve()==Path("/usr/bin/tmux") and
+            process(args.pid)["parent"]==pid and children(pid)=={args.pid} and
+            all((procdir(args.pid)/"fd"/str(fd)).resolve()==Path(str(SOURCE)+".supervisor.log")
+                for fd in (1,2)),"not the sole log-to-file session")
+    if not stopped:
+        def tmux(*cmd):
+            return subprocess.check_output(["tmux","-L","ch4rem1908a",*cmd],text=True,timeout=5).strip()
+        require(tmux("list-panes","-a","-F","#{pid} #{session_name} #{pane_pid}")==
+                f"{pid} ch4rem1908a {args.pid}" and not tmux("list-clients","-F","#{client_pid}"),
+                "shared or attached tmux server")
+    return pid
+
+
+def stop_pid(pid):
+    os.kill(pid,signal.SIGSTOP)
+    for _ in range(100):
+        if process(pid)["state"]=="T":
+            return
+        time.sleep(.02)
+    raise TimeoutError("not stopped")
+
+
+def resume_monitor(args):
+    st=process(args.monitor)
+    require(st["ticks"]==args.monitor_ticks,"changed monitor")
+    if st["state"]=="T":
+        os.kill(args.monitor,signal.SIGCONT)
+
+
+def retire_dispatcher(args,q):
+    parent=supervisor(q,args,True)
+    dedicated_monitor(args,True)
+    require(all(process(i)["state"]=="Z" for i in children(parent)), "live old child")
+    os.kill(parent,signal.SIGTERM)
+    os.kill(parent,signal.SIGCONT)
+    for _ in range(150):
+        if process(parent)["state"]=="Z":
+            resume_monitor(args)
+            return parent
+        time.sleep(.1)
+    raise TimeoutError("old dispatcher has not exited")
 
 
 def partition(rows, events, results, status):
@@ -236,11 +287,7 @@ class Expanded(r.Remaining):
         with self.lock:
             self.departed.add(lane)
             if self.departed==set(self.held):
-                parent=supervisor(self.old,self.old_args,True)
-                require(all(process(i)["state"]=="Z" for i in children(parent)), "live old child")
-                # Only the stopped dispatcher remains; never signal a process group.
-                os.kill(parent,signal.SIGTERM)
-                os.kill(parent,signal.SIGCONT)
+                parent=retire_dispatcher(self.old_args,self.old)
                 write(self.root/"retired.json",dict(pid=parent,t=time.time(),lanes=sorted(self.departed)))
 
     def inherit(self,lane,info):
@@ -300,23 +347,23 @@ def prepare(args):
     out=args.out
     require(not out.exists() and out.parent==r.RUNS,"use a fresh sibling")
     snap=snapshot(args,q,rows,prior,lookup,False)
+    monitor=dedicated_monitor(args,False)
     print("handoff ready",len(snap[0]),"pending",len(snap[3]),"verified",
           {k:(v["child"],v["event"]["uid"]) for k,v in snap[1].items()},flush=True)
     if args.check:
         return
-    # Freeze only the exact dispatcher, never its group or any inference process.
+    # No signal is sent to a process group, worker, or inference service.
     pid=supervisor(q,args,False)
-    os.kill(pid,signal.SIGSTOP)
     try:
-        for _ in range(100):
-            if process(pid)["state"]=="T":
-                break
-            time.sleep(.02)
+        stop_pid(monitor)
+        dedicated_monitor(args,True)
+        stop_pid(pid)
         snap=snapshot(args,q,rows,prior,lookup,True)
         pending,held,attempts,complete=snap
         out.mkdir()
         previous=prior+complete
         write(out/"migration.json",dict(source=str(SOURCE),old_pid=pid,ticks=args.ticks,
+              monitor=monitor,monitor_ticks=args.monitor_ticks,
               held=held,attempts=attempts,receipts={f:sha(SOURCE/f) for f in
               ("events.jsonl","progress.json","results.jsonl","queue.json")},at=time.time()))
         write(out/"carryover.json",previous)
@@ -328,10 +375,14 @@ def prepare(args):
               launch_gap_s=GAP,requested="retain_all_add_second_worker_gpu3"))
         batch=Expanded(out,args,q,prior,lookup,snap)
         supervisor(q,args,True)
+        dedicated_monitor(args,True)
     except BaseException:
         # Until admission begins the old queue is the sole owner and can resume.
-        if process(pid)["ticks"]==args.ticks:
-            os.kill(pid,signal.SIGCONT)
+        try:
+            if process(pid)["ticks"]==args.ticks and process(pid)["state"]=="T":
+                os.kill(pid,signal.SIGCONT)
+        finally:
+            resume_monitor(args)
         raise
     # Never unfreeze the old queue after this boundary, even on an audit failure.
     batch.run()
@@ -343,5 +394,7 @@ if __name__=="__main__":
     parser.add_argument("out",type=lambda v:Path(v).resolve())
     parser.add_argument("--pid",type=int,required=True)
     parser.add_argument("--ticks",type=int,required=True)
+    parser.add_argument("--monitor",type=int,required=True)
+    parser.add_argument("--monitor-ticks",type=int,required=True)
     parser.add_argument("--check",action="store_true")
     prepare(parser.parse_args())

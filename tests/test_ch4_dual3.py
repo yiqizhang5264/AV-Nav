@@ -60,14 +60,29 @@ class Dual(unittest.TestCase):
         batch.held={0:{},1:{},3:{}}
         batch.old_args=batch.old=None
         batch.lock=threading.Lock()
-        with tempfile.TemporaryDirectory() as name, patch.object(d,'supervisor',return_value=222), \
-                patch.object(d,'children',return_value=set()),patch.object(d.signal,'SIGCONT',18,create=True), \
-                patch.object(d.os,'kill') as kill:
+        with tempfile.TemporaryDirectory() as name, patch.object(d,'retire_dispatcher',return_value=222) as retire:
             batch.root=Path(name)
             item=dict(launch=dict(chat=name,vision=name),services={})
             batch.release(0,item)
             batch.release(1,item)
-            kill.assert_not_called()
+            retire.assert_not_called()
             batch.release(3,item)
+            retire.assert_called_once()
+
+    def test_retire_refuses_active_child(self):
+        with patch.object(d,'supervisor',return_value=222), patch.object(d,'dedicated_monitor'), \
+                patch.object(d,'children',return_value={223}),patch.object(d,'process',return_value={'state':'S'}), \
+                patch.object(d.os,'kill') as kill:
+            with self.assertRaises(ValueError):
+                d.retire_dispatcher(None,None)
+            kill.assert_not_called()
+
+    def test_resume_after_kernel_exit(self):
+        with patch.object(d,'supervisor',return_value=222),patch.object(d,'dedicated_monitor'), \
+                patch.object(d,'children',return_value={223}),patch.object(d,'process',return_value={'state':'Z'}), \
+                patch.object(d.signal,'SIGCONT',18,create=True),patch.object(d,'resume_monitor') as resume, \
+                patch.object(d.os,'kill') as kill:
+            d.retire_dispatcher(None,None)
             self.assertEqual(kill.call_count,2)
             self.assertTrue(all(c.args[0]==222 for c in kill.call_args_list))
+            resume.assert_called_once()
