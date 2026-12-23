@@ -6,6 +6,18 @@ import ch4_view_route as route
 STEP=.25
 
 
+def measured_view(g,frame,points,f,yaw,pitch,boxes):
+    """Test the exact view at the current step. No old photos or detector votes."""
+    from ch4_sector_live import check_shot
+    from ch4_trip_geometry import frame as project
+    from ch4_framing import clipped
+    shot=project(g,frame[0][:2],yaw,pitch)
+    check=check_shot(frame,points,f)
+    cut=clipped(boxes,shot)
+    return dict(shot=shot,check=check,clipped=cut,
+                usable=bool(shot and check['valid'] and not cut))
+
+
 def path_lengths(grid, start, cells):
     """One Dijkstra search with the same diagonal restrictions as route.search."""
     pending=set(cells)

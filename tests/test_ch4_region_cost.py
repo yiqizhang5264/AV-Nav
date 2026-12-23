@@ -84,3 +84,21 @@ class RegionPreference(unittest.TestCase):
         empty=(np.array([0.,0.,.88]),np.eye(3),np.zeros((480,640)))
         p,_,_=local.propose(g,[empty],[0.,0.],'x','t','chair',1,1,regional=True)
         self.assertIsNone(p)
+
+    def test_measured_view_needs_both_live_check_and_map(self):
+        g=geometry()
+        pos=np.array([0.,0.,.88])
+        axes=np.array([[0.,0.,1.],[-1.,0.,0.],[0.,-1.,0.]])
+        depth=np.full((480,640),1.75)
+        def current():
+            return region.measured_view(g,(pos,axes,depth),g['surface'],g['focal'],0.,0.,[])
+        measurement=current()
+        self.assertTrue(measurement['usable'])
+        depth[:,:32]=0.
+        self.assertFalse(current()['usable'])
+        dead=(pos,axes,np.zeros_like(depth))
+        p,_,info=local.propose(g,[dead],pos[:2],'x','t','chair',1,1,regional=True,measured=measurement)
+        self.assertIsNone(p)
+        self.assertNotIn('measured_candidate',info)
+        self.assertFalse(oc.RegionalController.consider_measured)
+        self.assertTrue(oc.MeasuredController.consider_measured)

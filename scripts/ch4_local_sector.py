@@ -335,7 +335,7 @@ def _radius(g,theta):
 
 
 def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=None,
-            regional=False,held=()):
+            regional=False,held=(),measured=None):
     """Return a candidate plan, connected 5 cm route mask and JSON-compatible diagnostics."""
     info=dict(cell_m=G,voxel_m=G,radius_m=RADIUS,frames=len(frames),
               room_source='multi-height wall ends, provisional portal cuts',
@@ -384,6 +384,21 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=N
     if regional:
         here=np.flatnonzero(np.linalg.norm(xy-start,axis=1)<1e-7)
         info['current_check']=int(reasons[here[0]]) if len(here) else None
+        if measured is not None:
+            info['current_observation']=measured
+            if len(here) and measured['usable']:
+                shot=measured['shot']
+                reason=vol.visibility(g,xy[here],np.array([shot['yaw']]),
+                                      np.array([shot['pitch']]),support)[0]
+                info['measured_ray_check']=int(reason)
+                # Same physical position with a directly verified view. It
+                # may compete, but may not bypass any original hard checks.
+                if reason==0:
+                    valid[here]=True
+                    edge[here]=shot['edge']
+                    strength[here]=min(measured['check']['bands'])
+                    info['measured_candidate']=shot
+        info['eligible_with_current']=int(valid.sum())
         labels=vol.regions[tuple(np.rint((xy-vol.origin[:2])/G).astype(int).T)]
         info['regions']={str(int(j)):[int((labels==j).sum()),int(((labels==j)&valid).sum())]
                          for j in np.unique(labels)}
@@ -422,5 +437,8 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=N
         info['selected']={slot:dict(options_by_xy[q.xy],loss=rank(q,a,radii[a]))
                           for slot,q,a in zip('ABC',plan.goals,refs)}
     info['shots']={k:aim(g,v.xy,float(g.get('yaw_offset',0)))for k,v in zip('ABC',plan.goals)}
+    if info.get('measured_candidate'):
+        for k,v in zip('ABC',plan.goals):
+            if math.dist(v.xy,start)<1e-6:info['shots'][k]=info['measured_candidate']
     info['reason']='candidate_plan'
     return plan,grid,info

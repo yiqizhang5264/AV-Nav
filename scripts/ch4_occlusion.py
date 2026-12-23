@@ -239,3 +239,11 @@ class RegionalController(Controller):
 
 def install_regions(dst):
     reconcile.install(dst,use_latest=True,controller_type=RegionalController)
+
+
+class MeasuredController(RegionalController):
+    consider_measured=True
+
+
+def install_measured(dst):
+    reconcile.install(dst,use_latest=True,controller_type=MeasuredController)

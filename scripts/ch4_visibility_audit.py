@@ -97,7 +97,11 @@ def run(source,rebuild,out,t,compare=False):
         from dataclasses import asdict
         from time import perf_counter
         then=perf_counter()
-        plan,free,new=loc.propose(*args,sector=ch4_axis90.select_window,regional=True)
+        from ch4_region_cost import measured_view
+        measured=None
+        if '--measured-pose' in sys.argv and tr['t']<t:
+            measured=measured_view(g,frames[-1],c.points,cameras[t].f,obs['yaw'],obs['pitch'],cameras[t].boxes)
+        plan,free,new=loc.propose(*args,sector=ch4_axis90.select_window,regional=True,measured=measured)
         elapsed=perf_counter()-then
         order=None if plan is None else floor_route(free,start,plan)
         first_route=None

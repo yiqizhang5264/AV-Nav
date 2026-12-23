@@ -126,6 +126,7 @@ def continue_track(ledger, candidate, xy, t):
 
 class Controller:
     region_priority = False
+    consider_measured = False
     signal_type = LiveSignal
     # Legacy entry points retain one replacement after the initial attempt.
     max_station_replacements = 1
@@ -204,6 +205,7 @@ class Controller:
         if self.region_priority and plan is not None:
             eligible={tuple(x) for x in report.pop('landing_cells')}
             report['connected_count']=len(eligible)
+            self.measured_candidate=(self.t,report.get('measured_candidate'))
         self.log('proposal',track=self.track,rid=self.round,repair=repair,plan=plan,
                  geometry=compact(self.g),report=report)
         if plan is None:return False
@@ -331,6 +333,11 @@ class Controller:
             if action is None:return self.failure('route_or_safety')
             return action
         shot=local.aim(self.g,self.xy)
+        if self.consider_measured:
+            at,measured=self.measured_candidate
+            if at==self.t and measured and math.dist(self.xy,goal)<1e-6:
+                shot=measured
+                self.log('current_view_selected',station=slot,shot=shot)
         orient=yaw_action(self.yaw,shot['yaw'])
         if orient:return orient
         if abs(self.pitch-shot['pitch'])>1:return 4 if self.pitch<shot['pitch'] else 5

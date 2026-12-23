@@ -47,9 +47,12 @@ def main():
     parser.add_argument('root', type=Path)
     parser.add_argument('--spec', type=Path, required=True)
     parser.add_argument('--gpu', type=int, required=True)
-    parser.add_argument('--region-priority', action='store_true')
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--region-priority', action='store_true')
+    mode.add_argument('--measured-pose', action='store_true')
     args = parser.parse_args()
     hook='ch4_occlusion:install_regions' if args.region_priority else HOOK
+    if args.measured_pose:hook='ch4_occlusion:install_measured'
     root, spec = args.root.resolve(), args.spec.resolve(strict=True)
     data = batch.read(spec)
     uid = f"{data['scene']}:{data['row_index']}"
