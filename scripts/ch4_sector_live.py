@@ -225,9 +225,14 @@ class Controller:
             self.queue=list(order)
         self.free=free
         if self.region_priority:
-            if not repair:self.landing_cells={}
+            if not repair:
+                self.landing_cells={}
+                self.landing_windows={}
+            window=report.get('sector90',{})
+            center=None if window.get('mode','narrow')=='narrow' else window['center']
             for name in self.queue[:1] if repair else self.queue:
                 self.landing_cells[name]=eligible
+                self.landing_windows[name]=(np.asarray(self.g['center']).copy(),center)
         self.phase='trip'
         self.waypoints=[]
         self.visited={}
@@ -312,6 +317,9 @@ class Controller:
                 # A tolerance disk must not turn a rejected pose into a valid
                 # substitute. Apply identically in arrived() and lattice().
                 if route.cell(x) not in self.landing_cells[slot]:return False
+                origin,center=self.landing_windows[slot]
+                if center is not None and abs(route.turn(heading(*(x-origin))-center))>45.+1e-8:
+                    return False
             aim=local.aim(self.g,x)
             return aim is not None and not any(math.dist(x,p)<.05 and abs(route.turn(aim['yaw']-y))<1
                                                and abs(aim['pitch']-tilt)<1 for p,y,tilt in self.failed_poses)

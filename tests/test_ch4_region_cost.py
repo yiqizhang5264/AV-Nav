@@ -35,6 +35,25 @@ class RegionPreference(unittest.TestCase):
         grid[10,11]=True
         self.assertEqual(region.path_lengths(grid,(10,10),[(11,11)])[(11,11)],.1)
 
+    def test_merge_cannot_choose_a_representative_inside_other_station(self):
+        points=[review.Station((.2*i,0.),angle,1.,.1,True)
+                for i,angle in enumerate((-30.,0.,30.))]
+        plan=review.make_plan('u','t','chair',1,1,[(-30.,30.)],lambda t:1.,points,
+                              station_rank=lambda q,a,r:abs(q.theta))
+        self.assertEqual(plan.representatives,('A','C'))
+
+    def test_landing_cells_inside_selected_window_only(self):
+        g=geometry()
+        def window(g,arcs,angles,xy,start):
+            a=float(angles[0])
+            return [(a,a)],(a,a,a),{}
+        p,_,info=local.propose(g,room(g),[0.,0.],'x','t','chair',1,1,
+                               regional=True,sector=window)
+        self.assertIsNotNone(p)
+        self.assertLess(len(info['landing_cells']),info['eligible'])
+        for goal in p.goals:
+            self.assertIn(list(route.cell(goal.xy)),info['landing_cells'])
+
     def test_two_regions_same_road_and_exact_start(self):
         from unittest.mock import patch
         g=geometry()

@@ -99,9 +99,24 @@ def run(source,rebuild,out,t,compare=False):
         plan,free,new=loc.propose(*args,sector=ch4_axis90.select_window,regional=True)
         elapsed=perf_counter()-then
         order=None if plan is None else floor_route(free,start,plan)
+        first_route=None
+        if order:
+            cells=set(map(tuple,new['landing_cells']))
+            shot=new['shots'][order[0]]
+            slot=plan.goals['ABC'.index(order[0])]
+            def acceptable(x):
+                if loc.route.cell(x) not in cells or loc.aim(g,x) is None:return False
+                window=new['sector90']
+                if window['mode']=='narrow':return True
+                theta=np.degrees(np.arctan2(*(x-g['center'])[::-1]))
+                return abs(loc.route.turn(theta-window['center']))<=45.+1e-8
+            pts,cost,nodes=loc.route.lattice(free,start,obs['yaw'],slot.xy,shot['yaw'],
+                                             tolerance=.24999,max_nodes=18000,terminal=acceptable)
+            first_route=dict(waypoints=pts,discrete_cost=cost,nodes=nodes,
+                             note='First route on the logged grid only. No PointNav or action execution.')
         result=dict(input_sha=digest(events),t=t,mask_delta=doc['mask_differences'],
                     update_deltas=offsets,old=info,new=new,elapsed_s=elapsed,order=order,
-                    plan=None if plan is None else asdict(plan))
+                    first_route=first_route,plan=None if plan is None else asdict(plan))
         save(out/'comparison.json',result)
         print(t,'eligible before/after',info['eligible'],new['eligible'],'order',order,
               new.get('selected'),new.get('regions'),flush=True)

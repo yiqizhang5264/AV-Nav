@@ -4,7 +4,7 @@ The geometry provider must validate floor and room membership, support, visibili
 path and the real arrival pose. Do not use old partial triplets as shorter plans.
 """
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, product
 import base64
 import io
 import json
@@ -94,14 +94,18 @@ def make_plan(uid,track_id,target,round_id,t0,arcs,range_at,candidates,*,ideal_r
     for parts in PARTS:
         if any(dist(a,b)>=.25-1e-10 for group in parts for a,b in combinations(group,2)):
             continue
+        if station_rank is not None:
+            # The cheapest member of AB may be closer than a step to C.
+            # Enumerate the at most three choices instead of chaining merges.
+            for reps in product(*parts):
+                separation=min((dist(a,b) for a,b in combinations(reps,2)),default=1.)
+                if separation<.25-1e-10:continue
+                cost=sum(station_rank(selected[s],refs['ABC'.index(k)],range_at(refs['ABC'.index(k)]))
+                         for s,group in zip(reps,parts) for k in group)
+                choices.append((len(parts),cost,-sum(selected[k].margin for k in reps),parts,reps))
+            continue
         reps = tuple(max(group,key=lambda s:(selected[s].margin,-sum(dist(s,t) for t in group),-ord(s)))
                      for group in parts)
-        if station_rank is not None:
-            def merged_cost(s,group):
-                q=selected[s]
-                return sum(station_rank(q,refs['ABC'.index(k)],range_at(refs['ABC'.index(k)]))
-                           for k in group),-q.margin,s
-            reps=tuple(min(group,key=lambda s:merged_cost(s,group)) for group in parts)
         separation = min((dist(a,b) for a,b in combinations(reps,2)),default=0)
         choices.append((len(parts),-separation,-sum(selected[k].margin for k in reps),parts,reps))
     _,_,_,groups,reps = min(choices)

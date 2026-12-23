@@ -397,7 +397,6 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=N
         reachable=np.array([tuple(p) in options_by_xy for p in xy])
         xy,edge=xy[reachable],edge[reachable]
         if not len(xy):return fail('no_connected_landing')
-        info['landing_cells']=[list(map(int,route.cell(p))) for p in xy]
         rank=station_rank(options_by_xy)
     angles,arcs=_arcs(xy,g)
     info['arcs']=arcs
@@ -407,6 +406,9 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=N
         arcs,refs,detail=sector(g,arcs,angles,xy,start)
         info['sector90']=detail
         if not arcs:return fail('no_sector_support')
+    if regional:
+        info['landing_cells']=[list(map(int,route.cell(p))) for p,a in zip(xy,angles)
+                               if any(lo<=a<=hi for lo,hi in arcs)]
     radii={a:_radius(g,a) for a in refs}
     if None in radii.values():
         return fail('ideal_range_undefined')
