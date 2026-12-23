@@ -88,7 +88,26 @@ def reveal(edge,frame,xy,f):
                     edge['sign']*lateral*f*(zf-zn)/(zf*np.maximum(.35,zn-forward)),0.)
 
 
-def staging(g, frames, origin, current, edge, points, report):
+def veto_stalls(grid, failures, current):
+    """Remove the untraversed part of a stalled step, never free a cell.
+
+    This is local to the transit. A refused route without evidence of a
+    short forward step rejects a waypoint, not a new obstacle.
+    """
+    for _,stall in failures:
+        if stall is None:
+            continue
+        pos,heading=stall
+        for d in np.arange(.10,.26,live.route.CELL):
+            i,j=live.route.cell(pos+d*live.tg.unit(heading))
+            if 1<=i<grid.shape[0]-1 and 1<=j<grid.shape[1]-1:
+                for a in range(i-1,i+2):
+                    for b in range(j-1,j+2):
+                        if (a,b)!=live.route.cell(current):
+                            grid[a,b]=False
+
+
+def staging(g, frames, origin, current, edge, points, report, failures=()):
     """Select a transit waypoint, never an observation certificate or a STOP."""
     route,local=live.route,live.local
     vol=local._Volume(g,current)
@@ -96,6 +115,7 @@ def staging(g, frames, origin, current, edge, points, report):
     for i in keys:
         vol.integrate(*frames[i])
     free,_=vol.navigation(current,trail,report)
+    veto_stalls(free,failures,current)
     cells=np.argwhere(free)
     xy=(cells-route.O)*route.CELL
     anchor=np.median(points,axis=0)
@@ -107,6 +127,8 @@ def staging(g, frames, origin, current, edge, points, report):
     # A transverse baseline is required. Getting closer alone cannot qualify.
     min_gain=max(2.,edge['width_px']*.1)
     use=(gain>min_gain)&(move>.25)&(r>=1.)&(r<r0+.25)&(slack>=.10)
+    for rejected,_ in failures:
+        use &= np.linalg.norm(xy-rejected,axis=1)>=.15-1e-10
     report.update(screened=int(use.sum()),threshold_px=min_gain)
     if not use.any():
         return free,None
@@ -146,6 +168,7 @@ class Controller(evidence.Controller):
         self.preparing = (self.t==self.begin and 'occlusion' in self.g)
         self.probe_goal=None
         if self.preparing:
+            self.probe_failures=[]
             self.edge=self.g['occlusion']
             self.ref_frame=self.frames[-1]
             self.seed_points=self.points.copy()
@@ -170,7 +193,7 @@ class Controller(evidence.Controller):
         if self.probe_goal is None:
             report={}
             self.free,self.probe_goal=staging(self.g,self.frames,self.ref_frame,self.xy,
-                                             self.edge,self.seed_points,report)
+                                             self.edge,self.seed_points,report,self.probe_failures)
             self.log('parallax_plan',goal=self.probe_goal,detail=report)
             if self.probe_goal is None:
                 self.preparing=False
@@ -183,8 +206,18 @@ class Controller(evidence.Controller):
         anchor=np.median(self.seed_points,axis=0)[:2]
         if not self.arrived(goal,acceptable):
             face=30*round(live.heading(*(anchor-goal))/30)
+            previous=self.last_forward
             action=self.motor(goal,face,acceptable)
             if action is not None:return action
+            if len(self.probe_failures)<self.max_station_replacements:
+                stalled=(previous is not None and previous[0]+1==self.t
+                         and math.dist(previous[1],self.xy)<.20)
+                veto=(self.xy.copy(),self.yaw) if stalled else None
+                self.probe_failures.append((goal.copy(),veto))
+                self.log('probe_replan',xy=self.xy,goal=goal,stall=veto,
+                         replacement=len(self.probe_failures),remaining=self.available-(self.t-self.begin))
+                self.probe_goal=None
+                return self.advance()
             self.log('probe_end',reason='route_or_safety')
         else:
             orient=live.yaw_action(self.yaw,live.heading(*(anchor-self.xy)))

@@ -55,3 +55,17 @@ class OcclusionTests(unittest.TestCase):
         surface=oc.signal._surface((np.zeros(3),np.eye(3),self.depth),box)
         np.testing.assert_array_equal(surface,self.mask)
         self.assertEqual(oc.boundary(surface,self.depth,400)['side'],'left')
+
+    def test_stalled_motion_is_local_and_never_opens_a_cell(self):
+        grid=np.ones((601,601),bool)
+        grid[0,:]=False
+        x=np.zeros(2)
+        goal=np.array([2.,1.])
+        old=grid.copy()
+        oc.veto_stalls(grid,[(goal,None)],x)
+        np.testing.assert_array_equal(old,grid)
+        oc.veto_stalls(grid,[(goal,(x,0.))],x)
+        self.assertFalse(np.any(grid & ~old))
+        self.assertFalse(oc.live.route.clear(grid,x,np.array([.25,0.])))
+        self.assertTrue(oc.live.route.clear(grid,x,np.array([0.,.25])))
+        self.assertTrue(grid[oc.live.route.cell(x)])
