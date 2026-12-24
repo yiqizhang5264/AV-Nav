@@ -29,7 +29,7 @@ HERE=Path(__file__).resolve().parent.parent
 A=BASE/'ch4_reconcile92_20261220a'
 B=BASE/'ch4_reconcile92_side005_20261220a'
 C=BASE/'ch4_reconcile92_side005_gpu13_20261221a'
-PEER=BASE/'ch4_hm3dv1_dual13_20261223a'
+PEER=BASE/'ch4_hm3dv1_lend3_20261224a'
 CANARY=BASE/'ch4_key_pitch_reset_a8b3820'
 MASTER=b.AV.parent/'BeliefMapNav-repro/beliefmapnav_failure_research/data/episode_master_index.csv'
 PINS={
@@ -39,7 +39,7 @@ PINS={
     B/'results.jsonl':'92d7d5f8ccc38820fbf661b23ba392aa24cb7ada3044314434fb1b06bf5bef94',
     C/'results.jsonl':'669449eac5b19faef0f3a6633b19b0de0f8abbf83ebcbdf6e3b00acd2689b27d',
 }
-LIMITS={1:18432,0:22528,3:24576,2:24576}
+LIMITS={3:18432,1:18432,0:22528,2:24576}
 
 
 def assert_policy():
@@ -214,6 +214,22 @@ def running(pid,path):
         return False
 
 
+def transfer_proof(peer,root):
+    token=peer/'released_gpu3.json'
+    if not token.exists():return None
+    data=read(token)
+    lane=data['lane']
+    require(lane in ('3b',3) and data['target']==str(root),'transfer identity')
+    receipt=peer/f'retained_verified_{lane}.json'
+    require(sha(receipt)==data['receipt'],'terminal digest')
+    old=read(receipt)
+    status=read(peer/'progress.json')['workers'][str(lane)]
+    require(old['gpu']==3 and old['uid']==data['uid']==status['uid'] and
+            status['stage']=='released_to_pitch' and
+            read(peer/f'retained_exit_{lane}.json')['status']==0,'GPU 3 not released')
+    return data
+
+
 def resources():
     ram=next(int(s.split()[1]) for s in Path('/proc/meminfo').read_text().splitlines()
              if s.startswith('MemAvailable:'))/2**20
@@ -228,10 +244,12 @@ def resources():
     for w in peer['workers'].values():
         if w.get('physical_gpu') in lanes and w['stage']=='running':
             lanes[w['physical_gpu']].append(round(now-w['t']))
-    return dict(t=now,ram_gib=ram,disk_gib=disk,load=load,gpus=usage,peer_worker_ages=lanes)
+    return dict(t=now,ram_gib=ram,disk_gib=disk,load=load,gpus=usage,peer_worker_ages=lanes,
+                transfer=transfer_proof(PEER,BASE/'ch4_pitch92_a8b3820_20261224a'))
 
 
 def eligible(g,r):
+    if g==3 and not r.get('transfer'):return False
     free,busy=r['gpus'].get(g,(0,100))
     ages=r['peer_worker_ages'][g]
     # Do not start on top of two existing workers, during peer startup, or
