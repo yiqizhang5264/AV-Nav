@@ -312,6 +312,12 @@ class Controller:
             if coll.any():return None
         self.log('control',suggestion=native,action=act,waypoint=pt)
         return act
+    def aim_at(self,xy):
+        return local.aim(self.g,xy)
+
+    def exposure_check(self):
+        return check_shot(self.frames[-1],self.points,self.f),tg.frame(self.g,self.xy,self.yaw,self.pitch)
+
     def advance(self):
         if self.phase in ('plan','repair'):
             if self.level():return self.level()
@@ -328,17 +334,17 @@ class Controller:
                 origin,center=self.landing_windows[slot]
                 if center is not None and abs(route.turn(heading(*(x-origin))-center))>45.+1e-8:
                     return False
-            aim=local.aim(self.g,x)
+            aim=self.aim_at(x)
             return aim is not None and not any(math.dist(x,p)<.05 and abs(route.turn(aim['yaw']-y))<1
                                                and abs(aim['pitch']-tilt)<1 for p,y,tilt in self.failed_poses)
         if not self.arrived(goal,acceptable):
             if self.level():return self.level()
-            aim=local.aim(self.g,np.asarray(goal))
+            aim=self.aim_at(np.asarray(goal))
             if not aim:return self.failure('geometry_changed')
             action=self.motor(goal,aim['yaw'],acceptable)
             if action is None:return self.failure('route_or_safety')
             return action
-        shot=local.aim(self.g,self.xy)
+        shot=self.aim_at(self.xy)
         if self.consider_measured:
             at,measured=self.measured_candidate
             if at==self.t and measured and math.dist(self.xy,goal)<1e-6:
@@ -356,8 +362,7 @@ class Controller:
         passed=bool(len(approved) and np.min(np.linalg.norm(approved-self.xy,axis=1))<=.036)
         self.log('arrival',actual=self.xy,goal=goal,passed=passed,proof=proof)
         if not passed:return self.failure('actual_stand')
-        check=check_shot(self.frames[-1],self.points,self.f)
-        proj=tg.frame(self.g,self.xy,self.yaw,self.pitch)
+        check,proj=self.exposure_check()
         check=self.check_framing(check,proj)
         name=f'{self.track}_r{self.round}_{slot}_{self.attempt}_t{self.t}'
         png=shot_data(self.rgb)

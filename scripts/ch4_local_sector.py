@@ -31,7 +31,7 @@ def _angles(g, xy, yaw_offset):
 def _framing(g, xy, yaw_offset=0.):
     """Batch-select a discrete shot using all 8 corners and camera clipping planes."""
     bearing = _angles(g, xy, yaw_offset)
-    xyz = tg.corners(g)
+    xyz = g['feature_hull'] if 'feature_hull' in g else tg.corners(g)
     rel = xyz[None, :, :2] - xy[:, None, :]
     h = xyz[None, :, 2] - g['height']
     best = np.full(len(xy), np.inf)
@@ -62,7 +62,10 @@ def aim(g, xy, yaw_offset=0.):
     """Best complete projection at the measured location. Live checks still apply."""
     xy = np.asarray(xy, float)
     ok, y, p, _ = _framing(g, xy[None], yaw_offset)
-    return tg.frame(g, xy, y[0], float(p[0])) if ok[0] else None
+    if not ok[0]:return None
+    if 'feature_hull' in g:
+        return tg.frame(g,xy,y[0],float(p[0]),vertices=g['feature_hull'])
+    return tg.frame(g, xy, y[0], float(p[0]))
 
 
 def _keys(frames, center, h):
@@ -304,6 +307,9 @@ class _Volume:
             unknown |= (h|u).reshape(n,-1).all(1)
             if strength is not None:
                 strength[:]=np.minimum(strength,(~(h|u)).reshape(n,-1).mean(1))
+        if 'feature_hull' in g:
+            # No generic edge veto. The target support rays must still be known and clear.
+            return np.select([hits,unknown],[1,2],default=0)
         # Trace both 32 px lateral bands to a 60 cm horizontal side clearance.
         y,p=np.radians(yaw),np.radians(pitch)
         s,c,sp,cp=np.sin(y),np.cos(y),np.sin(p),np.cos(p)
@@ -435,6 +441,8 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=N
         rank=station_rank(options_by_xy)
     angles,arcs=_arcs(xy,g)
     info['arcs']=arcs
+    if 'station_selector' in g:
+        return g['station_selector'](g,grid,info,xy,angles,edge,uid,track_id,target,round_id,t0)
     if sector is None:
         refs=review.reference_angles(arcs)
     else:

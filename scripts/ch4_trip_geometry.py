@@ -67,8 +67,8 @@ def project(p,g,xy,yaw,pitch):
     return u,w,z
 
 
-def frame(g,xy,yaw,pitch,margin=0.):
-    u,v,z=project(corners(g),g,xy,yaw,pitch)
+def frame(g,xy,yaw,pitch,margin=0.,*,vertices=None):
+    u,v,z=project(corners(g) if vertices is None else vertices,g,xy,yaw,pitch)
     box=[float(u.min()),float(v.min()),float(u.max()),float(v.max())]
     edge=min(box[0]/640,box[1]/480,1-box[2]/640,1-box[3]/480)
     if edge<margin or z.min()<.50 or z.max()>5.:return

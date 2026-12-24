@@ -151,9 +151,9 @@ class Controller(axis.Controller):
             def score(xy):
                 slack=float(free_radius[live.route.cell(xy)])
                 risk=max(0.,1.-slack/live.local.RADIUS)
-                return penalty(live.local.aim(self.g,xy),goal,xy,face)+4*risk
+                return penalty(self.aim_at(xy),goal,xy,face)+4*risk
             return score
-        return lambda xy:penalty(live.local.aim(self.g,xy),goal,xy,face)
+        return lambda xy:penalty(self.aim_at(xy),goal,xy,face)
 
     def travel_risk(self):
         if self.mode!='stable_route' or not self.refined():return None
