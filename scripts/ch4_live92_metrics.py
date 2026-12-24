@@ -7,6 +7,8 @@ from pathlib import Path
 ORIGINAL = 'ch4_evidence:install'
 LATEST = 'ch4_reconcile:latest'
 LATEST_SHA = '268995602a817a48f5d617ccf3b6abcc989d9baf51f4c9b68fa206b564c3fc4e'
+PITCH = 'ch4_key_view:install'
+PITCH_SHA = '4833174403cc49cce7c81ed3fe2fd1429a63c0b28034118e30ceea7d1c242b10'
 
 
 def check(ok, why):
@@ -31,10 +33,12 @@ def _collect(run, row, commit, chat, first_call, expected_hook):
     uid = row['episode_uid']
     check(read('exit')['returncode']==0 and not (run/'failed_requests.jsonl').exists(), 'worker or model failure')
     check(launch['commit']==commit and launch['policy_sha256']==row['active_policy_sha256']
-          and cfg['hook']==expected_hook and expected_hook in (ORIGINAL,LATEST) and cfg['budget']==500 and cfg['seed']==100
+          and cfg['hook']==expected_hook and expected_hook in (ORIGINAL,LATEST,PITCH) and cfg['budget']==500 and cfg['seed']==100
           and read('birth')['control']=='live_from_reset' and cfg['voxel_m']==.15, 'wrong live policy')
     if expected_hook==LATEST:
         check(cfg['hook_sha256']==LATEST_SHA,'wrong reconciliation implementation')
+    if expected_hook==PITCH:
+        check(cfg['hook_sha256']==PITCH_SHA,'wrong pitch implementation')
     check(uid==out['uid']==f"{ident['scene']}:{ident['row_index']}" and ident['split']=='val'
           and ident['category']==row['target_category'] and cfg['spec_sha256']==row['spec_sha256']
           and ident['episode_sha256']==cfg['sha256_episode']==row['canonical_sha256']
@@ -57,7 +61,7 @@ def _collect(run, row, commit, chat, first_call, expected_hook):
              if p.stem[5:].isdigit() and int(p.stem[5:])>=first_call}
     at = lambda key: {e['t']:e for e in get(key)}
     counters={}
-    if expected_hook==LATEST:
+    if expected_hook in (LATEST,PITCH):
         assertions=at('contradiction')
         changes=at('switched')
         filters=at('handback_filter')
