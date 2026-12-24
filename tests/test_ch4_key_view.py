@@ -5,11 +5,25 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from ch4_key_view import key_check
+from ch4_key_view import Controller, key_check, route, oc
 from ch4_sector_live import check_shot
 
 
 class KeyViewTests(unittest.TestCase):
+    def test_short_move_masks_only_from_actual_pose(self):
+        c=Controller.__new__(Controller)
+        c.phase,c.mode,c.t,c.yaw='trip','stable_route',11,0.
+        c.xy=np.array([.17,0.])
+        c.last_forward=(10,np.zeros(2))
+        c.stalled=[]
+        c.log=lambda *a,**kw:None
+        self.assertIsNone(c.motor([1.,0.],0.,None))
+        self.assertEqual(len(c.stalled),1)
+        grid=np.ones((route.N,route.N),bool)
+        oc.veto_stalls(grid,c.stalled,c.xy)
+        self.assertFalse(route.clear(grid,c.xy,c.xy+[.25,0.]))
+        self.assertTrue(route.clear(grid,c.xy,[0.,0.]))
+
     def setUp(self):
         # Camera looks along world +X. Four disjoint patches lie 2 m in front.
         self.f = 400.0

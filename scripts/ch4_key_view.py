@@ -46,11 +46,25 @@ class Controller(oc.GroundedController):
     """Normal rotating sector unless a previously planned slot is explicitly probed."""
     designated=None
 
+    def plan_round(self):
+        self.stalled=[]
+        return super().plan_round()
+
+    def motor(self,goal,face,terminal):
+        # The existing short-forward test rejects a failed route. Also keep
+        # its direction across replacements so a new goal cannot reuse it.
+        if self.phase=='trip' and self.mode.startswith('stable') and self.last_forward is not None:
+            t,previous=self.last_forward
+            if t+1==self.t and math.dist(previous,self.xy)<.20:
+                self.stalled.append((goal,(self.xy.copy(),self.yaw)))
+                self.log('blocked_forward',origin=self.xy,yaw=self.yaw,step_m=math.dist(previous,self.xy))
+        return super().motor(goal,face,terminal)
+
     def compute(self,repair=False,trial=False):
         if not repair and not trial:
             self.source=self.points.copy()
             self.vertices=hull(self.source)
-        g=dict(self.g,surface=self.source,feature_hull=self.vertices)
+        g=dict(self.g,surface=self.source,feature_hull=self.vertices,stall_veto=self.stalled)
         held=[]
         if repair:
             held=[v['pose'][:2] for v in self.exposures]
@@ -67,7 +81,7 @@ class Controller(oc.GroundedController):
         slot,original=self.designated
         r=np.linalg.norm(xy-g['center'],axis=1)
         vec=np.array(original.xy)-g['center']
-        a=live.heading(*vec)-g['front_yaw_deg']
+        a=route.turn(live.heading(*vec)-g['front_yaw_deg'])
         radius=float(np.linalg.norm(vec))
         offset=np.linalg.norm(xy-original.xy,axis=1)
         near=offset<=.5+1.e-8  # within two forward actions of the designated station
@@ -81,7 +95,14 @@ class Controller(oc.GroundedController):
         deviation=np.hypot(r-radius,radius*np.radians((angles-a+180)%360-180))
         # Clearance is a preference between safe cells, never a collision override.
         loss=deviation+np.maximum(0,local.RADIUS-margin)
-        i=min(np.flatnonzero(near),key=lambda j:(loss[j],-edge[j],cells[j]))
+        # After a shortened translation prefer a new plan at the measured
+        # position, but only when that position survived ALL candidate checks.
+        here=np.flatnonzero(near & (np.linalg.norm(xy-self.xy,axis=1)<1.e-7))
+        if self.stalled and len(here):
+            i=int(here[0])
+            info['measured_after_stall']=True
+        else:
+            i=min(np.flatnonzero(near),key=lambda j:(loss[j],-edge[j],cells[j]))
         q=review.Station(tuple(map(float,xy[i])),float(angles[i]),float(r[i]),float(edge[i]),True)
         plan=review.Plan(uid,track_id,target,round_id,t0,(float(a),)*3,(q,)*3,('ABC',),(slot,))
         info.update(landing_cells=[list(map(int,c)) for c,v in zip(cells,near) if v],
@@ -98,6 +119,7 @@ class Controller(oc.GroundedController):
 
     def exposure_check(self):
         check=key_check(self.frames[-1],self.source,self.f)
+        check['legacy_updated']=live.check_shot(self.frames[-1],self.points,self.f)
         proj=tg.frame(self.g,self.xy,self.yaw,self.pitch,vertices=self.vertices)
         check['legacy_obb']=tg.frame(self.g,self.xy,self.yaw,self.pitch)
         self.log('feature_check',check=check,xy=self.xy,yaw=self.yaw,pitch=self.pitch)

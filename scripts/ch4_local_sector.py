@@ -379,6 +379,14 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=N
         vol.integrate(*frames[i])
     info.update(integrated_indices=indices,shape=vol.shape.tolist())
     grid,xy=vol.navigation(start,trail,info,regional=regional,region_geometry=g if ray_regions else None)
+    if g.get('stall_veto'):
+        # A short step is odometry evidence, not a new permanent obstacle.
+        # Never open or reinstate any cell rejected by the 3-D body check.
+        from ch4_occlusion import veto_stalls
+        before=int(grid.sum())
+        veto_stalls(grid,g['stall_veto'],start)
+        info['excluded_after_stall']=before-int(grid.sum())
+        xy=xy[np.asarray([grid[route.cell(p)] for p in xy],dtype=bool)]
     r=np.linalg.norm(xy-center,axis=1)
     use=(r>.5)&(r<=LIMIT)
     for pt in invalid:
