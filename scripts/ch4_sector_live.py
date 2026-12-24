@@ -130,6 +130,7 @@ def continue_track(ledger, candidate, xy, t):
 
 
 class Controller:
+    review_guard = False
     region_priority = False
     consider_measured = False
     local_floor = False
@@ -162,6 +163,10 @@ class Controller:
         self.last_yaw_probe=-10
         self.probe_turns=0
         self.failed=0
+        if self.review_guard:
+            from ch4_object_memory import ObjectMemory
+            self.object_memory=ObjectMemory()
+            self.yolo_frame=None
 
     def log(self,event,**kw):
         self.events.write(json.dumps(dict(t=self.t,event=event,phase=self.phase,**kw),default=conv,ensure_ascii=False)+'\n')
@@ -373,6 +378,8 @@ class Controller:
         png=shot_data(self.rgb)
         (self.dst/(name+'.png')).write_bytes(png)
         self.log('exposure',name=name,slot=slot,goal=goal,check=check,projected=proj,actual=self.xy)
+        if self.review_guard and self.reject_empty_station(check,proj):
+            return self.finish('observed_no_target')
         if not (proj and check['valid']):return self.failure('visibility')
         v=dict(uid=self.uid,track_id=self.track,round_id=self.round,plan_key=self.plan_doc.key,
                station=slot,t=self.t,name=name,valid=True,revalidated=False,designated=True,
@@ -454,6 +461,9 @@ class Controller:
 
     def decide(self):
         p=self.policy
+        if self.review_guard:
+            from ch4_native_guard import protect_native
+            if protect_native(self):return None
         if not p._climb_stair_over or getattr(p._obstacle_map,'_look_for_downstair_flag',False):
             if self.phase!='native':self.finish('stairs')
             self.relax=False
@@ -538,12 +548,20 @@ class Controller:
             self.shelved=self.by_floor.setdefault(id(self.floor),(self.floor,{}))[1]
             self.negative=[]
             self.signal=self.signal_type(self.target,self.port,self.dst)
+            if self.review_guard:
+                self.signal.object_memory=self.object_memory
+                self.signal.origin_z=self.origin_z
         ext=np.asarray(cache['value_map_rgbd'][0][3])
         frame=(np.r_[self.xy,float(p._camera_height)+float(cache['robot_height'])-self.origin_z],
                ext[:3,:3].T.copy(),self.raw_depth)
         self.frames.append(frame)
         self.rgb=np.ascontiguousarray(obs['rgb'][0].detach().cpu().numpy()[:,:,:3])
         self.boxes=self.raw
+        if self.review_guard:
+            from ch4_review_guard import current_yolo
+            self.yolo_boxes=current_yolo(self.yolo_frame,self.t,self.rgb)
+            self.log('review_yolo',ran=self.yolo_boxes is not None,boxes=self.yolo_boxes)
+            self.yolo_frame=None
         for box in self.boxes:
             box['mask']=np.asarray(p._mobile_sam.segment_bbox(self.rgb.copy(),box['box']))>0
         self.log('obs',xy=self.xy,yaw=self.yaw,pitch=self.pitch,boxes=[(b['box'],b['score']) for b in self.boxes],
@@ -570,6 +588,9 @@ def install(dst, condition=None, *, controller_type=None):
     old_goal=B._get_target_object_location
     def cache(p,observations):
         if not p._observations_cache:
+            if control.review_guard:
+                control.yolo_frame=None
+                control.raw=[]
             z=observations['depth'][0].detach().cpu().numpy().reshape(480,640).copy()
             control.raw_depth=np.where((z>0)&(z<1),p._min_depth+z*(p._max_depth-p._min_depth),
                                         np.where(z>=1,p._max_depth,0.)).astype('float32')
@@ -581,6 +602,9 @@ def install(dst, condition=None, *, controller_type=None):
         def capture(img):
             det=predict(img)
             control.raw=detections(det,p._target_object)
+            if control.review_guard:
+                # Freeze target aliases *before* the native confidence filter or DINO fallback.
+                control.yolo_frame=(control.t+1, np.asarray(img).copy(), list(control.raw))
             return det
         client.predict=capture
         try:

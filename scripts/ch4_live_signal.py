@@ -195,6 +195,8 @@ class LiveSignal:
     """One instance per episode. Call on every normal observation, including empty box lists."""
     update=staticmethod(update)
     interior_cue = None  # opt-in alternative source of geometric proposals
+    object_memory = None
+    origin_z = 0.
 
     def __init__(self,target,port,output):
         self.target=target
@@ -264,6 +266,12 @@ class LiveSignal:
             if abs(axes[2,2])>.001:
                 row['reason']='nonlevel_camera'
                 continue
+            if self.object_memory is not None and row['sam']:
+                match=self.object_memory.lookup(self.target,(c,axes,z),mask,p,self.origin_z,F,t)
+                row['object_match']=match
+                if match['blocked']:
+                    row['reason']=match['blocked']
+                    continue
             center=np.median(p,axis=0)
             if any(np.linalg.norm(c-q)<.25 and np.linalg.norm(center-a)<.25 and
                    abs((yaw-b+180)%360-180)<1 for q,a,b in self.tried):

@@ -51,6 +51,7 @@ def main():
     mode.add_argument('--region-priority', action='store_true')
     mode.add_argument('--measured-pose', action='store_true')
     mode.add_argument('--grounded', action='store_true')
+    mode.add_argument('--guarded-key-view', action='store_true')
     mode.add_argument('--key-view', action='store_true',
                       help='Use the key-feature visibility hook from reset, without a designated station.')
     args = parser.parse_args()
@@ -58,6 +59,7 @@ def main():
     if args.measured_pose:hook='ch4_occlusion:install_measured'
     if args.grounded:hook='ch4_occlusion:install_grounded'
     if args.key_view:hook='ch4_key_view:install'
+    if args.guarded_key_view:hook='ch4_review_guard:install'
     root, spec = args.root.resolve(), args.spec.resolve(strict=True)
     data = batch.read(spec)
     uid = f"{data['scene']}:{data['row_index']}"
@@ -65,6 +67,9 @@ def main():
                   data['seed'] == 100 and args.gpu >= 0, 'invalid reset trial')
     batch.require(Path(batch.__file__).resolve().parent == HERE, 'wrong service launcher')
     batch.POLICY, batch.pair_port = HERE.parent, vision_ports
+    if args.guarded_key_view:
+        # Do not dispatch orientation inference to an unrelated GPU/queue.
+        batch.ENV=dict(batch.ENV,CH4_OA_GPU=str(args.gpu))
     commit, digest = batch.head(batch.POLICY), batch.sha(spec)
     hook_sha = batch.sha(HERE / (hook.split(':')[0] + '.py'))
     root.mkdir(parents=True, exist_ok=True)

@@ -147,6 +147,8 @@ class Controller(oc.GroundedController):
 
     def check_framing(self,check,projection):
         result=super().check_framing(check,projection)
+        if self.review_guard:
+            result=dict(result,geometry_before_binding=bool(result['valid'] and projection))
         if result['valid'] and self.t not in self.captures:
             return dict(result,valid=False,reason='no_unique_live_mask')
         return result

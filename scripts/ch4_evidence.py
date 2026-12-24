@@ -307,10 +307,13 @@ class Controller(policy.Controller):
         return super().correspondence(views)
 
     def prior_budget(self,candidate):
-        if not self.shelved:
+        memory = getattr(self,'object_memory',None)
+        if not self.shelved and memory is None:
             return None,None
         v = observation(self.frames[-1],self.boxes[candidate['index']],self.f)
         previous,why,proof = resolve(self.shelved,candidate,v,self.xy,self.t)
+        if memory is not None:
+            previous,why = memory.resolve(self.target,candidate,previous,why,self.xy,self.t)
         self.log('budget_check',track=previous.track if previous else None,reason=why,proof=proof)
         return previous,why
 
@@ -326,6 +329,11 @@ class Controller(policy.Controller):
                 transient = compress(spatial.photo_cloud(last)[0])
         self.shelved[self.track] = Budget(self.track,self.lineage.copy(),
             self.g['center'].copy(),self.xy.copy(),self.t,self.round,anchors,transient)
+        memory = getattr(self,'object_memory',None)
+        if memory is not None:
+            report = memory.archive(self.target,self.shelved[self.track],
+                                    self.trigger_geometry,self.origin_z)
+            self.log('object_archive',**report)
         self.log('archive_budget',track=self.track,rounds=self.round,
                  sizes=[len(x) for x in anchors],transient=len(transient) if transient is not None else 0)
 

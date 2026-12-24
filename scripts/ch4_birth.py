@@ -177,7 +177,10 @@ def install(dst, *, controller_type=None):
 
         def finish(self, reason):
             if reason == 'semantic_negative':
-                self.negative.append((self.g['center'].copy(), self.t))
+                if getattr(self,'review_guard',False):
+                    self.log('object_rejected',**self.object_memory.reject(self.track,self.t,self.target))
+                else:
+                    self.negative.append((self.g['center'].copy(), self.t))
             self.authorized = False
             self.accepted = None
             return super().finish(reason)
