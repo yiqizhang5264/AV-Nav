@@ -91,6 +91,35 @@ def audit(p,d,prior,out):
         result['nav_origin_y']=float(rp.ep['start_position'][1])
     finally:
         if rp.eng is not None:rp.eng.close()
+    # Offline intervention only. Keep the recorded camera height, occupancy,
+    # portal cuts, stance radius and frozen visibility samples unchanged.
+    is_floor=np.array([rp.table.get(int(i),{}).get('category')=='floor' for i in returns[:,3]])
+    cells=returns[is_floor,:2].astype(int)
+    augmented=vol.floor.copy()
+    augmented[tuple(cells.T)]=True
+    new_support=(q['profile'] & l._within(augmented,l.RADIUS)) | l._within(vol.footsteps,l.G)
+    supported=q['road'] & q['unblocked'] & new_support & ~q['cuts']
+    candidates=np.argwhere(supported)
+    nearest=candidates[np.argmin(np.linalg.norm(candidates-vol.n,axis=1))]
+    chosen=int(split[tuple(nearest)])
+    samples=np.asarray(a['samples']).reshape(2,-1,3)
+    for k in ('center','front','tangent'):g[k]=np.asarray(g[k])
+    def screen(mask):
+        xy=coords(np.argwhere(mask))
+        r=np.linalg.norm(xy-goal,axis=1)
+        xy=xy[(r>.5)&(r<=l.LIMIT)]
+        fit,yaw,pitch,_=l._framing(g,xy)
+        groups=[vol.visibility(g,xy[fit][i:i+128],yaw[fit][i:i+128],pitch[fit][i:i+128],samples)
+                for i in range(0,int(fit.sum()),128)]
+        codes=np.concatenate(groups) if groups else np.empty(0,int)
+        return dict(qualified=int(mask.sum()),in_range=len(xy),framed=int(fit.sum()),
+                    reasons=dict(zip(('eligible','support_blocked','support_unknown','side_blocked','side_unknown'),
+                                     np.bincount(codes,minlength=5).tolist())),eligible_xy=xy[fit][codes==0])
+    before=screen(q['ok']&(split==result['chosen']))
+    check(all(report[k]==v for k,v in before['reasons'].items()),'visibility counters')
+    result.update(original_screen=before,offline_floor_only=dict(region=rid,marked_cells=len(np.unique(cells,axis=0)),
+        real_floor_samples=len(cells),median_z=np.median(returns[is_floor,2]),
+        chosen=chosen,new_nearest=coords(nearest),screen=screen(supported&(split==chosen))))
     save(out/'audit.json',result)
     print({k:v for k,v in result.items() if k not in ['trajectory','regions']})
     print([(r['t'],r['region'],r['cut']) for r in future])
