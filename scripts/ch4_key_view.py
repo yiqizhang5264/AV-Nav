@@ -44,9 +44,56 @@ def hull(points):
     except QhullError:return p
 
 
+def dock_projection(clouds,pose,yaw,pitch,f,offset):
+    """Upper bounds on depth support from geometry only. Never authorize STOP."""
+    camera=dict(height=pose[2],focal=f)
+    def estimate(angle,action):
+        counts={}
+        for name,cloud in clouds.items():
+            u,v,z=tg.project(cloud,camera,pose[:2],yaw,angle)
+            inside=(u>=0)&(u<640)&(v>=0)&(v<480)&(z>=.5)&(z<5.)
+            n,total=int(inside.sum()),len(cloud)
+            counts[name]=dict(inside=n,total=total,fraction=n/total,
+                              possible=live.enough_dock_points(n,total))
+        return dict(pitch=angle,action=action,**counts,
+                    possible=all(r['possible'] for r in counts.values()),
+                    score=min(r['fraction'] for r in counts.values()))
+
+    trials=[estimate(pitch,None)]
+    if not trials[0]['possible'] and offset>0:
+        for angle,action in ((pitch-offset,5),(pitch+offset,4)):
+            if abs(angle)<=60:
+                trials.append(estimate(angle,action))
+    # Require a feasible projection in BOTH clouds. Avoid leveling/looking loops.
+    best=max((x for x in trials[1:] if x['possible']),key=lambda x:x['score'],default=None)
+    return trials,best
+
+
 class Controller(oc.GroundedController):
     """Normal rotating sector unless a previously planned slot is explicitly probed."""
     designated=None
+
+    def begin_dock(self):
+        self.dock_looks=set()
+        return super().begin_dock()
+
+    def dock_pitch(self,delta,clearance):
+        # The parent already checked authorization, the body and horizontal bearing.
+        remaining=self.available-(self.t-self.begin)
+        cell=route.cell(self.xy)
+        if remaining<2 or cell in self.dock_looks:return
+        clouds=dict(legacy=self.points,shared=self.shared)
+        for cloud in clouds.values():
+            if not len(cloud) or not np.isfinite(cloud).all():return
+            if not .35<=np.linalg.norm(cloud[:,:2]-self.xy,axis=1).min()<=.85:return
+        trials,best=dock_projection(clouds,self.frames[-1][0],self.yaw,self.pitch,
+                                    self.f,float(self.policy._pitch_angle_offset))
+        self.log('dock_projection',xy=self.xy,yaw=self.yaw,pitch=self.pitch,remaining=remaining,
+                 yaw_error_deg=delta,approved_offset=clearance,candidates=trials,
+                 action=best['action'] if best else None)
+        if best is not None:
+            self.dock_looks.add(cell)
+            return best['action']
 
     def plan_round(self):
         self.stalled=[]

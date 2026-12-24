@@ -52,6 +52,10 @@ class End(Exception):
 
 
 class Probe(key.Controller):
+    def dock_pitch(self,delta,clearance):
+        # This isolated diagnostic already executed its one measured look.
+        return None
+
     def log(self,event,**kw):
         self.trace.append(dict(t=self.t,event=event,**kw))
 

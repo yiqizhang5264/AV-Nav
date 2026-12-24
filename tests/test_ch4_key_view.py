@@ -5,9 +5,10 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from ch4_key_view import Controller, key_check, route, oc, review
+from ch4_key_view import Controller, key_check, route, oc, review, dock_projection
 from unittest.mock import Mock, patch
-from ch4_sector_live import check_shot
+from ch4_sector_live import check_shot, enough_dock_points, local
+from ch4_assoc_policy import safety
 
 
 class KeyViewTests(unittest.TestCase):
@@ -101,6 +102,73 @@ class KeyViewTests(unittest.TestCase):
         self.assertIs(result["valid"], expected)
         self.assertEqual(result["legacy"], check_shot(frame, self.points, self.f))
         return result["legacy"]
+
+    def test_geometry_before_depth_for_up_and_down(self):
+        for sign,action in ((-1,5),(1,4)):
+            cloud=self.pose+np.tile([.75,0.,sign*.64],(80,1))
+            trials,best=dock_projection(dict(legacy=cloud,shared=cloud),self.pose,0,0,self.f,30)
+            self.assertEqual(trials[0]['shared']['inside'],0)
+            self.assertEqual(best['action'],action)
+            self.assertEqual(best['shared']['inside'],80)
+            self.assertEqual(best['pitch'],sign*30)
+        # A well-framed legacy cloud cannot stand in for an incompatible shared cloud.
+        other=self.pose+np.tile([.75,0.,-.64],(80,1))
+        self.assertIsNone(dock_projection(dict(legacy=other,shared=cloud),self.pose,0,0,self.f,30)[1])
+
+    def test_projection_limits_and_true_depth_rejection(self):
+        self.assertTrue(enough_dock_points(30,300))
+        self.assertFalse(enough_dock_points(29,300))
+        self.assertFalse(enough_dock_points(19,100))
+        self.assertFalse(enough_dock_points(0,0))
+        cloud=self.pose+np.tile([.75,0.,0.],(80,1))
+        trials,best=dock_projection(dict(legacy=cloud,shared=cloud),self.pose,0,0,self.f,30)
+        self.assertEqual(len(trials),1)
+        self.assertIsNone(best)
+        frame=self.pose,self.axes,self.depth
+        self.assertFalse(safety(cloud,frame,self.f,self.pose[:2],True,0,0)['valid'])
+
+    def test_dock_look_requires_safe_authorized_pose_then_new_frame(self):
+        c=self.live_controller()
+        c.policy=Mock(_pitch_angle_offset=30.,_called_stop=False)
+        c.f,c.pitch,c.yaw=self.f,0.,0.
+        c.xy=self.pose[:2].copy()
+        c.g=dict(height=self.pose[2],center=np.array([.75,0.]))
+        c.track,c.round,c.begin,c.available='instance',1,30,30
+        c.accepted=(c.track,c.plan_doc.key,c.round)
+        c.authorized=True
+        c.local_floor=True
+        c.frames=[(self.pose,self.axes,self.depth)]
+        c.shared=c.points=self.pose+np.tile([.75,0.,-.64],(80,1))
+        c.free=np.ones((route.N,route.N),bool)
+        c.stand_grid=Mock(return_value=(c.free.copy(),np.array([c.xy])))
+        c.finish=Mock(side_effect=lambda reason:reason)
+        with patch.object(local,'_Volume'),patch.object(local,'_keys',return_value=([],[])):
+            c.authorized=False
+            self.assertEqual(c.begin_dock(),'no_joint_clearance')
+            c.authorized=True
+            c.stand_grid.return_value=(c.free.copy(),np.array([c.xy+.1]))
+            self.assertEqual(c.dock(),'stand_not_certified')
+            c.stand_grid.return_value=(c.free.copy(),np.array([c.xy]))
+            c.yaw=30.
+            self.assertEqual(c.dock(),3)
+            c.yaw=0.
+            c.available=11
+            self.assertIsNone(c.dock_pitch(0.,0.))
+            c.available=30
+            with patch('ch4_assoc_policy.safety',side_effect=AssertionError('premature test')):
+                self.assertEqual(c.dock(),5)
+            self.assertFalse(c.policy._called_stop)
+            self.assertIsNone(c.dock_pitch(0.,0.))
+            c.t+=1
+            c.pitch=-30.
+            co=np.cos(np.pi/6)
+            axes=self.axes@np.array([[1,0,0],[0,co,.5],[0,-.5,co]])
+            c.frames.append((self.pose,axes,self.depth))
+            self.assertNotEqual(c.dock(),0)
+            self.assertFalse(c.policy._called_stop)
+            self.depth.fill(.75*co+.64*.5)
+            self.assertEqual(c.dock(),0)
+            self.assertTrue(c.policy._called_stop)
 
     def test_unrelated_side_obstacles_and_missing_depth(self):
         self.assertTrue(self.check(True)["valid"])

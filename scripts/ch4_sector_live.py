@@ -61,6 +61,11 @@ def visible(frame,points,f):
     return ok,supported
 
 
+def enough_dock_points(count,total):
+    # The denominator stays the entire cloud, including points outside the image.
+    return total>0 and count>=min(20,total) and count/total>=.10
+
+
 SIDE_UNKNOWN_FRACTION = 0.005
 
 
@@ -422,7 +427,7 @@ class Controller:
         if .35<=dist<=.85 and self.free[route.cell(self.xy)]:
             act=yaw_action(self.yaw,face)
             if act:return act
-            if seen.sum()>=min(20,len(self.points)) and seen.mean()>=.10:
+            if enough_dock_points(int(seen.sum()),len(self.points)):
                 self.policy._called_stop=True
                 return 0
         if self.level():return self.level()

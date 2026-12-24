@@ -47,7 +47,7 @@ def safety(cloud,frame,f,xy,free,delta,clearance):
     distance=float(np.min(np.linalg.norm(cloud[:,:2]-xy,axis=1)))
     support=live.visible(frame,cloud,f)[1]
     ok=(.35<=distance<=.85 and free and abs(delta)<=15.001 and clearance<=.036 and
-        int(support.sum())>=min(20,len(cloud)) and support.mean()>=.10)
+        live.enough_dock_points(int(support.sum()),len(cloud)))
     return dict(distance=distance,free=bool(free),yaw_error_deg=delta,approved_offset=clearance,
                 pixels_supported=int(support.sum()),points=len(cloud),fraction=float(support.mean()),valid=bool(ok))
 
@@ -152,6 +152,10 @@ class Controller(framing.Controller):
         self.dock_goal=None
         return self.dock()
 
+    def dock_pitch(self,delta,clearance):
+        """Optional camera action. Only the next real RGB-D can certify a stop."""
+        return None
+
     def dock(self):
         if not self.authorized or self.accepted!=(self.track,self.plan_doc.key,self.round):
             return self.finish('no_joint_clearance')
@@ -165,6 +169,10 @@ class Controller(framing.Controller):
         self.free=self.free & grid
         clearance=float(np.min(np.linalg.norm(approved-self.xy,axis=1))) if len(approved) else 1.e6
         delta=live.route.turn(live.heading(*(self.g['center']-self.xy))-self.yaw)
+        if clearance<=.036 and self.free[live.route.cell(self.xy)] and abs(delta)<15.001:
+            look=self.dock_pitch(delta,clearance)
+            if look is not None:
+                return look
         checks=[safety(p,self.frames[-1],self.f,self.xy,grid[live.route.cell(self.xy)],delta,clearance)
                 for p in (self.points,self.shared)]
         self.log('stand_check',xy=self.xy,yaw=self.yaw,pitch=self.pitch,proof=proof,
