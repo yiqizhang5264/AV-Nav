@@ -29,6 +29,13 @@ DUAL13 = {**PHYSICAL, NEW:1}
 DUAL3_ROOT = r.RUNS / "ch4_hm3dv1_dual3_20261223b"
 DUAL3_REV = "9fee6677371095f508db9952f2898a02497806ad"
 GAP = 90
+DUAL13_ROOT = r.RUNS / "ch4_hm3dv1_dual13_20261223a"
+DUAL13_REV = "2d5823c9bcc3e50241fb258c76003690c5a2ac69"
+PITCH_ROOT = r.RUNS / "ch4_pitch92_a8b3820_20261224a"
+
+
+def lending(args):
+    return getattr(args, "lend_gpu3", False)
 
 
 def extending(args):
@@ -36,6 +43,8 @@ def extending(args):
 
 
 def source(args):
+    if lending(args):
+        return DUAL13_ROOT
     return DUAL3_ROOT if extending(args) else SOURCE
 
 
@@ -100,7 +109,14 @@ def command(pid):
 def supervisor(q, args, frozen):
     pid = q["pid"]
     s = process(pid)
-    if extending(args):
+    if lending(args):
+        m=read(DUAL13_ROOT/"migration.json")
+        expected=["scripts/ch4_dual3.py",str(DUAL13_ROOT),"--extend-gpu1",
+                  "--pid",str(m["old_pid"]),"--ticks",str(m["ticks"]),
+                  "--monitor",str(m["monitor"]),"--monitor-ticks",str(m["monitor_ticks"]),
+                  "--wait-for-gpu1","--observe",str(DUAL13_ROOT)+".gpu1.jsonl"]
+        rev=DUAL13_REV
+    elif extending(args):
         m = read(DUAL3_ROOT / "migration.json")
         expected = ["scripts/ch4_dual3.py", str(DUAL3_ROOT), "--pid", str(m["old_pid"]),
                     "--ticks", str(m["ticks"]), "--monitor", str(m["monitor"]),
@@ -127,6 +143,7 @@ def dedicated_monitor(args, stopped):
     # dedicated, detached, log-to-file session created for the source batch only.
     pid=args.monitor
     name="ch4dual3b" if extending(args) else "ch4rem1908a"
+    if lending(args):name="ch4dual13a"
     st=process(pid)
     require(st["ticks"]==args.monitor_ticks and st["parent"]==1 and
             st["state"] in (("T",) if stopped else ("R","S")) and
@@ -173,24 +190,27 @@ def retire_dispatcher(args,q):
     raise TimeoutError("old dispatcher has not exited")
 
 
-def partition(rows, events, results, status, dual=False):
+def partition(rows, events, results, status, dual=False, lend=False):
     by_id = {row["episode_uid"]:row for row in rows}
     require(len(rows) == len(by_id), "nonunique roster")
     pending, active, done, attempts = replay(list(by_id),events)
     require({s["uid"] for s in results} == done and len(done) == len(results) == status["verified"]
             and len(pending) == status["pending"] and not status["unresolved"] and pending,
             "inconsistent progress")
-    lanes = set(PHYSICAL) if dual else {0,1,2,3}
+    lanes = set(DUAL13) if lend else set(PHYSICAL) if dual else {0,1,2,3}
     for lane in lanes:
         w = status["workers"][str(lane)]
-        if dual:
-            require(w["physical_gpu"] == PHYSICAL[lane] and w["gpu"] == lane, "physical GPU mismatch")
+        if dual or lend:
+            require(w["physical_gpu"] == DUAL13[lane] and w["gpu"] == lane, "physical GPU mismatch")
         if lane in active:
             require(w["stage"] == "running" and w["uid"] == active[lane]
                     and w["attempt"] == attempts[w["uid"]], "inflight mismatch")
         else:
             require(w["stage"] == "waiting_resources", "transition in progress")
-    require((1 if dual else 3) in active and set(active) <= lanes, "expected primary must be running")
+    if lend:
+        require({3,EXTRA}<=set(active)<=lanes,"both existing GPU 3 workers must be live")
+    else:
+        require((1 if dual else 3) in active and set(active) <= lanes, "expected primary must be running")
     return [by_id[u] for u in pending], active, attempts
 
 
@@ -216,15 +236,47 @@ def lineage(rows, prior, lookup):
     return [lookup[x["event"]["uid"]] for x in held.values()]+pending, prior+old
 
 
+def dual13_lineage(rows,prior,lookup):
+    rows,prior=lineage(rows,prior,lookup)
+    m=read(DUAL13_ROOT/"migration.json")
+    old=read(DUAL3_ROOT/"queue.json")
+    received=lines(DUAL3_ROOT/"results.jsonl")
+    require(m["source"]==str(DUAL3_ROOT) and m["old_pid"]==old["pid"]==
+            read(DUAL13_ROOT/"retired.json")["pid"] and old["supervisor"]==DUAL3_REV and
+            old["rows"]==rows and read(DUAL3_ROOT/"carryover.json")==prior and
+            all(sha(DUAL3_ROOT/k)==m["receipts"][k] for k in
+                ("queue.json","progress.json","events.jsonl","results.jsonl")),"dual3 lineage")
+    pending,active,attempts=partition(rows,lines(DUAL3_ROOT/"events.jsonl"),received,
+                                     read(DUAL3_ROOT/"progress.json"),True)
+    inherited=read(DUAL3_ROOT/"migration.json")
+    for row in pending:
+        uid=row["episode_uid"]
+        if uid in inherited["attempts"]:
+            require(uid not in attempts,"ambiguous attempt")
+            attempts[uid]=inherited["attempts"][uid]
+    require({str(k):v for k,v in active.items()}=={k:x["event"]["uid"] for k,x in m["held"].items()}
+            and attempts==m["attempts"],"inherited dispatch history")
+    retained={h["event"]["uid"]:k for k,h in inherited["held"].items()}
+    for rec in received:
+        p=Path(rec["path"])
+        uid=rec["uid"]
+        if uid in retained:
+            require(read(DUAL3_ROOT/("retained_verified_"+retained[uid]+".json"))==rec,"retained history")
+        else:
+            require(p.is_relative_to(DUAL3_ROOT/"episodes") and read(p.parent/"verified.json")==rec,"history")
+        r.terminal(p,rec,lookup[uid],NEW_SHA)
+    return [lookup[h["event"]["uid"]] for h in m["held"].values()]+pending,prior+received
+
+
 def snapshot(args, q, rows, prior, lookup, frozen):
     pid = supervisor(q,args,frozen)
     src = source(args)
     status = read(src/"progress.json")
     results = lines(src/"results.jsonl")
-    pending, active, attempts = partition(rows,lines(src/"events.jsonl"),results,status,extending(args))
+    pending, active, attempts = partition(rows,lines(src/"events.jsonl"),results,status,extending(args),lending(args))
     inherited = {}
     older = {}
-    if extending(args):
+    if extending(args) or lending(args):
         m = read(src/"migration.json")
         inherited = {h["event"]["uid"]:(k,h["event"]["run"]) for k,h in m["held"].items()}
         older = m["attempts"]
@@ -263,6 +315,10 @@ def snapshot(args, q, rows, prior, lookup, frozen):
             require(uid not in attempts and 0 < older[uid] < 3, "ambiguous earlier retry")
             for n in range(1, older[uid]+1):
                 loc = SOURCE/"episodes"/Path(row["spec"]).stem/f"attempt_{n:02d}"
+                if lending(args):
+                    prev=DUAL3_ROOT/"episodes"/Path(row["spec"]).stem/f"attempt_{n:02d}"
+                    require(loc.exists()!=prev.exists(),"ambiguous retry provenance")
+                    if prev.exists():loc=prev
                 require(read(loc/"launch.json")["uid"] == uid and (loc/"failure.log").is_file()
                         and not (loc/"verified.json").exists() and not b.terminal_evidence(loc/"run"),
                         "prior terminal or ambiguous retry")
@@ -272,7 +328,7 @@ def snapshot(args, q, rows, prior, lookup, frozen):
     for lane,uid in active.items():
         w = status["workers"][str(lane)]
         row = lookup[uid]
-        gpu = PHYSICAL[lane]
+        gpu = DUAL13[lane]
         loc = src/"episodes"/Path(row["spec"]).stem/f"attempt_{w['attempt']:02d}"
         require(loc/"run"==Path(w["run"]) and not (loc/"exit.json").exists(),"active path")
         launch = read(loc/"launch.json")
@@ -331,11 +387,15 @@ class Expanded(r.Remaining):
     def __init__(self, root, args, q, prior, lookup, snap):
         pending, self.held, attempts, complete = snap
         self.old_args,self.old = args,q
-        lanes = DUAL13 if extending(args) else PHYSICAL
+        lanes = DUAL13 if extending(args) or lending(args) else PHYSICAL
         self.admission = {g:threading.Lock() for g in (1,3)}
         self.departed = set()
         self.last_start = {1:0.,3:0.}
         self.degraded = set()
+        self.lent = None
+        if lending(args):
+            self.degraded.update(e["physical_gpu"] for e in lines(source(args)/"events.jsonl")
+                                 if e["stage"]=="infrastructure_or_audit_error")
         self.shifted = len(complete)
         # Keep inherited wrappers outside the dispatchable deque at all times.
         super().__init__(root,pending,list(lanes),prior+complete,lookup)
@@ -365,6 +425,8 @@ class Expanded(r.Remaining):
         return status
 
     def resources(self,slot,free):
+        if lending(self.old_args) and slot.gpu==3 and self.lent==slot.lane:
+            return False
         ok=super().resources(slot,free)
         if not ok:
             return False
@@ -420,9 +482,24 @@ class Expanded(r.Remaining):
             time.sleep(3)
         with self.lock:
             self.departed.add(lane)
+            if lending(self.old_args) and DUAL13[lane]==3:
+                self.offer_slot(lane,info["event"]["uid"])
             if self.departed==set(self.held):
                 parent=retire_dispatcher(self.old_args,self.old)
                 write(self.root/"retired.json",dict(pid=parent,t=time.time(),lanes=sorted(self.departed,key=str)))
+
+    def offer_slot(self,lane,uid):
+        # Holding self.lock. The wrapper and both private services have exited.
+        if self.lent is not None or uid not in self.results:return
+        rec=self.results[uid]
+        require(DUAL13[lane]==rec['gpu']==3 and lane in self.departed,"premature transfer")
+        require(read(self.root/f"retained_verified_{lane}.json")==rec,"missing receipt")
+        self.lent=lane
+        self.event(lane,"released_to_pitch",uid=uid,steps=rec["steps"],success=rec["success"])
+        token=self.root/"released_gpu3.json"
+        write(token.with_suffix(".tmp"),dict(lane=lane,uid=uid,t=time.time(),
+              receipt=sha(self.root/f"retained_verified_{lane}.json"),target=str(PITCH_ROOT)))
+        token.with_suffix(".tmp").rename(token)
 
     def inherit(self,lane,info):
         w=info["event"]
@@ -467,6 +544,7 @@ class Expanded(r.Remaining):
                         self.unresolved[uid]=str(exc)
                     self.event(lane,"handoff_error",uid=uid,error=repr(exc))
                 return
+        if lending(self.old_args) and self.lent==lane:return
         super().work(lane)
 
 
@@ -474,12 +552,20 @@ def prepare(args):
     rows,prior,lookup,info=r.preflight([3,1,0,2])
     src = source(args)
     q=read(src/"queue.json")
-    if extending(args):
+    if lending(args):
+        require(not extending(args) and not args.wait_for_gpu1,"incompatible handoff")
+        rows, prior = dual13_lineage(rows,prior,lookup)
+        require(q["gpus"]==list(DUAL13) and q["physical_gpu"]=={str(k):v for k,v in DUAL13.items()}
+                and q["side_unknown_fraction"]==.005 and q["per_band_max_unknown"]==76
+                and q["hook_sha256"]==b.LATEST_SHA,"incompatible dual13 source")
+        require(read(PITCH_ROOT/"progress.json")["total"]==92 and
+                not (PITCH_ROOT/"final.json").exists(),"no active pitch cohort")
+    elif extending(args):
         rows, prior = lineage(rows,prior,lookup)
         require(q["gpus"] == list(PHYSICAL) and q["physical_gpu"] == {str(k):v for k,v in PHYSICAL.items()}
                 and q["side_unknown_fraction"] == .005 and q["per_band_max_unknown"] == 76
                 and q["hook_sha256"] == b.LATEST_SHA, "incompatible dual3 queue")
-    lanes = DUAL13 if extending(args) else PHYSICAL
+    lanes = DUAL13 if extending(args) or lending(args) else PHYSICAL
     require(q["commit"]==POLICY_COMMIT and
             q["env"]==b.ENV and q["rows"]==rows and q["sector_sha256"]==NEW_SHA and
             q["hook"]==b.LATEST and q["policy_path"]==str(b.POLICY) and
@@ -520,7 +606,8 @@ def prepare(args):
               gpus=list(lanes),physical_gpu=lanes,previous=r.metrics(previous),
               supervisor=head(HERE),argv=sys.argv,pid=os.getpid(),started=time.time(),host=info,
               extra_cold_mib=limits(EXTRA,False,False),extra_warm_mib=limits(EXTRA,True,False),
-              launch_gap_s=GAP,requested="retain_all_add_second_worker_gpu1" if extending(args)
+              launch_gap_s=GAP,requested="finish_both_lend_first_released_gpu3_to_pitch92" if lending(args)
+              else "retain_all_add_second_worker_gpu1" if extending(args)
               else "retain_all_add_second_worker_gpu3"))
         batch=Expanded(out,args,q,prior,lookup,snap)
         supervisor(q,args,True)
@@ -546,6 +633,7 @@ if __name__=="__main__":
     parser.add_argument("--monitor",type=int,required=True)
     parser.add_argument("--monitor-ticks",type=int,required=True)
     parser.add_argument("--check",action="store_true")
+    parser.add_argument("--lend-gpu3",action="store_true",help="Give the first verified GPU 3 vacancy to pitch92")
     parser.add_argument("--extend-gpu1", action="store_true",help="keep dual GPU3 and enable GPU1 lane 1b")
     parser.add_argument("--observe",type=Path,help="GPU1 three-second samples (JSONL)")
     parser.add_argument("--wait-for-gpu1",action="store_true",help="monitor before preflight, without pausing the source")
