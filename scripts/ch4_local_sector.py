@@ -32,6 +32,12 @@ def _framing(g, xy, yaw_offset=0.):
     """Batch-select a discrete shot using all 8 corners and camera clipping planes."""
     bearing = _angles(g, xy, yaw_offset)
     xyz = g['feature_hull'] if 'feature_hull' in g else tg.corners(g)
+    if 'feature_hull' in g:
+        # The final association certificate still needs a valid corner depth.
+        # Unmeasured x/y extents are not evidence of image truncation.
+        box=tg.corners(g)
+        delta=box[None,:,:2]-xy[:,None,:]
+        heights=box[None,:,2]-g['height']
     rel = xyz[None, :, :2] - xy[:, None, :]
     h = xyz[None, :, 2] - g['height']
     best = np.full(len(xy), np.inf)
@@ -54,6 +60,9 @@ def _framing(g, xy, yaw_offset=0.):
             edge = np.minimum.reduce((l, t, 1-r, 1-b))
             err = np.hypot(l+r-1, t+b-1) / 2
             pick = (edge >= 0) & (z.min(1) >= DEPTH[0]) & (z.max(1) <= DEPTH[1]) & (err < best)
+            if 'feature_hull' in g:
+                cz=cp*(c*delta[:,:,0]+s*delta[:,:,1])+sp*heights
+                pick &= (cz.min(1)>=DEPTH[0]) & (cz.max(1)<=DEPTH[1])
             best[pick], yaw[pick], pitch[pick], margin[pick] = err[pick], y[pick], tilt, edge[pick]
     return np.isfinite(best), yaw, pitch, margin
 

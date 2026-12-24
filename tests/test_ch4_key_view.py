@@ -5,11 +5,70 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from ch4_key_view import Controller, key_check, route, oc
+from ch4_key_view import Controller, key_check, route, oc, review
+from unittest.mock import Mock, patch
 from ch4_sector_live import check_shot
 
 
 class KeyViewTests(unittest.TestCase):
+    def live_controller(self):
+        c=Controller.__new__(Controller)
+        c.phase,c.mode,c.t='trip','stable_route',40
+        c.xy=np.array([1.,0.])
+        c.g=dict(center=np.zeros(2),front_yaw_deg=0.)
+        goals=tuple(review.Station((1.35,j),0.,1.35,.1,True) for j in (0.,1.,-1.))
+        c.plan_doc=review.Plan('test','instance','chair',1,33,(-45.,0.,45.),goals,
+                               ('A','B','C'),('A','B','C'))
+        c.waypoints=[np.array([1.2,0.])]
+        c.log=Mock()
+        c.attempt=1
+        c.exposures,c.invalid,c.queue=[],[],list('ABC')
+        c.here_checked,c.last_forward=None,None
+        c.landing_windows={'A':(np.zeros(2),0.)}
+        c.saved_shots={}
+        return c
+
+    def test_near_uses_actual_pose_without_replacement(self):
+        c=self.live_controller()
+        c._here_ok=Mock(return_value=(True,'certified'))
+        self.assertFalse(c.arrived([1.25,0.],lambda p:True))
+        self.assertTrue(c.arrived([1.24,0.],lambda p:np.array_equal(p,c.xy)))
+        self.assertEqual(c.attempt,1)
+        self.assertEqual(c.waypoints,[])
+        c._here_ok.assert_called_once_with('A')
+
+    def test_near_still_requires_certification(self):
+        c=self.live_controller()
+        c._here_ok=Mock(return_value=(False,'body_or_sight'))
+        self.assertFalse(c.arrived([1.18,0.],lambda p:True))
+
+    def test_blocked_uses_here_before_more_motion(self):
+        c=self.live_controller()
+        old=c.plan_doc
+        c._here_ok=Mock(return_value=(True,'certified'))
+        c.aim_at=lambda p:dict(edge=.1)
+        c.advance=Mock(return_value=5)
+        self.assertEqual(c.failure('route_or_safety'),5)
+        self.assertEqual(c.attempt,2)
+        self.assertEqual(c.plan_doc.goals[0].xy,tuple(c.xy))
+        self.assertEqual(c.plan_doc.goals[1:],old.goals[1:])
+        self.assertEqual(c.plan_doc.representatives,old.representatives)
+        self.assertEqual(c.queue,list('ABC'))
+
+    def test_uncertified_or_exhausted_is_not_accepted(self):
+        c=self.live_controller()
+        c._here_ok=Mock(return_value=(False,'support_rays'))
+        with patch.object(oc.GroundedController,'failure',return_value='fallback'):
+            self.assertEqual(c.failure('route_or_safety'),'fallback')
+            c.attempt=3
+            self.assertEqual(c.failure('route_or_safety'),'fallback')
+        c._here_ok.assert_called_once_with('A')
+
+    def test_cannot_take_another_stations_position(self):
+        c=self.live_controller()
+        c.xy=np.array(c.plan_doc.goals[1].xy)
+        self.assertEqual(c._here_ok('A'),(False,'reserved_for_other_station'))
+
     def test_short_move_masks_only_from_actual_pose(self):
         c=Controller.__new__(Controller)
         c.phase,c.mode,c.t,c.yaw='trip','stable_route',11,0.

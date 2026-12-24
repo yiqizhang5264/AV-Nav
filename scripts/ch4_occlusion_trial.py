@@ -51,10 +51,13 @@ def main():
     mode.add_argument('--region-priority', action='store_true')
     mode.add_argument('--measured-pose', action='store_true')
     mode.add_argument('--grounded', action='store_true')
+    mode.add_argument('--key-view', action='store_true',
+                      help='Use the key-feature visibility hook from reset, without a designated station.')
     args = parser.parse_args()
     hook='ch4_occlusion:install_regions' if args.region_priority else HOOK
     if args.measured_pose:hook='ch4_occlusion:install_measured'
     if args.grounded:hook='ch4_occlusion:install_grounded'
+    if args.key_view:hook='ch4_key_view:install'
     root, spec = args.root.resolve(), args.spec.resolve(strict=True)
     data = batch.read(spec)
     uid = f"{data['scene']}:{data['row_index']}"
@@ -63,7 +66,7 @@ def main():
     batch.require(Path(batch.__file__).resolve().parent == HERE, 'wrong service launcher')
     batch.POLICY, batch.pair_port = HERE.parent, vision_ports
     commit, digest = batch.head(batch.POLICY), batch.sha(spec)
-    hook_sha = batch.sha(HERE / 'ch4_occlusion.py')
+    hook_sha = batch.sha(HERE / (hook.split(':')[0] + '.py'))
     root.mkdir(parents=True, exist_ok=True)
     batch.require(not any(root.iterdir()), 'trial directory must be empty')
     batch.write(root / 'trial.json', dict(uid=uid, started=time.time(), pid=os.getpid(),
