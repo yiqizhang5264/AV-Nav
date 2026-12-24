@@ -75,6 +75,26 @@ def verify(run, rebuild, out, t):
             frame=(np.r_[xy,g['height']],axes,depth)
             valid=check_shot(frame,g['surface'],g['focal'])
             vis=audit.frame_stats(lab,rp.targets)
+            provenance=[]
+            for side,offset in enumerate((0,608)):
+                vv,uu=np.mgrid[0:480,offset:offset+32]
+                u,w=(uu+.5-320)/g['focal'],(vv+.5-240)/g['focal']
+                z=depth[vv,uu]
+                heights=loc.BODY_H+z*(axes[2,0]*u+axes[2,1]*w+axes[2,2])
+                unknown=(z<.5)|~np.isfinite(z)
+                near=(~unknown)&(np.abs(heights)>.05)&(np.abs(z*u)<.6)
+                why={}
+                for key,mask in [('near',near),('unknown',unknown)]:
+                    check(int(mask.sum())==valid['sides'][side][key],'side masks')
+                    ids,counts=np.unique(lab[vv,uu][mask],return_counts=True)
+                    why[key]={str(int(j)):dict(px=int(n),category=rp.table.get(int(j),{}).get('category','unknown'))
+                              for j,n in zip(ids,counts)}
+                provenance.append(why)
+            snap=rp.eng.pathfinder.snap_point(p)
+            if np.isfinite(snap).all():
+                row.update(navmesh_offset_m=float(np.linalg.norm((p-snap)[[0,2]])),
+                           navmesh_y_delta_m=float(snap[1]-p[1]))
+            row.update(side_evidence=provenance)
             row.update(navigable=bool(rp.eng.pathfinder.is_navigable(p)),goals=vis,check=valid,
                        target_pixels=sum(x['px'] for x in vis.values()),pose=actual)
             if row['slot'] or row['region']==v.preferred:
