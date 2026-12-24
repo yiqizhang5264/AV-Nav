@@ -157,7 +157,7 @@ class Controller(framing.Controller):
             return self.finish('no_joint_clearance')
         if self.t-self.begin>=self.available:return self.finish('budget')
         # Re-certify the actual position using fresh measured free space and the body volume.
-        vol=live.local._Volume(self.g,self.xy)
+        vol=live.local._Volume(self.g,self.xy,local_floor=self.local_floor)
         keys,trail=live.local._keys(self.frames,np.asarray(self.g['center']),self.g['height'])
         for i in keys:vol.integrate(*self.frames[i])
         proof={}

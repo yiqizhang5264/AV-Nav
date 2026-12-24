@@ -101,7 +101,8 @@ def run(source,rebuild,out,t,compare=False):
         measured=None
         if '--measured-pose' in sys.argv and tr['t']<t:
             measured=measured_view(g,frames[-1],c.points,cameras[t].f,obs['yaw'],obs['pitch'],cameras[t].boxes)
-        plan,free,new=loc.propose(*args,sector=ch4_axis90.select_window,regional=True,measured=measured)
+        plan,free,new=loc.propose(*args,sector=ch4_axis90.select_window,regional=True,measured=measured,
+                                  local_floor='--local-floor' in sys.argv,ray_regions='--ray-regions' in sys.argv)
         elapsed=perf_counter()-then
         order=None if plan is None else floor_route(free,start,plan)
         first_route=None
@@ -127,7 +128,7 @@ def run(source,rebuild,out,t,compare=False):
                     update_deltas=offsets,old=info,new=new,elapsed_s=elapsed,order=order,
                     first_route=first_route,plan=None if plan is None else asdict(plan))
         save(out/'comparison.json',result)
-        print(t,'eligible before/after',info['eligible'],new['eligible'],'order',order,
+        print(t,'eligible before/after',info.get('eligible',0),new.get('eligible',0),'order',order,
               new.get('selected'),new.get('regions'),flush=True)
         return
     keys,trail=loc._keys(frames,g['center'],g['height'])

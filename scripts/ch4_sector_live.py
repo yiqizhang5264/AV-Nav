@@ -127,6 +127,8 @@ def continue_track(ledger, candidate, xy, t):
 class Controller:
     region_priority = False
     consider_measured = False
+    local_floor = False
+    ray_regions = False
     signal_type = LiveSignal
     # Legacy entry points retain one replacement after the initial attempt.
     max_station_replacements = 1
@@ -262,6 +264,10 @@ class Controller:
         return None
 
     def stand_grid(self,vol,trail,proof):
+        # The station distance gate does not apply to the post-confirmation dock.
+        if self.ray_regions and self.phase != 'dock':
+            return vol.navigation(self.xy,trail,proof,regional=True,
+                                  region_geometry=dict(self.g,surface=self.points))
         if self.region_priority:
             return vol.navigation(self.xy,trail,proof,regional=True)
         return vol.navigation(self.xy,trail,proof)
@@ -342,7 +348,7 @@ class Controller:
         if orient:return orient
         if abs(self.pitch-shot['pitch'])>1:return 4 if self.pitch<shot['pitch'] else 5
         # Certify the reached body centre in the updated measured room, even if the plan was valid.
-        vol=local._Volume(self.g,self.xy)
+        vol=local._Volume(self.g,self.xy,local_floor=self.local_floor)
         keys,trail=local._keys(self.frames,np.asarray(self.g['center']),self.g['height'])
         for i in keys:vol.integrate(*self.frames[i])
         proof={}

@@ -247,3 +247,12 @@ class MeasuredController(RegionalController):
 
 def install_measured(dst):
     reconcile.install(dst,use_latest=True,controller_type=MeasuredController)
+
+
+class GroundedController(MeasuredController):
+    local_floor = True
+    ray_regions = True
+
+
+def install_grounded(dst):
+    reconcile.install(dst,use_latest=True,controller_type=GroundedController)

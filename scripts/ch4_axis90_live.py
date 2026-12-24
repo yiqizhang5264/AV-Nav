@@ -50,7 +50,8 @@ class Controller(live.Controller):
         return live.local.propose(dict(self.g,surface=self.points),self.frames,self.xy,
                                   self.uid,self.track,self.target,self.round+int(trial),self.t,
                                   invalid=self.invalid if repair else (),sector=select,
-                                  regional=self.region_priority,held=held,measured=measured)
+                                  regional=self.region_priority,held=held,measured=measured,
+                                  local_floor=self.local_floor,ray_regions=self.ray_regions)
 
     def proposal(self,repair):
         if not repair and self.cached is not None and self.cached[:2]==(self.track,self.t):

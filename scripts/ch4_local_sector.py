@@ -112,7 +112,8 @@ def _within(mask, radius):
 
 
 class _Volume:
-    def __init__(self, g, start):
+    def __init__(self, g, start, *, local_floor=False):
+        self.low_returns = [] if local_floor else None
         self.center = np.asarray(g['center'],float)
         self.h = float(g['height'])
         self.focal = float(g['focal'])
@@ -142,6 +143,12 @@ class _Volume:
         cells = np.rint((points-self.origin)/G).astype(np.int32)
         valid_xy = ((cells[:,:2]>=0)&(cells[:,:2]<self.shape[:2])).all(1)
         above = points[:,2]-self.origin[2]
+        if self.low_returns is not None:
+            # Search below the nominal datum by at most one movement step.
+            # Positive obstacles are never reinterpreted as support.
+            probe = valid_xy & (above >= -.25) & (above <= .035)
+            if probe.any():
+                self.low_returns.append(np.c_[cells[probe,:2], above[probe]])
         floor = valid_xy & (np.abs(above)<=.035)
         self.floor[tuple(cells[floor,:2].T)] = True
         objects = valid_xy & (above>.035) & (cells[:,2]<self.shape[2])
@@ -162,7 +169,7 @@ class _Volume:
             ids.append(idx)
         self.clear[tuple(i[keep] for i in ids)] = True
 
-    def navigation(self, start, trail, report, *, regional=False):
+    def navigation(self, start, trail, report, *, regional=False, region_geometry=None):
         """Use a robot-height band plus real surfaces below it and explicit support."""
         cells = np.rint((trail-self.origin[:2])/G).astype(int)
         cells = cells[((cells>=0)&(cells<self.shape[:2])).all(1)]
@@ -176,6 +183,10 @@ class _Volume:
         profile = self.clear[:,:,probes].all(2)
         wall = self.hit[:,:,int(.5/G):top+1].any(2) & self.hit[:,:,int(1.25/G):].any(2)
         body = self.hit[:,:,1:top+1].any(2)
+        if self.low_returns is not None:
+            from ch4_floor_region import ground_patch
+            patch = ground_patch(self.low_returns, walked, body, G, RADIUS, report)
+            floor |= patch
         unblocked = ~_within(body,RADIUS)
         known = self.clear[:,:,int(.5/G):top+1].any(2)
         supported = (profile & floor) | _within(self.footsteps,G)
@@ -203,13 +214,20 @@ class _Volume:
             # original support, obstacle inflation and connected-road tests.
             self.regions=split
             self.preferred=0
-            if len(candidate):
+            if region_geometry is not None:
+                from ch4_floor_region import sight_regions
+                self.preferred, visible = sight_regions(self, region_geometry, road, split,
+                    here, start, ok, report, G, RADIUS, LIMIT)
+                candidate = np.argwhere(ok & visible)
+                report['visible_supported'] = len(candidate)
+            elif len(candidate):
                 nearest=candidate[np.argmin(np.linalg.norm(candidate-self.n,axis=1))]
                 self.preferred=int(split[tuple(nearest)])
             report.update(preferred_region=self.preferred,current_region=int(split[tuple(here)]))
             # A measured standing pose may be on a provisional cut itself.
             # Never open an untraversed portal or override a body collision.
-            if cuts[tuple(here)] and supported[tuple(here)] and unblocked[tuple(here)]:
+            if (cuts[tuple(here)] and supported[tuple(here)] and unblocked[tuple(here)]
+                    and (region_geometry is None or visible[tuple(here)])):
                 candidate=np.vstack((candidate,here))
             xy=self.origin[:2]+candidate*G
             at_start=(candidate==here).all(1)
@@ -335,7 +353,7 @@ def _radius(g,theta):
 
 
 def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=None,
-            regional=False,held=(),measured=None):
+            regional=False,held=(),measured=None,local_floor=False,ray_regions=False):
     """Return a candidate plan, connected 5 cm route mask and JSON-compatible diagnostics."""
     info=dict(cell_m=G,voxel_m=G,radius_m=RADIUS,frames=len(frames),
               room_source='multi-height wall ends, provisional portal cuts',
@@ -350,11 +368,11 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=N
     indices,trail=_keys(frames,center,g['height'])
     if not indices:
         return fail('no_floor_frames')
-    vol=_Volume(g,start)
+    vol=_Volume(g,start,local_floor=local_floor)
     for i in indices:
         vol.integrate(*frames[i])
     info.update(integrated_indices=indices,shape=vol.shape.tolist())
-    grid,xy=vol.navigation(start,trail,info,regional=regional)
+    grid,xy=vol.navigation(start,trail,info,regional=regional,region_geometry=g if ray_regions else None)
     r=np.linalg.norm(xy-center,axis=1)
     use=(r>.5)&(r<=LIMIT)
     for pt in invalid:
@@ -364,6 +382,8 @@ def propose(g,frames,start,uid,track_id,target,round_id,t0,invalid=(),*,sector=N
     xy=xy[use]
     info['room_candidates']=len(xy)
     if not len(xy):
+        if ray_regions and not info.get('visible_supported'):
+            return fail('no_visible_supported_position')
         return fail('no_supported_position' if regional else 'no_same_room_support')
     fit,yaw,pitch,edge=_framing(g,xy,float(g.get('yaw_offset',0)))
     xy,yaw,pitch,edge=xy[fit],yaw[fit],pitch[fit],edge[fit]
