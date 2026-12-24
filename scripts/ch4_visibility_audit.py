@@ -16,7 +16,7 @@ from ch4_guard_check import Camera,geometry
 from ch4_assoc_env import load,check,save,digest
 
 
-def capture(fn, *args):
+def capture(fn, *args, **kwargs):
     """Read function locals at return without modifying any of the array operations."""
     result={}
     def record(frame,event,arg):
@@ -25,7 +25,7 @@ def capture(fn, *args):
     old=sys.getprofile()
     sys.setprofile(record)
     try:
-        return fn(*args),result
+        return fn(*args,**kwargs),result
     finally:
         sys.setprofile(old)
 
