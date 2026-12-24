@@ -39,7 +39,9 @@ PINS={
     B/'results.jsonl':'92d7d5f8ccc38820fbf661b23ba392aa24cb7ada3044314434fb1b06bf5bef94',
     C/'results.jsonl':'669449eac5b19faef0f3a6633b19b0de0f8abbf83ebcbdf6e3b00acd2689b27d',
 }
-LIMITS={3:18432,1:18432,0:22528,2:24576}
+# GPU 3 replaces a released worker. Sample >=16.25 GiB three times, with
+# >=17 GiB at dispatch. The pinned trial also gates before/after loading.
+LIMITS={3:16640,1:18432,0:22528,2:24576}
 
 
 def assert_policy():
@@ -248,6 +250,10 @@ def resources():
                 transfer=transfer_proof(PEER,BASE/'ch4_pitch92_a8b3820_20261224a'))
 
 
+def ready(g,r,count):
+    return count>=3 and eligible(g,r) and (g!=3 or r['gpus'][g][0]>=17408)
+
+
 def eligible(g,r):
     if g==3 and not r.get('transfer'):return False
     free,busy=r['gpus'].get(g,(0,100))
@@ -352,7 +358,7 @@ def supervise(root,rows,prior):
                 streak[gpu]+=1
             else:
                 streak[gpu]=0
-        choices=[g for g in LIMITS if streak[g]>=3]
+        choices=[g for g in LIMITS if resource and ready(g,resource,streak[g])]
         if pending and len(held)<3 and choices and now-last_start>=90 and not (root/'drain').exists():
             g=choices[0]
             row=pending[0]
@@ -372,7 +378,7 @@ def supervise(root,rows,prior):
             attempts[uid]+=1
             last_start=now
             streak[g]=0
-            event('started',uid=uid,path=str(path),gpu=g,pid=p.pid)
+            event('started',uid=uid,path=str(path),gpu=g,pid=p.pid,free_mib=resource['gpus'][g][0])
         workers={}
         for uid,(row,path,g,t0) in held.items():
             trace=path/'run/prefix.jsonl'

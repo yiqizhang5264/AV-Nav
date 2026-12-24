@@ -14,7 +14,13 @@ class Receive(unittest.TestCase):
         x['transfer']=dict(uid='s:1')
         self.assertTrue(p.eligible(3,x))
         self.assertFalse(p.eligible(3,dict(x,peer_worker_ages={3:[100,120]})))
-        self.assertFalse(p.eligible(3,dict(x,gpus={3:(17000,10)})))
+        self.assertFalse(p.eligible(3,dict(x,gpus={3:(16639,10)})))
+        self.assertTrue(p.eligible(3,dict(x,gpus={3:(16640,10)})))
+        self.assertFalse(p.ready(3,dict(x,gpus={3:(17407,10)}),3))
+        self.assertFalse(p.ready(3,dict(x,gpus={3:(17408,10)}),2))
+        self.assertFalse(p.ready(3,dict(x,gpus={3:(17408,98)}),3))
+        self.assertTrue(p.ready(3,dict(x,gpus={3:(17408,10)}),3))
+        self.assertFalse(p.ready(3,dict(x,transfer=None),3))
         self.assertFalse(p.eligible(3,dict(x,peer_worker_ages={3:[10]})))
 
     def test_verify_receipt(self):

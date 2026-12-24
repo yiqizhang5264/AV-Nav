@@ -15,7 +15,7 @@ import ch4_pitch92 as p
 from ch4_live92 import require, read, head, write, sha
 
 ROOT=p.BASE/'ch4_pitch92_a8b3820_20261224a'
-PREVIOUS='9f8fa14282425d955ce6c8ba7318939ad8ff97e7'
+PREVIOUS='18a1ab7be13f90298eaa8531e36bd6f003f7d178'
 PEER_SHA='f692dca470607906f71524d26b152544031b4451'
 
 
@@ -48,8 +48,8 @@ def inspect(pid,ticks,rows,prior,quiet):
     folder=Path('/proc')/str(pid)
     require(process(pid)[0]==ticks and head((folder/'cwd').resolve())==PREVIOUS and
             (folder/'cmdline').read_bytes().split(b'\0')[:-1]==list(map(os.fsencode,[
-                p.b.PY,'-Bu','scripts/ch4_pitch92.py',str(ROOT)])) and
-            (folder/'fd/1').resolve()==ROOT/'supervisor.log' and
+                p.b.PY,'-Bu','scripts/ch4_receive3.py','--pid','1273905','--ticks','561863716'])) and
+            (folder/'fd/1').resolve()==ROOT/'receive3.log' and
             any(f.resolve()==ROOT/'scheduler.lock' for f in (folder/'fd').iterdir())
             and not any(f.read_text().strip() for f in (folder/'task').glob('*/children'))
             and not (ROOT/'drain').exists(),'supervisor not isolated')
@@ -68,7 +68,9 @@ def main():
     require(Path.cwd()==p.HERE and sys.executable==p.b.PY and
             read(p.PEER/'queue.json')['supervisor']==PEER_SHA and
             read(p.PEER/'queue.json')['requested']=='finish_both_lend_first_released_gpu3_to_pitch92'
-            and not (ROOT/'adopted_gpu3.json').exists(),'wrong context')
+            and read(ROOT/'adopted_gpu3.json')['pid']==args.pid
+            and p.transfer_proof(p.PEER,ROOT)
+            and not (ROOT/'adopted_fit3.json').exists(),'wrong context')
     rows,prior=p.inventory()
     p.assert_policy()
     snapshot=inspect(args.pid,args.ticks,rows,prior,False)
@@ -83,7 +85,7 @@ def main():
         if not Path('/proc',str(args.pid)).exists():break
         time.sleep(.1)
     require(process(snapshot['trial'])[0]==snapshot['trial_ticks'],'trial changed')
-    write(ROOT/'adopted_gpu3.json',dict(t=time.time(),old_pid=args.pid,old_ticks=args.ticks,
+    write(ROOT/'adopted_fit3.json',dict(t=time.time(),old_pid=args.pid,old_ticks=args.ticks,
           previous=PREVIOUS,supervisor=head(p.HERE),pid=os.getpid(),inflight=snapshot,peer=str(p.PEER)))
     p.supervise(ROOT,rows,prior)
 
