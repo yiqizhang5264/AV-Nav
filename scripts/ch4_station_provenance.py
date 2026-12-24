@@ -136,8 +136,52 @@ def inspect(source, rebuild, out, t, slot):
                 if not loc.tg.frame(g,snap,yaw,pitch):continue
                 if any(z['yaw']==yaw and z['pitch']==pitch for z in rows[1:]):continue
                 rows.append(render('snap_%d_%d'%(yaw,pitch),snap,yaw,pitch))
+        # Compare frozen masks using the same sequence of accepted updates and priors.
+        # Remove non-instance points before downsampling. No oracle input enters a live run.
+        import ch4_axis90
+        import json
+        from ch4_guard_check import geometry
+        folder=source/'active/signal'/Path(trigger['folder']).name
+        prior=geometry(json.loads((folder/'geometry.json').read_bytes())['prior'])
+        prior['size']=np.asarray(prior['size'])
+        initial=sig._geometry(json.loads((folder/'measurement.json').read_bytes()),prior,
+                              ctx['cameras'][tr].frame)
+        initial,_=sig._history_span(initial,ctx['frames'][:tr+1])
+        def fit(pure):
+            def points(i):
+                m=masks[i]
+                if pure:m=m&np.isin(labels[i],rp.targets)
+                return sig._points(ctx['cameras'][i].frame,m)
+            fitg=initial
+            p=sig._reduced(sig._bounded(fitg,points(tr)))
+            steps=[i for i,_ in trigger['candidates'][trigger['index']]['associated_boxes']]
+            dropped=[]
+            for k in steps+sorted(i for i in linked if i>tr):
+                pts=points(k)
+                if k<tr:pts=sig._reduced(pts)
+                fitg,p,f=sig._merge(fitg,p,pts)
+                if not f['matched']:dropped.append(k)
+            if not pure:
+                check(np.array_equal(p,target) and np.allclose(fitg['center'],g['center']), 'merge baseline')
+            geom=dict(fitg,surface=p,focal=g['focal'])
+            plan2,_,rep=loc.propose(geom,*ctx['args'][1:],sector=ch4_axis90.select_window,regional=True,
+                local_floor=True,ray_regions=True,measured=ctx['measured'])
+            uvz=loc.tg.project(loc.tg.corners(geom),geom,snap,shot['yaw'],shot['pitch'])
+            return dict(points=len(p),geometry=live.compact(fitg),excluded_steps=dropped,
+                delta_m=np.linalg.norm(fitg['center']-g['center']),region=rep.get('preferred_region'),
+                snap_aim=loc.aim(geom,snap),minmax=[[a.min(),a.max()] for a in uvz],
+                slots=None if not plan2 else [q.xy for q in plan2.goals])
+        refit={'original':fit(False),'target_only':fit(True)}
+        print('refit',refit)
+        # Real previously visited locations, holding the C angle fixed, no path intervention.
+        subsequent=[e for e in ev if e['event']=='obs' and e['t']>t]
+        nearest=min(subsequent,key=lambda e:np.linalg.norm(np.array(e['xy'])-at))
+        hist=render('path_nearest',np.array(nearest['xy']),shot['yaw'],shot['pitch'])
+        hist.update(source_t=nearest['t'],distance_m=np.linalg.norm(at-nearest['xy']))
+        print('nearest executed',hist['source_t'],hist['nav'],hist['views'],hist['checks']['all'])
         data=dict(step=t,slot=slot,script=digest(__file__),events=digest(source/'active/events.jsonl'),
-                  points=origin,adjacent=[nav(x) for x in nearby],snap_aim=aim,renders=rows)
+                  points=origin,adjacent=[nav(x) for x in nearby],snap_aim=aim,renders=rows,
+                  refit=refit,nearest_history_fixed=hist)
         save(out/'station.json',data)
         print('points',{k:v for k,v in origin.items() if k!='per_mask'})
         print('nav',base,'aim',aim)
