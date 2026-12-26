@@ -16,6 +16,35 @@ def check(ok, why):
         raise ValueError(why)
 
 
+def review_calls(events):
+    """Bind by sequence, since replanning can request two reviews before the next action."""
+    request = association = active = response = None
+    for e in events:
+        kind = e['event']
+        if kind == 'review_request':
+            if active is not None:
+                check(response is not None, 'missing semantic response')
+                yield request, association, active, response, None
+            request, association, active, response = e, None, None, None
+        elif kind == 'association' and request is not None:
+            check(active is None, 'association changed after request')
+            association = e
+        elif kind == 'semantic_request':
+            check(active is None and request and association and
+                  request['t'] == association['t'] == e['t'], 'unbound request')
+            active = e
+        elif kind == 'semantic_response':
+            check(active and response is None and active['t'] == e['t'], 'unbound reply')
+            response = e
+        elif kind == 'review':
+            check(response and e['t'] == response['t'], 'unbound verdict')
+            yield request, association, active, response, e
+            request = association = active = response = None
+    if active is not None:
+        check(response is not None, 'missing final semantic response')
+        yield request, association, active, response, None
+
+
 def collect(run: Path, row: dict, commit: str, chat: Path, first_call: int, *, expected_hook=ORIGINAL) -> dict:
     """Run between episodes on a dedicated lane, before its next model request."""
     try:
@@ -72,26 +101,24 @@ def _collect(run, row, commit, chat, first_call, expected_hook):
         counters=dict(hook=expected_hook,native_bindings=len(get('native_bound')),
                       contradictions=len(assertions),revoked=len(get('contradiction_revoked')),
                       handback_checks=len(filters),switches=len(changes),switch_steps=sorted(changes))
-    req, geom, answers, reviews = map(at, ['review_request','association','semantic_response','review'])
     confirmed = {}
     used = set()
-    for q in get('semantic_request'):
+    for r, association, q, answer, review in review_calls(events):
         t = q['t']
-        r = req[t]
         photos = r['views']
-        check(geom[t]['evidence']['status']=='linked' and photos and all(
+        check(association['evidence']['status']=='linked' and photos and all(
             p['track_id']==r['track'] and p['uid']==uid and p['round_id']==r['plan']['round_id']
             and p['designated'] and p['valid'] and p['revalidated'] for p in photos), 'unbound review')
         hashes = [hashlib.sha256((run/'active'/(p['name']+'.png')).read_bytes()).hexdigest() for p in photos]
-        i = next((i for i,c in calls.items() if i not in used and c['request_sha']==q['request_sha']
-                  and c['images']==hashes and c['reply']==answers[t]['answer']), None)
+        i = next((i for i in sorted(calls) if i>max(used,default=0) and calls[i]['request_sha']==q['request_sha']
+                  and calls[i]['images']==hashes and calls[i]['reply']==answer['answer']), None)
         check(i is not None, 'no matching model receipt')
         used.add(i)
-        if reviews.get(t,{}).get('verdict')!='positive':
+        if not review or review.get('verdict')!='positive':
             continue
-        a = reviews[t]['result']
+        a = review['result']
         check(a['conflict']=='no' and a['verdict']=='positive' and
-              (len(photos)>1 or (a['basis']=='target_parts' and geom[t]['evidence']['mode']=='single_history')),
+              (len(photos)>1 or (a['basis']=='target_parts' and association['evidence']['mode']=='single_history')),
               'inconsistent confirmation')
         confirmed[t] = r
     early = get('early_confirmed')
