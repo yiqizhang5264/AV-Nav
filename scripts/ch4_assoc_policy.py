@@ -101,6 +101,9 @@ class Controller(framing.Controller):
         """Allow opt-in controllers to change the wording after spatial checks."""
         return body
 
+    def parse_review(self, reply, body):
+        return verdict(reply,body)
+
     def assess(self,photos,*,prefix_order=None):
         """Evaluate evidence without abandoning the trip or issuing any action."""
         self.verification_t=self.t
@@ -141,7 +144,7 @@ class Controller(framing.Controller):
             response=self.sender(raw)
         self.log('semantic_response',answer=response)
         try:
-            ans,state=verdict(response,body)
+            ans,state=self.parse_review(response,body)
         except (KeyError,ValueError,TypeError):
             return 'untrusted_model_response'
         self.log('review',result=ans,verdict=state)

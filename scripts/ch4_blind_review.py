@@ -60,9 +60,16 @@ def blind(source):
     # example categories, metadata strings or any outcome into the prompt.
     parts=source['messages'][0]['content']
     count=(len(parts)-1)//2
-    assert count in (1,2) and len(parts)==1+count*2
+    assert count in (1,2,3) and len(parts)==1+count*2
     text=PROMPT
-    if count>1:
+    if count==3:
+        pairs=json.loads(parts[0]['text'].rsplit('in the other mask. ',1)[-1])
+        assert 1<=len(pairs)<=3
+        for pair in pairs:
+            u,v=pair['views']
+            assert u!=v and u in (1,2,3) and v in (1,2,3)
+            text+=' Depth and mask matches between views %d and %d: %d matched 5 cm cells, %.3f agreement (lower of both directions). These are spatial cues only.'%(u,v,pair['matched_cells_min'],pair['agreement_min'])
+    elif count==2:
         pairs=json.loads(parts[0]['text'].rsplit('in the other mask. ',1)[-1])
         assert len(pairs)==1 and pairs[0]['views']==[1,2]
         pair=pairs[0]
