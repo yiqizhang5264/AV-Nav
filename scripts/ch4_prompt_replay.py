@@ -89,11 +89,11 @@ def cohort():
     return picked,ref,sha(b'\n'.join(ledger))
 
 
-def run(out, lane, lanes, dry):
+def run(out, lane, lanes, dry, *, build=prepare_case, judge=None):
     items,ref,ledger = cohort()
     jobs=[]
     for w in items[lane::lanes]:
-        row,raw,engine=prepare_case(w,ref[w['uid']]['baseline_success'])
+        row,raw,engine=build(w,ref[w['uid']]['baseline_success'])
         jobs.append((row,raw,engine))
     print('validated',len(jobs),ledger,flush=True)
     if dry:return
@@ -126,7 +126,10 @@ def run(out, lane, lanes, dry):
                 check(rec['reply']==reply and rec['request_sha']==row['request_sha'] and
                       rec['images']==row['images'] and rec['seed']==rec['temperature']==0,'new receipt')
                 try:
-                    answer,gate=policy.verdict(reply,json.loads(raw))
+                    if judge is None:
+                        answer,gate=policy.verdict(reply,json.loads(raw))
+                    else:
+                        answer,gate=judge(reply,json.loads(raw),row['target'])
                     error=None
                 except (KeyError,ValueError,TypeError) as e:
                     answer,gate,error={},'untrusted',str(e)
