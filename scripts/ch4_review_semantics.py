@@ -22,6 +22,8 @@ def main():
     parser.add_argument('episode',type=Path)
     parser.add_argument('out',type=Path)
     parser.add_argument('--frames',type=Path,help='Export byte-verified key RGBs absent from the review camera record')
+    parser.add_argument('--last-review-only', action='store_true',
+                        help='Only verify the last review cameras, using unit quaternions for angular distance')
     args=parser.parse_args()
     root,episode=args.root,args.episode
     src=root/'checkout/beliefmapnav_failure_research/scripts'
@@ -63,6 +65,23 @@ def main():
         args.frames.mkdir(exist_ok=False)
         steps.update(v['t'] for v in events if v['event'] in
                      ('round','station_failure','return_to_native','orientation_device'))
+    norms = []
+    if args.last_review_only:
+        assert not args.frames
+        last = next(e for e in reversed(events) if e['event']=='review_request')
+        reviewed = {v['t']:v['bbox'] for v in last['views']}
+        steps = set(reviewed)
+        assert len(steps)==len(last['views']) and steps.issubset(shots)
+        # A raw dot product is a cosine only for unit vectors. Keep the same
+        # 1e-6 position and rotation gates, and also reject norm corruption.
+        raw_quat = sem.q_wxyz
+        def unit(q):
+            v = np.asarray(raw_quat(q), dtype=np.float64)
+            n = float(np.linalg.norm(v))
+            assert np.isfinite(n) and abs(n-1.)<1e-4, 'invalid quaternion'
+            norms.append(n)
+            return (v/n).tolist()
+        sem.q_wxyz = unit
     specs,cam,tilt=sem.camera_and_actions(hs,flat)
     assert cam['hfov']==79 and tilt=={4:30,5:-30}
     cfg,_=motion.create_config(hs,row,ep,mesh,run,flat)
@@ -80,6 +99,8 @@ def main():
         terminal=distance(poses[-1])
         path_m=float(np.linalg.norm(np.diff(poses,axis=0),axis=1).sum())
     finally:
+        if args.last_review_only:
+            sem.q_wxyz = raw_quat
         eng.close()
     rows=[]
     for t in sorted(steps):
@@ -94,6 +115,8 @@ def main():
             with Image.open(shots[t])as f:original=np.asarray(f)
             assert sha(str((original.dtype.str,original[None].shape)).encode()+original.tobytes())==pre[t]['pre']['rgb']
             diff=float(np.abs(original.astype(float)-image[0].astype(float)).mean())
+        if args.last_review_only:
+            assert exact and diff==0, 'RGB replay is not byte-identical'
         def inspect_box(box):
             l,h,r,b=np.rint(box).astype(int)
             roi=label[max(0,h):min(480,b),max(0,l):min(640,r)]
@@ -119,6 +142,9 @@ def main():
                 src/'probe_action_geometry.py',src/'probe_habitat_motion.py',src/'probe_semantic_windows.py']},
               goal_mapping=mapping,steps=len(actions),path_m=path_m,terminal=terminal,
               n_rgb_exact=sum(r['rgb_exact']for r in rows),n_checked=len(rows),rows=rows)
+    if args.last_review_only:
+        assert abs(terminal-read(episode/'executed.json')['metrics']['metrics']['distance_to_goal'])<.01
+        meta.update(quaternion_norms=norms, last_review_only=True)
     with args.out.open('x')as f:json.dump(meta,f,indent=1,allow_nan=False)
     print(uid,len(actions),meta['n_rgb_exact'],len(rows),terminal,path_m,flush=True)
 
