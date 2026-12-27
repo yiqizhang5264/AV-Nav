@@ -113,7 +113,7 @@ def render(d,r,meta,gt):
     <small>在线复核 t{r['t']}　｜　实际停止 t{r['stop']}　｜　{r['views']} 个指定视角</small><div class="media">"""
     boxes=[]
     if gt:
-        assert gt['uid']==r['uid'] and gt['goal_mapping']['aligned'] and gt['n_checked']==gt['n_rgb_exact']==r['views']
+        assert gt['uid']==r['uid'] and gt['n_checked']==gt['n_rgb_exact']==r['views']
         assert gt['reference_only'] and gt['exit_code']==0
     assert len(meta['views'])==r['views']
     for i,v in enumerate(meta['views']):
@@ -128,10 +128,16 @@ def render(d,r,meta,gt):
             assert rec['rgb_exact'] and rec['mae']==0
             box=rec['review_box']
             assert box['xyxy']==list(map(round,v['bbox']))
-            hits=sum(box['hits'].values())
+            if gt['goal_mapping']['aligned']:
+                hits=sum(box['hits'].values())
+                text+=f"合法目标 {hits:,}/{box['n']:,} 像素　"
+            else:
+                assert box['hits'] is None
+                hits='NA'
+                text+='实例编号未对齐，仅报告场景类别　'
             name=box['top'][0][1] or '未标注'
             tag=f"{name} ({box['top'][0][0]})"
-            text+=f"合法目标 {hits:,}/{box['n']:,} 像素　最多标注 {tag}"
+            text+=f"最多标注 {tag}"
             boxes.append((hits,box['n'],tag))
         else:
             text+='缺少经核验的实例标注'

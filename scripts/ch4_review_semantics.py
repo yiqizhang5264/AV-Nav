@@ -38,12 +38,17 @@ def geometric_identity(sem, scene, table, goals, target, np):
         hits=[(e,k) for e,k in matches if e<.01]
         print('same class, center distances in metres',g['object_name'],sorted(matches)[:3],flush=True)
         if len(hits)!=1 or hits[0][1] in used:
-            raise ValueError('no unique same-class center match within 1 cm')
+            evidence.append(dict(archived_id=g['object_id'],runtime_id=None,label=label,
+                                 all_candidates=matches))
+            continue
         err,k=hits[0]
         used.add(k)
         evidence.append(dict(archived_id=g['object_id'],runtime_id=k,center_error_m=err,
                              label=label,all_candidates=matches))
         remapped.append(dict(g,object_id=k,object_name=label+'_'+str(k)))
+    if len(remapped)!=len(goals):
+        # Preserve the class histogram but never turn partial ID matches into goal labels.
+        return dict(aligned=False,goals=[],geometric_identity=evidence)
     result=sem.goal_mapping(scene,table,remapped,target)
     return dict(result,geometric_identity=evidence)
 
@@ -130,7 +135,7 @@ def main():
             raw=mapping
             mapping=geometric_identity(sem,eng.semantic_scene,table,goals,row['target_category'],np)
             mapping['original_identity_check']=raw
-        assert mapping['aligned']
+        assert mapping['aligned'] or (args.audit_centers and args.last_review_only)
         targets=[v['semantic_id'] for v in mapping['goals']]
         labels={}
         imgs,_,frames,poses,distance=sem.observe(hs,eng,ep,actions,steps,views,tilt,retain_labels=labels)
@@ -161,7 +166,8 @@ def main():
             ids,count=np.unique(roi,return_counts=True)
             top=sorted(zip(ids.tolist(),count.tolist()),key=lambda a:-a[1])[:4]
             return dict(xyxy=[int(a)for a in (l,h,r,b)],n=int(roi.size),
-                        hits={sid:int((roi==sid).sum())for sid in targets if (roi==sid).any()},
+                        hits=({sid:int((roi==sid).sum())for sid in targets if (roi==sid).any()}
+                              if mapping['aligned'] else None),
                         top=[[sid,table.get(sid,{}).get('category'),n]for sid,n in top])
         instances=[]
         for sid in targets:
