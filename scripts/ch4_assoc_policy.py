@@ -97,6 +97,10 @@ class Controller(framing.Controller):
         if rejection:return self.finish(rejection)
         return self.begin_dock()
 
+    def prepare_review(self, body, target, count):
+        """Allow opt-in controllers to change the wording after spatial checks."""
+        return body
+
     def assess(self,photos,*,prefix_order=None):
         """Evaluate evidence without abandoning the trip or issuing any action."""
         self.verification_t=self.t
@@ -127,6 +131,7 @@ class Controller(framing.Controller):
             body=semantic.single_request(body,self.plan_doc.target)
         else:
             body=semantic.variant(body,'linked_semantics',g)
+        body=self.prepare_review(body,self.plan_doc.target,len(manifest))
         raw=json.dumps(body,allow_nan=False).encode()
         self.log('semantic_request',request_sha=sha(raw),instructions=body['messages'][0]['content'][0]['text'],
                  points=len(shared),original_points=len(self.points))
