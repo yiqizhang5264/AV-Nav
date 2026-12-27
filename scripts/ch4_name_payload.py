@@ -12,6 +12,8 @@ def digest(body):
 
 
 def payload(run, uid, target, r, association):
+    # HM3D task label -> detector vocabulary, as in ch4_batch_scan.NAMES.
+    target = {'sofa':'couch','tv_monitor':'tv','plant':'potted plant'}.get(target,target)
     p = dict(r['plan'])
     p['goals'] = tuple(sector.Station(**v) for v in p['goals'])
     plan = sector.Plan(**p)
@@ -32,7 +34,7 @@ def validate(run, uid, target, r, association, q, answer, review):
     check(digest(body)==q['request_sha'] and q['instructions']==body['messages'][0]['content'][0]['text']
           and q['points']>=24, 'changed prompt or geometry')
     try:
-        ans, state = name.judge(answer['answer'], body, target)
+        ans, state = name.judge(answer['answer'], body, r['plan']['target'])
     except (KeyError, ValueError, TypeError):
         check(not review, 'invalid response used')
         return False
