@@ -16,6 +16,38 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def geometric_identity(sem, scene, table, goals, target, np):
+    """Supplementary offline check. No assumed offset between two HM3D ID sets."""
+    import re
+    evidence=[]
+    remapped=[]
+    used=set()
+    for g in goals:
+        label=g['object_name'].rsplit('_',1)[0]
+        matches=[]
+        for obj in scene.objects:
+            if obj is None or obj.category is None:
+                continue
+            k=int(obj.semantic_id)
+            if (sem.name_key(table.get(k,{}).get('category',''))!=sem.name_key(label)
+                  or sem.name_key(obj.category.name())!=sem.name_key(label)
+                  or re.search(r'(?:^|_)'+str(k)+r'$',str(obj.id)) is None):
+                continue
+            err=float(np.linalg.norm(np.asarray(g['position'])-np.asarray(obj.aabb.center)))
+            matches.append((err,k))
+        hits=[(e,k) for e,k in matches if e<.01]
+        print('same class, center distances in metres',g['object_name'],sorted(matches)[:3],flush=True)
+        if len(hits)!=1 or hits[0][1] in used:
+            raise ValueError('no unique same-class center match within 1 cm')
+        err,k=hits[0]
+        used.add(k)
+        evidence.append(dict(archived_id=g['object_id'],runtime_id=k,center_error_m=err,
+                             label=label,all_candidates=matches))
+        remapped.append(dict(g,object_id=k,object_name=label+'_'+str(k)))
+    result=sem.goal_mapping(scene,table,remapped,target)
+    return dict(result,geometric_identity=evidence)
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('root',type=Path)
@@ -24,6 +56,8 @@ def main():
     parser.add_argument('--frames',type=Path,help='Export byte-verified key RGBs absent from the review camera record')
     parser.add_argument('--last-review-only', action='store_true',
                         help='Only verify the last review cameras, using unit quaternions for angular distance')
+    parser.add_argument('--audit-centers',action='store_true',
+                        help='Separately check numeric ID mismatches against exact class and 3D center')
     args=parser.parse_args()
     root,episode=args.root,args.episode
     src=root/'checkout/beliefmapnav_failure_research/scripts'
@@ -92,6 +126,10 @@ def main():
     eng=hs.Simulator(hs.Configuration(cfg.sim_cfg,cfg.agents))
     try:
         mapping=sem.goal_mapping(eng.semantic_scene,table,goals,row['target_category'])
+        if args.audit_centers and not mapping['aligned']:
+            raw=mapping
+            mapping=geometric_identity(sem,eng.semantic_scene,table,goals,row['target_category'],np)
+            mapping['original_identity_check']=raw
         assert mapping['aligned']
         targets=[v['semantic_id'] for v in mapping['goals']]
         labels={}
