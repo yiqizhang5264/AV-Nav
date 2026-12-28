@@ -87,7 +87,7 @@ def audit(rows, prev):
     return audit_log
 
 
-def collect(run,row,commit,chat,first,*,expected_hook):
+def collect_naming(run,row,commit,chat,first,*,expected_hook):
     require(expected_hook==guard.metrics.NAME and commit==COMMIT,'name policy revision')
     rec = guard.metrics.collect(run,row,commit,chat,first,expected_hook=expected_hook)
     src = read(run/'birth.json')['sources']
@@ -103,18 +103,24 @@ def collect(run,row,commit,chat,first,*,expected_hook):
             and scores['spl']==rec['spl'] and outcome['metrics']['failure_reason']==rec['reason'],
             'terminal metrics mismatch')
     count = Counter(x['event'] for x in events)
+    return dict(rec,policy_commit=commit,side_unknown_fraction=.005,
+                sector_sha256=HASHES['ch4_sector_live.py'],guard=count['native_guard'],
+                rejections=count['object_rejected'],review_yolo=len(obs),
+                invalid_name_answers=rec['reviews']-count['review'])
+
+
+def collect(run,row,commit,chat,first,*,expected_hook):
+    rec = collect_naming(run,row,commit,chat,first,expected_hook=expected_hook)
+    events = lines(run/'active/events.jsonl')
     original, expected, t = CONTROL[rec['uid']]
     actions = read(run/'executed.json')['actions']
     diff = next((i for i,(a,b) in enumerate(zip(original,actions)) if a!=b),None)
     calls = [q for q in events if q['event']=='semantic_request']
     first_review = calls[0]['t'] if calls else None
-    return dict(rec,policy_commit=commit,side_unknown_fraction=.005,
-                sector_sha256=HASHES['ch4_sector_live.py'],guard=count['native_guard'],
-                rejections=count['object_rejected'],review_yolo=len(obs),
+    return dict(rec,
                 first_action_change=diff,first_review=first_review,old_dock_review=t,
                 paired_request=any(q['request_sha']==expected for q in calls),
-                divergence_before_new_review=diff is not None and (not calls or diff<first_review),
-                invalid_name_answers=rec['reviews']-count['review'])
+                divergence_before_new_review=diff is not None and (not calls or diff<first_review))
 
 
 class Lane(guard.GuardLane):
