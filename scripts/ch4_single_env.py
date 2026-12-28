@@ -78,6 +78,9 @@ def install(sp, dst, spec, ident):
     module = importlib.import_module(mod)
     ensure(Path(module.__file__).resolve() == HERE / (mod+'.py'), 'wrong live hook')
     getattr(module, entry)(dst)
+    if os.environ.get('CH4_FRONTIER_TRACE') == '1':
+        import ch4_frontier_trace
+        ch4_frontier_trace.install(dst)
     sp.save(dst/'single_env.json', dict(hook=mod+':'+entry, hook_sha256=digest(Path(module.__file__)),
             wrapper_sha256=digest(Path(__file__)), python=sys.executable, harness=FROZEN,
             spec_sha256=digest(Path(os.environ['CH4_SINGLE_SPEC'])), trace='prefix.jsonl',
