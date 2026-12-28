@@ -97,6 +97,10 @@ def run(out, lane, lanes, dry, *, build=prepare_case, judge=None):
         jobs.append((row,raw,engine))
     print('validated',len(jobs),ledger,flush=True)
     if dry:return
+    run_jobs(out,lane,jobs,ledger,judge)
+
+
+def run_jobs(out,lane,jobs,ledger,judge):
     path=out/('lane%d'%lane)
     path.mkdir(parents=True,exist_ok=False)
     engine=jobs[0][2]
