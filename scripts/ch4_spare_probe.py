@@ -56,9 +56,19 @@ def census(warm):
                         '--query-compute-apps=pid,used_memory','--format=csv,noheader,nounits'],
                         text=True,timeout=15)
                     mem = dict(tuple(map(int,line.split(','))) for line in proc.splitlines())
-                    if len(pids)!=2 or not pids.issubset(mem):
+                    # services.py starts each model via a private timeout
+                    # process group. The CUDA PID belongs to its child.
+                    seen = set()
+                    for pid,amount in mem.items():
+                        try:
+                            group = pid if pid in pids else os.getpgid(pid)
+                        except ProcessLookupError:
+                            continue
+                        if group in pids:
+                            seen.add(group)
+                            own += amount
+                    if len(pids)!=2 or seen!=pids:
                         continue
-                    own = sum(mem[pid] for pid in pids)
                 if m + own >= lim['reserve_init']:
                     continue
             elif init['stage'] not in ('running','complete','needs_audit','interrupted'):
