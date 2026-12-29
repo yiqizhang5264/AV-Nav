@@ -40,11 +40,26 @@ def census(warm):
             continue
         if g==0:
             # Do not compete for a window usable by the earlier queues.
-            if assoc['stage'] not in ('running','complete','needs_audit','interrupted'):
+            if (assoc['stage'] not in ('running','complete','needs_audit','interrupted')
+                    and assoc.get('preferred') not in (2,3)):
                 continue
             if init['stage']=='waiting_resources':
                 # During service startup add back the private vision footprint.
-                if m + (6400 if warm else 0) >= lim['reserve_init']:
+                own = 0
+                if warm:
+                    work = next(iter(sorted((probe_root/'services').glob(f'gpu{g}_*'),reverse=True)),None)
+                    if not work or not (work/'vision/ready.json').is_file():
+                        continue
+                    ports = b.read(work/'vision/plan.json')['ports']
+                    pids = {v['pid'] for v in ports.values() if v.get('gpu')==g and 'pid' in v}
+                    proc = subprocess.check_output(['nvidia-smi','-i',str(g),
+                        '--query-compute-apps=pid,used_memory','--format=csv,noheader,nounits'],
+                        text=True,timeout=15)
+                    mem = dict(tuple(map(int,line.split(','))) for line in proc.splitlines())
+                    if len(pids)!=2 or not pids.issubset(mem):
+                        continue
+                    own = sum(mem[pid] for pid in pids)
+                if m + own >= lim['reserve_init']:
                     continue
             elif init['stage'] not in ('running','complete','needs_audit','interrupted'):
                 continue
@@ -63,6 +78,8 @@ def spare(self,preferred):
 
 
 if __name__=='__main__':
+    import sys
+    probe_root=b.Path(sys.argv[1]).resolve()
     probe.prepare=prepare
     b.census=census
     probe.Probe.admit=spare
