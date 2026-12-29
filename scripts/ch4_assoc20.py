@@ -232,7 +232,8 @@ def census(warm):
         lanes=[v for k,v in main['workers'].items() if k!='batch' and
                v.get('physical_gpu',v.get('gpu'))==g]
         if not main.get('complete') and main['stage']!='complete':
-            if len(lanes)!=1 or lanes[0]['stage']!='running' or time.time()-lanes[0]['t']<LIMITS['main_age']:
+            if len(lanes)!=LIMITS.get('main_lanes',1) or any(
+                    x['stage']!='running' or time.time()-x['t']<LIMITS['main_age'] for x in lanes):
                 continue
         allowed[g]=(m,u)
     return allowed
