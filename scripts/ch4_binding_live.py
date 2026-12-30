@@ -175,7 +175,7 @@ def build(fn):
     binder=Binder()
     ns=dict(fn.__globals__,_binding=binder)
     src=adapt(textwrap.dedent(inspect.getsource(fn)))
-    exec(compile(src,'<ch4_instance_binding>','exec'), ns)
+    exec(compile('from __future__ import annotations\n'+src,'<ch4_instance_binding>','exec'), ns)
     transformed=ns[fn.__name__]
     def update(p,*args,**kwargs):
         if not p._use_vqa:
