@@ -171,8 +171,9 @@ def adapt(source):
     return source
 
 
-def build(fn):
-    binder=Binder()
+def build(fn, binder=None):
+    if binder is None:
+        binder=Binder()
     ns=dict(fn.__globals__,_binding=binder)
     src=adapt(textwrap.dedent(inspect.getsource(fn)))
     exec(compile('from __future__ import annotations\n'+src,'<ch4_instance_binding>','exec'), ns)
@@ -196,12 +197,12 @@ class Controller(revoke.Controller):
         return super().decide()
 
 
-def install(dst):
+def install(dst, *, binder=None, controller_type=Controller):
     from vlfm.policy.base_objectnav_policy import BaseObjectNavPolicy as B
     from vlfm.mapping import object_point_cloud_map
     for file,sha in [(inspect.getsourcefile(B._update_object_map),POLICY_SHA),
                      (object_point_cloud_map.__file__,MAP_SHA)]:
         if hashlib.sha256(Path(file).read_bytes()).hexdigest()!=sha:
             raise RuntimeError('unverified runtime '+str(file))
-    B._update_object_map=build(B._update_object_map)
-    revoke.reconcile.install(dst,use_latest=True,controller_type=Controller)
+    B._update_object_map=build(B._update_object_map, binder)
+    revoke.reconcile.install(dst,use_latest=True,controller_type=controller_type)
