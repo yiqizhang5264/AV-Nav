@@ -53,8 +53,14 @@ def census(slot=None):
         return {}  # first refusal to the main queue
     if vf+own<lim['cold'] or vf<lim['warm']+max(0,lim['vision_peak']-own):
         return {}
-    if vf+own>=lim['reserve_assoc']:
-        return {}  # leave larger windows to the existing queues
+    # assoc20 explicitly yields 0 while init30 runs on 3. P1 itself yields
+    # assoc20's preferred device. Only guard a larger window when the queue
+    # can actually enter, otherwise ordinary memory fluctuations break startup.
+    init, assoc, _, p1 = other
+    held = (init['stage']=='running' and init.get('gpu')==3
+            and assoc['stage']=='waiting_resources' and assoc.get('preferred')==V)
+    if not held and vf+own>=lim['reserve_assoc']:
+        return {}
     return snap
 
 
