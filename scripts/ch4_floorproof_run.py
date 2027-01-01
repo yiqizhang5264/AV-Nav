@@ -91,7 +91,7 @@ def idle(a, slot):
 
 
 
-def main():
+def configure():
     import ch4_relink_single as a
     a.HOOK='ch4_floorproof:install'
     b=a.b
@@ -116,7 +116,11 @@ def main():
             b.LIMITS=original
     a.Lane.admit=admit
 
-    a.main()
+    return a
+
+
+def main():
+    configure().main()
 
 
 if __name__=='__main__':
