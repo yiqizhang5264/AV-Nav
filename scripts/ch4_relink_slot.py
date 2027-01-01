@@ -9,7 +9,7 @@ import subprocess as sp
 import time
 import sys
 
-POLICY='3cd56274a99355cf4c121e1c8e3098699c9162fc'
+POLICY='98de1d60f2524874fe5d8c06bfe3a4b3b830666c'
 RUN='ch4_relink_landings_20270101a'
 PRECEDING='ch4_relink_20270101a'
 GPU=2
