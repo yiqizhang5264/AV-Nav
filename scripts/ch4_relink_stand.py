@@ -41,6 +41,28 @@ def safe(grid, approved, xy, end):
             and np.min(np.linalg.norm(approved-end, axis=1))<=.036)
 
 
+def landing_grid(grid, approved, xy, yaw, edges):
+    """Receding horizon: make all immediate lattice landings as strict as a stand.
+
+    Each heading has a distinct next cell. These vetoes are local to this
+    decision. They must not be written back as persistent static obstacles.
+    """
+    mask = np.ones_like(grid, dtype=bool)
+    refused = []
+    for dt in range(-5, 7):
+        a = route.turn(yaw+30*dt)
+        p = xy + .25*unit(a)
+        cell = route.cell(p)
+        if not route.inside(cell) or not grid[cell]:
+            continue
+        distance = min(np.linalg.norm(approved-p, axis=1),default=1e6)
+        stalled = blocked(edges, xy, a)
+        if distance > .036 or stalled:
+            mask[cell] = False
+            refused.append(dict(angle=a, distance=float(distance),stalled=stalled))
+    return mask,refused
+
+
 def options(grid, approved, xy, yaw, clouds, edges, remaining):
     """Find a certified replacement on the native lattice. No STOP authority."""
     if not len(approved) or not safe(grid, approved, xy, xy):

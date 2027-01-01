@@ -269,7 +269,40 @@ class Controller(base.Controller):
         self.log('offset_action',serial=serial,action=action,goal=target,yaw=self.yaw)
         return action
 
+    def stand_grid(self,vol,trail,proof):
+        grid,approved=super().stand_grid(vol,trail,proof)
+        if self.phase=='dock' and self.bridge and self.bridge.standalone:
+            self._physical_grid=grid
+            self._landings=approved
+            mask,refused=stand.landing_grid(grid,approved,self.xy,self.yaw,self.edges)
+            self.log('landing_filter',refused=refused)
+            return grid & mask,approved
+        return grid,approved
+
+    def motor(self,goal,face,terminal):
+        a=super().motor(goal,face,terminal)
+        if a==1 and self.phase=='dock' and self.bridge and self.bridge.standalone:
+            end=self.xy+.25*stand.unit(self.yaw)
+            if (stand.blocked(self.edges,self.xy,self.yaw) or
+                    not stand.safe(self.free,self._landings,self.xy,end)):
+                self.log('landing_veto',end=end)
+                return None
+        return a
+
     def dock(self):
+        self._physical_grid=None
+        self._landings=None
+        cert=self.bridge
+        if not cert or not cert.standalone or not self.authorized:
+            return super().dock()
+        previous=self.free
+        try:
+            return self._approach()
+        finally:
+            if self._physical_grid is not None and self.bridge is cert and self.phase=='dock':
+                self.free=previous & self._physical_grid
+
+    def _approach(self):
         # On a delayed handoff, the two closest samples can both lie at a
         # foreground edge. Before stopping at the edge of the accepted band,
         # check whether a short safe move improves BOTH surface distributions.
