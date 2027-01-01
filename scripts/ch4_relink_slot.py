@@ -9,7 +9,9 @@ import subprocess as sp
 import time
 import sys
 
-POLICY='a9129e8a9e871b6fe9d4cf75073592a18b864c33'
+POLICY='3cd56274a99355cf4c121e1c8e3098699c9162fc'
+RUN='ch4_relink_landings_20270101a'
+PRECEDING='ch4_relink_20270101a'
 GPU=2
 
 
@@ -76,15 +78,25 @@ def main():
     sys.path.insert(0,str(Path.cwd()/'scripts'))
     import ch4_relink_single as a
     b=a.b
-    dest=b.R/'ch4_relink_20270101a'
+    dest=b.R/RUN
     sched=Path(__file__).resolve().parents[1]
     assert b.head(b.HERE)==POLICY and b.HERE==Path.cwd()
     assert not sp.check_output(['git','status','--porcelain'],cwd=sched)
-    assert a.setup(POLICY)==a.read(dest/'plan.json')
+    cfg=a.setup(POLICY)
+    if dest.exists():
+        assert cfg==a.read(dest/'plan.json')
     if sys.argv[1:]==['--check']:
         print('unchanged plan, spare sample',idle(a,None))
         return
     assert sys.argv[1:]==['--run']
+    # Never overlap the original experiment or run when its result is unresolved.
+    while True:
+        state=a.read(b.R/PRECEDING/'progress.json')
+        if state['stage']=='complete' and (b.R/PRECEDING/'result.json').is_file():
+            break
+        if state['stage'] in a.p.DONE:
+            raise RuntimeError('previous job needs review')
+        time.sleep(30)
     # Start a clean interpreter for normal plan validation and collection.
     os.execv(sys.executable,[sys.executable,'-Bu',str(Path(__file__).resolve()),'--resume'])
 
@@ -114,7 +126,7 @@ def resume():
             b.LIMITS=original
     a.Lane.admit=admit
     print('scheduler',b.head(Path(__file__).resolve().parents[1]),'idle2 15360:15872, warm 8960, util <=15, two nine-sample windows')
-    sys.argv=[sys.argv[0],POLICY,str(b.R/'ch4_relink_20270101a')]
+    sys.argv=[sys.argv[0],POLICY,str(b.R/RUN)]
     a.main()
 
 
