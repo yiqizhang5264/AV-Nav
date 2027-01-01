@@ -83,7 +83,7 @@ def measure(row,ref,role):
         last_nav=max((k for k,v in moves.items() if v['m']=='navigate'),default=None),
         n_cloud=sum(bool(o['native_cloud']) for o in obs),n_boxes=sum(bool(o['boxes']) for o in obs))
     traces=[]
-    if transitions or max(z)-min(z)>.8 or modes['climb_stair_initialize'] or tags['native_binding']:
+    if transitions or max(z)-min(z)>.8 or modes['climb_stair_initialize'] or tags['native_binding'] or 'climb stair success' in text.lower():
         for i,o in enumerate(obs):
             v=dict(t=i,h=round(z[i],5),cloud=bool(o['native_cloud']),floor=o['floor'],
                    box=len(o['boxes']),phase=o['phase'],xy=o['xy'],**moves.get(i,dict(m='override' if i in overrides else 'unknown',a=pre[i]['action'])))

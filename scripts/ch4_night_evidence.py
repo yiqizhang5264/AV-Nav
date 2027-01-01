@@ -18,8 +18,11 @@ def native(z):
     return z['m']=='navigate' and not z.get('override')
 
 def stages(v,rows):
-    switches=[t for t in v['t_change'] if change(rows,t)!='index_only']
-    return switches
+    # Adding a newly discovered basement at index zero can compensate the
+    # signed floor change within the very same native call.
+    return [i for i in range(1,len(rows)) if rows[i].get('sw') or
+            (rows[i-1]['m']=='climb_stair_initialize' and
+             (i in v['t_change'] or any(z['m']=='initialize' for z in rows[i:i+4])))]
 
 def xy_seen(g,o,base,pad=5):
     # Project a candidate XY into a frustum without assuming the surface height.

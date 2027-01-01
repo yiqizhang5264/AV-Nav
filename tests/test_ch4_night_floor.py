@@ -20,6 +20,8 @@ class Audit(unittest.TestCase):
         self.assertEqual(e.change(s,1),'forced')
         s[1]['sw']=True
         self.assertEqual(e.change(s,1),'reported')
+        self.assertEqual(e.stages({'t_change':[]},s),[1])
+        self.assertEqual(e.stages({'t_change':[1]},[dict(m='explore'),dict(m='look_up_back')]),[])
     def test_projection(self):
         o=dict(t=1,boxes=[([295,220,345,260],.9)],yaw=0,pitch=0,xy=[0.,0.])
         _,l,h=e.xy_seen([2,0],o,1)[0]
