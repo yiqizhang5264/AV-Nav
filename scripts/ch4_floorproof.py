@@ -6,6 +6,7 @@ the first observation on this map. Only measured input heights are used here.
 """
 from dataclasses import dataclass
 from functools import wraps
+from typing import Optional
 
 import numpy as np
 from scipy.spatial import cKDTree
@@ -19,6 +20,11 @@ class Batch:
     step: int
     xyz: np.ndarray
     base: float
+    # A reuse can extend an observed surface, but cannot issue a new vote.
+    # Handback surfaces have independent provenance and neither field set.
+    issued_id: Optional[int] = None
+    reuse_id: Optional[int] = None
+    index: Optional[int] = None
 
     def below(self, height):
         # Do not discard a partially visible object on a step or a rising ramp.
@@ -35,6 +41,25 @@ def matching(rows, batches):
     return tree.query(rows[:,:3])[0] < 1.e-7
 
 
+def retired_rows(rows, batches, stale, live):
+    # The normal native write is concatenation. Use exact ownership in that
+    # case, even if a second independent detection has identical coordinates.
+    if sum(len(b.xyz) for b in batches)==len(rows):
+        remove=np.empty(len(rows),bool)
+        start=0
+        for batch in batches:
+            end=start+len(batch.xyz)
+            if not np.array_equal(rows[start:end],batch.xyz):
+                break
+            remove[start:end]=id(batch) in stale
+            start=end
+        else:
+            return remove
+    # A native crop can discard rows. Don't delete a sample that still has
+    # independent measured support when we can no longer identify its copy.
+    return matching(rows,[b for b in batches if id(b) in stale]) & ~matching(rows,live)
+
+
 def height(p):
     return float(p._observations_cache['robot_height'])
 
@@ -48,6 +73,27 @@ class Binder(conflict.Binder):
         self.changes=[]
         self.floor_bans={}
         self.sequence=0
+        self.checked_rows=None
+
+    def expired(self,p,prior):
+        """Retire geometry and unlicensed descendants before native lookup."""
+        low=[b for b in self.parts if b.below(height(p))]
+        lost={b.issued_id for b in low if b.issued_id is not None}
+        reused={b.reuse_id for b in self.parts if b.reuse_id is not None}
+        if reused:
+            # Native filtering and handback replace arrays between writes. Use
+            # the same retained-sample test as the detection-side permission.
+            if prior is not self.checked_rows:
+                self.sync(p)
+                self.checked_rows=prior
+            lost.update(reused.difference(a.serial for a in self.anchors))
+        if lost:
+            # An identical new sample cannot keep an expired issuer alive.
+            self.anchors[:]=[a for a in self.anchors if a.serial not in lost]
+        low_rows={id(b) for b in low}
+        stale=[b for b in self.parts if id(b) in low_rows or
+               b.reuse_id in lost or b.issued_id in lost]
+        return stale, lost, bool(low)
 
     def clear_goal(self,p,empty):
         revoke.invalidate(p)
@@ -65,12 +111,13 @@ class Binder(conflict.Binder):
         if self.rows is not m.clouds:
             self.rows=m.clouds
             self.parts=[]
+            self.checked_rows=None
         if self.floor is None:
             self.floor=floor
         prior=m.clouds.get(category)
         old=m.last_target_coord
         moved=self.floor is not floor
-        stale=[] if moved else [b for b in self.parts if b.below(height(p))]
+        stale,lost,low=([],set(),False) if moved else self.expired(p,prior)
         if not moved and not stale:
             return
         count=len(prior) if prior is not None else 0
@@ -81,16 +128,20 @@ class Binder(conflict.Binder):
             self.floor=floor
             self.sequence+=1
             self.parts=[]
+            self.checked_rows=None
             m.clouds.pop(category,None)
             reason='changed_map'
         else:
-            reason='surface_below_floor'
-            self.parts=[b for b in self.parts if not b.below(height(p))]
+            reason='surface_below_floor' if low else 'issuer_expired'
+            retire={id(b) for b in stale}
+            batches=self.parts
+            self.parts=[b for b in batches if id(b) not in retire]
             if count:
                 # Handback can replace the array. Keep another current observation
                 # even if it happens to have some coincident native samples.
-                remove=matching(prior,stale) & ~matching(prior,self.parts)
-                if not remove.any():
+                remove=(retired_rows(prior,batches,retire,self.parts) if lost else
+                        matching(prior,stale) & ~matching(prior,self.parts))
+                if not remove.any() and not lost:
                     return
                 left=prior[~remove]
                 if np.any(left[:,3]==1):
@@ -115,6 +166,9 @@ class Binder(conflict.Binder):
         self.changes.append(dict(stage=stage,reason=reason,epoch=self.sequence,
              height=height(p),before=count,kept=len(m.clouds.get(category,())),
              expired_steps=[b.step for b in stale],old_goal=old,
+             expired_observations=[(b.step,b.index) for b in stale],
+             lost_issuers=sorted(lost),
+             expired_reuses=[(b.step,b.index,b.reuse_id) for b in stale if b.reuse_id in lost],
              old_floor_changed=moved,active_ids=[a.serial for a in self.anchors]))
 
     def begin(self,p):
@@ -130,7 +184,9 @@ class Binder(conflict.Binder):
         super().write(p,name,*args)
         if self.current['result'] in ('committed','reused'):
             # Native z is relative to the camera-supporting ground at acquisition.
-            self.parts.append(Batch(int(p._num_steps),m.clouds[name][n:].copy(),height(p)))
+            row=self.current
+            self.parts.append(Batch(int(p._num_steps),m.clouds[name][n:].copy(),height(p),
+                                    row.get('id'),row['reuse_id'],row['index']))
 
     def end(self,p):
         self.check(p,'after_write')
@@ -147,16 +203,18 @@ class Controller(parent.Controller):
         self._pending_reconciliation=None
         for row in changes:
             if hasattr(self,'bank'):
-                expired=set(row['expired_steps'])
                 if row['old_floor_changed'] or not row['kept']:
                     self.bank.clear()
                     if hasattr(self,'_past'):
                         self._past.clear()
                 else:
-                    self.bank=type(self.bank)((e for e in self.bank if e['t'] not in expired),
+                    expired=set(row['expired_observations'])
+                    def retain(t,idx):
+                        return (t,idx) not in expired and (t,None) not in expired
+                    self.bank=type(self.bank)((e for e in self.bank if retain(e['t'],e['idx'])),
                                               maxlen=self.bank.maxlen)
                     if hasattr(self,'_past'):
-                        self._past=type(self._past)((v for v in self._past if v.t not in expired),
+                        self._past=type(self._past)((v for v in self._past if retain(v.t,v.index)),
                                                    maxlen=self._past.maxlen)
         self._floor_log=getattr(self,'_floor_log',[])+changes
         changes.clear()
