@@ -92,18 +92,26 @@ def compare(b,c,prior=False):
     fork=first('action')
     pre=first('pre')
     events=[lines(d/'active/events.jsonl') for d in dirs]
+    # The first change of controller state can precede the first change of
+    # discrete action. Do not treat extra checks *caused* by continued docking
+    # on later steps as evidence of a pre-existing difference.
+    entry=next((x['t'] for x in c['joint']),None)
+    cut=entry if entry is not None else fork
     def signature(ev):
         return [(e['t'],e['event'],e.get('request_sha'),e.get('result'),e.get('evidence'),
                  e.get('track'),e.get('legacy'),e.get('shared'),e.get('boxes'))
                 for e in ev if e['event'] in ('semantic_request','review','association','early_review_exit',
-                                               'stand_check','obs') and (fork is None or e['t']<=fork)]
+                                               'stand_check','obs') and (cut is None or e['t']<=cut)]
     equal=signature(events[0])==signature(events[1])
-    match=(fork is not None and (pre is None or pre>fork) and equal
-           and any(e['t']==fork and e['phase']=='dock' for e in events[1])
+    gate_match=(entry is not None and (pre is None or pre>entry)
+                and (fork is None or fork>=entry) and equal
+                and all(any(e['t']==entry and e['event']=='stand_check' for e in ev) for ev in events))
+    match=(gate_match and fork is not None and (pre is None or pre>fork) and equal
+           and any(e['t']==fork and e['phase']=='dock' and e['event'] in ('control','override','return_to_native','stand_check') for e in events[1])
            and any(e['t']<=fork for e in c['joint']))
     return dict(uid=b['uid'], prior=prior, B=b['success'],C=c['success'],steps_B=b['steps'],steps_C=c['steps'],
                 spl_B=b['spl'],spl_C=c['spl'],saved=b['steps']-c['steps'],spl_pp=100*(c['spl']-b['spl']),
-                first_action=fork,first_pre=pre,equal_evidence=equal,aligned_dock_fork=match,
+                first_action=fork,first_pre=pre,first_joint=entry,same_on_entry=gate_match,equal_evidence=equal,aligned_dock_fork=match,
                 same_actions=b['action_sha256']==c['action_sha256'],entered_B=b['entered'],
                 distance_B=bool(b['distance_steps']),joint_C=bool(c['joint']),
                 B_exits=b['exits'],C_exits=c['exits'],C_approved=c['approved'],
