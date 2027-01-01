@@ -26,7 +26,7 @@ def prepare(commit, uid):
     b.PORTS = range(36000, 36897, 3)
     b.LIMITS.update(gpu_order=[0, 3, 1], main_age=120, secondary_age=180,
                     load=75, memory=140, shm=60, cold=17920, warm=11520, vision_peak=6400,
-                    mean_util=55, window=9, sample_seconds=5, max_warm_s=360)
+                    sole_gpu3_cold=16896, mean_util=55, window=9, sample_seconds=5, max_warm_s=360)
     cfg = b.setup(commit)
     for key in ('seed', 'budget', 'env', 'supervisor', 'model', 'dataset', 'voxel',
                 'side_unknown_fraction'):
@@ -49,8 +49,13 @@ def spare(gpu, free, owned, stable, queues, dock_wait, recent):
     """Yield startup windows to earlier jobs, including the GPU 0 dock14 amendment."""
     lim = b.LIMITS
     total = free + owned
-    if (not stable or total < lim['cold'] or
-            free < lim['warm'] + max(0, lim['vision_peak'] - owned)):
+    # This window exists only with a single stable primary, no other
+    # secondary task or reservation, and the full 6,400 MiB vision allowance.
+    cold = lim['cold']
+    if gpu == 3 and not any(gpu in row[1] and row[0] not in DONE for row in queues):
+        cold = lim['sole_gpu3_cold']
+    if (not stable or total < cold or
+            free < cold - min(lim['vision_peak'], owned)):
         return False
     count = 0
     for stage, devices, allowed, threshold, preferred, age in queues:
