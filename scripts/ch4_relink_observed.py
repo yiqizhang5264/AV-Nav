@@ -28,6 +28,8 @@ def examine(root, serial):
     check(len(entries)==1, 'requires one committed yes')
     t0, receipt = entries[0]
     frames, edges, rows = [], [], []
+    supplemental=root/'exact_outline.npz'
+    masks=np.load(supplemental) if supplemental.is_file() else None
     check(len(obs)==rebuild['verified_sensor_steps']==len(rebuild['frames']), 'need all frames')
     c=rel.Controller.__new__(rel.Controller)
     for t, r in enumerate(obs):
@@ -42,7 +44,14 @@ def examine(root, serial):
             if t<t0 or not r['boxes']:
                 continue
             f=float(item['f'])
-            boxes=[dict(box=b,mask=m) for b,m in zip(item['boxes'],item['raw_masks'])]
+            if masks is None:
+                raw_masks=item['raw_masks']
+            else:
+                raw_masks=masks[str(t)]
+                if raw_masks.ndim==2:
+                    raw_masks=raw_masks[None]
+                check(len(raw_masks)==len(item['boxes']), 'mask count')
+            boxes=[dict(box=b,mask=m) for b,m in zip(item['boxes'],raw_masks)]
             views=[rel.ev.observation(frame,b,f) for b in boxes]
             if t==t0:
                 i=receipt['index']
@@ -78,6 +87,7 @@ def examine(root, serial):
         if should_try:
             row['choices']=rel.stand.options(grid,approved,xy,r['yaw'],clouds,edges,499-t)
     return dict(kind='fixed observations geometry only; no semantic re-query, no new terminal outcome',
+                service_masks=digest(supplemental) if masks is not None else None,
                 source=str(ref),sha=digest(path),serial=serial,source_t=t0,mask_verified=True,points=len(points),
                 sensor_steps=len(obs),script=digest(__file__),
                 commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),rows=rows)
