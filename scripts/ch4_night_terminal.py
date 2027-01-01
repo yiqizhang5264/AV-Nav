@@ -9,7 +9,7 @@ def tail(path,n=32768):
         return f.read().decode(errors='replace')
 
 def terminal(path,n):
-    text=tail(path)
+    text=tail(path/'worker.log')
     last=list(STEP.finditer(text))[-1]
     if int(last[1])!=n-1 or last[2]!='navigate' or int(last[3])!=0:
         raise ValueError('missing navigate stop')
