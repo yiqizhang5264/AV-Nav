@@ -80,6 +80,19 @@ def available(c):
             p._object_map.has_object(p._target_object) and route.inside(route.cell(c.xy)))
 
 
+def collecting(c):
+    """A stationary native initialization scan can supply an observation.
+
+    Never grant control during initialization. A floor/map change or loss of
+    the committed instance still ends this evidence lifetime.
+    """
+    p=c.policy
+    return (c.phase=='native' and not p._done_initializing and p._climb_stair_over
+            and not p._obstacle_map._look_for_downstair_flag and c._pending_reconciliation is None
+            and c.t<499 and p._object_map.has_object(p._target_object)
+            and route.inside(route.cell(c.xy)))
+
+
 class Controller(base.Controller):
     candidate = None
     offset_plan = None
@@ -93,13 +106,14 @@ class Controller(base.Controller):
         write,row = self._write
         ok=super()._take(True)
         self.candidate = None
-        if (not ok and available(self) and self._approach_trace is not None
+        if (not ok and (collecting(self) or (available(self) and self._approach_trace is not None))
                 and write['index']==row['idx'] and
                 rec.digest(rec.outline(self.rgb,self.boxes[row['idx']]['mask'])) == write['mask_digest']):
             anchor=ev.TriggerView('',id(self.floor),self.t,row['idx'],row['view'])
             points=ev.signal._reduced(rec.points(anchor.view))
             self.candidate=Pending(owner(self),write['id'],write['mask_digest'],anchor,points)
-            self.log('relink_pending',serial=write['id'],source_t=self.t,points=len(points))
+            self.log('relink_pending',serial=write['id'],source_t=self.t,points=len(points),
+                     during_initialize=collecting(self))
         return ok
 
     def _binding(self, token):
@@ -186,9 +200,13 @@ class Controller(base.Controller):
         token=self.candidate
         if token is None:
             return
-        bound=self._binding(token)
-        if (bound is None or any(v['vote']=='no' and v['t']==self.t for v in self.bank)
-                or not token.valid(owner(self),receipt,self.t)):
+        valid=(token.valid(owner(self),receipt,self.t) and
+               not any(v['vote']=='no' and v['t']==self.t for v in self.bank))
+        if valid and collecting(self):
+            self.log('relink_held',serial=token.serial,source_t=token.anchor.t)
+            return
+        bound=self._binding(token) if valid else None
+        if bound is None:
             self.log('relink_expired',serial=token.serial)
             self.candidate=self.offset_plan=None
             return
