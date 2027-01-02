@@ -165,7 +165,8 @@ def main():
    tic=time.time()
    path=next(src.glob('*-'+s+'/'+s+'.semantic.glb'))
    data=meshdata(path)
-   shard=B/'workspace/hm3d_source/content'/(s+'.json.gz')
+   sample=next(x for x in rows if x['uid'].startswith(s+':'))
+   shard=Path(read(Path(sample['path'])/'identity.json')['shard'])
    goals=json.load(gzip.open(shard))['goals_by_category']
    sha=digest(shard)
    if s==key.split(':')[0]:
