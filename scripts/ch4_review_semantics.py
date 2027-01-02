@@ -63,7 +63,11 @@ def main():
                         help='Only verify the last review cameras, using unit quaternions for angular distance')
     parser.add_argument('--audit-centers',action='store_true',
                         help='Separately check numeric ID mismatches against exact class and 3D center')
+    parser.add_argument('--all-steps', action='store_true',
+                        help='Inspect every pre-action image against the recorded RGB hashes. No image export.')
     args=parser.parse_args()
+    if args.all_steps and (args.frames or args.last_review_only):
+        parser.error('--all-steps is a numeric audit only and cannot be combined with view selection')
     root,episode=args.root,args.episode
     src=root/'checkout/beliefmapnav_failure_research/scripts'
     hist=root/'experiments/aa_wave1_20261203_01/arms/ep83_A0/historical_runtime.json'
@@ -105,12 +109,15 @@ def main():
         steps.update(v['t'] for v in events if v['event'] in
                      ('round','station_failure','return_to_native','orientation_device'))
     norms = []
+    if args.all_steps:
+        steps = set(range(len(actions)))
     if args.last_review_only:
         assert not args.frames
         last = next(e for e in reversed(events) if e['event']=='review_request')
         reviewed = {v['t']:v['bbox'] for v in last['views']}
         steps = set(reviewed)
         assert len(steps)==len(last['views']) and steps.issubset(shots)
+    if args.last_review_only or args.all_steps:
         # A raw dot product is a cosine only for unit vectors. Keep the same
         # 1e-6 position and rotation gates, and also reject norm corruption.
         raw_quat = sem.q_wxyz
@@ -142,7 +149,7 @@ def main():
         terminal=distance(poses[-1])
         path_m=float(np.linalg.norm(np.diff(poses,axis=0),axis=1).sum())
     finally:
-        if args.last_review_only:
+        if args.last_review_only or args.all_steps:
             sem.q_wxyz = raw_quat
         eng.close()
     rows=[]
@@ -189,6 +196,12 @@ def main():
     if args.last_review_only:
         assert abs(terminal-read(episode/'executed.json')['metrics']['metrics']['distance_to_goal'])<.01
         meta.update(quaternion_norms=norms, last_review_only=True)
+    if args.all_steps:
+        assert abs(terminal-read(episode/'executed.json')['metrics']['metrics']['distance_to_goal'])<.01
+        assert len(rows)==len(actions)
+        meta.update(all_steps=True, exact_goal_frames=[z['t'] for z in rows if z['rgb_exact']
+                                                       and z['goal_instances']],
+                    mismatched_frames=[z['t'] for z in rows if not z['rgb_exact']])
     with args.out.open('x')as f:json.dump(meta,f,indent=1,allow_nan=False)
     print(uid,len(actions),meta['n_rgb_exact'],len(rows),terminal,path_m,flush=True)
 
