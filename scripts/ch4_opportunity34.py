@@ -125,6 +125,7 @@ def setup(commit):
        priority_01=dict(policy_floor=10752,vision_floor=11776,policy_launch=11520,policy_mean=11264,
                         vision_launch=12288,policy_mean_util=55,vision_mean_util=60,
                         private_vision_no_cache=True),
+       idle2=dict(cold=15360,warm=8960,upper=15872,max_util=15,max_age=150),
        shared_01=dict(policy_floor=15360,vision_floor=19456,policy_budget=5120,
                       min_actions=10,main_recent=140,secondary_recent=120))
     cfg=b.setup(commit)
@@ -230,6 +231,28 @@ def stable_split(state,jobs,snap,own,slot,lim):
     return pu,vu,pm,vm
 
 
+def spare_two(state,jobs,snap,own,slot,lim):
+    # Exactly the former idle P0 window. Neither the idle docking queue
+    # (>=15872 MiB) nor the primary queue (>=16384 MiB) fits in this gap.
+    if slot and (slot.gpu,slot.vision_gpu)!=(2,2):return False
+    guard=lim['idle2']
+    lane=state['workers']['2']
+    if lane['stage']!='waiting_resources' or not 0<=time.time()-lane['t']<=guard['max_age']:
+        return False
+    if any(k not in ('batch','2') and v.get('physical_gpu',v.get('gpu'))==2
+           and v['stage']!='waiting_resources' for k,v in state['workers'].items()):return False
+    busy={q.get(k) for q in jobs.values() if q['stage'] not in DONE for k in ('gpu','vision')}
+    if 2 in busy:return False
+    joint=jobs[RUNS[4]]
+    if joint['stage'] not in DONE and joint['stage']!='waiting_p0':
+        if joint['stage']!='waiting_resources' or joint.get('sample'):return False
+        if not slot and any(g not in busy and snap[g][0]>=19456 and snap[g][1]<70
+                            for g in (0,3)):return False
+    m,u=snap[2]
+    return (0<=u<=guard['max_util'] and guard['cold']<=m+own<guard['upper']
+            and m>=guard['warm']+max(0,lim['vision_peak']-own))
+
+
 def available(slot):
     lim=b.LIMITS
     if slot and time.time()-slot.start>lim['max_warm_s']:
@@ -291,6 +314,8 @@ def available(slot):
     shared=stable_split(state,jobs,snap,own,slot,lim)
     if shared is not None:
         choices[(0,1)]=shared
+    if spare_two(state,jobs,snap,own,slot,lim):
+        choices[(2,2)]=snap[2][1],snap[2][1]
     return choices,snap
 
 
@@ -330,7 +355,7 @@ class Lane(b.Runner):
                 windows.setdefault(key,deque(maxlen=lim['window'])).append(val)
             ready=[k for k,w in windows.items() if eligible(k,w,lim)]
             if ready:
-                p,v=min(ready,key=lambda k:(k!=(0,1),k[0]!=k[1],k[0]!=preferred,
+                p,v=min(ready,key=lambda k:(k!=(2,2),k!=(0,1),k[0]!=k[1],k[0]!=preferred,
                                      max(sum(x[i] for x in windows[k]) for i in (0,1))))
                 if self.slot:
                     self.status('admitted',sample=sample,window=list(windows[p,v]))
