@@ -124,7 +124,9 @@ def setup(commit):
        split_vision_dual=12800,memory=140,shm=60,load=75,secondary_age=180,max_warm_s=360,
        priority_01=dict(policy_floor=10752,vision_floor=11776,policy_launch=11520,policy_mean=11264,
                         vision_launch=12288,policy_mean_util=55,vision_mean_util=60,
-                        private_vision_no_cache=True))
+                        private_vision_no_cache=True),
+       shared_01=dict(policy_floor=15360,vision_floor=19456,policy_budget=5120,
+                      min_actions=10,main_recent=140,secondary_recent=120))
     cfg=b.setup(commit)
     b.live.collect=collect
     cfg['sources'].update({k:b.sha(b.HERE/'scripts'/k) for k in SOURCES})
@@ -192,6 +194,42 @@ def eligible(key,window,lim):
             and sum(pm)>=n*r['policy_mean'] and sum(vm)>=n*r['vision_launch'])
 
 
+def advancing(record,lim,secondary):
+    if record.get('stage')!='running':return False
+    age=time.time()-record['time' if secondary else 't']
+    if age<lim['secondary_age' if secondary else 'main_age']:return False
+    info=record['current'] if secondary else record
+    path=Path(info['run'])/'prefix.jsonl'
+    guard=lim['shared_01']
+    if (not path.is_file() or time.time()-path.stat().st_mtime>
+            guard['secondary_recent' if secondary else 'main_recent']):return False
+    with path.open('rb') as f:
+        return all(f.readline().endswith(b'\n') for _ in range(guard['min_actions']))
+
+
+def stable_split(state,jobs,snap,own,slot,lim):
+    # Additional split only when both older batches are actually serving
+    # stable episodes. Never compete with them for a cold start.
+    if slot and (slot.gpu,slot.vision_gpu)!=(0,1):return None
+    prior0,prior1=jobs[RUNS[3]],jobs[RUNS[2]]
+    if prior0.get('gpu')!=0 or prior1.get('gpu')!=1:return None
+    if any(q['stage'] not in DONE and
+           (q.get('gpu') in (0,1) or q.get('vision') in (0,1))
+           for k,q in jobs.items() if k not in RUNS[2:4]):return None
+    guard=lim['shared_01']
+    pm,pu=snap[0]
+    vm,vu=snap[1]
+    vm+=min(own,lim['vision_peak'])
+    if (pm<guard['policy_floor'] or vm<guard['vision_floor'] or
+        pm-guard['policy_budget']<10240 or vm-lim['vision_peak']<12288):return None
+    if not all(advancing(q,lim,True) for q in (prior0,prior1)):return None
+    lanes=[v for k,v in state['workers'].items() if k!='batch'
+           and v.get('physical_gpu',v.get('gpu')) in (0,1)]
+    if (Counter(v.get('physical_gpu',v.get('gpu')) for v in lanes)!={0:1,1:2}
+            or not all(advancing(v,lim,False) for v in lanes)):return None
+    return pu,vu,pm,vm
+
+
 def available(slot):
     lim=b.LIMITS
     if slot and time.time()-slot.start>lim['max_warm_s']:
@@ -250,6 +288,9 @@ def available(slot):
             choices[(p,v)]=snap[p][1],snap[v][1]
             if (p,v)==(0,1):
                 choices[(p,v)]+=free[p],free[v]
+    shared=stable_split(state,jobs,snap,own,slot,lim)
+    if shared is not None:
+        choices[(0,1)]=shared
     return choices,snap
 
 
