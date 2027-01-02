@@ -121,7 +121,10 @@ def setup(commit):
     b.PORTS=range(40002,40998,3)
     b.LIMITS.update(gpu_order=[0,3,1,2],window=9,mean_util=45,main_age=120,
        cold=17920,warm=11520,vision_peak=6400,split_policy=12288,split_vision=12288,
-       split_vision_dual=12800,memory=140,shm=60,load=75,secondary_age=180,max_warm_s=360)
+       split_vision_dual=12800,memory=140,shm=60,load=75,secondary_age=180,max_warm_s=360,
+       priority_01=dict(policy_floor=10752,vision_floor=11776,policy_launch=11520,policy_mean=11264,
+                        vision_launch=12288,policy_mean_util=55,vision_mean_util=60,
+                        private_vision_no_cache=True))
     cfg=b.setup(commit)
     b.live.collect=collect
     cfg['sources'].update({k:b.sha(b.HERE/'scripts'/k) for k in SOURCES})
@@ -166,6 +169,27 @@ def stats(rows):
         intervened=sum(r['first_change'] is not None for r in rows),
         aligned_rescue=sum(r['aligned'] and r['B']>r['A'] for r in rows),
         aligned_loss=sum(r['aligned'] and r['B']<r['A'] for r in rows))
+
+
+def fits_pair(p,v,free,lim):
+    # A brief dip is tolerated only for this split. Require warm headroom
+    # again at actual service and policy launch, after a full sample window.
+    if (p,v)==(0,1):
+        r=lim['priority_01']
+        return free[p]>=r['policy_floor'] and free[v]>=r['vision_floor']
+    return free[p]>=lim['split_policy'] and free[v]>=(lim['split_vision_dual'] if v==1 else lim['split_vision'])
+
+
+def eligible(key,window,lim):
+    if len(window)!=lim['window']:return False
+    if key!=(0,1):
+        return all(sum(s)<len(window)*lim['mean_util'] for s in zip(*window))
+    r=lim['priority_01']
+    pu,vu,pm,vm=zip(*window)
+    n=len(window)
+    return (sum(pu)<n*r['policy_mean_util'] and sum(vu)<n*r['vision_mean_util']
+            and pm[-1]>=r['policy_launch'] and vm[-1]>=r['vision_launch']
+            and sum(pm)>=n*r['policy_mean'] and sum(vm)>=n*r['vision_launch'])
 
 
 def available(slot):
@@ -221,9 +245,11 @@ def available(slot):
             if slot and (p,v)!=(slot.gpu,slot.vision_gpu):continue
             if v==p:
                 if free[p]<lim['cold'] or snap[p][0]<lim['warm']:continue
-            elif free[p]<lim['split_policy'] or free[v]<(lim['split_vision_dual'] if v==1 else lim['split_vision']):
+            elif not fits_pair(p,v,free,lim):
                 continue
             choices[(p,v)]=snap[p][1],snap[v][1]
+            if (p,v)==(0,1):
+                choices[(p,v)]+=free[p],free[v]
     return choices,snap
 
 
@@ -261,10 +287,10 @@ class Lane(b.Runner):
                 if key not in snapshot:del windows[key]
             for key,val in snapshot.items():
                 windows.setdefault(key,deque(maxlen=lim['window'])).append(val)
-            ready=[k for k,w in windows.items()if len(w)==lim['window'] and
-                   all(sum(s)<len(w)*lim['mean_util']for s in zip(*w))]
+            ready=[k for k,w in windows.items() if eligible(k,w,lim)]
             if ready:
-                p,v=min(ready,key=lambda k:(k[0]!=k[1],k[0]!=preferred,max(map(sum,zip(*windows[k])))))
+                p,v=min(ready,key=lambda k:(k!=(0,1),k[0]!=k[1],k[0]!=preferred,
+                                     max(sum(x[i] for x in windows[k]) for i in (0,1))))
                 if self.slot:
                     self.status('admitted',sample=sample,window=list(windows[p,v]))
                     return
@@ -273,17 +299,22 @@ class Lane(b.Runner):
                 self.slot.vision_gpu=v
                 self.status('private_services',sample=sample,window=list(windows[p,v]))
                 try:
+                    # Release unused cached blocks in the private service only.
+                    # Restore the policy allocator before spawning Habitat.
+                    if (p,v)==(0,1) and lim['priority_01']['private_vision_no_cache']:
+                        self.slot.env['PYTORCH_NO_CUDA_MEMORY_CACHING']='1'
                     self.slot.ready()
+                    self.slot.env.pop('PYTORCH_NO_CUDA_MEMORY_CACHING',None)
                 except (ValueError,TimeoutError,OSError,RuntimeError,sp.SubprocessError) as exc:
                     self.status('service_retry',error=repr(exc))
                     self.release()
                     time.sleep(90)
                 windows.clear()
                 continue
-            if time.time()-last>=90:
+            if time.time()-last>=30:
                 self.status('waiting_resources',sample=sample,consecutive={str(k):len(w)for k,w in windows.items()})
                 last=time.time()
-            time.sleep(5 if windows else 15)
+            time.sleep(5 if windows else 10)
 
     def execute(self):
         try:
