@@ -217,7 +217,8 @@ def entry(ev,i):
         elif any(q['event'] in ('review_request','native_binding','native_joint_certificate')
                  or (q['event']=='native_bound' and 'yes' in q.get('votes',{}).values())
                  or (q['event']=='exposure' and q['check'].get('valid') and q['projected'])
-                 for q in ev[ti:i]):
+                 for k,q in enumerate(ev[:i]) if k>=ti or
+                 (q['t']==seed['t'] and q['event'] in ('native_bound','native_binding','native_joint_certificate'))):
             protect='existing_review'
         elif len(a.get('boxes',[]))>1 or len(now.get('boxes',[]))>1 or (y and len(y.get('boxes',[]))>1):
             protect='multi'

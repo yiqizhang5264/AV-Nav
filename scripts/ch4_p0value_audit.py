@@ -52,16 +52,27 @@ def grade(ev, i, decisions, actions):
         elif e['event']=='semantic_request':
             used.update(v['name'] for v in pending if v['name'] in names)
             pending=[]
+    side_effects=[]
+    if released:
+        for e in ev[end+1:]:
+            if e['t']!=until or e['event']=='trigger':
+                break
+            side_effects.append(e)
+    evidence=q+side_effects
     native=any(e['event'] in ('native_bound','native_binding','native_joint_certificate',
-                       'native_target','switched','switch','handback','native_guard','native_recheck')
-               or (e['event']=='obs' and e.get('native_cloud')) for e in q)
+                       'native_target','switched','switch','handback','native_guard','native_recheck',
+                       'handback_filter','navigation_screen','dispute_screen')
+               or (e['event']=='obs' and e.get('native_cloud')) for e in evidence)
     writes=sum(e['event']=='update' and bool(e['info'].get('matched') or e['info'].get('updated'))
                for e in q)
-    exclusion=any(e['event'] in ('object_rejected','conflict','negative','evidence_conflict',
-                  'early_confirmed','stop_approved','semantic_response','association',
-                  'switch_proof','confirmation_revoked') or
-                  (e['event']=='review_exit_check' and e.get('result')=='observed_no_target')
-                  for e in q)
+    rejection=any(e['event'] in ('object_rejected','negative','navigation_rejection','negative_evidence')
+                  or (e['event']=='review' and e.get('verdict')=='negative')
+                  or (e['event']=='review_exit_check' and e.get('result')=='observed_no_target')
+                  for e in evidence)
+    exclusion=rejection or any(e['event'] in ('conflict','evidence_conflict','early_confirmed',
+                  'stop_approved','semantic_response','association','switch_proof','confirmation_revoked',
+                  'contradiction','contradiction_revoked','navigation_reinstated','dispute_pending',
+                  'dispute_resolved','dispute_native','early_review_exit') for e in evidence)
     axis=any(e['event'] in ('axis_observation','first_geometry_acquired','axis_trial',
                              'axis_update','envelope','round','surface_certificate') for e in q)
     boxes=any(e['event'] in ('obs','review_yolo') and e.get('boxes') for e in q)
@@ -71,22 +82,31 @@ def grade(ev, i, decisions, actions):
     failed_view=bool((events['station_failure'] or events['exposure']) and not exposure)
     ended=bool(released and continuous)
     plain=bool(ended and failed_view and not (reviews or events['semantic_request'] or exclusion))
-    strict=bool(plain and not (boxes or writes or native or axis or events['review_request'])
+    checked={e['t'] for e in q if e['event']=='review_yolo' and e.get('ran') is True and e.get('boxes')==[]}
+    all_checked=bool(released and set(range(t+1,until+1))<=checked)
+    strict=bool(plain and all_checked and not (boxes or writes or native or axis or events['review_request'])
                 and terminal.get('reason') in ('infeasible','station_retry_exhausted','budget',
                                               'route_or_safety','actual_stand','geometry_changed'))
-    r=next((e for e in q if e['event'] in ('station_failure','route','exposure','trigger','round')),terminal)
+    r=next((e for e in q if e['event'] in ('station_failure','route','exposure','trigger','round',
+             'use_actual_stance','native_joint_certificate') or
+             (e['event']=='station_recheck' and e.get('passed'))),terminal)
     actual=r.get('t',len(actions))-t
+    segment=[e for e in q if e['event']=='override' and t<=e['t']<t+actual]
+    complete=bool(r and r['event']!='trigger' and actual>0
+                  and [e['t'] for e in segment]==list(range(t,t+actual))
+                  and [e['action'] for e in segment]==actions[t:t+actual])
     at=r.get('event')=='exposure'
     return dict(exit=terminal.get('reason') or terminal.get('event','censored'),
                 released=ended,continuous=continuous,stop=is_stop,nframes=len(exposure),
                 nsent=len(used),review_calls=events['semantic_request'],reviews=len(reviews),
                 positive=any(e.get('verdict')=='positive' for e in reviews),
                 negative=any(e.get('verdict')=='negative' for e in reviews),
-                writes=writes,native=native,axis=axis,any_box=bool(boxes),rejection=exclusion,
+                writes=writes,native=native,axis=axis,any_box=bool(boxes),rejection=rejection,
+                no_box_verified=all_checked,evidence_event=exclusion,
                 strict=strict,plain=plain,until=until,actions=until-t if continuous else None,
                 failed_shots=sum(e['event']=='exposure' and not good(e) for e in q),
                 next_good=bool(at and good(r)),next_event=r.get('event','censored'),
-                next_t=r.get('t',len(actions)),actual=actual if actual>0 and continuous else None)
+                next_t=r.get('t',len(actions)),actual=actual if complete else None)
 
 
 def process(order,row,ref):
@@ -124,7 +144,7 @@ def process(order,row,ref):
     scored=[dict(**d,label=grade(ev,i,d,actions)) for i,d in probe]
     return dict(order=order,uid=uid,scene=ident['scene'],category=ident['category'],
                 version=launch['commit'],seed=env['seed'],hook=row.get('hook'),path=str(path),
-                prefix_sha=row['action_sha256'],event_sha=digest(raw),episode_sha=ident['episode_sha256'],
+                action_sha=row['action_sha256'],event_sha=digest(raw),episode_sha=ident['episode_sha256'],
                 shard_sha=ident['shard_sha256'],spl=row['spl'],base_spl=ref['baseline_spl'],
                 success=row['success'],base=ref['baseline_success'],stop=row['stop_source'],
                 reason=row['reason'],steps=len(actions),ntrigger=sum(x['event']=='trigger' for x in ev),
@@ -174,7 +194,7 @@ def main(dst,partial=False):
             target=dst/f'{order:04d}.json'
             if target.is_file():
                 prev=read(target)
-                assert prev['uid']==row['uid'] and prev['prefix_sha']==row['action_sha256']
+                assert prev['uid']==row['uid'] and prev['action_sha']==row['action_sha256']
                 continue
             if order%40==1 and not ready():
                 print('yield_resources',order)
