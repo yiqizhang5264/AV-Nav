@@ -156,7 +156,7 @@ def enough():
     return mem>180 and os.getloadavg()[0]<65
 
 
-def infer(folder):
+def infer(folder,prepare=material):
     from ch4_local_chat import Engine
     from importlib.metadata import version
     import sys
@@ -178,7 +178,7 @@ def infer(folder):
             print('yield_resources',i,flush=True)
             return
         src=next(x for x in logs(SOURCE/'audit.jsonl') if x['uid']==row['uid'])
-        meta,images=material(src)
+        meta,images=prepare(src)
         raw=encode(packet(images[:row['views']]))
         assert digest(raw)==row['request_sha']
         prev=cached.get(row['request_sha'])
